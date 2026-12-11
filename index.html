@@ -751,18 +751,6 @@
             display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(135deg, #9333ea, #4f46e5);
         }
         .torre-paso p { font-size: 0.85rem; color: rgb(203, 213, 225); line-height: 1.5; }
-        .torre-ranking-fila {
-            display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.75rem; border-radius: 0.75rem;
-            background: rgba(15, 23, 42, 0.5); border: 1px solid transparent;
-        }
-        .torre-ranking-fila.soy-yo { border-color: rgba(168, 85, 247, 0.5); background: rgba(124, 58, 237, 0.15); }
-        .torre-ranking-pos {
-            width: 1.75rem; height: 1.75rem; flex-shrink: 0; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 900;
-            display: flex; align-items: center; justify-content: center; color: rgb(148, 163, 184); background: rgba(51, 65, 85, 0.6);
-        }
-        .torre-ranking-pos.oro { color: #451a03; background: linear-gradient(135deg, #fde68a, #f59e0b); }
-        .torre-ranking-pos.plata { color: #1e293b; background: linear-gradient(135deg, #f1f5f9, #94a3b8); }
-        .torre-ranking-pos.bronce { color: #fff7ed; background: linear-gradient(135deg, #fdba74, #c2410c); }
 
         /* Pantalla del juego */
         .torre-icono-btn {
@@ -2708,7 +2696,7 @@
                                 <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">Torre NetGamer</h2>
                                 <p class="text-sm text-slate-300 mt-1.5 max-w-md leading-relaxed">Apila los bloques lo más alto que puedas. Cada piso suma NetCoins y los bloques perfectos dan extra.</p>
 
-                                <div class="grid grid-cols-3 gap-2 mt-5 max-w-md">
+                                <div class="grid grid-cols-2 gap-2 mt-5 max-w-md">
                                     <div class="torre-stat">
                                         <p class="torre-stat-valor" id="torre-record">—</p>
                                         <p class="torre-stat-etiqueta">Tu récord</p>
@@ -2716,10 +2704,6 @@
                                     <div class="torre-stat">
                                         <p class="torre-stat-valor text-amber-300" id="torre-ganado-hoy">0</p>
                                         <p class="torre-stat-etiqueta">NC hoy</p>
-                                    </div>
-                                    <div class="torre-stat">
-                                        <p class="torre-stat-valor text-purple-300" id="torre-posicion">—</p>
-                                        <p class="torre-stat-etiqueta">Ranking</p>
                                     </div>
                                 </div>
 
@@ -2738,7 +2722,7 @@
                         </div>
                     </div>
 
-                    <div class="grid lg:grid-cols-2 gap-4">
+                    <div>
                         <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
                             <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-info text-purple-400"></i> Cómo se juega</h3>
                             <ol class="space-y-3">
@@ -2765,16 +2749,6 @@
                                 </div>
                             </div>
                             <p class="text-[11px] text-slate-500 mt-4 text-center">No hay límite por partida ni por día: entre más alto llegues, más ganas.</p>
-                        </div>
-
-                        <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
-                            <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2">
-                                <i class="fa-solid fa-trophy text-amber-400"></i> Ranking semanal
-                                <span class="ml-auto text-[10px] font-semibold text-slate-500">Se reinicia cada lunes</span>
-                            </h3>
-                            <ol id="torre-ranking" class="space-y-1.5">
-                                <li class="text-sm text-slate-500 text-center py-8">Cargando ranking...</li>
-                            </ol>
                         </div>
                     </div>
 
@@ -6691,31 +6665,9 @@
             const poner = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
             poner('torre-record', d.mi_record ? _torreFmt(d.mi_record) : '—');
             poner('torre-ganado-hoy', _torreFmt(d.ganado_hoy));
-            poner('torre-posicion', d.mi_posicion ? '#' + d.mi_posicion : '—');
             poner('torre-cfg-piso', _torreFmt(_torreCfg.nc_por_piso));
             poner('torre-cfg-perfecto', _torreFmt(_torreCfg.nc_por_perfecto));
             document.querySelectorAll('.torre-costo-nc').forEach(el => { el.textContent = _torreFmt(_torreCfg.costo_entrada); });
-
-            const lista = document.getElementById('torre-ranking');
-            if (!lista) return;
-            const filas = (d.ranking || []).map(r => {
-                const medalla = r.pos === 1 ? 'oro' : r.pos === 2 ? 'plata' : r.pos === 3 ? 'bronce' : '';
-                return `<li class="torre-ranking-fila${r.soy_yo ? ' soy-yo' : ''}">
-                    <span class="torre-ranking-pos ${medalla}">${r.pos}</span>
-                    <span class="flex-1 min-w-0 truncate text-sm font-bold text-white">${escapeHtml(r.nombre)}${r.soy_yo ? ' <span class="text-purple-300 text-xs">(tú)</span>' : ''}</span>
-                    <span class="text-sm font-black text-amber-300 tabular-nums">${_torreFmt(r.altura)} <span class="text-[10px] text-slate-400 font-semibold">pisos</span></span>
-                </li>`;
-            });
-            if (d.mi_posicion && d.mi_posicion > 10) {
-                filas.push(`<li class="torre-ranking-fila soy-yo">
-                    <span class="torre-ranking-pos">${d.mi_posicion}</span>
-                    <span class="flex-1 text-sm font-bold text-white">Tú</span>
-                    <span class="text-sm font-black text-amber-300 tabular-nums">${_torreFmt(d.mi_altura_semana)} <span class="text-[10px] text-slate-400 font-semibold">pisos</span></span>
-                </li>`);
-            }
-            lista.innerHTML = filas.length
-                ? filas.join('')
-                : '<li class="text-sm text-slate-500 text-center py-8">Nadie ha jugado esta semana. ¡Sé el primero en la cima!</li>';
         }
 
         function _torreBotonesCargando(cargando) {
@@ -6736,6 +6688,7 @@
             if (!currentUser) { mostrarNotificacion('Inicia sesión para jugar.', 'error'); return; }
             _torreIniciando = true;
             _torreBotonesCargando(true);
+            if (window.nvMusica) nvMusica.preparar();
             try {
                 const { data, error } = await _supabase.rpc('torre_iniciar');
                 if (error || !data || data.error) {
@@ -7336,6 +7289,7 @@
                 const dt = ultimoT ? Math.min(0.05, (t - ultimoT) / 1000) : 0;
                 ultimoT = t;
                 if (estado !== 'pausa') actualizar(dt);
+                if (window.nvMusica) nvMusica.debe(estado === 'jugando');
                 dibujar();
             }
 
@@ -7385,6 +7339,7 @@
                 cerrar() {
                     cancelAnimationFrame(raf);
                     estado = 'inactivo';
+                    if (window.nvMusica) nvMusica.debe(false);
                 },
                 pausar() {
                     if (estado === 'jugando') estado = 'pausa';
@@ -9468,6 +9423,129 @@ document.addEventListener('DOMContentLoaded', () => {
 
         window.ngAct = {
             seccion(tabId) { agregar('s', SECCIONES[tabId] || tabId); }
+        };
+    })();
+</script>
+<script>
+    // NAVIDAD: música de fondo de la Torre. "Jingle Bells" (1857, dominio público).
+    // No se descarga nada: se calcula una sola vez en un proceso aparte (Worker), sin
+    // detener la página, y durante la partida solo se repite.
+    window.nvMusica = (function () {
+        if (!window.NV_ON || !window.Worker || !window.URL) return null;
+        var VOLUMEN = 0.5, FS = 22050;
+
+        // Esta función corre dentro del Worker: no usa nada de la página.
+        function componer(fs) {
+            var NEGRA = 60 / 160;
+            var N = { D4: 62, E4: 64, F4: 66, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76 }; // F4 es fa sostenido (sol mayor)
+            var ESTROFA = 'D4 B4 A4 G4|D4:3 D4:.5 D4:.5|D4 B4 A4 G4|E4:4|E4 C5 B4 A4|F4:4|D5 D5 C5 A4|B4:4|D4 B4 A4 G4|D4:4|D4 B4 A4 G4|E4:3 E4|E4 C5 B4 A4|D5 D5 D5 D5|E5 D5 C5 A4|G4:2 D5:2';
+            var CORO = 'B4 B4 B4:2|B4 B4 B4:2|B4 D5 G4:1.5 A4:.5|B4:4|C5 C5 C5:1.5 C5:.5|C5 B4 B4 B4:.5 B4:.5|';
+            var compases = (CORO + 'B4 A4 A4 B4|A4:2 D5:2|' + CORO + 'D5 D5 C5 A4|G4:4|' + ESTROFA).split('|');
+            var ACORDES = 'GGGGCGADGGGGCGDG' + 'GGGCCDDGGGGCCDDG';
+            var NOTAS = { G: [43, 59, 62], C: [48, 60, 64], D: [50, 60, 66], A: [45, 61, 64] };
+            var total = Math.round(compases.length * 4 * NEGRA * fs), pista = new Float32Array(total);
+
+            // Onda con ataque corto y caída suave. Lo que sobra al final sigue al inicio, para que no se note la repetición.
+            function nota(midi, t, largo, vol, mult) {
+                var n = Math.round(largo * fs), i0 = Math.round(t * fs), at = Math.round(0.006 * fs);
+                var w = 2 * Math.PI * 440 * Math.pow(2, (midi - 69) / 12) * (mult || 1) / fs;
+                var k = 2 * Math.cos(w), a = 0, b = Math.sin(w), env = vol, cae = Math.pow(0.001, 1 / n);
+                for (var i = 0; i < n; i++) {
+                    pista[(i0 + i) % total] += a * env * (i < at ? i / at : 1);
+                    var c = k * b - a; a = b; b = c;
+                    env *= cae;
+                }
+            }
+            // Cascabel: golpecito corto de ruido agudo.
+            var cas = new Float32Array(Math.round(0.07 * fs)), previo = 0;
+            for (var q = 0; q < cas.length; q++) { var r = Math.random() * 2 - 1; cas[q] = (r - previo) * 0.028 * Math.pow(1 - q / cas.length, 3); previo = r; }
+
+            compases.forEach(function (compas, c) {
+                var t0 = c * 4 * NEGRA, t = t0, ac = NOTAS[ACORDES[c]];
+                compas.split(' ').forEach(function (p) {
+                    var x = p.split(':'), golpes = x[1] ? parseFloat(x[1]) : 1, m = N[x[0]] + 12, largo = Math.min(1.5, golpes * NEGRA + 0.35);
+                    nota(m, t, largo, 0.2);
+                    nota(m, t, largo * 0.45, 0.055, 3);
+                    nota(m, t, 0.07, 0.03, 5.4);
+                    t += golpes * NEGRA;
+                });
+                for (var b = 0; b < 4; b++) {
+                    var tb = t0 + b * NEGRA, i0 = Math.round(tb * fs);
+                    if (b % 2 === 0) { nota(ac[0] + 12, tb, 0.42, 0.12); nota(ac[0] + 12, tb, 0.25, 0.025, 3); }
+                    else { nota(ac[1], tb, 0.2, 0.045); nota(ac[2], tb, 0.2, 0.045); }
+                    for (var j = 0; j < cas.length; j++) pista[(i0 + j) % total] += cas[j];
+                }
+            });
+            return pista;
+        }
+
+        var pista = null, generando = null, fuente = null, volumen = null, inicio = 0, punto = 0, quiere = false;
+
+        function generar() {
+            if (generando) return generando;
+            generando = new Promise(function (ok, mal) {
+                var url = URL.createObjectURL(new Blob(['onmessage=function(e){var p=(' + componer + ')(e.data);postMessage(p,[p.buffer])}'], { type: 'text/javascript' }));
+                var w = new Worker(url);
+                w.onmessage = function (e) { ok(e.data); w.terminate(); URL.revokeObjectURL(url); };
+                w.onerror = function () { mal(); w.terminate(); URL.revokeObjectURL(url); };
+                w.postMessage(FS);
+            }).then(function (datos) {
+                pista = _torreAudio.createBuffer(1, datos.length, FS);
+                pista.getChannelData(0).set(datos);
+                if (quiere) sonar();
+            }).catch(function () { /* sin música: el juego sigue igual */ });
+            return generando;
+        }
+
+        function sonar() {
+            if (fuente || !pista || !_torreAudio || document.hidden) return;
+            var t = _torreAudio.currentTime;
+            fuente = _torreAudio.createBufferSource();
+            volumen = _torreAudio.createGain();
+            fuente.buffer = pista; fuente.loop = true;
+            volumen.gain.setValueAtTime(0.0001, t);
+            volumen.gain.linearRampToValueAtTime(VOLUMEN, t + 0.5);
+            fuente.connect(volumen); volumen.connect(_torreAudio.destination);
+            fuente.start(t, punto);
+            inicio = t - punto;
+        }
+
+        function callar() {
+            if (!fuente) return;
+            var t = _torreAudio.currentTime;
+            punto = Math.max(0, t - inicio) % pista.duration; // al volver sigue donde iba
+            volumen.gain.cancelScheduledValues(t);
+            volumen.gain.setValueAtTime(volumen.gain.value, t);
+            volumen.gain.linearRampToValueAtTime(0, t + 0.25);
+            fuente.stop(t + 0.3);
+            fuente = volumen = null;
+        }
+
+        function abrirAudio() {
+            _torreAudio = _torreAudio || new (window.AudioContext || window.webkitAudioContext)();
+            if (_torreAudio.state === 'suspended') _torreAudio.resume();
+        }
+
+        document.addEventListener('visibilitychange', function () { if (document.hidden) { quiere = false; callar(); } });
+
+        return {
+            // Se llama al tocar "Jugar": los celulares solo permiten sonido después de un toque.
+            preparar: function () {
+                punto = 0;
+                if (!_torreSonido) return;
+                try { abrirAudio(); generar(); } catch (e) {}
+            },
+            // El juego avisa en cada cuadro si la partida está corriendo; solo hace algo cuando cambia.
+            debe: function (jugando) {
+                var si = jugando && _torreSonido && !document.hidden;
+                if (si === quiere) return;
+                quiere = si;
+                try {
+                    if (!si) return callar();
+                    abrirAudio();
+                    if (pista) sonar(); else generar();
+                } catch (e) {}
+            }
         };
     })();
 </script>
