@@ -7865,8 +7865,8 @@
 </button>
 
 <!-- ================== CÓDIGO DE INVITACIÓN ==================
-     El botón solo aparece si Supabase (estado_invitacion) dice que esta cuenta
-     nunca ha sido referida. El código se revisa y se paga en el servidor. -->
+     El botón les aparece a todos los que entran a su cuenta. Quién puede usar un
+     código lo decide el servidor al escribirlo, y aquí se muestra el motivo. -->
 <style>
     #cod-burbuja { position:fixed; right:1rem; bottom:calc(8rem + 8.75rem); z-index:50; width:3.5rem; height:3.5rem; border-radius:9999px;
         display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; cursor:pointer;
@@ -7953,7 +7953,7 @@
                 <div class="cod-info">
                     <h3>Antes de usarlo</h3>
                     <ul>
-                        <li><i class="fa-solid fa-check"></i><span>Tienes <strong>3 días</strong> desde que creaste tu cuenta.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Es solo para <strong>cuentas nuevas</strong>: tienes 3 días desde que te registras.</span></li>
                         <li><i class="fa-solid fa-check"></i><span>Solo puedes usar <strong>un código, una sola vez</strong>.</span></li>
                         <li><i class="fa-solid fa-check"></i><span>Debe ser de alguien que creó su cuenta <strong>antes que tú</strong>.</span></li>
                         <li><i class="fa-solid fa-check"></i><span>Usa <strong>tu propio internet</strong>, no el de tu amigo, y sin VPN.</span></li>
@@ -7974,7 +7974,7 @@
 <script>
 window.codInv = (function () {
     var $ = function (id) { return document.getElementById(id); };
-    var puede = false, enviando = false, miCodigo = '';
+    var enviando = false, miCodigo = '';
     var MENSAJES = {
         codigo_no_existe: 'Ese código no existe. Revísalo con tu amigo.',
         demasiados_intentos: 'Llevas muchos intentos. Espera una hora y vuelve a probar.',
@@ -7983,8 +7983,8 @@ window.codInv = (function () {
         misma_ip: 'Tú y tu amigo usan el mismo internet. Conéctate a otro, como tus datos móviles, e intenta de nuevo.',
         ip_ya_fue_referida: 'Este internet ya se usó en otra invitación. Solo cuenta una por conexión.',
         vpn: 'Apaga tu VPN o proxy e intenta de nuevo.',
-        cuenta_no_nueva: 'El tiempo para usar un código en tu cuenta ya terminó.',
-        ya_procesado: 'Tu cuenta ya recibió un bono por invitación.',
+        cuenta_no_nueva: 'Los códigos son solo para cuentas nuevas y la tuya ya tiene más de 3 días.',
+        ya_procesado: 'Ya recibiste un bono por invitación. Solo se puede una vez por cuenta.',
         cuenta_bloqueada: 'Tu cuenta no puede usar códigos. Escríbenos por el chat de soporte.',
         cuenta_suspendida: 'Este código no se puede usar.'
     };
@@ -8003,14 +8003,12 @@ window.codInv = (function () {
     }
 
     async function cargar() {
-        puede = false;
+        $('cod-burbuja').hidden = !(typeof currentUser !== 'undefined' && currentUser);
         try {
             var r = await _supabase.rpc('estado_invitacion');
             if (r.error || !r.data || r.data.error) throw 0;
-            puede = !!r.data.puede_usar;
             miCodigo = r.data.codigo || '';
         } catch (e) { /* sin código: la página sigue igual que siempre */ }
-        $('cod-burbuja').hidden = !puede;
         if ($('ref-caja-codigo')) {
             $('ref-caja-codigo').hidden = !miCodigo;
             $('ref-mi-codigo').textContent = miCodigo;
@@ -8018,7 +8016,6 @@ window.codInv = (function () {
     }
 
     function abrir() {
-        if (!puede) return;
         $('cod-paso').hidden = false;
         $('cod-exito').hidden = true;
         $('cod-entrada').value = '';
@@ -8057,11 +8054,8 @@ window.codInv = (function () {
         boton(false);
         if (error) {
             ayuda(MENSAJES[error] || 'No pudimos revisar el código. Revisa tu conexión e intenta otra vez.', true);
-            if (error === 'ya_procesado') { puede = false; $('cod-burbuja').hidden = true; }
             return;
         }
-        puede = false;
-        $('cod-burbuja').hidden = true;
         $('cod-entrada').blur();
         $('cod-paso').hidden = true;
         $('cod-exito').hidden = false;
