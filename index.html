@@ -893,22 +893,92 @@
         }
     </style>
     <style>
-        /* Guía del programa de referidos */
-        .ref-pasos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
-        .ref-pasos li { display: flex; gap: 12px; align-items: flex-start; }
-        .ref-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(147,51,234,.2); border: 1px solid rgba(168,85,247,.4); color: #c084fc; font-size: 13px; font-weight: 900; }
-        .ref-t { margin: 0; font-size: 14px; font-weight: 800; color: #fff; }
-        .ref-d { margin: 3px 0 0; font-size: 12.5px; line-height: 1.5; color: #94a3b8; }
-        .ref-d strong, .ref-bloque strong { color: #e2e8f0; }
-        .ref-bloque { margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-size: 12.5px; line-height: 1.5; color: #cbd5e1; }
-        .ref-bloque-titulo { margin: 0 0 6px; font-size: 13px; font-weight: 800; }
-        .ref-bloque ul { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 4px; }
-        .ref-bloque p { margin: 0; }
-        .ref-requisitos { background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.3); }
-        .ref-requisitos .ref-bloque-titulo { color: #93c5fd; }
-        .ref-consejos { background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.3); }
-        .ref-consejos .ref-bloque-titulo { color: #6ee7b7; }
-        .ref-aviso { background: rgba(244,63,94,.08); border: 1px solid rgba(244,63,94,.3); color: #fda4af; }
+        /* Sección Referidos: textos grandes, botones cómodos y en orden de uso. */
+        .ref-seccion.active { display: flex; flex-direction: column; gap: 1rem; }
+        .ref-seccion p, .ref-seccion h2, .ref-seccion h3, .ref-seccion ul, .ref-seccion ol { margin: 0; }
+        .ref-heroe { position: relative; overflow: hidden; border-radius: 1.25rem; padding: 1.5rem 1.1rem 1.1rem; border: 1px solid rgba(168,85,247,.4);
+            background: radial-gradient(90% 120% at 100% 0%, rgba(124,58,237,.35), transparent 60%), linear-gradient(135deg, #1e1035, #0f172a 70%); }
+        .ref-heroe h2 { font-size: clamp(1.4rem, 5.6vw, 2rem); font-weight: 900; line-height: 1.2; color: #fff; text-align: center; text-wrap: balance; }
+        .ref-premios { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: 1.1rem; }
+        .ref-premio { border-radius: 1rem; padding: .95rem .6rem; text-align: center; background: rgba(2,6,23,.55); }
+        .ref-premio-tu { border: 2px solid #fbbf24; }
+        .ref-premio-amigo { border: 2px solid #34d399; }
+        .ref-quien { font-size: .95rem; font-weight: 800; color: #fff; }
+        .ref-quien i { margin-right: .25rem; font-size: .85em; }
+        .ref-monto { font-size: clamp(1.55rem, 7.4vw, 2.6rem); font-weight: 900; line-height: 1.25; white-space: nowrap; }
+        .ref-monto span { font-size: .5em; font-weight: 800; }
+        .ref-premio-tu .ref-monto, .ref-premio-tu .ref-quien i { color: #fcd34d; }
+        .ref-premio-amigo .ref-monto, .ref-premio-amigo .ref-quien i { color: #6ee7b7; }
+        .ref-por { font-size: .85rem; line-height: 1.35; color: #cbd5e1; }
+        .ref-nota { display: flex; gap: .5rem; align-items: flex-start; justify-content: center; margin-top: .9rem !important; font-size: .875rem; line-height: 1.45; color: #e2e8f0; }
+        .ref-nota i { color: #6ee7b7; margin-top: .2rem; flex-shrink: 0; }
+
+        .ref-caja { border-radius: 1.25rem; padding: 1.15rem 1.1rem; background: #1e293b; border: 1px solid #334155; }
+        .ref-caja h3 { font-size: 1.15rem; font-weight: 900; color: #fff; }
+        .ref-ayuda { margin-top: .25rem !important; font-size: .9rem; line-height: 1.45; color: #cbd5e1; }
+        .ref-seccion .ref-enlace { display: block; width: 100%; min-width: 0; margin-top: .85rem; padding: .85rem .9rem; border-radius: .85rem; font-size: .9rem; font-weight: 600; text-overflow: ellipsis;
+            background: #0f172a !important; border: 1px dashed #a78bfa !important; color: #e9d5ff !important; cursor: pointer !important; }
+        .ref-botones { display: grid; gap: .6rem; margin-top: .7rem; }
+        .ref-btn { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .7rem 1rem; border-radius: .9rem; font-size: 1.05rem; font-weight: 900; color: #fff; transition: transform .12s, filter .2s; }
+        .ref-btn i { font-size: 1.2rem; }
+        .ref-btn:hover { filter: brightness(1.1); }
+        .ref-btn:active { transform: scale(.98); }
+        .ref-btn-copiar { background: #7c3aed; }
+        .ref-btn-copiar.copiado { background: #047857; }
+        .ref-btn-whats { background: #15803d; }
+        .ref-tambien { margin: 1rem 0 .5rem !important; font-size: .875rem; color: #cbd5e1; }
+        .ref-redes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+        .ref-redes button { min-height: 2.9rem; padding: .5rem .3rem; border-radius: .75rem; font-size: .875rem; font-weight: 700; color: #fff; background: #334155; border: 1px solid #475569; display: flex; align-items: center; justify-content: center; gap: .4rem; transition: background .15s; }
+        .ref-redes button:hover { background: #475569; }
+
+        .ref-dos { display: grid; gap: 1rem; }
+        .ref-pasos { list-style: none; padding: 0; margin-top: 1rem !important; display: grid; gap: 1rem; }
+        .ref-pasos li { display: flex; gap: .85rem; align-items: flex-start; }
+        .ref-num { flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: #7c3aed; color: #fff; font-size: 1.05rem; font-weight: 900; }
+        .ref-t { font-size: 1rem; font-weight: 800; line-height: 1.35; color: #fff; }
+        .ref-d { margin-top: .15rem !important; font-size: .9rem; line-height: 1.5; color: #cbd5e1; }
+        .ref-lista { list-style: none; padding: 0; margin-top: .9rem !important; display: grid; gap: .8rem; }
+        .ref-lista li { display: flex; gap: .7rem; align-items: flex-start; font-size: .95rem; line-height: 1.45; color: #e2e8f0; }
+        .ref-lista strong { color: #fff; }
+        .ref-lista i { flex-shrink: 0; width: 1.45rem; height: 1.45rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: .8rem; }
+        .ref-lista .si i { background: #065f46; color: #a7f3d0; }
+        .ref-lista .no i { background: #9f1239; color: #fecdd3; }
+
+        .ref-totales { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: .9rem; }
+        .ref-totales > div { padding: .9rem .5rem; border-radius: .9rem; text-align: center; background: #0f172a; }
+        .ref-total { font-size: clamp(1.3rem, 6vw, 1.9rem); font-weight: 900; line-height: 1.2; color: #fff; }
+        .ref-total-nc { color: #fcd34d; }
+        .ref-total-texto { font-size: .85rem; color: #cbd5e1; }
+        .ref-amigos { display: grid; gap: .5rem; margin-top: .75rem; }
+        .ref-amigo { display: flex; align-items: center; gap: .75rem; padding: .75rem .85rem; border-radius: .85rem; background: #0f172a; }
+        .ref-amigo-num { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 800; color: #e9d5ff; background: #4c1d95; }
+        .ref-amigo > div { flex: 1; min-width: 0; }
+        .ref-amigo b { display: block; font-size: .95rem; color: #fff; }
+        .ref-amigo small { font-size: .82rem; color: #cbd5e1; }
+        .ref-amigo strong { font-size: .95rem; font-weight: 900; color: #fcd34d; white-space: nowrap; }
+        .ref-vacio { padding: 1rem .5rem; text-align: center; font-size: .9rem; line-height: 1.5; color: #cbd5e1; }
+
+        .ref-dudas details { border-top: 1px solid #334155; }
+        .ref-dudas h3 + details { margin-top: .75rem; }
+        .ref-dudas summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3rem; padding: .7rem 0; font-size: .95rem; font-weight: 700; line-height: 1.4; color: #fff; }
+        .ref-dudas summary::-webkit-details-marker { display: none; }
+        .ref-dudas summary::after { content: '+'; flex-shrink: 0; font-size: 1.4rem; line-height: 1; color: #c4b5fd; transition: transform .2s; }
+        .ref-dudas details[open] summary::after { transform: rotate(45deg); }
+        .ref-dudas details p { padding-bottom: 1rem; font-size: .9rem; line-height: 1.55; color: #cbd5e1; }
+
+        @media (max-width: 359px) {
+            .ref-premios { grid-template-columns: 1fr; }
+            .ref-redes button { font-size: .8rem; }
+        }
+        @media (min-width: 640px) {
+            .ref-heroe { padding: 2rem 1.75rem 1.5rem; }
+            .ref-caja { padding: 1.5rem; }
+            .ref-premios { gap: 1rem; max-width: 40rem; margin-left: auto; margin-right: auto; }
+            .ref-premio { padding: 1.3rem 1rem; }
+            .ref-botones { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 1024px) { .ref-dos { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 479px) { .ref-quien i { display: none; } }
 
         /* Muro de CPX: que quepa en la pantalla (celular y compu) y se pueda ver completo. */
         .cpx-salir-completa { display: none; }
@@ -1077,6 +1147,8 @@
             #nv-nieve { display: none; }
             .nv-luces i { animation: none; opacity: .8; }
         }
+
+        html.nv .ref-heroe { padding-top: 2.1rem; border-color: rgba(250,204,21,.4); background: radial-gradient(90% 120% at 100% 0%, rgba(220,38,38,.35), transparent 60%), linear-gradient(135deg, #2a0f1c, #0c1a1a 75%); }
     </style>
     <script>
     // NAVIDAD: se enciende sola del 1 de diciembre al 6 de enero, hora de México.
@@ -1333,7 +1405,7 @@
                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Lee noticias y gana más NetCoins
                 </p>
                 <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Invita amigos y ambos ganan 10,000 NC
+                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Invita amigos: tú ganas 10,000 NC y cada amigo 5,000 NC
                 </p>
                 <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Canjea por PayPal, SPEI o Diamantes
@@ -1533,7 +1605,7 @@
                     <div class="tarjeta-landing">
                         <span class="icono-caja bg-emerald-500/10 text-emerald-400"><i class="fa-solid fa-user-plus"></i></span>
                         <h4 class="text-lg font-black mt-5 mb-2">Invita amigos</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Comparte tu enlace y gana cada vez que un amigo se registra.</p>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Comparte tu enlace: tú ganas 10,000 NC y tu amigo 5,000 NC cuando se registra.</p>
                         <span class="tarjeta-premio">+10,000 NC por amigo</span>
                     </div>
                 </div>
@@ -1786,7 +1858,7 @@
                     </div>
                     <div id="referido-detectado" class="hidden bg-purple-900/30 border border-purple-500/40 rounded-xl px-3 py-2 text-xs text-purple-300 flex items-center gap-2">
                         <i class="fa-solid fa-user-plus text-purple-400 shrink-0"></i>
-                        <span>¡Invitado! Ambos reciben <strong>10,000 NC</strong></span>
+                        <span>Te invitó un amigo: recibes <strong>5,000 NC extra</strong> al crear tu cuenta.</span>
                     </div>
                     <div class="flex items-center gap-2 px-0.5 -mt-4">
                         <input type="checkbox" id="register-aceptar-terminos" required
@@ -2218,7 +2290,7 @@
                     <div class="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border border-emerald-500/30 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mt-4">
                         <div>
                             <h3 class="text-base sm:text-lg font-extrabold text-emerald-400 mb-1"><i class="fa-solid fa-user-plus mr-2"></i>¡Invita amigos y gana!</h3>
-                            <p class="text-slate-300 text-xs sm:text-sm">Por cada amigo que se registre, <strong class="text-white">tú y tu amigo ganan 10,000 NC</strong>.</p>
+                            <p class="text-slate-300 text-xs sm:text-sm">Por cada amigo que se registre con tu enlace, <strong class="text-white">tú ganas 10,000 NC</strong> y <strong class="text-white">tu amigo gana 5,000 NC</strong>.</p>
                         </div>
                         <button onclick="switchTab('tab-referidos', event)"
                             class="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition w-full sm:w-auto text-center">
@@ -2345,150 +2417,99 @@
                     </div>
                 </div>
 
-                <div id="tab-referidos" class="tab-content space-y-4 sm:space-y-6">
-                    <div class="border-b border-slate-700 pb-3 sm:pb-4">
-                        <h2 class="text-xl sm:text-2xl font-extrabold">Programa de Referidos</h2>
-                        <p class="text-slate-400 text-xs sm:text-sm mt-1">Invita a tus amigos a NetGamer y ganen <strong class="text-amber-300">10,000 NC cada uno</strong> cuando creen su cuenta con tu enlace. Sin límite de invitaciones.</p>
+                <div id="tab-referidos" class="tab-content ref-seccion">
+
+                    <!-- 1. Qué gana cada quien -->
+                    <div class="ref-heroe">
+                        <span class="nv-capa nv-solo" aria-hidden="true"></span>
+                        <h2>Invita a un amigo y los dos ganan</h2>
+                        <div class="ref-premios">
+                            <div class="ref-premio ref-premio-tu">
+                                <p class="ref-quien"><i class="fa-solid fa-user"></i> Tú ganas</p>
+                                <p class="ref-monto">10,000 <span>NC</span></p>
+                                <p class="ref-por">por cada amigo que se registre</p>
+                            </div>
+                            <div class="ref-premio ref-premio-amigo">
+                                <p class="ref-quien"><i class="fa-solid fa-user-plus"></i> Tu amigo gana</p>
+                                <p class="ref-monto">5,000 <span>NC</span></p>
+                                <p class="ref-por">por registrarse con tu enlace</p>
+                            </div>
+                        </div>
+                        <p class="ref-nota"><i class="fa-solid fa-circle-plus"></i><span>Tu amigo también recibe su bono de bienvenida de 20,000 NC. Puedes invitar a todos los amigos que quieras.</span></p>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2 sm:gap-4">
-                        <div class="bg-slate-800 border border-slate-700 rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-purple-600/20 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3">
-                                <i class="fa-solid fa-link text-purple-400 text-base sm:text-xl"></i>
-                            </div>
-                            <h4 class="font-bold text-xs sm:text-sm mb-1">1. Copia tu enlace</h4>
-                            <p class="text-slate-400 text-xs hidden sm:block">Cada usuario tiene un enlace único</p>
+                    <!-- 2. El enlace -->
+                    <div class="ref-caja ref-caja-enlace">
+                        <h3>Este es tu enlace</h3>
+                        <p class="ref-ayuda">Mándaselo a tus amigos. Es único: así sabemos que vienen de tu parte.</p>
+                        <input type="text" id="referral-link-input" class="ref-enlace" readonly aria-label="Tu enlace para invitar amigos" onclick="this.select()" placeholder="Cargando tu enlace...">
+                        <div class="ref-botones">
+                            <button type="button" onclick="copiarEnlace()" id="btn-copiar" class="ref-btn ref-btn-copiar"><i class="fa-solid fa-copy"></i> <span>Copiar enlace</span></button>
+                            <button type="button" onclick="compartirWhatsApp()" class="ref-btn ref-btn-whats"><i class="fa-brands fa-whatsapp"></i> <span>Enviar por WhatsApp</span></button>
                         </div>
-                        <div class="bg-slate-800 border border-slate-700 rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-600/20 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3">
-                                <i class="fa-solid fa-share-nodes text-emerald-400 text-base sm:text-xl"></i>
-                            </div>
-                            <h4 class="font-bold text-xs sm:text-sm mb-1">2. Compártelo</h4>
-                            <p class="text-slate-400 text-xs hidden sm:block">WhatsApp, TikTok, Instagram</p>
-                        </div>
-                        <div class="bg-slate-800 border border-slate-700 rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-600/20 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3">
-                                <i class="fa-solid fa-coins text-amber-400 text-base sm:text-xl"></i>
-                            </div>
-                            <h4 class="font-bold text-xs sm:text-sm mb-1">3. Ganen juntos</h4>
-                            <p class="text-slate-400 text-xs hidden sm:block">10,000 NC para cada uno</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-800 border border-purple-500/40 rounded-2xl p-4 sm:p-6 space-y-3 sm:space-y-4">
-                        <h3 class="font-extrabold text-base sm:text-lg text-purple-400"><i class="fa-solid fa-link mr-2"></i>Tu Enlace de Referido</h3>
-                        <div class="flex gap-2">
-                            <input type="text" id="referral-link-input" readonly
-                                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-300 focus:outline-none cursor-pointer min-w-0"
-                                placeholder="Cargando enlace...">
-                            <button onclick="copiarEnlace()" id="btn-copiar"
-                                class="bg-purple-600 hover:bg-purple-700 active:bg-purple-800 font-bold px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl transition text-xs sm:text-sm flex items-center gap-1.5 shrink-0">
-                                <i class="fa-solid fa-copy"></i> <span class="hidden sm:inline">Copiar</span>
-                            </button>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            <button onclick="compartirWhatsApp()" class="bg-green-700 hover:bg-green-600 active:bg-green-800 text-white font-bold py-2 px-3 sm:px-4 rounded-xl text-xs flex items-center gap-1.5 transition">
-                                <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
-                            </button>
-                            <button onclick="compartirTelegram()" class="bg-sky-700 hover:bg-sky-600 active:bg-sky-800 text-white font-bold py-2 px-3 sm:px-4 rounded-xl text-xs flex items-center gap-1.5 transition">
-                                <i class="fa-brands fa-telegram"></i> <span>Telegram</span>
-                            </button>
-                            <button onclick="compartirFacebook()" class="bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white font-bold py-2 px-3 sm:px-4 rounded-xl text-xs flex items-center gap-1.5 transition">
-                                <i class="fa-brands fa-facebook"></i> <span>Facebook</span>
-                            </button>
-                            <button onclick="compartirTwitter()" class="bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-white font-bold py-2 px-3 sm:px-4 rounded-xl text-xs flex items-center gap-1.5 transition">
-                                <i class="fa-brands fa-x-twitter"></i> <span>X</span>
-                            </button>
+                        <p class="ref-tambien">También puedes compartirlo en:</p>
+                        <div class="ref-redes">
+                            <button type="button" onclick="compartirFacebook()"><i class="fa-brands fa-facebook"></i> Facebook</button>
+                            <button type="button" onclick="compartirTelegram()"><i class="fa-brands fa-telegram"></i> Telegram</button>
+                            <button type="button" onclick="compartirTwitter()">X (Twitter)</button>
                         </div>
                     </div>
 
-                    <!-- Guía detallada del programa de referidos -->
-                    <div class="ref-guia rounded-2xl border border-slate-700/80 bg-slate-800/60 overflow-hidden">
-                        <button onclick="this.parentElement.querySelector('#ref-guia-body').classList.toggle('hidden'); this.querySelector('i.fa-chevron-down').classList.toggle('rotate-180')" class="w-full flex items-center justify-between gap-2 px-4 py-3.5 bg-slate-800 hover:bg-slate-750 transition active:bg-slate-700 text-left">
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-circle-info text-purple-400 text-sm"></i>
-                                <h3 class="font-extrabold text-white text-sm">¿Cómo funciona?</h3>
-                            </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
-                        </button>
-                        <div id="ref-guia-body" class="hidden border-t border-slate-700/60">
-                        <div class="p-4">
-                        <ol class="ref-pasos" style="margin-top:0;">
-                            <li>
-                                <span class="ref-num">1</span>
-                                <div><p class="ref-t">Copia tu enlace personal</p><p class="ref-d">Es único y está ligado a tu cuenta. Así sabemos que el amigo llegó por ti.</p></div>
-                            </li>
-                            <li>
-                                <span class="ref-num">2</span>
-                                <div><p class="ref-t">Compártelo con personas reales</p><p class="ref-d">Mándalo por WhatsApp, Telegram, Facebook o X con los botones de arriba, o pégalo en tus redes. Cuéntales que en NetGamer se gana contestando encuestas, leyendo noticias y jugando.</p></div>
-                            </li>
-                            <li>
-                                <span class="ref-num">3</span>
-                                <div><p class="ref-t">Tu amigo crea su cuenta desde tu enlace</p><p class="ref-d">Debe abrir tu enlace, registrarse y verificar su correo <strong>en esa misma página, sin cerrarla</strong>. Si cierra la página y después entra a NetGamer por otro lado, la invitación no se registra.</p></div>
-                            </li>
-                            <li>
-                                <span class="ref-num">4</span>
-                                <div><p class="ref-t">Los dos reciben 10,000 NC</p><p class="ref-d">En cuanto tu amigo entra a su cuenta por primera vez, se acreditan automáticamente <strong>10,000 NC para ti y 10,000 NC para él</strong>. Lo verás en tu historial y en "Amigos que invitaste".</p></div>
-                            </li>
-                        </ol>
+                    <div class="ref-dos">
+                        <!-- 3. Pasos -->
+                        <div class="ref-caja">
+                            <h3>Cómo funciona</h3>
+                            <ol class="ref-pasos">
+                                <li><span class="ref-num">1</span><div><p class="ref-t">Manda tu enlace a un amigo</p><p class="ref-d">Usa el botón de WhatsApp o cópialo y pégalo donde quieras.</p></div></li>
+                                <li><span class="ref-num">2</span><div><p class="ref-t">Tu amigo abre el enlace y crea su cuenta</p><p class="ref-d">Debe verificar su correo en esa misma página, sin cerrarla.</p></div></li>
+                                <li><span class="ref-num">3</span><div><p class="ref-t">Las NetCoins llegan solas</p><p class="ref-d">Cuando tu amigo entra a su cuenta, tú recibes 10,000 NC y tu amigo 5,000 NC.</p></div></li>
+                            </ol>
+                        </div>
 
-                        <div class="ref-bloque ref-requisitos">
-                            <p class="ref-bloque-titulo"><i class="fa-solid fa-shield-halved mr-2"></i>Requisitos para que cuente</p>
-                            <ul>
-                                <li>La cuenta de tu amigo debe ser <strong>nueva</strong> y entrar a NetGamer dentro de los <strong>3 días</strong> siguientes a registrarse.</li>
-                                <li>Debe usar <strong>su propia conexión a internet</strong>. Si se registra desde tu misma red Wi‑Fi o desde tu dispositivo, no cuenta.</li>
-                                <li>Cada conexión a internet solo puede usarse <strong>una vez</strong> como referido.</li>
-                                <li>No se acepta registrarse con <strong>VPN, proxy o Tor</strong>.</li>
-                                <li>No puedes invitarte a ti mismo ni crear cuentas extra.</li>
+                        <!-- 4. Requisitos -->
+                        <div class="ref-caja">
+                            <h3>Para que tu invitación cuente</h3>
+                            <ul class="ref-lista">
+                                <li class="si"><i class="fa-solid fa-check"></i><span>Tu amigo debe ser <strong>nuevo</strong> en NetGamer.</span></li>
+                                <li class="si"><i class="fa-solid fa-check"></i><span>Debe registrarse desde <strong>su propio celular o computadora</strong> y con <strong>su propio internet</strong>.</span></li>
+                                <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta si usa <strong>tu mismo Wi‑Fi</strong>.</span></li>
+                                <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta si usa <strong>VPN</strong>.</span></li>
+                                <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta invitarte a ti mismo ni crear cuentas falsas.</span></li>
                             </ul>
                         </div>
+                    </div>
 
-                        <div class="ref-bloque ref-consejos">
-                            <p class="ref-bloque-titulo"><i class="fa-solid fa-lightbulb mr-2"></i>Consejos para invitar más amigos</p>
-                            <ul>
-                                <li>Comparte una captura de tu primer canje: es la mejor prueba de que funciona.</li>
-                                <li>Explica cómo se gana (encuestas, noticias y juegos) en lugar de solo mandar el enlace.</li>
-                                <li>Publícalo en tus estados de WhatsApp, historias o en un video corto de TikTok.</li>
-                                <li>Ayuda a tu amigo a registrarse y verificar su correo en ese momento.</li>
-                            </ul>
+                    <!-- 5. Resultados -->
+                    <div class="ref-caja">
+                        <h3>Tus invitaciones</h3>
+                        <div class="ref-totales">
+                            <div><p id="stat-total-referidos" class="ref-total">0</p><p class="ref-total-texto">amigos registrados</p></div>
+                            <div><p class="ref-total ref-total-nc"><span id="stat-nc-referidos">0</span> NC</p><p class="ref-total-texto">ganadas por invitar</p></div>
                         </div>
-
-                        <div class="ref-bloque ref-aviso">
-                            <p><i class="fa-solid fa-triangle-exclamation mr-2"></i>Crear cuentas falsas, usar datos de otras personas o abusar del programa provoca la <strong>suspensión permanente</strong> de todas las cuentas involucradas y la pérdida de sus NetCoins.</p>
-                        </div>
-                        </div>
+                        <div id="lista-referidos" class="ref-amigos">
+                            <p class="ref-vacio">Cuando un amigo se registre con tu enlace, aparecerá aquí.</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2 sm:gap-4">
-                        <div class="stat-card bg-slate-800 border border-slate-700 p-3 sm:p-5 rounded-xl sm:rounded-2xl flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider leading-tight block">Total</span>
-                                <h3 class="text-lg sm:text-2xl font-black text-white mt-1"><span id="stat-total-referidos">0</span></h3>
-                            </div>
-                            <div class="hidden sm:block p-2 sm:p-3 bg-purple-500/10 text-purple-400 rounded-lg sm:rounded-xl text-base sm:text-xl"><i class="fa-solid fa-users"></i></div>
-                        </div>
-                        <div class="stat-card bg-slate-800 border border-slate-700 p-3 sm:p-5 rounded-xl sm:rounded-2xl flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider leading-tight block">NC Ganadas</span>
-                                <h3 class="text-lg sm:text-2xl font-black text-amber-300 mt-1"><span id="stat-nc-referidos">0</span></h3>
-                            </div>
-                            <div class="hidden sm:block p-2 sm:p-3 bg-amber-500/10 text-amber-400 rounded-lg sm:rounded-xl text-base sm:text-xl"><i class="fa-solid fa-coins"></i></div>
-                        </div>
-                        <div class="stat-card bg-slate-800 border border-slate-700 p-3 sm:p-5 rounded-xl sm:rounded-2xl flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider leading-tight block">Por Referido</span>
-                                <h3 class="text-lg sm:text-2xl font-black text-emerald-400 mt-1">+10,000 NC</h3>
-                            </div>
-                            <div class="hidden sm:block p-2 sm:p-3 bg-emerald-500/10 text-emerald-400 rounded-lg sm:rounded-xl text-base sm:text-xl"><i class="fa-solid fa-gift"></i></div>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-6">
-                        <h3 class="font-extrabold text-base sm:text-lg mb-3 sm:mb-4"><i class="fa-solid fa-list mr-2 text-purple-400"></i>Amigos que invitaste</h3>
-                        <div id="lista-referidos" class="space-y-2">
-                            <p class="text-slate-500 text-xs sm:text-sm text-center py-6">Aún no has referido a nadie. ¡Comparte tu enlace!</p>
-                        </div>
+                    <!-- 6. Dudas: se abren al tocar -->
+                    <div class="ref-caja ref-dudas">
+                        <h3>Dudas comunes</h3>
+                        <details>
+                            <summary>Mi amigo ya se registró y no me llegaron las NC</summary>
+                            <p>Revisa que haya usado tu enlace, su propio internet y sin VPN. También debe entrar a su cuenta en los 3 días siguientes a registrarse. Cada conexión a internet cuenta una sola vez. Si todo está bien y no llegaron, escríbenos por el chat de soporte.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cuántos amigos puedo invitar?</summary>
+                            <p>Todos los que quieras. Recibes 10,000 NC por cada registro válido.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cómo convenzo a mis amigos?</summary>
+                            <p>Cuéntales cómo se gana: encuestas, noticias, juegos y la ruleta diaria. Si ya hiciste un canje, enséñales la captura. Y si puedes, acompáñalos mientras crean su cuenta.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué pasa si alguien hace trampa?</summary>
+                            <p>Crear cuentas falsas o usar datos de otras personas suspende para siempre todas las cuentas involucradas, y se pierden sus NetCoins.</p>
+                        </details>
                     </div>
                 </div>
 
@@ -3800,11 +3821,11 @@
                 div.innerHTML = `
                     <div class="bg-slate-800 border border-red-500/50 rounded-2xl w-full max-w-sm text-center p-6 shadow-2xl shadow-red-900/50">
                         <div class="text-6xl mb-4">🚫</div>
-                        <h2 class="text-2xl font-extrabold text-white mb-3">Referido No Permitido</h2>
+                        <h2 class="text-2xl font-extrabold text-white mb-3">Esta invitación no cuenta</h2>
                         <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Tu IP ya ha sido referida anteriormente por otra persona. 
-                            Por razones de seguridad, <strong class="text-amber-400">solo se permite 1 referido por IP</strong>. 
-                            No recibirás el bonus de referido.
+                            Esta conexión a internet ya se usó en otra invitación y
+                            <strong class="text-amber-400">solo cuenta una por conexión</strong>.
+                            No recibirás las 5,000 NC extra, pero tu cuenta funciona normal.
                         </p>
                         <button onclick="cerrarModalIPReferida()" class="w-full bg-purple-600 hover:bg-purple-700 font-bold py-3 rounded-2xl transition active:scale-95">
                             OK
@@ -4778,9 +4799,10 @@
         function pintarNcReferidos(totalRef) {
             const el = document.getElementById("stat-nc-referidos");
             if (!el) return;
-            el.innerText = _ncReferidosPagados === null
+            const total = _ncReferidosPagados === null
                 ? totalRef * NC_POR_REFERIDO
                 : _ncReferidosPagados + Math.max(0, totalRef - _referidosContados) * NC_POR_REFERIDO;
+            el.innerText = total.toLocaleString('es-MX');
         }
 
         async function cargarDatosReferidos(user) {
@@ -4792,36 +4814,41 @@
             }
             const lista = document.getElementById("lista-referidos");
             if (error || !data || data.length === 0) {
-                lista.innerHTML = '<p class="text-slate-500 text-xs sm:text-sm text-center py-6">Aún no has referido a nadie. ¡Comparte tu enlace!</p>';
+                lista.innerHTML = '<p class="ref-vacio">Cuando un amigo se registre con tu enlace, aparecerá aquí.</p>';
                 return;
             }
             lista.innerHTML = data.map((ref, i) => `
-                <div class="flex items-center justify-between bg-slate-900/60 border border-slate-700/50 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3">
-                    <div class="flex items-center gap-2 sm:gap-3">
-                        <div class="w-7 h-7 sm:w-8 sm:h-8 bg-purple-600/30 rounded-full flex items-center justify-center text-purple-400 font-bold text-xs sm:text-sm shrink-0">${i + 1}</div>
-                        <div>
-                            <p class="text-xs sm:text-sm font-semibold text-white">Amigo referido</p>
-                            <p class="text-xs text-slate-400">${new Date(ref.created_at).toLocaleDateString('es-MX')}</p>
-                        </div>
-                    </div>
-                    <span class="text-amber-400 font-bold text-xs sm:text-sm">+${(Number(ref.nc_otorgados) || NC_POR_REFERIDO).toLocaleString('es-MX')} NC</span>
+                <div class="ref-amigo">
+                    <span class="ref-amigo-num">${data.length - i}</span>
+                    <div><b>Amigo registrado</b><small>${new Date(ref.created_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}</small></div>
+                    <strong>+${(Number(ref.nc_otorgados) || NC_POR_REFERIDO).toLocaleString('es-MX')} NC</strong>
                 </div>
             `).join('');
         }
 
         function copiarEnlace() {
             const input = document.getElementById("referral-link-input");
-            navigator.clipboard.writeText(input.value).then(() => {
-                mostrarNotificacion("¡Enlace copiado al portapapeles exitosamente!", "success");
-                
+            const listo = () => {
+                mostrarNotificacion("¡Enlace copiado! Ahora pégalo en un mensaje para tu amigo.", "success");
                 const btn = document.getElementById("btn-copiar");
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span class="hidden sm:inline">¡Copiado!</span>';
-                btn.classList.replace('bg-purple-600', 'bg-emerald-600');
-                setTimeout(() => {
-                    btn.innerHTML = '<i class="fa-solid fa-copy"></i> <span class="hidden sm:inline">Copiar</span>';
-                    btn.classList.replace('bg-emerald-600', 'bg-purple-600');
-                }, 2000);
-            });
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>¡Enlace copiado!</span>';
+                btn.classList.add('copiado');
+                clearTimeout(btn._t);
+                btn._t = setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-solid fa-copy"></i> <span>Copiar enlace</span>';
+                    btn.classList.remove('copiado');
+                }, 2500);
+            };
+            // Algunos navegadores (como los que abren Facebook o TikTok) no dejan copiar de la forma nueva.
+            const aLaAntigua = () => {
+                input.focus(); input.select(); input.setSelectionRange(0, input.value.length);
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) {}
+                if (ok) listo();
+                else mostrarNotificacion("Mantén presionado el enlace y elige Copiar.", "info");
+            };
+            if (navigator.clipboard?.writeText) navigator.clipboard.writeText(input.value).then(listo, aLaAntigua);
+            else aLaAntigua();
         }
 
         function obtenerMensajeCompartir() {
@@ -4831,11 +4858,11 @@
         // Texto de invitación (sin el enlace), igual para WhatsApp y Telegram.
         function textoInvitacion() {
             return '🎮 Te invito a NetGamer: gana NetCoins contestando encuestas, girando la ruleta diaria y leyendo noticias, y cámbialas por PayPal, transferencia bancaria, Robux o Diamantes de Free Fire.\n\n'
-                + '🎁 Regístrate con mi enlace y recibe tu bono de bienvenida de 20,000 NC + 10,000 NC extra por mi invitación. ¡Es gratis!';
+                + '🎁 Regístrate con mi enlace y recibe tu bono de bienvenida de 20,000 NC + 5,000 NC extra por mi invitación. ¡Es gratis!';
         }
         // X tiene límite de caracteres: versión corta.
         function textoInvitacionCorto() {
-            return '🎮 Gana NetCoins con encuestas, la ruleta diaria y noticias, y cámbialas por PayPal, Robux o Diamantes de Free Fire. Regístrate gratis con mi enlace y recibe 20,000 NC de bienvenida + 10,000 NC extra 🎁';
+            return '🎮 Gana NetCoins con encuestas, la ruleta diaria y noticias, y cámbialas por PayPal, Robux o Diamantes de Free Fire. Regístrate gratis con mi enlace y recibe 20,000 NC de bienvenida + 5,000 NC extra 🎁';
         }
 
         function compartirWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(obtenerMensajeCompartir())}`, '_blank', 'noopener'); }
@@ -6405,7 +6432,7 @@
         `;
 
         const textoTerminos = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 13 de noviembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 10 de diciembre de 2026</p>
             <h3 class="font-bold text-white mb-2">1. Aceptación</h3>
             <p>Estos Términos y Condiciones regulan el uso de NetGamer (netgamermx.com, "la Plataforma"). Al crear una cuenta o usar la Plataforma aceptas estos Términos y el Aviso de Privacidad. Si no estás de acuerdo, no te registres ni uses la Plataforma.</p>
             <p>Debes tener al menos 13 años. Si eres menor de 18 años, necesitas el consentimiento y la supervisión de tu madre, padre o tutor, quien deberá autorizar cualquier compra y cualquier canje, y es responsable del uso que hagas de la Plataforma.</p>
@@ -6424,7 +6451,7 @@
             <h3 class="font-bold text-white mb-2 mt-4">4. Tu cuenta</h3>
             <p>Para registrarte debes dar un correo válido, un nombre de usuario y una contraseña, y verificar tu correo con un código de un solo uso. Cada persona puede tener <strong>una sola cuenta</strong>. Eres responsable de la información que proporcionas, de cuidar tus credenciales y de la actividad realizada desde tu cuenta. Tu nombre de usuario no debe ser ofensivo, suplantar a otra persona ni infringir derechos de terceros.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Bono de bienvenida y referidos</h3>
-            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú y la persona invitada pueden recibir <strong>10,000 NetCoins</strong> cada uno cuando el registro del referido se valide.</p>
+            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú puedes recibir <strong>10,000 NetCoins</strong> por cada persona invitada, y la persona invitada puede recibir <strong>5,000 NetCoins</strong>, cuando su registro se valide.</p>
             <p>Para evitar abusos, NetGamer verifica la dirección IP de cada cuenta: <strong>solo se otorga un bono de bienvenida y un bono de referido por dirección IP</strong>. Los montos de los bonos pueden cambiar; el monto aplicable es el vigente al momento de reclamarlo.</p>
             <p><strong>Una cuenta por conexión:</strong> si creas una cuenta nueva desde una dirección IP que ya pertenece a otra cuenta que recibió el bono de bienvenida, la cuenta nueva <strong>quedará bloqueada automáticamente</strong> y no podrá usarse ni generar NetCoins, ya que los proveedores de encuestas y ofertas pueden cancelar los pagos cuando detectan varias cuentas en la misma conexión. Debes usar tu cuenta original. Si compartes internet con otras personas (familia, escuela o trabajo) y nunca habías creado una cuenta, escríbenos a soporte con el correo de la cuenta bloqueada para revisar tu caso.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Vidas, Premium y compras</h3>
