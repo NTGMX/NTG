@@ -8058,16 +8058,18 @@ window.codInv = (function () {
 
     /* Calendario */
     .cf-dias { list-style:none; width:100%; max-width:32rem; margin:1.1rem 0 1.2rem; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem; }
-    .cf-dia { position:relative; aspect-ratio:1/1.08; border-radius:.85rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); }
+    .cf-dia { position:relative; min-height:5.3rem; padding:.3rem .1rem; border-radius:.85rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); }
     .cf-dia b { font-size:1.25rem; font-weight:900; line-height:1.1; color:#fff; }
-    .cf-dia span { font-size:.76rem; font-weight:800; line-height:1.15; color:#cbd5e1; }
+    .cf-dia em { font-style:normal; font-size:clamp(.62rem,2.95vw,.8rem); font-weight:700; line-height:1.15; color:#e2e8f0; }
+    .cf-dia.perdido em { color:#94a3b8; }
+    .cf-dia span { margin-top:.2rem; font-size:.76rem; font-weight:800; line-height:1.15; color:#cbd5e1; }
     .cf-dia.abierto { background:linear-gradient(170deg,#14532d,#0b2e1c); border-color:#22c55e; } .cf-dia.abierto span { color:#fde047; }
     .cf-dia.perdido { background:rgba(255,255,255,.03); } .cf-dia.perdido b, .cf-dia.perdido span { color:#94a3b8; }
     .cf-dia.hoy { background:linear-gradient(170deg,#b91c1c,#7f1d1d); border:2px solid #fde047; } .cf-dia.hoy span { color:#fef08a; }
     .cf-dia.hoy.listo::after { content:''; position:absolute; inset:-3px; border-radius:1rem; box-shadow:0 0 18px 3px rgba(250,204,21,.65); pointer-events:none; animation:cfLate 1.5s ease-in-out infinite alternate; }
     .cf-dia button { position:absolute; inset:0; border-radius:inherit; z-index:1; }
     @keyframes cfLate { from { opacity:.25; } to { opacity:1; } }
-    .cf-calendario > .cf-btn, .cf-calendario > .cf-aviso, .cf-nota { max-width:32rem; width:100%; }
+    .cf-calendario > .cf-btn, .cf-calendario > .cf-aviso { max-width:32rem; width:100%; }
     .cf-aviso { padding:.9rem 1rem; border-radius:.95rem; text-align:center; font-size:1rem; font-weight:700; line-height:1.45; color:#fef9c3; background:rgba(250,204,21,.13); border:1px solid rgba(250,204,21,.4); }
     .cf-cuenta { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.15rem .7rem; margin-top:.8rem; padding:.7rem 1.1rem; border-radius:.95rem; background:rgba(2,6,23,.5); border:1px solid rgba(255,255,255,.16); }
     .cf-cuenta[hidden] { display:none; }
@@ -8081,7 +8083,11 @@ window.codInv = (function () {
     .cf-premios svg { width:2.3rem; height:2.3rem; }
     .cf-premios b { font-size:clamp(.82rem,3.6vw,1rem); font-weight:900; line-height:1.1; color:#fff; white-space:nowrap; }
     .cf-premios small { font-size:.72rem; font-weight:800; line-height:1; color:#cbd5e1; }
-    .cf-nota { margin:1rem 0 0; text-align:center; font-size:.92rem; line-height:1.5; color:#cbd5e1; }
+    .cf-como { list-style:none; counter-reset:cf; width:100%; max-width:32rem; margin:0; padding:0; display:grid; gap:.55rem; }
+    .cf-como li { counter-increment:cf; position:relative; padding:.8rem .9rem .8rem 3.3rem; border-radius:.95rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); }
+    .cf-como li::before { content:counter(cf); position:absolute; left:.8rem; top:.85rem; width:1.75rem; height:1.75rem; border-radius:9999px; display:flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:900; color:#1c1206; background:#fde047; }
+    .cf-como b { display:block; font-size:1rem; font-weight:900; line-height:1.35; color:#fff; }
+    .cf-como span { display:block; margin-top:.15rem; font-size:.92rem; line-height:1.45; color:#cbd5e1; }
 
     /* Cofre: toda la pantalla se puede tocar */
     .cf-escena { position:relative; flex:1; width:100%; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6rem; padding:1rem; color:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; cursor:pointer; }
@@ -8125,7 +8131,7 @@ window.codInv = (function () {
     .cf-premio .cf-btn { max-width:20rem; margin-top:1rem; }
     .cf-confeti { position:absolute; top:-3%; width:.6rem; height:.95rem; border-radius:2px; pointer-events:none; z-index:5; }
     @media (max-height:560px) { .cf-cofre { width:34vh; } .cf-escena { gap:.8rem; } .cf-premio-luz { width:6rem; height:6rem; } .cf-premio-luz svg { width:5rem; height:5rem; } }
-    @media (max-width:359px) { .cf-dia b { font-size:1.05rem; } .cf-dia span { font-size:.7rem; } .cf-dias { gap:.35rem; } .cf-tarjeta .cf-tarjeta-cofre { width:4rem; } }
+    @media (max-width:359px) { .cf-dia b { font-size:1.05rem; } .cf-dia span { font-size:.68rem; } .cf-dias { gap:.35rem; } .cf-tarjeta .cf-tarjeta-cofre { width:4rem; } }
     @media (prefers-reduced-motion: reduce) { .cf-dia.hoy.listo::after { animation:none; } }
 </style>
 
@@ -8173,9 +8179,15 @@ window.codInv = (function () {
         <button type="button" id="cf-ir" class="cf-btn" onclick="cofreNav.irAlCofre()"><i class="fa-solid fa-gift"></i> Abrir mi cofre de hoy</button>
         <p id="cf-aviso" class="cf-aviso" hidden></p>
         <div class="cf-cuenta" data-cf-cuenta hidden><span></span><b role="timer"></b></div>
+        <h3 class="cf-premios-titulo">¿Cómo funciona?</h3>
+        <ol class="cf-como">
+            <li><b>Todos los días, un cofre gratis</b><span>Del 12 al 31 de diciembre, cada usuario de NetGamer recibe 1 cofre por día. No tienes que pagar ni completar nada.</span></li>
+            <li><b>Entra y ábrelo</b><span>Toca el cofre 3 veces para abrirlo. Cada casilla del calendario es el cofre de ese día.</span></li>
+            <li><b>Descubre tu premio</b><span>Los premios van a girar y el que quede en medio es tuyo. Las NetCoins se suman solas a tu saldo.</span></li>
+            <li><b>Regresa mañana por otro</b><span>El cofre nuevo llega a medianoche, hora del centro de México. El que no abras en su día se pierde, así que entra diario.</span></li>
+        </ol>
         <h3 class="cf-premios-titulo">Premios que te pueden tocar</h3>
         <ul id="cf-premios" class="cf-premios"></ul>
-        <p class="cf-nota">Tienes un cofre gratis por día. Se renueva a medianoche, hora del centro de México, y el que no abras ese día se pierde.</p>
     </div>
 
     <button type="button" id="cf-cofre-paso" class="cf-escena" onclick="cofreNav.tocar()" hidden>
@@ -8305,13 +8317,15 @@ window.cofreNav = (function () {
     function pintarCalendario() {
         const antes = est.hoy < est.inicio;
         $('cf-titulo').textContent = est.puede ? '¡Tu cofre de hoy está listo!' : antes ? 'Un cofre gratis cada día' : 'Tus cofres de Navidad';
-        $('cf-sub').textContent = antes ? `Empieza el ${numero(est.inicio)} de diciembre. ¡Te esperamos!` : 'Cada día hay un premio escondido, hasta el 31 de diciembre.';
+        $('cf-sub').textContent = antes ? `Empieza el ${numero(est.inicio)} de diciembre. Desde ese día y hasta el 31, todos los usuarios reciben un cofre gratis cada día.` : 'Del 12 al 31 de diciembre, todos los usuarios reciben un cofre gratis cada día.';
         const ol = $('cf-dias');
         ol.textContent = '';
         listaDias().forEach(dia => {
             const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
             const nc = est.abiertos[dia];
             b.textContent = numero(dia);
+            const mes = document.createElement('em');
+            mes.textContent = 'diciembre';
             let clase = 'futuro', txt = '', voz = 'todavía no se puede abrir';
             if (nc) { clase = 'abierto'; txt = corto(nc); voz = `ganaste ${fmt(nc)} NetCoins`; }
             else if (dia === est.hoy) { clase = 'hoy' + (est.puede ? ' listo' : ''); txt = 'Hoy'; voz = 'es el de hoy'; }
@@ -8319,7 +8333,7 @@ window.cofreNav = (function () {
             li.className = 'cf-dia ' + clase;
             li.setAttribute('aria-label', `${numero(dia)} de diciembre: ${voz}`);
             if (txt) s.textContent = txt; else s.innerHTML = '<i class="fa-solid fa-lock"></i>';
-            li.append(b, s);
+            li.append(b, mes, s);
             if (dia === est.hoy && est.puede) {
                 const btn = document.createElement('button');
                 btn.type = 'button';
