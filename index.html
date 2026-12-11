@@ -926,6 +926,9 @@
         .ref-btn-copiar { background: #7c3aed; }
         .ref-btn-copiar.copiado { background: #047857; }
         .ref-btn-whats { background: #15803d; }
+        .ref-igual { display: flex; gap: .6rem; align-items: flex-start; margin-top: .75rem !important; padding: .75rem .85rem; border-radius: .85rem; font-size: .92rem; line-height: 1.45; color: #d1fae5; background: rgba(16,185,129,.13); border: 1px solid rgba(52,211,153,.45); }
+        .ref-igual i { color: #6ee7b7; margin-top: .25rem; flex-shrink: 0; }
+        .ref-igual strong, .ref-d strong { color: #fff; }
         .ref-codigo-fila { display: grid; gap: .6rem; margin-top: .85rem; }
         .ref-codigo { padding: .7rem .5rem; border-radius: .9rem; text-align: center; font-size: 1.8rem; font-weight: 900; letter-spacing: .22em; text-indent: .22em; line-height: 1.25; color: #fff; background: #0f172a; border: 1px dashed #6ee7b7; -webkit-user-select: text; user-select: text; }
         @media (min-width: 640px) { .ref-codigo-fila { grid-template-columns: 1fr 1fr; } }
@@ -1408,7 +1411,7 @@
                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Lee noticias y gana más NetCoins
                 </p>
                 <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Invita amigos: tú ganas 10,000 NC y cada amigo 5,000 NC
+                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Invita con tu enlace o código: tú ganas 10,000 NC y tu amigo 5,000 NC
                 </p>
                 <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Canjea por PayPal, SPEI o Diamantes
@@ -1608,7 +1611,7 @@
                     <div class="tarjeta-landing">
                         <span class="icono-caja bg-emerald-500/10 text-emerald-400"><i class="fa-solid fa-user-plus"></i></span>
                         <h4 class="text-lg font-black mt-5 mb-2">Invita amigos</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Comparte tu enlace: tú ganas 10,000 NC y tu amigo 5,000 NC cuando se registra.</p>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Comparte tu enlace o tu código: tú ganas 10,000 NC y tu amigo 5,000 NC cuando se registra.</p>
                         <span class="tarjeta-premio">+10,000 NC por amigo</span>
                     </div>
                 </div>
@@ -1699,7 +1702,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>¿Cómo gano NetCoins?</summary>
-                        <p>Contestando encuestas pagadas, jugando nuestros juegos, leyendo noticias, girando la ruleta diaria, completando ofertas y tareas, e invitando a tus amigos con tu enlace de referido.</p>
+                        <p>Contestando encuestas pagadas, jugando nuestros juegos, leyendo noticias, girando la ruleta diaria, completando ofertas y tareas, e invitando a tus amigos con tu enlace o código de invitación.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cómo funcionan las encuestas pagadas?</summary>
@@ -2293,11 +2296,11 @@
                     <div class="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border border-emerald-500/30 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mt-4">
                         <div>
                             <h3 class="text-base sm:text-lg font-extrabold text-emerald-400 mb-1"><i class="fa-solid fa-user-plus mr-2"></i>¡Invita amigos y gana!</h3>
-                            <p class="text-slate-300 text-xs sm:text-sm">Por cada amigo que se registre con tu enlace, <strong class="text-white">tú ganas 10,000 NC</strong> y <strong class="text-white">tu amigo gana 5,000 NC</strong>.</p>
+                            <p class="text-slate-300 text-xs sm:text-sm">Por cada amigo que se registre con tu enlace o código, <strong class="text-white">tú ganas 10,000 NC</strong> y <strong class="text-white">tu amigo gana 5,000 NC</strong>.</p>
                         </div>
                         <button onclick="switchTab('tab-referidos', event)"
                             class="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition w-full sm:w-auto text-center">
-                            Ver mi enlace
+                            Ver mi enlace y código
                         </button>
                     </div>
                 </div>
@@ -2430,12 +2433,12 @@
                             <div class="ref-premio ref-premio-tu">
                                 <p class="ref-quien"><i class="fa-solid fa-user"></i> Tú ganas</p>
                                 <p class="ref-monto">10,000 <span>NC</span></p>
-                                <p class="ref-por">por cada amigo que se registre</p>
+                                <p class="ref-por">por cada amigo que use tu enlace o código</p>
                             </div>
                             <div class="ref-premio ref-premio-amigo">
                                 <p class="ref-quien"><i class="fa-solid fa-user-plus"></i> Tu amigo gana</p>
                                 <p class="ref-monto">5,000 <span>NC</span></p>
-                                <p class="ref-por">por registrarse con tu enlace</p>
+                                <p class="ref-por">por registrarse con tu enlace o código</p>
                             </div>
                         </div>
                         <p class="ref-nota"><i class="fa-solid fa-circle-plus"></i><span>Tu amigo también recibe su bono de bienvenida de 20,000 NC. Puedes invitar a todos los amigos que quieras.</span></p>
@@ -2461,7 +2464,8 @@
                     <!-- El código: se muestra cuando Supabase lo entrega -->
                     <div id="ref-caja-codigo" class="ref-caja" hidden>
                         <h3>Este es tu código</h3>
-                        <p class="ref-ayuda">Para amigos que crearon su cuenta sin tu enlace. Tienen <strong>3 días</strong> desde que se registran para escribirlo en el botón de regalo <i class="fa-solid fa-gift" style="color:#6ee7b7"></i> que aparece en su pantalla y los dos ganan igual.</p>
+                        <p class="ref-ayuda">Para amigos que crearon su cuenta sin tu enlace. Tienen <strong>3 días</strong> desde que se registran para escribirlo en el botón de regalo <i class="fa-solid fa-gift" style="color:#6ee7b7"></i> que aparece en su pantalla.</p>
+                        <p class="ref-igual"><i class="fa-solid fa-equals"></i><span>Ganan lo mismo que con el enlace: <strong>tú 10,000 NC</strong> y <strong>tu amigo 5,000 NC</strong>.</span></p>
                         <div class="ref-codigo-fila">
                             <p id="ref-mi-codigo" class="ref-codigo"></p>
                             <button type="button" id="ref-copiar-codigo" onclick="codInv.copiar()" class="ref-btn ref-btn-copiar"><i class="fa-solid fa-copy"></i> <span>Copiar código</span></button>
@@ -2473,9 +2477,9 @@
                         <div class="ref-caja">
                             <h3>Cómo funciona</h3>
                             <ol class="ref-pasos">
-                                <li><span class="ref-num">1</span><div><p class="ref-t">Manda tu enlace a un amigo</p><p class="ref-d">Usa el botón de WhatsApp o cópialo y pégalo donde quieras.</p></div></li>
-                                <li><span class="ref-num">2</span><div><p class="ref-t">Tu amigo abre el enlace y crea su cuenta</p><p class="ref-d">Debe verificar su correo en esa misma página, sin cerrarla.</p></div></li>
-                                <li><span class="ref-num">3</span><div><p class="ref-t">Las NetCoins llegan solas</p><p class="ref-d">Cuando tu amigo entra a su cuenta, tú recibes 10,000 NC y tu amigo 5,000 NC.</p></div></li>
+                                <li><span class="ref-num">1</span><div><p class="ref-t">Manda tu enlace o tu código a un amigo</p><p class="ref-d">Con los dos ganan lo mismo. El enlace es lo más fácil: solo lo abre y se registra.</p></div></li>
+                                <li><span class="ref-num">2</span><div><p class="ref-t">Tu amigo crea su cuenta</p><p class="ref-d"><strong>Con enlace:</strong> lo abre y verifica su correo en esa misma página, sin cerrarla.<br><strong>Con código:</strong> crea su cuenta, toca el botón de regalo y lo escribe.</p></div></li>
+                                <li><span class="ref-num">3</span><div><p class="ref-t">Las NetCoins llegan solas</p><p class="ref-d">Con enlace o con código, tú recibes 10,000 NC y tu amigo 5,000 NC.</p></div></li>
                             </ol>
                         </div>
 
@@ -2501,7 +2505,7 @@
                             <div><p class="ref-total ref-total-nc"><span id="stat-nc-referidos">0</span> NC</p><p class="ref-total-texto">ganadas por invitar</p></div>
                         </div>
                         <div id="lista-referidos" class="ref-amigos">
-                            <p class="ref-vacio">Cuando un amigo se registre con tu enlace, aparecerá aquí.</p>
+                            <p class="ref-vacio">Cuando un amigo use tu enlace o tu código, aparecerá aquí.</p>
                         </div>
                     </div>
 
@@ -2510,7 +2514,11 @@
                         <h3>Dudas comunes</h3>
                         <details>
                             <summary>Mi amigo ya se registró y no me llegaron las NC</summary>
-                            <p>Revisa que haya usado tu enlace, su propio internet y sin VPN. También debe entrar a su cuenta en los 3 días siguientes a registrarse. Cada conexión a internet cuenta una sola vez. Si todo está bien y no llegaron, escríbenos por el chat de soporte.</p>
+                            <p>Revisa que haya usado tu enlace o tu código, con su propio internet y sin VPN, en los 3 días siguientes a registrarse. Cada conexión a internet cuenta una sola vez. Si todo está bien y no llegaron, escríbenos por el chat de soporte.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué conviene más, el enlace o el código?</summary>
+                            <p>Con los dos ganan lo mismo: tú 10,000 NC y tu amigo 5,000 NC. Por cada amigo cuenta solo uno de los dos, no se suman. Usa el enlace si puede abrirlo, y el código si ya se registró sin él o se lo vas a decir en persona o en un video.</p>
                         </details>
                         <details>
                             <summary>¿Cuántos amigos puedo invitar?</summary>
@@ -4829,7 +4837,7 @@
             }
             const lista = document.getElementById("lista-referidos");
             if (error || !data || data.length === 0) {
-                lista.innerHTML = '<p class="ref-vacio">Cuando un amigo se registre con tu enlace, aparecerá aquí.</p>';
+                lista.innerHTML = '<p class="ref-vacio">Cuando un amigo use tu enlace o tu código, aparecerá aquí.</p>';
                 return;
             }
             lista.innerHTML = data.map((ref, i) => `
@@ -4869,7 +4877,7 @@
         function obtenerMensajeCompartir() {
             const enlace = document.getElementById("referral-link-input").value;
             const codigo = window.codInv ? codInv.codigo() : '';
-            return `${textoInvitacion()}\n\n👉 ${enlace}` + (codigo ? `\n\n¿Ya tienes cuenta? Usa mi código: ${codigo}` : '');
+            return `${textoInvitacion()}\n\n👉 ${enlace}` + (codigo ? `\n\n¿Ya creaste tu cuenta sin mi enlace? Toca el botón de regalo en tus primeros 3 días, escribe mi código y recibe las mismas 5,000 NC: ${codigo}` : '');
         }
         // Texto de invitación (sin el enlace), igual para WhatsApp y Telegram.
         function textoInvitacion() {
@@ -6459,7 +6467,7 @@
             <p>b) Leer noticias en la sección correspondiente, con un límite de 100 noticias con recompensa por día. Si al momento de entrar a las noticias tienes encuestas disponibles en la Plataforma, para recibir recompensa por noticias primero debes completar en su totalidad al menos una encuesta ese día; las encuestas en las que el proveedor te descalifica, aunque otorguen un premio de consolación, no cuentan como completadas, y una encuesta que después sea revertida o cancelada por el proveedor deja de contar. Una vez completada, las noticias con recompensa quedan desbloqueadas hasta el final de ese día (hora del centro de México). Si no tienes encuestas disponibles, puedes recibir recompensa por noticias sin este requisito. Siempre puedes leer noticias sin recompensa.</p>
             <p>c) Girar la Ruleta Diaria: 1 giro gratis por día natural (hora del centro de México), igual para todos los usuarios. Además, cada encuesta de CPX Research completada correctamente a partir del 14 de noviembre de 2026 da 1 giro extra gratis; los giros extra se acumulan, no caducan y se usan después del giro gratis del día. Las encuestas en las que el usuario no califica no dan giro extra, y si CPX Research cancela una encuesta, se descuenta el giro extra que otorgó. Ninguna compra ni suscripción da giros: los giros no se venden. El premio de cada giro es aleatorio entre los montos mostrados en la ruleta y lo determina el servidor.</p>
             <p>d) Jugar los juegos de la Plataforma, en los que el premio depende de la habilidad del jugador conforme a las reglas publicadas en cada juego. Algunos juegos cobran una entrada en NetCoins y/o vidas al iniciar cada partida; la entrada no es reembolsable una vez iniciada la partida, aunque la abandones. Las partidas que no se terminan dentro del tiempo límite del juego se dan por finalizadas.</p>
-            <p>e) Invitar amigos con tu enlace de referido.</p>
+            <p>e) Invitar amigos con tu enlace o código de invitación.</p>
             <p>f) Reclamar el bono de bienvenida al registrarte por primera vez.</p>
             <p>g) Completar las <strong>tareas de Primeros pasos</strong> (solo cuentas nuevas, una sola vez por cuenta) y las <strong>Misiones diarias</strong>. Las tareas y misiones se realizan en el orden indicado y cada premio se reclama una sola vez. Las Misiones diarias se reinician cada día a medianoche (hora del centro de México); su meta y su premio pueden variar cada día y entre usuarios, y los determina el servidor. Solo cuentan las actividades válidas realizadas en el periodo correspondiente (por ejemplo, encuestas completadas correctamente y no revertidas, noticias leídas con recompensa y partidas validadas). Los montos y metas pueden cambiar; aplica lo vigente al momento de reclamar.</p>
             <h3 class="font-bold text-white mb-2 mt-4">3. Naturaleza de las NetCoins</h3>
@@ -6467,7 +6475,7 @@
             <h3 class="font-bold text-white mb-2 mt-4">4. Tu cuenta</h3>
             <p>Para registrarte debes dar un correo válido, un nombre de usuario y una contraseña, y verificar tu correo con un código de un solo uso. Cada persona puede tener <strong>una sola cuenta</strong>. Eres responsable de la información que proporcionas, de cuidar tus credenciales y de la actividad realizada desde tu cuenta. Tu nombre de usuario no debe ser ofensivo, suplantar a otra persona ni infringir derechos de terceros.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Bono de bienvenida y referidos</h3>
-            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú puedes recibir <strong>10,000 NetCoins</strong> por cada persona invitada, y la persona invitada puede recibir <strong>5,000 NetCoins</strong>, cuando su registro se valide. Si una persona creó su cuenta sin un enlace de invitación, puede escribir una sola vez el código de invitación de alguien que se registró antes que ella, dentro de los 3 días siguientes a crear su cuenta, con los mismos montos.</p>
+            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú puedes recibir <strong>10,000 NetCoins</strong> por cada persona invitada, y la persona invitada puede recibir <strong>5,000 NetCoins</strong>, cuando su registro se valide. Si una persona creó su cuenta sin un enlace de invitación, puede escribir una sola vez el código de invitación de alguien que se registró antes que ella, dentro de los 3 días siguientes a crear su cuenta, con los mismos montos: <strong>10,000 NetCoins</strong> para quien invita y <strong>5,000 NetCoins</strong> para la persona invitada. El enlace y el código no se acumulan: por cada persona invitada se paga una sola vez.</p>
             <p>Para evitar abusos, NetGamer verifica la dirección IP de cada cuenta: <strong>solo se otorga un bono de bienvenida y un bono de referido por dirección IP</strong>. Los montos de los bonos pueden cambiar; el monto aplicable es el vigente al momento de reclamarlo.</p>
             <p><strong>Una cuenta por conexión:</strong> si creas una cuenta nueva desde una dirección IP que ya pertenece a otra cuenta que recibió el bono de bienvenida, la cuenta nueva <strong>quedará bloqueada automáticamente</strong> y no podrá usarse ni generar NetCoins, ya que los proveedores de encuestas y ofertas pueden cancelar los pagos cuando detectan varias cuentas en la misma conexión. Debes usar tu cuenta original. Si compartes internet con otras personas (familia, escuela o trabajo) y nunca habías creado una cuenta, escríbenos a soporte con el correo de la cuenta bloqueada para revisar tu caso.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Vidas, Premium y compras</h3>
@@ -7893,6 +7901,10 @@
     .cod-premio i { color:#fcd34d; font-size:1.2rem; }
     .cod-premio b { font-size:1.55rem; font-weight:900; line-height:1.2; color:#fcd34d; white-space:nowrap; }
     .cod-premio span { font-size:.92rem; font-weight:700; color:#e2e8f0; }
+    .cod-aviso { display:flex; align-items:flex-start; gap:.7rem; margin-top:.65rem; padding:.8rem .9rem; border-radius:.95rem; background:rgba(245,158,11,.14); border:1px solid rgba(251,191,36,.5); }
+    .cod-aviso i { color:#fcd34d; font-size:1.05rem; margin-top:.2rem; flex-shrink:0; }
+    .cod-aviso p { font-size:.92rem; line-height:1.45; color:#fef3c7; }
+    .cod-aviso strong { color:#fff; font-weight:900; }
     .cod-etiqueta { display:block; margin:1.15rem 0 .45rem; font-size:.95rem; font-weight:800; color:#fff; }
     #cod-entrada { display:block; width:100%; min-width:0; padding:.8rem .5rem; border-radius:.95rem; text-align:center; text-transform:uppercase;
         font-size:1.7rem; font-weight:900; letter-spacing:.28em; text-indent:.28em; line-height:1.2; color:#fff; background:#020617; border:2px solid #475569; outline:none; transition:border-color .15s; }
@@ -7940,6 +7952,7 @@
             </div>
             <div class="cod-cuerpo">
                 <div class="cod-premio"><i class="fa-solid fa-coins"></i><b>+5,000 NC</b><span>directo a tu saldo</span></div>
+                <div class="cod-aviso"><i class="fa-solid fa-user-plus"></i><p><strong>Solo para usuarios nuevos.</strong> Puedes usar un código durante los primeros 3 días después de crear tu cuenta.</p></div>
                 <form id="cod-form" novalidate>
                     <label class="cod-etiqueta" for="cod-entrada">Escribe el código de tu amigo</label>
                     <input id="cod-entrada" type="text" placeholder="ABC234" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="cod-ayuda">
@@ -7953,7 +7966,6 @@
                 <div class="cod-info">
                     <h3>Antes de usarlo</h3>
                     <ul>
-                        <li><i class="fa-solid fa-check"></i><span>Es solo para <strong>cuentas nuevas</strong>: tienes 3 días desde que te registras.</span></li>
                         <li><i class="fa-solid fa-check"></i><span>Solo puedes usar <strong>un código, una sola vez</strong>.</span></li>
                         <li><i class="fa-solid fa-check"></i><span>Debe ser de alguien que creó su cuenta <strong>antes que tú</strong>.</span></li>
                         <li><i class="fa-solid fa-check"></i><span>Usa <strong>tu propio internet</strong>, no el de tu amigo, y sin VPN.</span></li>
