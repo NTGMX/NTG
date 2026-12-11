@@ -70,7 +70,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='ng-grad' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3ClinearGradient id='ng-moneda' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fde68a'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 5 55 18.5v27L32 59 9 45.5v-27z' fill='url(%23ng-grad)' stroke='url(%23ng-grad)' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M32 5 55 18.5 32 32 9 18.5z' fill='%23fff' opacity='.14' stroke='%23fff' stroke-opacity='.14' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M20.5 45V19h6.6l10.3 14.6V19h6.6v26h-6.6L27.1 30.4V45z' fill='%23fff'/%3E%3Ccircle cx='51' cy='13' r='9' fill='%230b0f1a'/%3E%3Ccircle cx='51' cy='13' r='6.8' fill='url(%23ng-moneda)'/%3E%3Ccircle cx='51' cy='13' r='4' fill='none' stroke='%23b45309' stroke-width='1.4'/%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>NetGamer · Contesta encuestas, juega y gana dinero real</title>
-    <meta name="description" content="Gana NetCoins contestando encuestas, jugando, leyendo noticias y completando ofertas, y canjéalos por PayPal, SPEI, Robux o Diamantes de Free Fire. Registro gratis.">
+    <meta name="description" content="Gana NetCoins contestando encuestas, jugando, leyendo noticias y completando ofertas, y canjéalos por PayPal, SPEI o Diamantes de Free Fire. Registro gratis.">
     <meta name="theme-color" content="#020617">
     <link rel="canonical" href="https://netgamermx.com/">
 
@@ -79,14 +79,14 @@
     <meta property="og:locale" content="es_MX">
     <meta property="og:url" content="https://netgamermx.com/">
     <meta property="og:title" content="NetGamer · Contesta encuestas, juega y gana dinero real">
-    <meta property="og:description" content="Gana NetCoins gratis y canjéalos por PayPal, SPEI, Robux o Diamantes de Free Fire. ¡Regístrate y recibe tu bono de bienvenida!">
+    <meta property="og:description" content="Gana NetCoins gratis y canjéalos por PayPal, SPEI o Diamantes de Free Fire. ¡Regístrate y recibe tu bono de bienvenida!">
     <meta property="og:image" content="https://netgamermx.com/og-netgamer.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="NetGamer: contesta encuestas, juega y gana dinero real">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NetGamer · Contesta encuestas, juega y gana dinero real">
-    <meta name="twitter:description" content="Gana NetCoins gratis y canjéalos por PayPal, SPEI, Robux o Diamantes de Free Fire.">
+    <meta name="twitter:description" content="Gana NetCoins gratis y canjéalos por PayPal, SPEI o Diamantes de Free Fire.">
     <meta name="twitter:image" content="https://netgamermx.com/og-netgamer.png">
     
     <script>
@@ -454,12 +454,12 @@
         .carousel-track {
             display: flex;
             width: max-content;
-            animation: carouselSlide 30s linear infinite;
+            animation: carouselSlide 23s linear infinite;
             will-change: transform;
         }
         @keyframes carouselSlide {
             from { transform: translateX(0); }
-            to { transform: translateX(calc(-100% / 3)); }
+            to { transform: translateX(calc(-100% / 5)); }
         }
         .carousel-item {
             flex: 0 0 clamp(150px, 20vw, 260px);
@@ -1469,7 +1469,7 @@
                     <span class="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-400 bg-clip-text text-transparent">gana dinero real</span>
                 </h2>
                 <p class="text-xl text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10">
-                    Gana NetCoins contestando encuestas pagadas, jugando, leyendo noticias y girando la ruleta diaria. Canjéalos por PayPal, SPEI, Robux o Diamantes de Free Fire.
+                    Gana NetCoins contestando encuestas pagadas, jugando, leyendo noticias y girando la ruleta diaria. Canjéalos por PayPal, SPEI o Diamantes de Free Fire.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-3 mb-8">
                     <button onclick="irARegistro()" class="btn-principal px-8 py-4 rounded-xl font-black text-lg inline-flex items-center justify-center gap-3">
@@ -1657,13 +1657,6 @@
                             </div>
                         </div>
 
-                        <div class="carousel-item">
-                            <div class="group bg-white rounded-2xl p-8 text-center shadow-xl shadow-black/30 hover:bg-red-50 transition w-full border border-slate-200">
-                                <img src="https://cdn3.emoji.gg/emojis/79718-robux.png" alt="Robux" class="h-28 w-28 object-contain mx-auto mb-4 group-hover:scale-110 transition-transform" loading="lazy">
-                                <h4 class="font-bold text-slate-800">Robux</h4>
-                                <p class="text-xs text-slate-500 mt-1">Roblox</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -1694,7 +1687,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>¿Cuál es el mínimo para retirar?</summary>
-                        <p>Desde $20 MXN por PayPal o SPEI, desde 100 Diamantes de Free Fire y desde ~400 Robux.</p>
+                        <p>Desde $20 MXN por PayPal o SPEI y desde 100 Diamantes de Free Fire.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cuánto tarda en llegar mi pago?</summary>
@@ -2536,7 +2529,7 @@
                             <p class="text-slate-400 text-xs sm:text-sm mt-1">Selecciona una recompensa y elige el monto que deseas canjear.</p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
 
                             <button onclick="abrirCategoria('paypal')" class="group relative bg-slate-800 border border-slate-700 hover:border-blue-400 rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-blue-900/30 hover:-translate-y-1 active:scale-95 text-left w-full">
                                 <div class="nv-regalo w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl flex items-center justify-center group-hover:bg-blue-50 transition-all duration-300">
@@ -2565,21 +2558,6 @@
                                 </div>
                                 <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                                     <i class="fa-solid fa-arrow-right text-emerald-400 text-sm"></i>
-                                </div>
-                            </button>
-
-                            <button onclick="abrirCategoria('robux')" class="group relative bg-slate-800 border border-slate-700 hover:border-red-400 rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-red-900/30 hover:-translate-y-1 active:scale-95 text-left w-full">
-                                <div class="nv-regalo w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl flex items-center justify-center group-hover:bg-red-50 transition-all duration-300">
-                                    <svg class="nv-mono nv-solo" viewBox="0 0 64 40" aria-hidden="true"><use href="#nv-mono"/></svg>
-                                    <img src="https://cdn3.emoji.gg/emojis/79718-robux.png" alt="Robux" class="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-110 transition-transform" loading="lazy" decoding="async">
-                                </div>
-                                <div class="text-center">
-                                    <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-red-300 transition-colors">Robux</h3>
-                                    <p class="text-slate-400 text-xs mt-1">Robux para Roblox</p>
-                                    <span class="inline-block mt-2 bg-red-500/20 text-red-400 text-xs font-bold px-3 py-1 rounded-full border border-red-500/30">Desde 645,000 NC</span>
-                                </div>
-                                <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <i class="fa-solid fa-arrow-right text-red-400 text-sm"></i>
                                 </div>
                             </button>
 
@@ -3545,7 +3523,6 @@
         const FEED_METODOS = {
             paypal:   { img: 'https://pngimg.com/uploads/paypal/paypal_PNG7.png', texto: c => `$${c.toLocaleString('es-MX')} MXN por PayPal` },
             spei:     { img: null, texto: c => `$${c.toLocaleString('es-MX')} MXN por SPEI` },
-            robux:    { img: 'https://cdn3.emoji.gg/emojis/79718-robux.png', texto: c => `${c.toLocaleString('es-MX')} Robux` },
             freefire: { img: 'https://1.bp.blogspot.com/-TdUX5b7Caq8/XOwOun9Bq8I/AAAAAAAABvE/SoQnWkyMhHQDAcPmLAUmR7uF4HnsVSMsQCLcBGAs/s1600/DIAMANTES.png', texto: c => `${c.toLocaleString('es-MX')} Diamantes para Free Fire` }
         };
         let feedUltimoId = null;
@@ -4022,12 +3999,12 @@
             document.getElementById('login-view').classList.add('hidden');
         }
 
-        // Triplica las tarjetas para que la animación (que recorre un tercio) se repita sin cortes.
+        // Repite las tarjetas 5 veces para que la animación (que recorre un quinto) siga sin cortes.
         function inicializarCarruselInfinito() {
             const carrusel = document.getElementById('paymentCarousel');
             if (!carrusel) return;
             const items = Array.from(carrusel.children);
-            for (let i = 0; i < 2; i++) items.forEach(item => carrusel.appendChild(item.cloneNode(true)));
+            for (let i = 0; i < 4; i++) items.forEach(item => carrusel.appendChild(item.cloneNode(true)));
         }
 
         function inicializarScrollAnimations() {
@@ -4991,12 +4968,12 @@
         }
         // Texto de invitación (sin el enlace), igual para WhatsApp y Telegram.
         function textoInvitacion() {
-            return '🎮 Te invito a NetGamer: gana NetCoins contestando encuestas, girando la ruleta diaria y leyendo noticias, y cámbialas por PayPal, transferencia bancaria, Robux o Diamantes de Free Fire.\n\n'
+            return '🎮 Te invito a NetGamer: gana NetCoins contestando encuestas, girando la ruleta diaria y leyendo noticias, y cámbialas por PayPal, transferencia bancaria o Diamantes de Free Fire.\n\n'
                 + '🎁 Regístrate con mi enlace y recibe tu bono de bienvenida de 20,000 NC + 5,000 NC extra por mi invitación. ¡Es gratis!';
         }
         // X tiene límite de caracteres: versión corta.
         function textoInvitacionCorto() {
-            return '🎮 Gana NetCoins con encuestas, la ruleta diaria y noticias, y cámbialas por PayPal, Robux o Diamantes de Free Fire. Regístrate gratis con mi enlace y recibe 20,000 NC de bienvenida + 5,000 NC extra 🎁';
+            return '🎮 Gana NetCoins con encuestas, la ruleta diaria y noticias, y cámbialas por PayPal o Diamantes de Free Fire. Regístrate gratis con mi enlace y recibe 20,000 NC de bienvenida + 5,000 NC extra 🎁';
         }
 
         function compartirWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(obtenerMensajeCompartir())}`, '_blank', 'noopener'); }
@@ -5020,7 +4997,6 @@
             const cat = (partes[0] || '').toLowerCase();
             if (cat.startsWith('paypal')) return { detalle: partes[1] || 'Tu pago', texto: ' ya están en tu cuenta de ', medio: 'PayPal', icono: 'fa-brands fa-paypal' };
             if (cat.includes('spei')) return { detalle: partes[1] || 'Tu pago', texto: ' ya fueron depositados en tu ', medio: 'cuenta bancaria por SPEI', icono: 'fa-solid fa-building-columns' };
-            if (cat.startsWith('robux')) return { detalle: partes[2] || 'Tus Robux', texto: ' ya están en tu cuenta de ', medio: 'Roblox', icono: 'fa-solid fa-cube' };
             if (cat.startsWith('diamantes')) return { detalle: partes[2] || 'Tus diamantes', texto: ' ya están en tu cuenta de ', medio: 'Free Fire', icono: 'fa-solid fa-gem' };
             return { detalle: tipo || 'Tu premio', texto: ' ya fue ', medio: 'entregado', icono: 'fa-solid fa-gift' };
         }
@@ -5341,23 +5317,6 @@
                     { nc: 5000000,  mxn: 1000,  label: '$1000 MXN' },
                 ]
             },
-            robux: {
-                titulo: 'Robux — Roblox',
-                subtitulo: 'Gift card canjeada directamente en tu cuenta',
-                color: 'red',
-                labelDestino: 'Usuario de Roblox',
-                placeholderDestino: 'Tu nombre de usuario en Roblox',
-                placeholderBanco: 'Roblox',
-                esSoloId: false,
-                montos: [
-                    { nc: 645000,    mxn: 129,   label: '~400 Robux' },
-                    { nc: 1245000,    mxn: 249,   label: '~800 Robux' },
-                    { nc: 1495000,    mxn: 299,   label: '~1,200 Robux' },
-                    { nc: 2495000,   mxn: 499,   label: '~1,700 Robux' },
-                    { nc: 3995000,   mxn: 799,   label: '~3,150 Robux' },
-                    { nc: 6495000,   mxn: 1299,  label: '~4,500 Robux' },
-                ]
-            },
             freefire: {
                 titulo: 'Diamantes — Free Fire',
                 subtitulo: 'Recarga enviada directamente a tu ID de Jugador',
@@ -5397,7 +5356,6 @@
             const imagenes = {
                 paypal: 'https://pngimg.com/uploads/paypal/paypal_PNG7.png',
                 spei: 'https://seeklogo.com/images/S/spei-logo-3BFB0A560B-seeklogo.com.png',
-                robux: 'https://cdn3.emoji.gg/emojis/79718-robux.png',
                 freefire: 'https://1.bp.blogspot.com/-TdUX5b7Caq8/XOwOun9Bq8I/AAAAAAAABvE/SoQnWkyMhHQDAcPmLAUmR7uF4HnsVSMsQCLcBGAs/s1600/DIAMANTES.png'
             };
             
@@ -5486,12 +5444,6 @@
                 inputBeneficiario.removeAttribute('required');
                 inputBanco.value = cfg.titulo;
                 inputBeneficiario.value = "Jugador Free Fire";
-            } else if (tipo === 'robux') {
-                divBancoBen.classList.add('hidden');
-                inputBanco.removeAttribute('required');
-                inputBeneficiario.removeAttribute('required');
-                inputBanco.value = '';
-                inputBeneficiario.value = '';
             } else if (tipo === 'paypal') {
                 divBancoBen.classList.add('hidden');
                 inputBanco.removeAttribute('required');
@@ -6456,7 +6408,7 @@
                                 <i class="fa-solid fa-gift text-purple-400 text-sm"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-sm font-semibold text-white truncate">${escapeHtml(c.tipo_premio)}</p>
+                                <p class="text-sm font-semibold text-white truncate">${escapeHtml(/^(paypal|transferencia spei|diamantes)/i.test(c.tipo_premio || '') ? c.tipo_premio : 'Recompensa ya no disponible')}</p>
                                 <p class="text-xs text-slate-500">${fechaStr} · ${horaStr}</p>
                             </div>
                         </div>
@@ -6542,7 +6494,7 @@
             <p><strong>c) Datos de actividad:</strong> saldo e historial de NetCoins, canjes solicitados, ofertas y encuestas completadas en los muros de ofertas, noticias leídas, uso de la ruleta diaria, vidas, suscripción Premium y referidos.</p>
             <p><strong>d) Datos de juego:</strong> resultados de cada partida (altura, perfectos, duración, premio) y, solo en partidas que requieren revisión de seguridad, los tiempos de cada toque.</p>
             <p><strong>e) Datos de soporte y opiniones:</strong> mensajes, imágenes y archivos que nos envíes por el chat de soporte, así como las calificaciones y comentarios que nos dejes después de recibir un canje.</p>
-            <p><strong>f) Datos patrimoniales o financieros:</strong> cuando solicitas un canje, los datos necesarios para enviarlo: banco, nombre del beneficiario y CLABE (SPEI), correo de PayPal o ID de jugador (Robux, Free Fire). Al capturarlos y enviar tu solicitud nos otorgas tu consentimiento expreso para tratarlos con ese único fin.</p>
+            <p><strong>f) Datos patrimoniales o financieros:</strong> cuando solicitas un canje, los datos necesarios para enviarlo: banco, nombre del beneficiario y CLABE (SPEI), correo de PayPal o ID de jugador (Free Fire). Al capturarlos y enviar tu solicitud nos otorgas tu consentimiento expreso para tratarlos con ese único fin.</p>
             <p><strong>g) Datos de pago:</strong> las compras se procesan directamente en MercadoPago o PayPal. NetGamer no recibe ni guarda números de tarjeta; solo recibe la confirmación, el monto y el identificador del pago.</p>
             <p>No recabamos datos personales sensibles (salud, origen étnico, creencias, preferencias sexuales, datos biométricos, etc.). Te pedimos no enviarlos por el chat de soporte.</p>
             <h3 class="font-bold text-white mb-2 mt-4">3. Finalidades del tratamiento</h3>
@@ -6593,7 +6545,7 @@
             <p>Los juegos usan "vidas" que se consumen al iniciar cada partida. Sin Premium tienes 3 vidas al día; se recargan solas a medianoche (hora del centro de México) y las que no uses no se acumulan. La suscripción <strong>Premium</strong> da 6 vidas al día, distintivo Premium y soporte prioritario durante el periodo pagado (no incluye giros adicionales en la Ruleta Diaria). Premium <strong>no se renueva automáticamente</strong>: al terminar el periodo, puedes renovarlo si lo deseas. Las vidas ilimitadas ya no están disponibles.</p>
             <p>El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar vidas o Premium no otorga NetCoins.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Canjes de recompensas</h3>
-            <p>Puedes solicitar el canje de tus NetCoins por recompensas como transferencia bancaria (SPEI), PayPal, Robux o Diamantes de Free Fire, según los montos mínimos y equivalencias que se muestran en la sección de canjes al momento de solicitarlo. Debes contar con saldo suficiente y dar datos de destino correctos; NetGamer no se hace responsable de envíos hechos a datos incorrectos proporcionados por el usuario.</p>
+            <p>Puedes solicitar el canje de tus NetCoins por recompensas como transferencia bancaria (SPEI), PayPal o Diamantes de Free Fire, según los montos mínimos y equivalencias que se muestran en la sección de canjes al momento de solicitarlo. Debes contar con saldo suficiente y dar datos de destino correctos; NetGamer no se hace responsable de envíos hechos a datos incorrectos proporcionados por el usuario.</p>
             <p>Todos los canjes pasan por revisión antes de enviarse. NetGamer puede revisar, de forma manual o automática, el origen de las NetCoins (ofertas, partidas, referidos, etc.) y pedirte información adicional. El tiempo estimado de envío de un canje aprobado es de <strong>24 a 72 horas hábiles</strong>, aunque puede variar. Si un canje se rechaza sin que haya incumplimiento de tu parte, se te devolverán las NetCoins descontadas. Las equivalencias y montos mínimos pueden cambiar para solicitudes futuras, avisándolo previamente dentro de la Plataforma; no afectan a canjes ya solicitados.</p>
             <p>Eres responsable de las obligaciones fiscales que, en su caso, te correspondan por las recompensas que recibas.</p>
             <h3 class="font-bold text-white mb-2 mt-4">8. Revisión de premios en juegos</h3>
@@ -6611,7 +6563,7 @@
             <h3 class="font-bold text-white mb-2 mt-4">10. Publicidad y sitios de terceros</h3>
             <p>La Plataforma muestra publicidad (banners, anuncios de imagen o video y anuncios de redes publicitarias), que ayuda a financiar las recompensas. Registramos impresiones y clics con fines estadísticos y de facturación. Los anuncios, muros de ofertas y enlaces externos pertenecen a terceros: sus productos, ofertas y políticas son responsabilidad de cada tercero.</p>
             <h3 class="font-bold text-white mb-2 mt-4">11. Marcas de terceros</h3>
-            <p>NetGamer no está afiliado, patrocinado ni respaldado por Roblox Corporation, Garena, PayPal, MercadoPago ni ninguna otra marca mencionada en la Plataforma. Robux, Roblox, Free Fire, PayPal, MercadoPago y demás nombres y logotipos son marcas de sus respectivos titulares y se usan solo para identificar las recompensas y métodos de pago disponibles.</p>
+            <p>NetGamer no está afiliado, patrocinado ni respaldado por Garena, PayPal, MercadoPago ni ninguna otra marca mencionada en la Plataforma. Free Fire, PayPal, MercadoPago y demás nombres y logotipos son marcas de sus respectivos titulares y se usan solo para identificar las recompensas y métodos de pago disponibles.</p>
             <h3 class="font-bold text-white mb-2 mt-4">12. Soporte</h3>
             <p>Puedes contactarnos por el chat de soporte integrado${_correoLegal} para dudas, aclaraciones, problemas con tu cuenta o canjes, y para ejercer tus derechos sobre tus datos personales.</p>
             <h3 class="font-bold text-white mb-2 mt-4">13. Disponibilidad y responsabilidad</h3>
