@@ -1269,7 +1269,7 @@
                 <h3>¿Qué puedo hacer?</h3>
                 <ol class="ipd-pasos">
                     <li>Toca <b>“Cerrar sesión”</b> aquí abajo.</li>
-                    <li>Entra con tu <b>cuenta original</b>: la primera que creaste en NetGamer. Ahí siguen tu saldo, tus misiones y tus canjes.</li>
+                    <li>Entra con tu <b>cuenta original</b>: la primera que creaste en NetGamer. Ahí siguen tu saldo y tus canjes.</li>
                     <li>¿Nunca habías creado una cuenta y compartes internet con alguien (familia, escuela o trabajo)? Escríbenos a <a href="mailto:soporte@netgamermx.com">soporte@netgamermx.com</a> con el correo de esta cuenta y lo revisamos.</li>
                 </ol>
             </div>
@@ -2062,6 +2062,20 @@
             <main id="main-content" class="flex-1 p-3 sm:p-6 overflow-y-auto">
 
                 <div id="tab-inicio" class="tab-content active space-y-4 sm:space-y-6">
+                    <div id="cf-tarjeta" class="cf-tarjeta nv-solo" hidden>
+                        <span class="nv-capa nv-solo" aria-hidden="true"></span>
+                        <span class="cf-cofre cf-tarjeta-cofre" data-toques="1" aria-hidden="true">
+                            <span class="cf-luz"></span><span class="cf-rendija"></span>
+                            <svg class="cf-tapa" viewBox="0 0 240 118"><use href="#cf-s-tapa"/></svg>
+                            <svg class="cf-caja" viewBox="0 0 240 124"><use href="#cf-s-caja"/></svg>
+                        </span>
+                        <div class="cf-tarjeta-txt">
+                            <h3>Calendario de Navidad</h3>
+                            <p id="cf-tarjeta-txt"></p>
+                            <div class="cf-cuenta" data-cf-cuenta hidden><span></span><b role="timer"></b></div>
+                            <button type="button" id="cf-tarjeta-btn" class="cf-btn" onclick="cofreNav.abrir()">Abrir mi cofre</button>
+                        </div>
+                    </div>
                     <div class="nv-carta nv-fondo-pino rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl" style="background:linear-gradient(to right,#0f766e,#134e4a)">
                         <span class="nv-capa nv-solo" aria-hidden="true"></span>
                         <svg class="nv-adorno nv-solo" viewBox="0 0 60 90" aria-hidden="true"><use href="#nv-pino"/></svg>
@@ -4482,19 +4496,19 @@
                     setTimeout(() => splash.style.display = "none", 400);
                 }
 
-                // Cuenta bloqueada por IP: no se carga nada más (ni encuestas ni misiones).
+                // Cuenta bloqueada por IP: no se carga nada más (ni encuestas).
                 if (_bloqueoIPActivo) return;
 
                 suscribirseCambiosEnVivo(currentUser);
                 cargarDatosReferidos(currentUser);
                 generarEnlaceReferido(currentUser);
                 if (window.codInv) codInv.cargar();
+                if (window.NV_ON && window.cofreNav) cofreNav.cargar();
                 setTimeout(() => inicializarRuleta(), 500);
                 inicializarIframeMuro('cpx');
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
                 verificarBadgeSoporte(currentUser.id);
-                if (typeof ppIniciar === 'function') ppIniciar();
             } else {
                 document.getElementById("landing-container").classList.remove("hidden");
                 document.getElementById("auth-container").classList.add("hidden");
@@ -5997,7 +6011,7 @@
         }
         function irAEncuestasGirosExtra() {
             cerrarGirosExtra();
-            if (typeof window.ppIr === 'function') { window.ppIr('encuesta'); return; }
+            if (typeof window.irAEncuestasConGuia === 'function') { window.irAEncuestasConGuia(); return; }
             switchTab('tab-ofertas', null);
             if (typeof cambiarMuroTab === 'function') cambiarMuroTab('cpx');
         }
@@ -6038,7 +6052,7 @@
         }
 
         // ---------- Hora de reinicio diario (medianoche del centro de México) ----------
-        // El servidor reinicia ruleta y misiones a medianoche de CDMX. Los relojes
+        // El servidor reinicia la ruleta a medianoche de CDMX. Los relojes
         // cuentan hasta ese momento sin importar la zona horaria del celular.
         function msHastaMedianocheCDMX() {
             const ahora = new Date();
@@ -6173,7 +6187,6 @@
                         : `${fueExtra ? '🎟️' : '🎉'} <span class="text-amber-400 font-extrabold">+${ncTexto} NetCoins</span> acreditados${fueExtra ? ' · giro extra' : ''}`;
 
                     mostrarNotificacion(`¡Ganaste ${ncTexto} NetCoins en la ruleta!`, "success");
-                    if (typeof ppTrasAccion === 'function') ppTrasAccion('ruleta');
 
                     setTimeout(() => {
                         verificarEstadoRuleta();
@@ -6382,7 +6395,6 @@
             mostrarSplashYluego(async () => {
                 await _supabase.auth.signOut({ scope: 'local' });
                 currentUser = null;
-                if (typeof ppReiniciar === 'function') ppReiniciar();
                 document.getElementById("auth-container").classList.remove("hidden");
                 document.getElementById("app-container").classList.add("hidden");
                 setTimeout(() => location.reload(), 500);
@@ -6444,7 +6456,7 @@
             <p>d) Jugar los juegos de la Plataforma, en los que el premio depende de la habilidad del jugador conforme a las reglas publicadas en cada juego. Algunos juegos cobran una entrada en NetCoins y/o vidas al iniciar cada partida; la entrada no es reembolsable una vez iniciada la partida, aunque la abandones. Las partidas que no se terminan dentro del tiempo límite del juego se dan por finalizadas.</p>
             <p>e) Invitar amigos con tu enlace o código de invitación.</p>
             <p>f) Reclamar el bono de bienvenida al registrarte por primera vez.</p>
-            <p>g) Completar las <strong>Misiones diarias</strong>. Las misiones se realizan en el orden indicado y cada premio se reclama una sola vez. Se reinician cada día a medianoche (hora del centro de México); su meta y su premio pueden variar cada día y entre usuarios, y los determina el servidor. Solo cuentan las actividades válidas realizadas en el periodo correspondiente (por ejemplo, encuestas completadas correctamente y no revertidas, noticias leídas con recompensa y partidas validadas). Los montos y metas pueden cambiar; aplica lo vigente al momento de reclamar.</p>
+            <p>g) Abrir el <strong>Cofre de Navidad</strong>: un cofre gratis por persona y por día, del 12 al 31 de diciembre de 2026 (hora del centro de México). No requiere compra. El premio se asigna al azar en nuestro servidor, con estas probabilidades: 500 NC (65%), 1,000 NC (25%), 2,000 NC (7.5%), 5,000 NC (2%), 10,000 NC (0.45%), 100,000 NC (0.049%) y 1,000,000 NC (0.001%). El cofre que no se abra en su día no se acumula ni se repone. Las cuentas suspendidas o bloqueadas no participan.</p>
             <h3 class="font-bold text-white mb-2 mt-4">3. Naturaleza de las NetCoins</h3>
             <p>Las NetCoins son puntos de lealtad sin valor monetario fuera de la Plataforma. <strong>No son dinero, ni dinero electrónico, ni un depósito, ni una inversión</strong>; no generan intereses, no se pueden comprar con dinero y no se pueden transferir, vender ni intercambiar entre usuarios. Solo pueden canjearse por las recompensas disponibles en la Plataforma, conforme a la sección 7. Las NetCoins de una cuenta cancelada por incumplimiento, o de una cuenta eliminada a petición del usuario, se pierden. Si NetGamer decide cerrar definitivamente la Plataforma, lo anunciará con al menos 30 días naturales de anticipación para que puedas solicitar el canje de tu saldo canjeable.</p>
             <h3 class="font-bold text-white mb-2 mt-4">4. Tu cuenta</h3>
@@ -6738,7 +6750,6 @@
                 cargarVidas();
                 refrescarPerfilLigero();
                 TorreJuego.abrir();
-                if (typeof ppEnTorre === 'function') ppEnTorre(true);
             } catch (e) {
                 mostrarNotificacion('⚠️ No se pudo iniciar la partida. Revisa tu conexión.', 'error');
             } finally {
@@ -6792,7 +6803,6 @@
             document.getElementById('modal-torre').classList.add('hidden');
             document.body.style.overflow = '';
             cargarTorreResumen();
-            if (typeof ppEnTorre === 'function') ppEnTorre(false);
         }
 
         function torreAlternarSonido() {
@@ -6909,7 +6919,6 @@
 
             _torreCapa('torre-capa-resultado');
             if (res && res.nuevo_record) _torreTono(880, 0.5, 'triangle', 0.12, 1320);
-            if (res && !codigoError && !res.sospechosa && typeof ppTrasAccion === 'function') ppTrasAccion('torre', { altura: res.altura });
         }
 
         // Reglas de Torre en enteros (milésimas de unidad). Supabase usa exactamente
@@ -7697,51 +7706,8 @@
     </script>
 
 
-<!-- ================== MISIONES DIARIAS ==================
-     Las misiones se revisan y se pagan en Supabase (misiones_diarias_estado /
-     misiones_diarias_reclamar). Esta parte solo muestra, guía y pide reclamar. -->
+<!-- Estilos de las ventanas que suben desde abajo -->
 <style>
-    #pp-burbuja { position:fixed; right:1rem; bottom:calc(8rem + 4.25rem); z-index:50; width:3.5rem; height:3.5rem; border-radius:9999px;
-        display:flex; align-items:center; justify-content:center; color:#1c1206; font-size:1.3rem; cursor:pointer;
-        background: radial-gradient(circle at 30% 25%, #fef08a, #f59e0b 55%, #b45309); border:2px solid rgba(254,240,138,.6);
-        box-shadow: 0 10px 25px rgba(245,158,11,.45), inset 0 -3px 0 rgba(120,53,15,.35); transition: transform .2s; }
-    #pp-burbuja:hover { transform: scale(1.08); } #pp-burbuja:active { transform: scale(.94); }
-    #pp-burbuja[hidden] { display:none; }
-    #pp-burbuja .pp-badge { position:absolute; top:-4px; right:-4px; min-width:1.3rem; height:1.3rem; padding:0 .3rem; border-radius:9999px;
-        background:#7c3aed; color:#fff; font-size:.7rem; font-weight:900; display:flex; align-items:center; justify-content:center; border:2px solid #0f172a; }
-    #pp-burbuja .pp-badge.listo { background:#10b981; animation: ppLatido 1s ease-in-out infinite; }
-    #pp-burbuja .pp-badge[hidden] { display:none; }
-    .pp-reloj { margin-top:.65rem; font-size:.75rem; color:#94a3b8; display:flex; align-items:center; gap:.4rem; }
-    .pp-reloj[hidden] { display:none; }
-    .pp-reloj b { color:#fde047; font-variant-numeric: tabular-nums; }
-    .pp-mini { margin-top:.5rem; }
-    .pp-mini-barra { height:.35rem; border-radius:9999px; background:rgba(255,255,255,.08); overflow:hidden; }
-    .pp-mini-barra span { display:block; height:100%; border-radius:9999px; background:linear-gradient(90deg,#a855f7,#f59e0b); transition: width .6s ease; }
-    .pp-mini > span { display:block; font-size:.68rem; color:#94a3b8; margin-top:.3rem; }
-    .pp-mini b { color:#fff; }
-    #pp-burbuja::after { content:''; position:absolute; inset:-6px; border-radius:9999px; border:2px solid rgba(251,191,36,.55); animation: ppOnda 2s ease-out infinite; pointer-events:none; }
-    @media (min-width:640px) { #pp-burbuja { right:1.5rem; bottom:calc(2rem + 4.6rem); } }
-    @keyframes ppOnda { from { transform:scale(1); opacity:1; } to { transform:scale(1.45); opacity:0; } }
-    @keyframes ppLatido { 0%,100% { transform:scale(1); } 50% { transform:scale(1.18); } }
-
-    /* Presentación del botón la primera vez */
-    #pp-intro { position:fixed; inset:0; z-index:60; background:rgba(2,6,23,.78); backdrop-filter: blur(2px); }
-    #pp-intro[hidden] { display:none; }
-    body.pp-intro-activa #pp-burbuja { z-index:61; }
-    #pp-intro-globo { position:fixed; right:1rem; bottom:calc(8rem + 4.25rem + 4.6rem); z-index:61; width:min(300px, calc(100vw - 2rem));
-        background:linear-gradient(160deg,#1e1338,#0f0a1f); border:1px solid rgba(251,191,36,.45); border-radius:1rem; padding:1rem 1rem .85rem;
-        color:#e2e8f0; box-shadow:0 20px 40px rgba(0,0,0,.5); animation: ppEntra .35s ease-out; }
-    #pp-intro-globo::after { content:''; position:absolute; right:1.35rem; bottom:-9px; width:16px; height:16px; background:#100b21;
-        border-right:1px solid rgba(251,191,36,.45); border-bottom:1px solid rgba(251,191,36,.45); transform:rotate(45deg); }
-    @media (min-width:640px) { #pp-intro-globo { right:1.5rem; bottom:calc(2rem + 4.6rem + 4.6rem); } }
-    #pp-intro-globo h4 { font-weight:900; color:#fde047; font-size:1rem; margin-bottom:.3rem; }
-    #pp-intro-globo p { font-size:.82rem; line-height:1.45; color:#cbd5e1; }
-    #pp-intro-globo .pp-intro-acciones { display:flex; justify-content:space-between; align-items:center; margin-top:.75rem; gap:.5rem; }
-    #pp-intro-globo .pp-mano { font-size:1.4rem; animation: ppMano 1s ease-in-out infinite; display:inline-block; }
-    @keyframes ppMano { 0%,100% { transform: translate(0,0); } 50% { transform: translate(4px,5px); } }
-    @keyframes ppEntra { from { opacity:0; transform: translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
-
-    /* Pantalla de tareas y guías */
     .pp-capa { position:fixed; inset:0; z-index:8000; display:flex; align-items:flex-end; justify-content:center; }
     .pp-capa[hidden] { display:none; }
     @media (min-width:640px) { .pp-capa { align-items:center; padding:1rem; } }
@@ -7759,75 +7725,7 @@
     .pp-titulo { font-size:1.45rem; font-weight:900; color:#fff; margin-top:.15rem; }
     .pp-sub { font-size:.83rem; color:#94a3b8; margin-top:.25rem; line-height:1.45; padding-right:1.5rem; }
     .pp-sub b { color:#fcd34d; }
-    .pp-barra { height:.6rem; border-radius:9999px; background:rgba(255,255,255,.08); overflow:hidden; margin-top:1rem; }
-    .pp-barra span { display:block; height:100%; width:0; border-radius:9999px; background:linear-gradient(90deg,#f59e0b,#fde047); transition: width .8s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 12px rgba(250,204,21,.5); }
-    .pp-progreso-txt { display:flex; justify-content:space-between; font-size:.72rem; color:#94a3b8; margin-top:.4rem; font-weight:700; }
-    .pp-progreso-txt b { color:#fde047; }
-    .pp-lista { padding:0 1rem 1.2rem; display:flex; flex-direction:column; gap:.65rem; }
-    .pp-item { position:relative; display:flex; gap:.8rem; padding:.9rem; border-radius:1rem; background:rgba(15,10,31,.75); border:1px solid rgba(255,255,255,.07); }
-    .pp-item.actual, .pp-item.reclamar { border-color: rgba(251,191,36,.55); background: linear-gradient(160deg, rgba(120,53,15,.28), rgba(15,10,31,.85)); box-shadow: 0 0 0 1px rgba(251,191,36,.15), 0 8px 24px rgba(245,158,11,.12); }
-    .pp-item.reclamar { border-color: rgba(16,185,129,.7); background: linear-gradient(160deg, rgba(6,78,59,.45), rgba(15,10,31,.85)); }
-    .pp-item.bloqueada { opacity:.55; }
-    .pp-item.reclamada { opacity:.8; }
-    .pp-icono { width:2.7rem; height:2.7rem; flex-shrink:0; border-radius:.85rem; display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:#fff; position:relative; }
-    .pp-icono .pp-n { position:absolute; bottom:-5px; right:-5px; width:1.2rem; height:1.2rem; border-radius:9999px; background:#0f172a; border:1px solid rgba(255,255,255,.2); font-size:.62rem; font-weight:900; display:flex; align-items:center; justify-content:center; color:#e2e8f0; }
-    .pp-info { flex:1; min-width:0; }
-    .pp-item-titulo { font-weight:900; color:#fff; font-size:.92rem; line-height:1.25; }
-    .pp-item-txt { font-size:.76rem; color:#94a3b8; margin-top:.2rem; line-height:1.45; }
-    .pp-estado { display:inline-flex; align-items:center; gap:.35rem; font-size:.68rem; font-weight:800; margin-top:.45rem; padding:.18rem .55rem; border-radius:9999px; }
-    .pp-estado.ok { color:#6ee7b7; background:rgba(16,185,129,.12); }
-    .pp-estado.candado { color:#94a3b8; background:rgba(148,163,184,.1); }
-    .pp-estado.espera { color:#fcd34d; background:rgba(245,158,11,.12); }
-    .pp-premio { text-align:right; flex-shrink:0; font-weight:900; color:#fde047; font-size:.95rem; line-height:1.1; }
-    .pp-premio small { display:block; font-size:.6rem; color:#a8a29e; letter-spacing:.1em; }
-    .pp-item.reclamada .pp-premio { color:#6ee7b7; }
-    .pp-acciones { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.65rem; }
-    .pp-btn { display:inline-flex; align-items:center; gap:.45rem; font-size:.78rem; font-weight:900; padding:.6rem .95rem; border-radius:.75rem; cursor:pointer; transition: transform .1s, filter .2s; border:1px solid transparent; }
-    .pp-btn:active { transform: translateY(2px); }
-    .pp-btn:disabled { opacity:.6; cursor:wait; }
-    .pp-btn-oro { color:#1c1206; background:linear-gradient(180deg,#fde047,#f59e0b); border-color:rgba(254,240,138,.7); box-shadow:0 4px 0 #92400e; }
-    .pp-btn-verde { color:#022c22; background:linear-gradient(180deg,#6ee7b7,#10b981); border-color:rgba(167,243,208,.7); box-shadow:0 4px 0 #065f46; animation: ppBrillo 1.6s ease-in-out infinite; }
-    .pp-btn-gris { color:#e2e8f0; background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.12); }
-    .pp-btn:hover { filter:brightness(1.08); }
-    @keyframes ppBrillo { 0%,100% { box-shadow:0 4px 0 #065f46, 0 0 0 0 rgba(16,185,129,.5); } 50% { box-shadow:0 4px 0 #065f46, 0 0 0 7px rgba(16,185,129,0); } }
-    .pp-nota { font-size:.7rem; color:#64748b; text-align:center; padding:0 1.25rem 1.2rem; line-height:1.5; }
-    .pp-fin { margin:0 1rem 1rem; padding:1.1rem; border-radius:1rem; text-align:center; background:linear-gradient(110deg,#3b0a0a,#7f1d1d 40%,#b45309); border:1px solid rgba(253,224,71,.45); }
-    .pp-fin p:first-child { font-size:2rem; }
-    .pp-fin h4 { font-weight:900; color:#fde047; font-size:1.05rem; }
-    .pp-fin p { font-size:.8rem; color:#fef3c7; }
-
-    /* Celebración al reclamar */
-    .pp-celebra { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none;
-        background: radial-gradient(circle, rgba(15,10,31,.92) 0%, rgba(15,10,31,.75) 70%); animation: ppCelebraFuera 2.2s ease forwards; border-radius:inherit; overflow:hidden; }
-    .pp-celebra .pp-celebra-nc { font-size:2.6rem; font-weight:900; color:#fde047; text-shadow:0 0 25px rgba(250,204,21,.6); animation: ppPop .6s cubic-bezier(.2,1.6,.4,1); }
-    .pp-celebra .pp-celebra-txt { color:#e2e8f0; font-weight:800; font-size:.9rem; margin-top:.2rem; }
-    .pp-confeti { position:absolute; top:-10px; width:8px; height:12px; border-radius:2px; animation: ppCae 1.8s ease-in forwards; }
     @keyframes ppPop { from { transform: scale(.3); opacity:0; } to { transform: scale(1); opacity:1; } }
-    @keyframes ppCae { to { transform: translateY(110vh) rotate(720deg); } }
-    @keyframes ppCelebraFuera { 0%,75% { opacity:1; } 100% { opacity:0; } }
-
-    /* Guía de cada tarea */
-    .pp-guia-cuerpo { padding:0 1.25rem 1.25rem; }
-    .pp-guia-meta { display:flex; align-items:center; gap:.75rem; padding:.85rem 1rem; border-radius:1rem; margin-bottom:1rem;
-        background:linear-gradient(110deg, rgba(120,53,15,.5), rgba(15,10,31,.6)); border:1px solid rgba(251,191,36,.4); }
-    .pp-guia-meta i { font-size:1.35rem; color:#fde047; }
-    .pp-guia-meta p { font-size:.8rem; color:#fef3c7; line-height:1.4; }
-    .pp-guia-meta b { color:#fde047; }
-    .pp-guia-cuerpo h5 { font-size:.72rem; font-weight:900; letter-spacing:.15em; text-transform:uppercase; color:#a78bfa; margin:1rem 0 .55rem; }
-    .pp-pasos { display:flex; flex-direction:column; gap:.5rem; counter-reset: pp; }
-    .pp-pasos li { position:relative; padding:.6rem .75rem .6rem 2.6rem; border-radius:.8rem; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); font-size:.8rem; color:#cbd5e1; line-height:1.45; }
-    .pp-pasos li::before { counter-increment: pp; content: counter(pp); position:absolute; left:.6rem; top:.6rem; width:1.4rem; height:1.4rem; border-radius:.45rem;
-        background:rgba(124,58,237,.25); border:1px solid rgba(167,139,250,.4); color:#c4b5fd; font-size:.7rem; font-weight:900; display:flex; align-items:center; justify-content:center; }
-    .pp-pasos li b { color:#fff; }
-    .pp-datos { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem; }
-    .pp-dato { padding:.6rem .7rem; border-radius:.8rem; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); }
-    .pp-dato p:first-child { font-size:.95rem; font-weight:900; color:#fde047; }
-    .pp-dato p:last-child { font-size:.68rem; color:#94a3b8; line-height:1.3; margin-top:.1rem; }
-    .pp-aviso { margin-top:1rem; padding:.7rem .85rem; border-radius:.8rem; font-size:.76rem; line-height:1.45; color:#fecaca; background:rgba(127,29,29,.25); border:1px solid rgba(248,113,113,.3); }
-    .pp-aviso b { color:#fff; }
-    .pp-guia-botones { display:flex; gap:.5rem; margin-top:1.1rem; }
-    .pp-guia-botones .pp-btn { flex:1; justify-content:center; padding:.8rem; font-size:.85rem; }
-
     /* Señalar en la página dónde tocar */
     .pp-foco { position:relative; z-index:3; animation: ppFoco 1.3s ease-in-out infinite !important; }
     @keyframes ppFoco { 0%,100% { box-shadow: 0 0 0 3px #fbbf24, 0 0 0 8px rgba(251,191,36,.25); } 50% { box-shadow: 0 0 0 3px #fde047, 0 0 0 14px rgba(251,191,36,0); } }
@@ -7836,22 +7734,14 @@
     #pp-tip::after { content:''; position:absolute; left:50%; bottom:-6px; width:12px; height:12px; background:#f59e0b; transform: translateX(-50%) rotate(45deg); }
     #pp-tip[hidden] { display:none; }
     @keyframes ppTip { 0%,100% { margin-top:-10px; } 50% { margin-top:-16px; } }
-    #pp-meta-torre { position:fixed; left:50%; bottom:calc(1rem + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:7001; pointer-events:none;
-        padding:.45rem .9rem; border-radius:9999px; background:rgba(15,10,31,.85); border:1px solid rgba(251,191,36,.5); color:#fde047; font-size:.75rem; font-weight:900; white-space:nowrap; }
-    #pp-meta-torre[hidden] { display:none; }
-    @media (prefers-reduced-motion: reduce) { #pp-burbuja::after, .pp-foco, #pp-tip, .pp-btn-verde, .pp-confeti { animation:none !important; } }
+    @media (prefers-reduced-motion: reduce) { .pp-foco, #pp-tip { animation:none !important; } }
 </style>
-
-<button id="pp-burbuja" type="button" hidden onclick="ppAbrir()" title="Misiones" aria-label="Misiones con premio">
-    <i class="fa-solid fa-rocket"></i>
-    <span id="pp-badge" class="pp-badge">3</span>
-</button>
 
 <!-- ================== CÓDIGO DE INVITACIÓN ==================
      El botón les aparece a todos los que entran a su cuenta. Quién puede usar un
      código lo decide el servidor al escribirlo, y aquí se muestra el motivo. -->
 <style>
-    #cod-burbuja { position:fixed; right:1rem; bottom:calc(8rem + 8.75rem); z-index:50; width:3.5rem; height:3.5rem; border-radius:9999px;
+    #cod-burbuja { position:fixed; right:1rem; bottom:calc(8rem + 4.25rem); z-index:50; width:3.5rem; height:3.5rem; border-radius:9999px;
         display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; cursor:pointer;
         background: radial-gradient(circle at 30% 25%, #6ee7b7, #059669 55%, #065f46); border:2px solid rgba(167,243,208,.65);
         box-shadow: 0 10px 25px rgba(5,150,105,.45), inset 0 -3px 0 rgba(2,44,34,.35); transition: transform .2s; }
@@ -7859,11 +7749,8 @@
     #cod-burbuja[hidden] { display:none; }
     #cod-burbuja span { position:absolute; left:50%; bottom:-.5rem; transform:translateX(-50%); padding:.1rem .4rem; border-radius:9999px; white-space:nowrap;
         background:#fde047; color:#1c1206; font-size:.68rem; font-weight:900; line-height:1.3; border:2px solid #0f172a; }
-    /* Si el botón de misiones no está, baja a ocupar su lugar. */
-    #pp-burbuja[hidden] ~ #cod-burbuja { bottom:calc(8rem + 4.25rem); }
     @media (min-width:640px) {
-        #cod-burbuja { right:1.5rem; bottom:calc(2rem + 9.3rem); }
-        #pp-burbuja[hidden] ~ #cod-burbuja { bottom:calc(2rem + 4.6rem); }
+        #cod-burbuja { right:1.5rem; bottom:calc(2rem + 4.6rem); }
     }
 
     #cod-modal .pp-panel { border-color:rgba(52,211,153,.4); background: radial-gradient(120% 50% at 50% 0%, rgba(5,150,105,.32), transparent 60%), linear-gradient(170deg,#0c1f1c,#0b0f17 60%); }
@@ -8077,399 +7964,11 @@ window.codInv = (function () {
 </script>
 
 
-<div id="pp-intro" hidden onclick="ppIntroCerrar(false)"></div>
-<div id="pp-intro-globo" hidden role="dialog" aria-label="Misiones">
-    <h4 id="pp-intro-titulo">📅 Misiones diarias</h4>
-    <p id="pp-intro-texto"></p>
-    <div class="pp-intro-acciones">
-        <button type="button" class="pp-btn pp-btn-gris" onclick="ppIntroCerrar(false)">Ahora no</button>
-        <span class="pp-mano">👇</span>
-        <button type="button" class="pp-btn pp-btn-oro" onclick="ppIntroCerrar(true)">Ver misiones</button>
-    </div>
-</div>
-
-<div id="pp-modal" class="pp-capa" hidden>
-    <div class="pp-fondo" onclick="ppCerrar()"></div>
-    <div class="pp-panel" role="dialog" aria-modal="true" aria-labelledby="pp-titulo">
-        <div class="pp-cabeza">
-            <button type="button" class="pp-x" onclick="ppCerrar()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-            <p class="pp-kicker" id="pp-kicker">Se reinician cada día</p>
-            <h2 id="pp-titulo" class="pp-titulo">📅 Misiones diarias</h2>
-            <p class="pp-sub" id="pp-sub"></p>
-            <div class="pp-barra"><span id="pp-barra-fill"></span></div>
-            <div class="pp-progreso-txt"><span id="pp-progreso-tareas">0 de 5 tareas</span><span><b id="pp-progreso-nc">0</b> / <span id="pp-progreso-total">0</span> NC</span></div>
-            <p id="pp-reloj" class="pp-reloj" hidden></p>
-        </div>
-        <div id="pp-lista" class="pp-lista"></div>
-        <p class="pp-nota" id="pp-nota"></p>
-    </div>
-</div>
-
-<div id="pp-guia" class="pp-capa" hidden>
-    <div class="pp-fondo" onclick="ppGuiaCerrar()"></div>
-    <div class="pp-panel" role="dialog" aria-modal="true" aria-labelledby="pp-guia-titulo">
-        <div class="pp-cabeza">
-            <button type="button" class="pp-x" onclick="ppGuiaCerrar()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-            <p class="pp-kicker" id="pp-guia-kicker">Tarea 1 de 4</p>
-            <h2 id="pp-guia-titulo" class="pp-titulo"></h2>
-        </div>
-        <div id="pp-guia-cuerpo" class="pp-guia-cuerpo"></div>
-    </div>
-</div>
-
 <div id="pp-tip" hidden></div>
-<div id="pp-meta-torre" hidden></div>
-
 <script>
-// Misiones diarias, para todos. Se reinician a medianoche (CDMX).
-// Supabase decide todo (metas, avance y premios); aquí solo se muestra y se guía.
+// Lleva a las encuestas de CPX y señala dónde tocar.
 (function () {
-    const PASOS_DIARIA = [
-        { id: 'torre',    icono: 'fa-cubes-stacked',   fondo: 'linear-gradient(135deg,#a855f7,#6d28d9)' },
-        { id: 'encuesta', icono: 'fa-clipboard-check', fondo: 'linear-gradient(135deg,#14b8a6,#0f766e)' },
-        { id: 'noticia',  icono: 'fa-newspaper',       fondo: 'linear-gradient(135deg,#0ea5e9,#0369a1)' },
-    ];
-    const fmt = n => Number(n || 0).toLocaleString('es-MX');
-    const plural = (n, uno, varios) => `${fmt(n)} ${n === 1 ? uno : varios}`;
-
-    let modo = null;            // 'diaria' cuando ya cargaron
-    let estadoMD = null;        // misiones_diarias_estado
-    let reinicioEn = 0;         // hora (ms) en que se reinician las diarias
-    let cargando = null;
-    let reclamando = false;
-    let timerRevision = null, timerReloj = null;
-    const abiertoAuto = {};     // misiones que ya abrieron la pantalla sola en esta visita
     let focoActual = null, focoRaf = null;
-
-    function uid() { return (typeof currentUser !== 'undefined' && currentUser) ? currentUser.id : null; }
-    function guardar(tipo, clave, valor) { try { (tipo === 's' ? sessionStorage : localStorage).setItem(clave, valor); } catch (e) {} }
-    function leer(tipo, clave) { try { return (tipo === 's' ? sessionStorage : localStorage).getItem(clave); } catch (e) { return null; } }
-
-    // ---------- Datos según el modo ----------
-    function pasos() { return modo === 'diaria' ? PASOS_DIARIA : []; }
-    function datos(id) {
-        if (modo === 'diaria') return (estadoMD && estadoMD.misiones && estadoMD.misiones[id]) || null;
-        return null;
-    }
-    function activo() { return !!(uid() && modo && pasos().every(p => datos(p.id))); }
-    function pasoActual() { return activo() ? (pasos().find(p => !datos(p.id).reclamada) || null) : null; }
-    function puedeReclamar() { const p = pasoActual(); return p && datos(p.id).hecha ? p : null; }
-    function terminado() { return activo() && !pasoActual(); }
-    function claveAuto(id) { return (estadoMD?.dia || '') + ':' + id; }
-
-    function textos(p) {
-        const d = datos(p.id) || {};
-        const m = d.meta;
-        return {
-            torre:    { titulo: `Llega a ${fmt(m)} pisos en la Torre`, texto: 'En una sola partida de Torre NetGamer, hoy.', unidad: 'pisos' },
-            encuesta: { titulo: `Completa ${plural(m, 'encuesta', 'encuestas')}`, texto: 'Encuestas de CPX completadas correctamente hoy. Las de “no calificaste” no cuentan.', unidad: m === 1 ? 'encuesta' : 'encuestas' },
-            noticia:  { titulo: `Lee ${plural(m, 'noticia completa', 'noticias completas')}`, texto: 'Noticias de PulsoMX leídas hasta llenar la barra de lectura, hoy.', unidad: m === 1 ? 'noticia' : 'noticias' },
-        }[p.id];
-    }
-    function totalNC() { return pasos().reduce((s, p) => s + (datos(p.id)?.nc || 0), 0); }
-
-    // ---------- Carga ----------
-    async function ppCargar() {
-        if (!uid()) return null;
-        if (cargando) return cargando;
-        cargando = (async () => {
-            try {
-                const { data, error } = await _supabase.rpc('misiones_diarias_estado');
-                if (!error && data && !data.error && data.misiones) {
-                    estadoMD = data;
-                    reinicioEn = Date.now() + (Number(data.segundos_para_reinicio) || 0) * 1000;
-                    modo = 'diaria';
-                }
-            } catch (e) {}
-            cargando = null;
-            pintarBurbuja();
-            if (!document.getElementById('pp-modal').hidden) pintarLista();
-            programarRevision();
-            return modo;
-        })();
-        return cargando;
-    }
-
-    function pintarBurbuja() {
-        const b = document.getElementById('pp-burbuja');
-        const visible = activo();
-        b.hidden = !visible;
-        if (!visible) return;
-        const badge = document.getElementById('pp-badge');
-        const listo = puedeReclamar();
-        const faltan = pasos().filter(p => !datos(p.id).reclamada).length;
-        badge.hidden = !listo && faltan === 0;
-        badge.textContent = listo ? '!' : String(faltan);
-        badge.classList.toggle('listo', !!listo);
-        b.querySelector('i').className = 'fa-solid fa-calendar-check';
-        b.title = listo ? '¡Tienes un premio listo para reclamar!' : 'Misiones diarias';
-    }
-
-    function pintarCabeza() {
-        const total = totalNC();
-        const reclamadas = pasos().filter(p => datos(p.id).reclamada);
-        const ganadas = reclamadas.reduce((s, p) => s + (datos(p.id).nc || 0), 0);
-        document.getElementById('pp-kicker').textContent = 'Se reinician cada día';
-        document.getElementById('pp-titulo').textContent = '📅 Misiones diarias';
-        document.getElementById('pp-sub').innerHTML =
-            `Completa las misiones de hoy <b>en orden</b> y reclama tu premio en cada una. Hoy puedes ganar <b>${fmt(total)} NC</b> extra. Las metas cambian cada día: entre más difíciles, más pagan.`;
-        document.getElementById('pp-barra-fill').style.width = (total ? ganadas / total * 100 : 0) + '%';
-        document.getElementById('pp-progreso-tareas').textContent = `${reclamadas.length} de ${pasos().length} misiones de hoy`;
-        document.getElementById('pp-progreso-nc').textContent = fmt(ganadas);
-        document.getElementById('pp-progreso-total').textContent = fmt(total);
-        document.getElementById('pp-nota').textContent =
-            'Cada misión se revisa automáticamente en nuestro servidor. Solo cuenta lo que hagas hoy (hora del centro de México), y cada premio se reclama una vez al día.';
-        document.getElementById('pp-reloj').hidden = false;
-        pintarReloj();
-    }
-
-    function relojTexto() {
-        const s = Math.max(0, Math.floor((reinicioEn - Date.now()) / 1000));
-        const h = String(Math.floor(s / 3600)).padStart(2, '0');
-        const m = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
-        const ss = String(s % 60).padStart(2, '0');
-        return `${h}:${m}:${ss}`;
-    }
-    function pintarReloj() {
-        const el = document.getElementById('pp-reloj');
-        if (modo !== 'diaria') { clearInterval(timerReloj); timerReloj = null; return; }
-        const cuando = typeof textoHoraReinicio === 'function' ? textoHoraReinicio(Math.max(0, reinicioEn - Date.now())) : '';
-        el.innerHTML = `<i class="fa-regular fa-clock"></i> Nuevas misiones en <b>${relojTexto()}</b>${cuando ? ` <span style="opacity:.75">· ${cuando}</span>` : ''}`;
-        document.querySelectorAll('.pp-reloj-fin').forEach(x => { x.textContent = relojTexto(); });
-        if (!timerReloj) timerReloj = setInterval(() => {
-            if (document.getElementById('pp-modal').hidden) return;
-            if (reinicioEn && Date.now() >= reinicioEn) { reinicioEn = 0; ppCargar(); return; }
-            pintarReloj();
-        }, 1000);
-    }
-
-    function pintarLista() {
-        if (!activo()) return;
-        pintarCabeza();
-        const actual = pasoActual();
-        const lista = pasos();
-        let html = '';
-        if (terminado()) {
-            html += `<div class="pp-fin"><p>🎉</p><h4>¡Completaste las misiones de hoy!</h4>
-                    <p>Ganaste ${fmt(totalNC())} NC extra. Mañana tendrás misiones nuevas: faltan <b class="pp-reloj-fin">${relojTexto()}</b>.</p></div>`;
-        }
-        lista.forEach((p, i) => {
-            const e = datos(p.id);
-            const t = textos(p);
-            let clase, extra = '';
-            const barra = !e.reclamada
-                ? `<div class="pp-mini"><div class="pp-mini-barra"><span style="width:${Math.min(100, e.progreso / e.meta * 100)}%"></span></div>
-                    <span>${p.id === 'torre' ? 'Mejor partida de hoy: ' : 'Hoy: '}<b>${fmt(e.progreso)}</b> / ${fmt(e.meta)} ${t.unidad}</span></div>` : '';
-            if (e.reclamada) {
-                clase = 'reclamada';
-                extra = `<span class="pp-estado ok"><i class="fa-solid fa-circle-check"></i> Premio reclamado</span>`;
-            } else if (actual && actual.id === p.id && e.hecha) {
-                clase = 'reclamar';
-                extra = `${barra}<span class="pp-estado ok"><i class="fa-solid fa-circle-check"></i> ¡Misión completada!</span>
-                    <div class="pp-acciones"><button type="button" class="pp-btn pp-btn-verde" data-pp-reclamar="${p.id}" onclick="ppReclamar('${p.id}', this)">
-                        <i class="fa-solid fa-gift"></i> Reclamar +${fmt(e.nc)} NC</button></div>`;
-            } else if (actual && actual.id === p.id) {
-                clase = 'actual';
-                const espera = p.id === 'encuesta'
-                    ? `<span class="pp-estado espera"><i class="fa-solid fa-hourglass-half"></i> Se revisa sola cuando completes ${e.meta > 1 ? 'tus encuestas' : 'una encuesta'}</span>`
-                    : p.id === 'noticia'
-                    ? `<span class="pp-estado espera"><i class="fa-solid fa-hourglass-half"></i> Se revisa sola cuando termines de leer</span>` : '';
-                const boton = { torre: 'Ver cómo se juega e ir a la Torre', encuesta: 'Ver cómo funciona e ir a encuestas', noticia: 'Ver cómo funciona e ir a noticias' }[p.id];
-                extra = `${barra}${espera}<div class="pp-acciones"><button type="button" class="pp-btn pp-btn-oro" onclick="ppAbrirGuia('${p.id}')">
-                    <i class="fa-solid fa-arrow-right"></i> ${boton}</button></div>`;
-            } else {
-                clase = 'bloqueada';
-                extra = `${barra}<span class="pp-estado candado"><i class="fa-solid fa-lock"></i> Se desbloquea al reclamar la misión ${i}</span>`;
-            }
-            const numero = e.reclamada ? '<i class="fa-solid fa-check" style="font-size:.55rem"></i>' : (i + 1);
-            html += `<div class="pp-item ${clase}">
-                <div class="pp-icono" style="background:${p.fondo}"><i class="fa-solid ${p.icono}"></i><span class="pp-n">${numero}</span></div>
-                <div class="pp-info"><p class="pp-item-titulo">${t.titulo}</p><p class="pp-item-txt">${t.texto}</p>${extra}</div>
-                <div class="pp-premio">+${fmt(e.nc)}<small>NC</small></div>
-            </div>`;
-        });
-        document.getElementById('pp-lista').innerHTML = html;
-    }
-
-    function bloquearScroll(si) { document.body.style.overflow = si ? 'hidden' : ''; }
-
-    window.ppAbrir = async function () {
-        ppIntroCerrar(null);
-        guardar('l', 'md_intro_' + uid(), '1');
-        const modal = document.getElementById('pp-modal');
-        if (!activo()) await ppCargar();
-        if (!activo()) return;
-        pintarLista();
-        modal.hidden = false;
-        modal.querySelector('.pp-panel').scrollTop = 0;
-        bloquearScroll(true);
-        ppCargar(); // revisa de nuevo por si algo cambió
-    };
-    window.ppCerrar = function () {
-        document.getElementById('pp-modal').hidden = true;
-        bloquearScroll(false);
-    };
-
-    window.ppReclamar = async function (paso, btn) {
-        if (reclamando) return;
-        reclamando = true;
-        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Reclamando...'; }
-        let data = null;
-        try {
-            ({ data } = await _supabase.rpc('misiones_diarias_reclamar', { p_paso: paso }));
-        } catch (e) {}
-        reclamando = false;
-        if (data && data.ok) {
-            celebrar(data.nc);
-            mostrarNotificacion(`📅 ¡Recibiste ${fmt(data.nc)} NC por tu misión diaria!`, 'success');
-            if (typeof refrescarPerfilLigero === 'function') refrescarPerfilLigero();
-            if (typeof historialCargado !== 'undefined') historialCargado.ganancias = false;
-            await ppCargar();
-            pintarLista();
-            return;
-        }
-        const mensajes = {
-            no_hecha: 'Todavía no completas esta misión hoy. Si la acabas de terminar, espera unos minutos.',
-            en_orden: 'Primero reclama las anteriores.',
-            ya_reclamada: 'Ya reclamaste esta misión hoy.',
-            cuenta_suspendida: 'Tu cuenta está suspendida.',
-        };
-        mostrarNotificacion(mensajes[data && data.error] || 'No se pudo reclamar. Revisa tu conexión e intenta de nuevo.', 'error');
-        await ppCargar();
-        pintarLista();
-    };
-
-    function celebrar(nc) {
-        const panel = document.querySelector('#pp-modal .pp-panel');
-        if (!panel) return;
-        const capa = document.createElement('div');
-        capa.className = 'pp-celebra';
-        const colores = ['#fde047', '#f59e0b', '#a855f7', '#10b981', '#3b82f6', '#ef4444'];
-        let confeti = '';
-        for (let i = 0; i < 28; i++) {
-            confeti += `<span class="pp-confeti" style="left:${Math.random() * 100}%;background:${colores[i % colores.length]};animation-delay:${(Math.random() * .5).toFixed(2)}s"></span>`;
-        }
-        capa.innerHTML = `${confeti}<div class="pp-celebra-nc">+${fmt(nc)} NC</div>
-            <div class="pp-celebra-txt">¡Premio reclamado!</div>`;
-        panel.scrollTop = 0;
-        panel.appendChild(capa);
-        setTimeout(() => capa.remove(), 2300);
-    }
-
-    // ---------- Guías ----------
-    function contenidoGuia(id) {
-        const tc = (typeof _torreCfg !== 'undefined' && _torreCfg) ? _torreCfg : { costo_entrada: 1000, nc_por_piso: 20, nc_por_perfecto: 10 };
-        const d = datos(id) || {};
-        const nc = fmt(d.nc);
-        if (id === 'torre') return {
-            titulo: '🧱 Torre NetGamer',
-            html: `<div class="pp-guia-meta"><i class="fa-solid fa-bullseye"></i><p><b>Tu misión de hoy:</b> llega a <b>${fmt(d.meta)} pisos</b> en una sola partida y gana <b>+${nc} NC</b>. Si no lo logras a la primera, puedes intentarlo otra vez (cuenta tu mejor partida de hoy).</p></div>
-                <h5>Cómo se juega</h5>
-                <ul class="pp-pasos">
-                    <li>Toca <b>“Jugar ahora”</b>. Cada partida cuesta <b>${fmt(tc.costo_entrada)} NC y 1 vida ❤️</b> (tienes 3 vidas gratis al día).</li>
-                    <li>Un bloque se mueve de lado a lado. <b>Toca la pantalla</b> (o la barra espaciadora) para soltarlo encima de la torre.</li>
-                    <li>Lo que sobresale se corta y tu siguiente bloque será más pequeño: <b>suéltalo lo más alineado posible</b>.</li>
-                    <li>Si lo dejas exacto es <b>Perfecto</b>: no se corta y ganas extra. Con 3 perfectos seguidos el bloque crece.</li>
-                    <li>La partida termina cuando un bloque cae fuera. Al llegar a ${fmt(d.meta)} pisos, se abrirá esta pantalla para que reclames tu premio.</li>
-                </ul>
-                <h5>Lo que ganas al jugar</h5>
-                <div class="pp-datos">
-                    <div class="pp-dato"><p>+${fmt(tc.nc_por_piso)} NC</p><p>por cada piso</p></div>
-                    <div class="pp-dato"><p>+${fmt(tc.nc_por_perfecto)} NC</p><p>extra por cada bloque perfecto</p></div>
-                </div>`,
-            ir: 'Ir a jugar Torre'
-        };
-        if (id === 'noticia') return {
-            titulo: '📰 Noticias que pagan',
-            html: `<div class="pp-guia-meta"><i class="fa-solid fa-bullseye"></i><p><b>Tu misión de hoy:</b> lee <b>${plural(d.meta, 'noticia completa', 'noticias completas')}</b> en PulsoMX y gana <b>+${nc} NC</b>, además de lo que paga cada noticia. Llevas <b>${fmt(d.progreso)}</b> hoy.</p></div>
-                <h5>Cómo funciona</h5>
-                <ul class="pp-pasos">
-                    <li>Te llevamos a la tarjeta <b>“Entérate y Gana”</b> en Inicio. Toca <b>“Leer noticias”</b>: se abre <b>PulsoMX</b>, nuestro portal de noticias, en una pestaña nueva y ya conectado a tu cuenta.</li>
-                    <li>Elige la noticia que quieras y ábrela.</li>
-                    <li>Abajo aparece una <b>barra de lectura que se llena en unos 40 segundos</b>. Solo avanza mientras tienes la noticia <b>a la vista</b>: si cambias de pestaña o de app, se pausa.</li>
-                    <li>Cuando la barra se llena, sale <b>“¡NetCoins acreditadas!”</b> y la noticia queda leída. Cada noticia paga una sola vez${d.meta > 1 ? ': lee noticias distintas' : ''}.</li>
-                    <li>Regresa a NetGamer: esta pantalla se abrirá sola para que reclames tus <b>+${nc} NC</b>.</li>
-                </ul>
-                <div class="pp-aviso" style="color:#bae6fd;background:rgba(3,105,161,.18);border-color:rgba(56,189,248,.35)"><b>Recuerda:</b> para ganar con noticias, primero debes completar una encuesta en el día cuando hay encuestas disponibles. Como ya completaste tu encuesta, ¡estás listo!</div>`,
-            ir: 'Ir a leer noticias'
-        };
-        return {
-            titulo: '📋 Encuestas pagadas',
-            html: `<div class="pp-guia-meta"><i class="fa-solid fa-bullseye"></i><p><b>Tu misión de hoy:</b> completa <b>correctamente</b> ${plural(d.meta, 'encuesta', 'encuestas')} de CPX y gana <b>+${nc} NC</b>, además de lo que pague cada encuesta. Llevas <b>${fmt(d.progreso)}</b> hoy.</p></div>
-                <h5>Paso a paso</h5>
-                <ul class="pp-pasos">
-                    <li>Te llevamos a <b>Ofertas → Encuestas CPX</b>. Ahí verás tarjetas con encuestas, cuántos minutos duran y cuántas NC pagan.</li>
-                    <li><b>Toca una tarjeta</b>. La encuesta se abre en una pestaña nueva. Las primeras preguntas pueden salir en inglés; después sigue en español.</li>
-                    <li>Primero te hacen unas preguntas para ver si <b>calificas</b> (edad, estado, intereses...). Contesta <b>con la verdad y con calma</b>.</li>
-                    <li>Si calificas, contesta la encuesta <b>hasta el final</b>. Las NC se suman solas a tu saldo (a veces tarda unos minutos).</li>
-                    <li>Cuando ${d.meta > 1 ? `completes tus ${fmt(d.meta)} encuestas` : 'la completes'} y vuelvas a NetGamer, esta pantalla se abrirá sola para que reclames tus <b>+${nc} NC</b>.</li>
-                </ul>
-                <div class="pp-aviso"><b>Importante:</b> la misión <b>solo cuenta encuestas completadas correctamente</b>. Si no calificas, CPX te da un pequeño premio de consolación, pero <b>esa no cuenta</b>: simplemente prueba con otra encuesta. Contestar al azar o muy rápido puede hacer que la encuesta se rechace.</div>`,
-            ir: 'Ir a las encuestas'
-        };
-    }
-
-    window.ppAbrirGuia = function (id) {
-        const g = contenidoGuia(id);
-        const i = pasos().findIndex(p => p.id === id);
-        document.getElementById('pp-guia-kicker').textContent = `Misión diaria ${i + 1} de ${pasos().length}`;
-        document.getElementById('pp-guia-titulo').textContent = g.titulo;
-        document.getElementById('pp-guia-cuerpo').innerHTML = g.html +
-            `<div class="pp-guia-botones">
-                <button type="button" class="pp-btn pp-btn-gris" onclick="ppGuiaCerrar(true)"><i class="fa-solid fa-arrow-left"></i> Volver</button>
-                <button type="button" class="pp-btn pp-btn-oro" onclick="ppIr('${id}')">${g.ir} <i class="fa-solid fa-arrow-right"></i></button>
-            </div>`;
-        document.getElementById('pp-modal').hidden = true;
-        const guia = document.getElementById('pp-guia');
-        guia.hidden = false;
-        guia.querySelector('.pp-panel').scrollTop = 0;
-        bloquearScroll(true);
-    };
-    window.ppGuiaCerrar = function (volverALista) {
-        document.getElementById('pp-guia').hidden = true;
-        if (volverALista) { document.getElementById('pp-modal').hidden = false; pintarLista(); }
-        else bloquearScroll(false);
-    };
-
-    window.ppIr = function (id) {
-        document.getElementById('pp-guia').hidden = true;
-        document.getElementById('pp-modal').hidden = true;
-        bloquearScroll(false);
-        if (id === 'torre') {
-            switchTab('tab-juegos', null);
-            if (typeof cargarTorreResumen === 'function') cargarTorreResumen();
-            setTimeout(() => {
-                const btn = document.getElementById('btn-torre-jugar');
-                btn?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                ponerFoco(btn, `👇 Toca para jugar · meta: ${fmt(datos('torre')?.meta)} pisos`);
-            }, 450);
-        } else if (id === 'encuesta') {
-            switchTab('tab-ofertas', null);
-            if (typeof cambiarMuroTab === 'function') cambiarMuroTab('cpx');
-            let intentos = 0;
-            const buscar = () => {
-                const tarjeta = document.querySelector('#cpx-tj-lista > :not(.cpx-tj-cargando)');
-                const visible = tarjeta && tarjeta.offsetParent;
-                if (visible || intentos++ > 16) {
-                    const destino = visible ? tarjeta : document.getElementById('muro-cpx');
-                    destino?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    ponerFoco(destino, visible ? '👇 Toca una encuesta para empezar' : '👇 Aquí aparecen tus encuestas');
-                    return;
-                }
-                setTimeout(buscar, 400);
-            };
-            setTimeout(buscar, 500);
-        } else if (id === 'noticia') {
-            switchTab('tab-inicio', null);
-            setTimeout(() => {
-                const tarjeta = document.getElementById('seccion-noticias');
-                tarjeta?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                ponerFoco(tarjeta?.querySelector('button[onclick*="irANoticias"]') || tarjeta, '👇 Toca para leer noticias');
-            }, 450);
-        }
-    };
-
-    // ---------- Señalar un elemento ----------
     function ponerFoco(el, texto) {
         quitarFoco();
         if (!el) return;
@@ -8502,119 +8001,582 @@ window.codInv = (function () {
         const tip = document.getElementById('pp-tip');
         if (tip) tip.hidden = true;
     }
-
-    // ---------- Presentación del botón (una vez por modo) ----------
-    function mostrarIntro() {
-        const u = uid();
-        if (!u || !activo() || terminado()) return;
-        const clave = 'md_intro_' + u;
-        if (leer('l', clave) || leer('s', clave + '_luego')) return;
-        document.getElementById('pp-intro-titulo').textContent = '📅 Misiones diarias';
-        document.getElementById('pp-intro-texto').innerHTML = `Cada día tienes <b style="color:#fde047">3 misiones con premio</b>: Torre, encuestas y noticias. Hoy puedes ganar <b style="color:#fde047">${fmt(totalNC())} NC extra</b>. Toca el botón dorado para verlas.`;
-        document.body.classList.add('pp-intro-activa');
-        document.getElementById('pp-intro').hidden = false;
-        document.getElementById('pp-intro-globo').hidden = false;
-    }
-    // abrir: true = Ver misiones · false = Ahora no · null = solo cerrar
-    window.ppIntroCerrar = function (abrir) {
-        const intro = document.getElementById('pp-intro');
-        if (intro.hidden) { if (abrir) ppAbrir(); return; }
-        intro.hidden = true;
-        document.getElementById('pp-intro-globo').hidden = true;
-        document.body.classList.remove('pp-intro-activa');
-        if (abrir === false) guardar('s', 'md_intro_' + uid() + '_luego', '1');
-        if (abrir) ppAbrir();
+    window.irAEncuestasConGuia = function () {
+        switchTab('tab-ofertas', null);
+        if (typeof cambiarMuroTab === 'function') cambiarMuroTab('cpx');
+        let intentos = 0;
+        const buscar = () => {
+            const tarjeta = document.querySelector('#cpx-tj-lista > :not(.cpx-tj-cargando)');
+            const visible = tarjeta && tarjeta.offsetParent;
+            if (visible || intentos++ > 16) {
+                const destino = visible ? tarjeta : document.getElementById('muro-cpx');
+                destino?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                ponerFoco(destino, visible ? '👇 Toca una encuesta para empezar' : '👇 Aquí aparecen tus encuestas');
+                return;
+            }
+            setTimeout(buscar, 400);
+        };
+        setTimeout(buscar, 500);
     };
+})();
+</script>
 
-    // ---------- Aperturas automáticas ----------
-    function hayOtraVentanaAbierta() {
-        const torre = document.getElementById('modal-torre');
-        return (torre && !torre.classList.contains('hidden')) || !document.getElementById('pp-guia').hidden;
+<!-- ================== COFRE DE NAVIDAD (calendario de adviento) ==================
+     El premio lo sortea y lo paga Supabase (abrir_cofre_navidad). Aquí solo se muestra:
+     cambiar algo en esta parte no cambia lo que se gana. -->
+<style>
+    /* Tarjeta de Inicio */
+    .cf-tarjeta { position:relative; display:flex; align-items:center; gap:.9rem; overflow:hidden; padding:1.35rem 1rem 1rem; border-radius:1.25rem; border:1px solid rgba(250,204,21,.45);
+        background: radial-gradient(80% 140% at 0% 50%, rgba(250,204,21,.2), transparent 60%), linear-gradient(110deg, #5b1120, #1b1238 75%); }
+    .cf-tarjeta[hidden] { display:none; }
+    .cf-tarjeta .cf-tarjeta-cofre { width:5.2rem; flex-shrink:0; will-change:auto; }
+    .cf-tarjeta-txt { flex:1; min-width:0; }
+    .cf-tarjeta h3 { margin:0; font-size:1.12rem; font-weight:900; line-height:1.25; color:#fff; }
+    .cf-tarjeta p { margin:.2rem 0 0; font-size:.9rem; line-height:1.4; color:#fde9c8; }
+    .cf-tarjeta .cf-btn { margin-top:.7rem; min-height:2.75rem; padding:.5rem 1.1rem; font-size:.95rem; width:auto; }
+    @media (min-width:640px) {
+        .cf-tarjeta { gap:1.4rem; padding:1.6rem 1.6rem 1.3rem; }
+        .cf-tarjeta .cf-tarjeta-cofre { width:7rem; } .cf-tarjeta h3 { font-size:1.4rem; } .cf-tarjeta p { font-size:1rem; }
     }
-    function abrirSiHayPremio(forzar) {
-        const p = puedeReclamar();
-        if (!p) return false;
-        if (!forzar && abiertoAuto[claveAuto(p.id)]) return false;
-        if (!document.getElementById('pp-modal').hidden) { pintarLista(); return true; }
-        if (hayOtraVentanaAbierta()) return false;
-        abiertoAuto[claveAuto(p.id)] = true;
-        quitarFoco();
-        ppAbrir();
-        return true;
+    .cf-btn { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; width:100%; min-height:3.3rem; padding:.7rem 1.2rem; border-radius:.95rem; border:1px solid rgba(254,240,138,.75);
+        font-size:1.08rem; font-weight:900; color:#1c1206; background:linear-gradient(180deg,#fde047,#f59e0b); box-shadow:0 4px 0 #92400e; transition:transform .1s, filter .2s; }
+    .cf-btn:hover { filter:brightness(1.06); } .cf-btn:active { transform:translateY(3px); box-shadow:0 1px 0 #92400e; }
+    .cf-btn.cf-btn-sec { color:#fff; background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.28); box-shadow:none; }
+
+    /* Ventana: cubre toda la pantalla para que el saldo no adelante el premio */
+    #cf-ventana { position:fixed; inset:0; z-index:8500; display:flex; flex-direction:column; overflow:hidden; color:#e2e8f0;
+        background: radial-gradient(90% 55% at 50% 42%, #3b1533, transparent 75%), linear-gradient(180deg,#0a1024,#12091f 60%,#071712); -webkit-user-select:none; user-select:none; }
+    #cf-ventana[hidden], #cf-ventana [hidden] { display:none !important; }
+    .cf-barra { flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:calc(.7rem + env(safe-area-inset-top)) .9rem .5rem; }
+    .cf-barra p { margin:0; font-size:1rem; font-weight:900; color:#fff; }
+    .cf-redondo { width:2.75rem; height:2.75rem; border-radius:9999px; display:flex; align-items:center; justify-content:center; font-size:1.05rem; color:#e2e8f0; background:rgba(255,255,255,.1); }
+    .cf-hueco { width:2.75rem; }
+    .cf-redondo:hover { background:rgba(255,255,255,.2); }
+    .cf-paso { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; padding:.5rem 1rem calc(1.4rem + env(safe-area-inset-bottom)); }
+    .cf-paso h2 { margin:0; font-size:clamp(1.45rem,6vw,2rem); font-weight:900; line-height:1.2; color:#fff; text-align:center; text-wrap:balance; }
+    .cf-paso h2 + p { margin:.4rem 0 0; max-width:30rem; text-align:center; font-size:1rem; line-height:1.45; color:#e2e8f0; }
+
+    /* Calendario */
+    .cf-dias { list-style:none; width:100%; max-width:32rem; margin:1.1rem 0 1.2rem; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem; }
+    .cf-dia { position:relative; aspect-ratio:1/1.08; border-radius:.85rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); }
+    .cf-dia b { font-size:1.25rem; font-weight:900; line-height:1.1; color:#fff; }
+    .cf-dia span { font-size:.76rem; font-weight:800; line-height:1.15; color:#cbd5e1; }
+    .cf-dia.abierto { background:linear-gradient(170deg,#14532d,#0b2e1c); border-color:#22c55e; } .cf-dia.abierto span { color:#fde047; }
+    .cf-dia.perdido { background:rgba(255,255,255,.03); } .cf-dia.perdido b, .cf-dia.perdido span { color:#94a3b8; }
+    .cf-dia.hoy { background:linear-gradient(170deg,#b91c1c,#7f1d1d); border:2px solid #fde047; } .cf-dia.hoy span { color:#fef08a; }
+    .cf-dia.hoy.listo::after { content:''; position:absolute; inset:-3px; border-radius:1rem; box-shadow:0 0 18px 3px rgba(250,204,21,.65); pointer-events:none; animation:cfLate 1.5s ease-in-out infinite alternate; }
+    .cf-dia button { position:absolute; inset:0; border-radius:inherit; z-index:1; }
+    @keyframes cfLate { from { opacity:.25; } to { opacity:1; } }
+    .cf-calendario > .cf-btn, .cf-calendario > .cf-aviso, .cf-nota { max-width:32rem; width:100%; }
+    .cf-aviso { padding:.9rem 1rem; border-radius:.95rem; text-align:center; font-size:1rem; font-weight:700; line-height:1.45; color:#fef9c3; background:rgba(250,204,21,.13); border:1px solid rgba(250,204,21,.4); }
+    .cf-cuenta { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.15rem .7rem; margin-top:.8rem; padding:.7rem 1.1rem; border-radius:.95rem; background:rgba(2,6,23,.5); border:1px solid rgba(255,255,255,.16); }
+    .cf-cuenta[hidden] { display:none; }
+    .cf-cuenta span { font-size:.95rem; font-weight:700; color:#e2e8f0; }
+    .cf-cuenta b { font-size:1.4rem; font-weight:900; line-height:1.2; color:#fde047; font-variant-numeric:tabular-nums; }
+    .cf-tarjeta .cf-cuenta { justify-content:flex-start; margin-top:.35rem; padding:0; background:none; border:0; }
+    .cf-tarjeta .cf-cuenta b { font-size:1.15rem; }
+    .cf-premios-titulo { margin:1.4rem 0 .7rem; font-size:1.1rem; font-weight:900; color:#fff; text-align:center; }
+    .cf-premios { list-style:none; width:100%; max-width:32rem; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+    .cf-premios li { flex:0 0 calc(25% - .375rem); min-width:0; padding:.6rem .2rem .5rem; border-radius:.8rem; display:flex; flex-direction:column; align-items:center; gap:.25rem; background:linear-gradient(180deg,#1e293b,#0f172a); border:1px solid rgba(255,255,255,.1); border-bottom:4px solid var(--c); }
+    .cf-premios svg { width:2.3rem; height:2.3rem; }
+    .cf-premios b { font-size:clamp(.82rem,3.6vw,1rem); font-weight:900; line-height:1.1; color:#fff; white-space:nowrap; }
+    .cf-premios small { font-size:.72rem; font-weight:800; line-height:1; color:#cbd5e1; }
+    .cf-nota { margin:1rem 0 0; text-align:center; font-size:.92rem; line-height:1.5; color:#cbd5e1; }
+
+    /* Cofre: toda la pantalla se puede tocar */
+    .cf-escena { position:relative; flex:1; width:100%; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6rem; padding:1rem; color:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; cursor:pointer; }
+    .cf-cofre { position:relative; width:min(66vw,18rem,42vh); aspect-ratio:240/216; will-change:transform; }
+    .cf-cofre svg { position:absolute; left:0; width:100%; height:auto; overflow:visible; }
+    .cf-cofre .cf-tapa { top:0; z-index:2; transform-origin:50% 90%; transition:transform .16s ease-out; } .cf-cofre .cf-caja { bottom:0; z-index:0; }
+    .cf-luz { position:absolute; left:-35%; right:-35%; top:-32%; bottom:-12%; z-index:0; opacity:.18; pointer-events:none; background:radial-gradient(closest-side, rgba(253,224,71,.95), rgba(245,158,11,.45) 45%, transparent); transition:opacity .25s; }
+    .cf-rendija { position:absolute; left:7%; right:7%; top:38%; height:9%; z-index:1; opacity:0; border-radius:50%; background:#fef9c3; box-shadow:0 0 22px 9px rgba(253,224,71,.9); transition:opacity .2s; }
+    .cf-cofre[data-toques="1"] .cf-luz { opacity:.42; } .cf-cofre[data-toques="1"] .cf-rendija { opacity:.5; } .cf-cofre[data-toques="1"] .cf-tapa { transform:translateY(-9%) rotate(-1.5deg); }
+    .cf-cofre[data-toques="2"] .cf-luz { opacity:.7; } .cf-cofre[data-toques="2"] .cf-rendija { opacity:.85; } .cf-cofre[data-toques="2"] .cf-tapa { transform:translateY(-21%) rotate(2deg); }
+    .cf-cofre[data-toques="3"] .cf-luz, .cf-cofre[data-toques="3"] .cf-rendija { opacity:1; } .cf-cofre[data-toques="3"] .cf-tapa { transform:translateY(-31%) rotate(-2deg); }
+    .cf-guia { margin:0; text-align:center; font-size:1.25rem; font-weight:900; color:#fff; }
+    .cf-puntos { display:flex; gap:.6rem; } .cf-puntos i { width:1.05rem; height:1.05rem; border-radius:9999px; background:rgba(255,255,255,.16); border:2px solid rgba(255,255,255,.35); transition:background .15s, transform .2s; }
+    .cf-puntos i.si { background:#fde047; border-color:#fef9c3; transform:scale(1.15); }
+    .cf-error { margin:0; max-width:22rem; text-align:center; font-size:1rem; font-weight:700; line-height:1.45; color:#fecaca; }
+    .cf-chispa { position:absolute; left:50%; top:50%; width:.5rem; height:.5rem; border-radius:9999px; background:#fde047; pointer-events:none; z-index:3; }
+    .cf-destello { position:absolute; inset:0; background:#fffbeb; opacity:0; pointer-events:none; z-index:6; }
+
+    /* Tira de premios */
+    .cf-giro { justify-content:center; padding-left:0; padding-right:0; gap:1.4rem; overflow:hidden; }
+    .cf-visor { position:relative; width:100%; max-width:60rem; overflow:hidden; padding:1.1rem 0; background:rgba(2,6,23,.6); border-top:2px solid rgba(250,204,21,.6); border-bottom:2px solid rgba(250,204,21,.6); }
+    .cf-visor::before, .cf-visor::after { content:''; position:absolute; top:0; bottom:0; width:22%; z-index:2; pointer-events:none; }
+    .cf-visor::before { left:0; background:linear-gradient(90deg,#0d0a1d,transparent); } .cf-visor::after { right:0; background:linear-gradient(270deg,#0d0a1d,transparent); }
+    .cf-tira { display:flex; gap:.5rem; width:max-content; will-change:transform; }
+    .cf-carta { flex-shrink:0; width:7.4rem; height:9.2rem; border-radius:.8rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; background:linear-gradient(180deg,#1e293b,#0f172a); border:1px solid rgba(255,255,255,.1); border-bottom:5px solid var(--c); }
+    .cf-carta svg { width:3.5rem; height:3.5rem; } .cf-carta b { font-size:1.15rem; font-weight:900; line-height:1.1; color:#fff; } .cf-carta small { font-size:.78rem; font-weight:800; color:var(--c); }
+    .cf-carta.gano { border-color:var(--c); background:linear-gradient(180deg,#334155,#1e293b); }
+    .cf-marca { position:absolute; left:50%; top:0; bottom:0; width:4px; margin-left:-2px; z-index:3; background:#fde047; border-radius:2px; pointer-events:none; }
+    .cf-marca.fin { background:transparent; } /* al terminar no tapa el premio */
+    .cf-marca::before, .cf-marca::after { content:''; position:absolute; left:50%; margin-left:-11px; border:11px solid transparent; }
+    .cf-marca::before { top:0; border-top-color:#fde047; border-bottom-width:0; } .cf-marca::after { bottom:0; border-bottom-color:#fde047; border-top-width:0; }
+
+    /* Premio */
+    .cf-premio { justify-content:center; text-align:center; gap:.55rem; }
+    .cf-premio-luz { position:relative; width:11rem; height:11rem; display:flex; align-items:center; justify-content:center; }
+    .cf-premio-luz::before { content:''; position:absolute; inset:-30%; background:radial-gradient(closest-side, var(--c), transparent); opacity:.5; }
+    .cf-premio-luz svg { position:relative; width:8.5rem; height:8.5rem; }
+    .cf-premio-rareza { margin:0; font-size:1rem; font-weight:800; color:var(--c); }
+    .cf-premio-nc { margin:0; font-size:clamp(2.3rem,12vw,3.9rem); font-weight:900; line-height:1.1; color:#fff; white-space:nowrap; } .cf-premio-nc span { font-size:.5em; color:#fde047; }
+    .cf-premio-txt { margin:0; max-width:24rem; font-size:1.02rem; line-height:1.45; color:#e2e8f0; }
+    .cf-premio .cf-btn { max-width:20rem; margin-top:1rem; }
+    .cf-confeti { position:absolute; top:-3%; width:.6rem; height:.95rem; border-radius:2px; pointer-events:none; z-index:5; }
+    @media (max-height:560px) { .cf-cofre { width:34vh; } .cf-escena { gap:.8rem; } .cf-premio-luz { width:6rem; height:6rem; } .cf-premio-luz svg { width:5rem; height:5rem; } }
+    @media (max-width:359px) { .cf-dia b { font-size:1.05rem; } .cf-dia span { font-size:.7rem; } .cf-dias { gap:.35rem; } .cf-tarjeta .cf-tarjeta-cofre { width:4rem; } }
+    @media (prefers-reduced-motion: reduce) { .cf-dia.hoy.listo::after { animation:none; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <linearGradient id="cf-rojo" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".55" stop-color="#b91c1c"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+        <linearGradient id="cf-oro" x2="0" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".4" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+        <radialGradient id="cf-mon" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fef9c3"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#b45309"/></radialGradient>
+    </defs>
+    <symbol id="cf-s-tapa" viewBox="0 0 240 118">
+        <path d="M8 112V74C8 28 58 8 120 8S232 28 232 74V112Z" fill="url(#cf-rojo)" stroke="#450a0a" stroke-width="3"/>
+        <path d="M14 62C40 40 78 34 120 34S200 40 226 62M9 86C38 70 78 64 120 64S202 70 231 86" fill="none" stroke="#450a0a" stroke-width="2" opacity=".45"/>
+        <path d="M40 112V30C46 25 54 21 62 18V112ZM178 112V18C186 21 194 25 200 30V112Z" fill="url(#cf-oro)" stroke="#78350f" stroke-width="2"/>
+        <rect x="5" y="96" width="230" height="19" rx="6" fill="url(#cf-oro)" stroke="#78350f" stroke-width="2"/>
+        <g fill="#92400e"><circle cx="51" cy="44" r="3"/><circle cx="51" cy="72" r="3"/><circle cx="189" cy="44" r="3"/><circle cx="189" cy="72" r="3"/></g>
+        <path d="M20 46C34 16 76 3 120 3S206 16 220 46C212 54 206 42 198 46S186 62 176 54 162 40 152 46 140 62 128 54 114 42 104 47 92 62 80 54 66 42 56 48 46 62 38 54 28 42 20 46Z" fill="#f8fafc"/>
+        <path d="M20 46C34 16 76 3 120 3S206 16 220 46C200 26 164 17 120 17S40 26 20 46Z" fill="#fff"/>
+    </symbol>
+    <symbol id="cf-s-caja" viewBox="0 0 240 124">
+        <path d="M12 4H228V104C228 112 222 118 214 118H26C18 118 12 112 12 104Z" fill="url(#cf-rojo)" stroke="#450a0a" stroke-width="3"/>
+        <path d="M14 44H226M14 78H226" stroke="#450a0a" stroke-width="2" opacity=".45"/>
+        <path d="M40 4H62V118H40ZM178 4H200V118H178Z" fill="url(#cf-oro)" stroke="#78350f" stroke-width="2"/>
+        <rect x="8" y="2" width="224" height="15" rx="5" fill="url(#cf-oro)" stroke="#78350f" stroke-width="2"/><rect x="10" y="104" width="220" height="16" rx="6" fill="url(#cf-oro)" stroke="#78350f" stroke-width="2"/>
+        <g fill="#92400e"><circle cx="51" cy="32" r="3"/><circle cx="51" cy="62" r="3"/><circle cx="51" cy="92" r="3"/><circle cx="189" cy="32" r="3"/><circle cx="189" cy="62" r="3"/><circle cx="189" cy="92" r="3"/></g>
+        <path d="M96 0H144V38C144 54 132 62 120 66 108 62 96 54 96 38Z" fill="url(#cf-oro)" stroke="#78350f" stroke-width="2.500"/>
+        <g stroke="#7f1d1d" stroke-width="3.200" stroke-linecap="round" fill="none" transform="translate(120 43) scale(.78)"><path d="M0-17V17M-14.700-8.500 14.700 8.500M-14.700 8.500 14.700-8.500M-4-13 0-9.500 4-13M-4 13 0 9.500 4 13"/></g>
+    </symbol>
+    <symbol id="cf-i1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="url(#cf-mon)" stroke="#92400e" stroke-width="2.500"/><circle cx="32" cy="32" r="17" fill="none" stroke="#b45309" stroke-width="2"/><path d="M25 41V23H29L36 33.500V23H40V41H36L29 30.500V41Z" fill="#92400e"/></symbol>
+    <symbol id="cf-i2" viewBox="0 0 64 64"><g stroke="#92400e" stroke-width="2"><path d="M8 46V52C8 60 38 60 38 52V46Z" fill="#d97706"/><ellipse cx="23" cy="46" rx="15" ry="6" fill="url(#cf-mon)"/><path d="M8 36V42C8 50 38 50 38 42V36Z" fill="#d97706"/><ellipse cx="23" cy="36" rx="15" ry="6" fill="url(#cf-mon)"/><path d="M8 26V32C8 40 38 40 38 32V26Z" fill="#d97706"/><ellipse cx="23" cy="26" rx="15" ry="6" fill="url(#cf-mon)"/></g><circle cx="45" cy="41" r="14" fill="url(#cf-mon)" stroke="#92400e" stroke-width="2"/><path d="M40.500 47V35H43.200L47.700 41.700V35H50.300V47H47.700L43.200 40.300V47Z" fill="#92400e"/></symbol>
+    <symbol id="cf-i3" viewBox="0 0 64 64"><path d="M22 18 16 8C22 11 26 6 32 9 38 6 42 11 48 8L42 18Z" fill="#b91c1c" stroke="#450a0a" stroke-width="2"/><path d="M22 18H42C56 30 60 42 54 52 50 60 14 60 10 52 4 42 8 30 22 18Z" fill="url(#cf-rojo)" stroke="#450a0a" stroke-width="2"/><rect x="19" y="15" width="26" height="7" rx="3.500" fill="url(#cf-oro)" stroke="#78350f" stroke-width="1.500"/><circle cx="32" cy="40" r="11" fill="url(#cf-mon)" stroke="#92400e" stroke-width="2"/><path d="M28 45V35H30.400L34 40.500V35H36.200V45H34L30.400 39.500V45Z" fill="#92400e"/></symbol>
+    <symbol id="cf-i4" viewBox="0 0 64 64"><path d="M8 48 4 18 20 32 32 10 44 32 60 18 56 48Z" fill="url(#cf-mon)" stroke="#92400e" stroke-width="2.500" stroke-linejoin="round"/><rect x="8" y="48" width="48" height="9" rx="3" fill="url(#cf-oro)" stroke="#92400e" stroke-width="2"/><circle cx="4.500" cy="17" r="4" fill="#ef4444"/><circle cx="32" cy="9" r="5" fill="#38bdf8"/><circle cx="59.500" cy="17" r="4" fill="#ef4444"/><path d="M32 30 38 38 32 46 26 38Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.500"/></symbol>
+</svg>
+
+<div id="cf-ventana" hidden role="dialog" aria-modal="true" aria-label="Cofre de Navidad">
+    <div class="cf-barra">
+        <span class="cf-hueco" aria-hidden="true"></span>
+        <p>Calendario de Navidad</p>
+        <button type="button" class="cf-redondo" onclick="cofreNav.cerrar()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="cf-calendario" class="cf-paso cf-calendario">
+        <h2 id="cf-titulo"></h2>
+        <p id="cf-sub"></p>
+        <ol id="cf-dias" class="cf-dias"></ol>
+        <button type="button" id="cf-ir" class="cf-btn" onclick="cofreNav.irAlCofre()"><i class="fa-solid fa-gift"></i> Abrir mi cofre de hoy</button>
+        <p id="cf-aviso" class="cf-aviso" hidden></p>
+        <div class="cf-cuenta" data-cf-cuenta hidden><span></span><b role="timer"></b></div>
+        <h3 class="cf-premios-titulo">Premios que te pueden tocar</h3>
+        <ul id="cf-premios" class="cf-premios"></ul>
+        <p class="cf-nota">Tienes un cofre gratis por día. Se renueva a medianoche, hora del centro de México, y el que no abras ese día se pierde.</p>
+    </div>
+
+    <button type="button" id="cf-cofre-paso" class="cf-escena" onclick="cofreNav.tocar()" hidden>
+        <span id="cf-cofre" class="cf-cofre" data-toques="0">
+            <span class="cf-luz"></span><span class="cf-rendija"></span>
+            <svg class="cf-tapa" viewBox="0 0 240 118" aria-hidden="true"><use href="#cf-s-tapa"/></svg>
+            <svg class="cf-caja" viewBox="0 0 240 124" aria-hidden="true"><use href="#cf-s-caja"/></svg>
+        </span>
+        <span class="cf-guia" id="cf-guia" role="status">Toca 3 veces para abrirlo</span>
+        <span class="cf-puntos" id="cf-puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="cf-error" id="cf-error" role="alert" hidden></span>
+    </button>
+
+    <div id="cf-giro" class="cf-paso cf-giro" hidden>
+        <h2>¿Qué te va a tocar?</h2>
+        <div class="cf-visor" id="cf-visor"><div class="cf-marca" id="cf-marca"></div><div class="cf-tira" id="cf-tira"></div></div>
+    </div>
+
+    <div id="cf-premio" class="cf-paso cf-premio" hidden>
+        <div class="cf-premio-luz" id="cf-premio-luz"></div>
+        <p class="cf-premio-rareza" id="cf-premio-rareza"></p>
+        <p class="cf-premio-nc" id="cf-premio-nc" role="status"></p>
+        <p class="cf-premio-txt" id="cf-premio-txt"></p>
+        <div class="cf-cuenta" data-cf-cuenta hidden><span></span><b role="timer"></b></div>
+        <button type="button" class="cf-btn" id="cf-listo" onclick="cofreNav.verCalendario()">Ver mi calendario</button>
+    </div>
+    <div class="cf-destello" id="cf-destello"></div>
+</div>
+
+<script>
+window.cofreNav = (function () {
+    const $ = id => document.getElementById(id);
+    const fmt = n => Number(n).toLocaleString('es-MX');
+    const PREMIOS = {
+        500:     { r: 'Común',      c: '#94a3b8', i: 1, v: 34 },
+        1000:    { r: 'Especial',   c: '#38bdf8', i: 1, v: 26 },
+        2000:    { r: 'Raro',       c: '#818cf8', i: 2, v: 18 },
+        5000:    { r: 'Épico',      c: '#c084fc', i: 2, v: 11 },
+        10000:   { r: 'Legendario', c: '#f472b6', i: 3, v: 8 },
+        100000:  { r: 'Mítico',     c: '#f87171', i: 3, v: 2 },
+        1000000: { r: 'Supremo',    c: '#facc15', i: 4, v: 1 }
+    };
+    const CARTAS = 46, GANADORA = 39;
+    const MENSAJES = {
+        fuera_de_fecha: 'Los cofres se abren del 12 al 31 de diciembre.',
+        cuenta_bloqueada: 'Tu cuenta no puede abrir cofres. Escríbenos por el chat de soporte.',
+        sin_sesion: 'Tu sesión expiró. Vuelve a iniciar sesión.'
+    };
+    const espera = ms => new Promise(r => setTimeout(r, ms));
+    const pocoMovimiento = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let est = null, paso = '', toques = 0, ultimo = 0, ocupado = false, reintento = false, giro = null, ultimaCarga = 0;
+
+    // ---------- Sonido: el mismo de la Torre ----------
+    function tono(f, d, t, v, h) { if (typeof _torreTono === 'function') _torreTono(f, d, t, v, h); }
+    function vibrar(p) { if (typeof _torreVibrar === 'function') _torreVibrar(p); }
+
+    // ---------- Datos ----------
+    async function cargar() {
+        ultimaCarga = Date.now();
+        try {
+            const r = await _supabase.rpc('estado_cofre_navidad');
+            const d = r.data;
+            if (r.error || !d || d.error || !/^\d{4}-\d\d-\d\d$/.test(d.hoy || '')) throw 0;
+            const abiertos = {};
+            (Array.isArray(d.abiertos) ? d.abiertos : []).forEach(a => { if (PREMIOS[a.nc]) abiertos[a.dia] = Number(a.nc); });
+            est = { hoy: d.hoy, inicio: d.inicio, fin: d.fin, puede: d.puede_abrir === true, abiertos };
+        } catch (e) { est = null; }
+        pintarTarjeta();
+        return est;
+    }
+    const hoyMx = () => new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10);
+    const numero = dia => Number(dia.slice(8));
+    function listaDias() {
+        const l = [];
+        for (let n = numero(est.inicio); n <= numero(est.fin); n++) l.push(est.inicio.slice(0, 8) + String(n).padStart(2, '0'));
+        return l;
     }
 
-    // Mientras la misión actual es de encuestas o noticias, se revisa cada 45 s (y al volver a la pestaña).
-    function programarRevision() {
-        const p = pasoActual();
-        const esperar = p && (p.id === 'encuesta' || p.id === 'noticia') && !datos(p.id).hecha;
-        if (esperar && !timerRevision) {
-            timerRevision = setInterval(async () => {
-                if (document.hidden) return;
-                await ppCargar();
-                abrirSiHayPremio(false);
-            }, 45000);
-        } else if (!esperar && timerRevision) {
-            clearInterval(timerRevision); timerRevision = null;
+    function pintarTarjeta() {
+        const t = $('cf-tarjeta');
+        if (!t) return;
+        t.hidden = !est || est.hoy > est.fin;
+        if (t.hidden) return;
+        const ganado = est.abiertos[est.hoy];
+        $('cf-tarjeta-txt').textContent = est.hoy < est.inicio ? `Desde el ${numero(est.inicio)} de diciembre tendrás un cofre gratis cada día.`
+            : est.puede ? 'Tu cofre gratis de hoy está listo. Puedes ganar hasta 1,000,000 NC.'
+            : `Hoy ganaste ${fmt(ganado || 0)} NC. ` + (est.hoy === est.fin ? '¡Gracias por participar!' : '');
+        const b = $('cf-tarjeta-btn');
+        b.textContent = est.puede ? 'Abrir mi cofre' : 'Ver calendario';
+        b.classList.toggle('cf-btn-sec', !est.puede);
+        marcha();
+    }
+
+    // ---------- Contador del próximo cofre (medianoche del centro de México = 06:00 UTC) ----------
+    let relojCofre = null;
+    function faltan() {
+        const ms = 86400000, seis = 6 * 3600000;
+        return Math.max(0, Math.ceil((ms - (Date.now() - seis) % ms) / 1000));
+    }
+    function pintarCuenta() {
+        const ver = !!est && !est.puede && est.hoy < est.fin;
+        const s = faltan(), dos = n => String(n).padStart(2, '0');
+        const txt = `${dos(Math.floor(s / 3600))}:${dos(Math.floor(s / 60) % 60)}:${dos(s % 60)}`;
+        document.querySelectorAll('[data-cf-cuenta]').forEach(c => {
+            if (c.hidden === ver) c.hidden = !ver;
+            if (!ver || !c.offsetParent) return;
+            c.firstElementChild.textContent = est.hoy < est.inicio ? 'Tu primer cofre en' : 'Próximo cofre en';
+            c.lastElementChild.textContent = txt;
+        });
+    }
+    function marcha() {
+        pintarCuenta();
+        if (relojCofre) return;
+        relojCofre = setInterval(async () => {
+            if (document.hidden || !est) return;
+            pintarCuenta();
+            // Cambió el día: se pide el estado otra vez y, si está a la vista, se actualiza el calendario.
+            if (hoyMx() !== est.hoy && !ocupado && Date.now() - ultimaCarga > 15000) {
+                if (await cargar() && paso === 'calendario') pintarCalendario();
+            }
+        }, 1000);
+    }
+
+    // ---------- Calendario ----------
+    const corto = nc => nc >= 1000000 ? '1M' : nc >= 100000 ? '100K' : nc >= 10000 ? '10K' : fmt(nc);
+    function pintarCalendario() {
+        const antes = est.hoy < est.inicio;
+        $('cf-titulo').textContent = est.puede ? '¡Tu cofre de hoy está listo!' : antes ? 'Un cofre gratis cada día' : 'Tus cofres de Navidad';
+        $('cf-sub').textContent = antes ? `Empieza el ${numero(est.inicio)} de diciembre. ¡Te esperamos!` : 'Cada día hay un premio escondido, hasta el 31 de diciembre.';
+        const ol = $('cf-dias');
+        ol.textContent = '';
+        listaDias().forEach(dia => {
+            const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
+            const nc = est.abiertos[dia];
+            b.textContent = numero(dia);
+            let clase = 'futuro', txt = '', voz = 'todavía no se puede abrir';
+            if (nc) { clase = 'abierto'; txt = corto(nc); voz = `ganaste ${fmt(nc)} NetCoins`; }
+            else if (dia === est.hoy) { clase = 'hoy' + (est.puede ? ' listo' : ''); txt = 'Hoy'; voz = 'es el de hoy'; }
+            else if (dia < est.hoy) { clase = 'perdido'; txt = 'Perdido'; voz = 'no lo abriste'; }
+            li.className = 'cf-dia ' + clase;
+            li.setAttribute('aria-label', `${numero(dia)} de diciembre: ${voz}`);
+            if (txt) s.textContent = txt; else s.innerHTML = '<i class="fa-solid fa-lock"></i>';
+            li.append(b, s);
+            if (dia === est.hoy && est.puede) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-label', 'Abrir el cofre de hoy');
+                btn.addEventListener('click', irAlCofre);
+                li.append(btn);
+            }
+            ol.append(li);
+        });
+        $('cf-ir').hidden = !est.puede;
+        const aviso = $('cf-aviso'), ganado = est.abiertos[est.hoy];
+        aviso.hidden = est.puede || antes;
+        aviso.textContent = ganado ? `Hoy ganaste ${fmt(ganado)} NC. ` + (est.hoy === est.fin ? 'Fue tu último cofre. ¡Feliz Año Nuevo!' : '¡Vuelve por el siguiente!') : 'El calendario ya terminó. ¡Gracias por participar!';
+    }
+
+    (function pintarPremios() {
+        Object.keys(PREMIOS).map(Number).sort((a, b) => a - b).forEach(nc => {
+            const li = document.createElement('li');
+            li.style.setProperty('--c', PREMIOS[nc].c);
+            li.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#cf-i${PREMIOS[nc].i}"/></svg><b>${fmt(nc)}</b><small>NC</small>`;
+            $('cf-premios').append(li);
+        });
+    })();
+
+    function mostrar(p) {
+        paso = p;
+        ['calendario', 'cofre-paso', 'giro', 'premio'].forEach(x => { $('cf-' + x).hidden = x !== p; });
+        pintarCuenta();
+    }
+    async function abrir() {
+        if (ocupado) return;
+        if (!await cargar()) {
+            if (typeof mostrarNotificacion === 'function') mostrarNotificacion('No se pudo cargar el calendario. Revisa tu conexión e intenta de nuevo.', 'error');
+            return;
+        }
+        $('cf-ventana').hidden = false;
+        document.documentElement.classList.add('aviso-canje-abierto', 'nv-tapada');
+        verCalendario();
+    }
+    function cerrar() {
+        if (paso === 'giro' && giro) { giro.saltar(); return; }  // durante el giro, la X lleva directo al premio
+        if (ocupado) return;
+        $('cf-ventana').hidden = true;
+        paso = '';
+        document.documentElement.classList.remove('aviso-canje-abierto', 'nv-tapada');
+    }
+    function verCalendario() {
+        if (!est) return cerrar();
+        pintarCalendario();
+        mostrar('calendario');
+        $('cf-calendario').scrollTop = 0;
+    }
+
+    // ---------- Cofre: 3 toques ----------
+    function pintarToques() {
+        $('cf-cofre').dataset.toques = toques;
+        [...$('cf-puntos').children].forEach((p, i) => p.classList.toggle('si', i < toques));
+        $('cf-guia').textContent = ['Toca 3 veces para abrirlo', '¡Otra vez!', '¡Una más!', '¡Se está abriendo!'][toques];
+    }
+    function irAlCofre() {
+        if (!est || !est.puede || ocupado) return;
+        toques = 0;
+        $('cf-error').hidden = true;
+        $('cf-cofre').getAnimations?.({ subtree: true }).forEach(a => a.cancel());
+        pintarToques();
+        mostrar('cofre-paso');
+        $('cf-cofre').animate?.([{ transform: 'translateY(-60vh) scale(.8)' }, { transform: 'translateY(0) scale(1.06,.9)', offset: .7 }, { transform: 'translateY(0) scale(.98,1.04)', offset: .86 }, { transform: 'none' }], { duration: pocoMovimiento() ? 1 : 620, easing: 'cubic-bezier(.4,0,.7,1)' });
+        setTimeout(() => tono(110, .16, 'triangle', .22, 55), 430);
+    }
+    function sacudir(fuerza) {
+        if (pocoMovimiento()) return;
+        const f = fuerza;
+        $('cf-cofre').animate?.([{ transform: 'none' }, { transform: `translateX(${-5 * f}px) rotate(${-2.4 * f}deg) scale(${1 + .02 * f})` }, { transform: `translateX(${5 * f}px) rotate(${2.4 * f}deg)` }, { transform: `translateX(${-3 * f}px) rotate(${-1.2 * f}deg)` }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+    }
+    function chispas(n, lejos) {
+        if (pocoMovimiento()) return;
+        const caja = $('cf-cofre');
+        for (let k = 0; k < n; k++) {
+            const s = document.createElement('span'), a = Math.random() * Math.PI * 2, d = lejos * (.45 + Math.random() * .55);
+            s.className = 'cf-chispa';
+            if (k % 3 === 0) s.style.background = '#fff';
+            caja.append(s);
+            const an = s.animate?.([{ transform: 'translate(-50%,-50%) scale(1.2)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d - 30}px) scale(0)`, opacity: 0 }], { duration: 520 + Math.random() * 380, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' });
+            if (an) an.onfinish = () => s.remove(); else s.remove();
         }
     }
-    document.addEventListener('visibilitychange', async () => {
-        if (document.hidden || !activo()) return;
-        await ppCargar();
-        abrirSiHayPremio(false);
-    });
+    function tocar() {
+        if (paso !== 'cofre-paso' || ocupado || !est || !est.puede) return;
+        const t = performance.now();
+        if (t - ultimo < 160) return;   // un doble toque accidental cuenta como uno
+        ultimo = t;
+        $('cf-error').hidden = true;
+        toques++;
+        pintarToques();
+        sacudir(.7 + toques * .5);
+        chispas(5 + toques * 4, 90 + toques * 30);
+        tono(120 + toques * 45, .13, 'triangle', .22, 60 + toques * 20);
+        tono(700 + toques * 180, .07, 'sine', .05);
+        vibrar(15 + toques * 12);
+        if (toques >= 3) abrirCofre();
+    }
 
-    // Lo llaman la ruleta y la Torre al terminar.
-    window.ppTrasAccion = function (accion, datosAccion) {
-        const d = activo() ? datos(accion) : null;
-        if (!d || d.reclamada) return;
-        if (accion === 'torre' && !(datosAccion && datosAccion.altura >= d.meta)) return;
-        quitarFoco();
-        setTimeout(async () => {
-            await ppCargar();
-            if (!puedeReclamar()) return;
-            if (accion === 'torre' && typeof torreCerrar === 'function') {
-                const torre = document.getElementById('modal-torre');
-                if (torre && !torre.classList.contains('hidden')) torreCerrar();
+    async function pedirPremio() {
+        const limite = new Promise((_, mal) => setTimeout(() => mal(new Error('tiempo')), 15000));
+        const r = await Promise.race([_supabase.rpc('abrir_cofre_navidad'), limite]);
+        if (r.error || !r.data) throw new Error('red');
+        return r.data;
+    }
+    async function abrirCofre() {
+        ocupado = true;
+        const temblor = setInterval(() => { sacudir(1.5); chispas(4, 120); }, 310);
+        let d = null, error = '';
+        try { [d] = await Promise.all([pedirPremio(), espera(650)]); } catch (e) { error = 'red'; }
+        clearInterval(temblor);
+        if (!error && !(d.ok === true && PREMIOS[d.nc])) error = (d && d.error) || 'red';
+        if (error) {
+            // No se abre: el cofre sigue ahí. Si el servidor sí alcanzó a pagarlo, al reintentar regresa el mismo premio.
+            reintento = reintento || error === 'red';
+            ocupado = false;
+            toques = 0;
+            pintarToques();
+            $('cf-error').textContent = MENSAJES[error] || 'No se pudo abrir. Revisa tu conexión y vuelve a tocarlo: tu cofre no se pierde.';
+            $('cf-error').hidden = false;
+            return;
+        }
+        const nc = Number(d.nc), repetido = d.ya_abierto === true && !reintento;
+        reintento = false;
+        est.puede = false;
+        est.hoy = d.dia;
+        est.abiertos[d.dia] = nc;
+        if (repetido) { ocupado = false; premio(nc, true); return; }
+
+        [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tono(f, .28, 'triangle', .13), i * 80));
+        vibrar([40, 30, 90]);
+        if (!pocoMovimiento()) {
+            chispas(26, 230);
+            const tapa = $('cf-cofre').querySelector('.cf-tapa');
+            tapa.animate?.([{ transform: 'translateY(-31%) rotate(-2deg)' }, { transform: 'translateY(-95%) rotate(-16deg)', opacity: 1, offset: .6 }, { transform: 'translateY(-125%) rotate(-24deg)', opacity: 0 }], { duration: 850, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+            $('cf-cofre').querySelector('.cf-luz').animate?.([{ transform: 'scale(1)' }, { transform: 'scale(2.3)' }], { duration: 850, easing: 'ease-out', fill: 'forwards' });
+            $('cf-destello').animate?.([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: .95, offset: .75 }, { opacity: 0 }], { duration: 1150 });
+            await espera(830);
+        }
+        girar(nc);
+    }
+
+    // ---------- Tira de premios ----------
+    function carta(nc) {
+        const p = PREMIOS[nc], c = document.createElement('div');
+        c.className = 'cf-carta';
+        c.style.setProperty('--c', p.c);
+        c.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#cf-i${p.i}"/></svg><b>${fmt(nc)}</b><small>NC</small>`;
+        return c;
+    }
+    // Solo relleno visual. Los premios más grandes no se ponen pegados al ganador,
+    // para no dar la idea falsa de que "casi" salían.
+    function armarTira(nc) {
+        const claves = Object.keys(PREMIOS).map(Number), suma = claves.reduce((s, k) => s + PREMIOS[k].v, 0);
+        const alAzar = tope => {
+            for (;;) {
+                let x = Math.random() * suma;
+                const k = claves.find(q => (x -= PREMIOS[q].v) < 0) || 500;
+                if (k <= tope) return k;
             }
-            abrirSiHayPremio(true);
-        }, accion === 'torre' ? 2600 : 2200);
-    };
-    window.ppEnTorre = function (abierta) {
-        const banner = document.getElementById('pp-meta-torre');
-        const p = pasoActual();
-        const d = datos('torre');
-        const mostrar = !!(abierta && p && p.id === 'torre' && d && !d.hecha);
-        banner.hidden = !mostrar;
-        if (mostrar) banner.textContent = `🎯 Misión diaria: llega a ${fmt(d.meta)} pisos (+${fmt(d.nc)} NC)`;
-    };
+        };
+        const l = Array.from({ length: CARTAS }, (_, i) => Math.abs(i - GANADORA) <= 3 ? alAzar(10000) : alAzar(1000000));
+        l[10 + Math.floor(Math.random() * 6)] = 1000000;
+        l[19 + Math.floor(Math.random() * 6)] = 100000;
+        l[GANADORA] = nc;
+        return l;
+    }
+    function girar(nc) {
+        const tira = $('cf-tira');
+        tira.textContent = '';
+        tira.append(...armarTira(nc).map(carta));
+        mostrar('giro');
+        // Medidas exactas, con decimales: redondeadas, el ganador quedaría fuera del centro.
+        const cartas = tira.children, r0 = cartas[0].getBoundingClientRect(), ancho = cartas[1].getBoundingClientRect().left - r0.left, mitad = r0.width / 2;
+        const centro = $('cf-visor').getBoundingClientRect().width / 2;
+        $('cf-marca').classList.remove('fin');
+        const en = i => centro - i * ancho - mitad;
+        const inicio = en(4), exacto = en(GANADORA), fin = exacto - (Math.random() - .5) * r0.width * .72;
+        const dura = pocoMovimiento() ? 600 : 6800;
+        let raf = 0, t0 = 0, previa = 4, ultimoTic = 0, terminado = false;
+        const poner = x => { tira.style.transform = `translate3d(${x}px,0,0)`; };
+        poner(inicio);
 
-    // Al entrar a NetGamer con sesión.
-    window.ppIniciar = async function () {
-        if (!uid()) return;
-        await ppCargar();
-        if (!activo()) return;
-        setTimeout(() => {
-            if (!abrirSiHayPremio(false)) mostrarIntro();
-        }, 1400);
-    };
-    window.ppReiniciar = function () {
-        modo = null; estadoMD = null;
-        quitarFoco();
-        clearInterval(timerRevision); timerRevision = null;
-        clearInterval(timerReloj); timerReloj = null;
-        ['pp-modal', 'pp-guia', 'pp-intro', 'pp-intro-globo', 'pp-meta-torre'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
-        document.body.classList.remove('pp-intro-activa');
-        pintarBurbuja();
-    };
+        const acabar = () => {
+            if (terminado) return;
+            terminado = true;
+            cancelAnimationFrame(raf);
+            giro = null;
+            cartas[GANADORA].classList.add('gano');
+            $('cf-marca').classList.add('fin');
+            const actual = new DOMMatrixReadOnly(getComputedStyle(tira).transform).m41;
+            poner(exacto);
+            tira.animate?.([{ transform: `translate3d(${actual}px,0,0)` }, { transform: `translate3d(${exacto}px,0,0)` }], { duration: 260, easing: 'ease-out' });
+            cartas[GANADORA].animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.13)' }, { transform: 'scale(1.06)' }], { duration: 520, fill: 'forwards', easing: 'ease-out' });
+            tono(880, .35, 'triangle', .14, 1320);
+            vibrar(60);
+            setTimeout(() => { ocupado = false; premio(nc, false); }, 1050);
+        };
+        giro = { saltar: acabar };
+        const cuadro = t => {
+            if (terminado) return;
+            if (!t0) t0 = t;
+            const p = Math.min(1, (t - t0) / dura), x = inicio + (fin - inicio) * (1 - Math.pow(1 - p, 4.2));
+            poner(x);
+            const i = Math.floor((centro - x) / ancho);
+            if (i !== previa) {
+                previa = i;
+                if (t - ultimoTic > 45) { ultimoTic = t; tono(1150, .025, 'square', .03); $('cf-marca').animate?.([{ transform: 'scaleX(1)' }, { transform: 'scaleX(1.5)' }, { transform: 'scaleX(1)' }], { duration: 90 }); }
+            }
+            if (p < 1) raf = requestAnimationFrame(cuadro); else acabar();
+        };
+        raf = requestAnimationFrame(cuadro);
+    }
 
-    document.addEventListener('keydown', e => {
-        if (e.key !== 'Escape') return;
-        if (!document.getElementById('pp-guia').hidden) ppGuiaCerrar(true);
-        else if (!document.getElementById('pp-modal').hidden) ppCerrar();
+    // ---------- Premio ----------
+    function confeti(n, color) {
+        if (pocoMovimiento()) return;
+        const v = $('cf-ventana'), col = [color, '#fde047', '#f87171', '#4ade80', '#fff'];
+        for (let k = 0; k < n; k++) {
+            const s = document.createElement('span');
+            s.className = 'cf-confeti';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.background = col[k % col.length];
+            v.append(s);
+            const an = s.animate?.([{ transform: 'translateY(0) rotate(0)' }, { transform: `translate(${(Math.random() - .5) * 140}px, 112vh) rotate(${400 + Math.random() * 700}deg)` }], { duration: 1900 + Math.random() * 1700, delay: Math.random() * 500, easing: 'cubic-bezier(.2,.5,.6,1)', fill: 'backwards' });
+            if (an) an.onfinish = () => s.remove(); else s.remove();
+        }
+    }
+    function premio(nc, repetido) {
+        const p = PREMIOS[nc];
+        $('cf-premio').style.setProperty('--c', p.c);
+        $('cf-premio-luz').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#cf-i${p.i}"/></svg>`;
+        $('cf-premio-rareza').textContent = 'Premio ' + p.r.toLowerCase();
+        $('cf-premio-nc').innerHTML = `+${fmt(nc)} <span>NC</span>`;
+        $('cf-premio-txt').textContent = (repetido ? 'Ya habías abierto tu cofre de hoy y este fue tu premio. ' : 'Ya están en tu saldo. ') + (est.hoy === est.fin ? '¡Feliz Año Nuevo!' : '');
+        mostrar('premio');
+        pintarTarjeta();
+        if (!repetido) {
+            $('cf-premio-luz').animate?.([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.15)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 480, easing: 'ease-out' });
+            confeti(nc >= 100000 ? 90 : nc >= 5000 ? 55 : 26, p.c);
+            (nc >= 10000 ? [523, 659, 784, 1047, 1319, 1568] : [659, 784, 1047]).forEach((f, i) => setTimeout(() => tono(f, .3, 'triangle', .13), i * 95));
+        }
+        if (typeof refrescarPerfilLigero === 'function') refrescarPerfilLigero();
+        if (typeof historialCargado !== 'undefined') historialCargado.ganancias = false;
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cf-ventana').hidden) cerrar(); });
+    // Si la página quedó abierta de un día para otro, se actualiza al volver.
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden || !est || ocupado || !$('cf-ventana').hidden) return;
+        if (hoyMx() !== est.hoy) cargar(); else pintarCuenta();
     });
 
-    // Por si la sesión ya se abrió antes de que cargara esta parte.
-    if (uid() && !modo) ppIniciar();
+    return { cargar, abrir, cerrar, irAlCofre, tocar, verCalendario };
 })();
 </script>
 
