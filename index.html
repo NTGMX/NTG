@@ -926,6 +926,9 @@
         .ref-btn-copiar { background: #7c3aed; }
         .ref-btn-copiar.copiado { background: #047857; }
         .ref-btn-whats { background: #15803d; }
+        .ref-codigo-fila { display: grid; gap: .6rem; margin-top: .85rem; }
+        .ref-codigo { padding: .7rem .5rem; border-radius: .9rem; text-align: center; font-size: 1.8rem; font-weight: 900; letter-spacing: .22em; text-indent: .22em; line-height: 1.25; color: #fff; background: #0f172a; border: 1px dashed #6ee7b7; -webkit-user-select: text; user-select: text; }
+        @media (min-width: 640px) { .ref-codigo-fila { grid-template-columns: 1fr 1fr; } }
         .ref-tambien { margin: 1rem 0 .5rem !important; font-size: .875rem; color: #cbd5e1; }
         .ref-redes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
         .ref-redes button { min-height: 2.9rem; padding: .5rem .3rem; border-radius: .75rem; font-size: .875rem; font-weight: 700; color: #fff; background: #334155; border: 1px solid #475569; display: flex; align-items: center; justify-content: center; gap: .4rem; transition: background .15s; }
@@ -2455,6 +2458,16 @@
                         </div>
                     </div>
 
+                    <!-- El código: se muestra cuando Supabase lo entrega -->
+                    <div id="ref-caja-codigo" class="ref-caja" hidden>
+                        <h3>Este es tu código</h3>
+                        <p class="ref-ayuda">Para amigos que crearon su cuenta sin tu enlace. Tienen <strong>3 días</strong> desde que se registran para escribirlo en el botón de regalo <i class="fa-solid fa-gift" style="color:#6ee7b7"></i> que aparece en su pantalla y los dos ganan igual.</p>
+                        <div class="ref-codigo-fila">
+                            <p id="ref-mi-codigo" class="ref-codigo"></p>
+                            <button type="button" id="ref-copiar-codigo" onclick="codInv.copiar()" class="ref-btn ref-btn-copiar"><i class="fa-solid fa-copy"></i> <span>Copiar código</span></button>
+                        </div>
+                    </div>
+
                     <div class="ref-dos">
                         <!-- 3. Pasos -->
                         <div class="ref-caja">
@@ -2470,7 +2483,8 @@
                         <div class="ref-caja">
                             <h3>Para que tu invitación cuente</h3>
                             <ul class="ref-lista">
-                                <li class="si"><i class="fa-solid fa-check"></i><span>Tu amigo debe ser <strong>nuevo</strong> en NetGamer.</span></li>
+                                <li class="si"><i class="fa-solid fa-check"></i><span>Con tu enlace, tu amigo debe ser <strong>nuevo</strong> en NetGamer.</span></li>
+                                <li class="si"><i class="fa-solid fa-check"></i><span>Con tu código, debe escribirlo en los <strong>3 días</strong> siguientes a crear su cuenta.</span></li>
                                 <li class="si"><i class="fa-solid fa-check"></i><span>Debe registrarse desde <strong>su propio celular o computadora</strong> y con <strong>su propio internet</strong>.</span></li>
                                 <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta si usa <strong>tu mismo Wi‑Fi</strong>.</span></li>
                                 <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta si usa <strong>VPN</strong>.</span></li>
@@ -4491,6 +4505,7 @@
                 suscribirseCambiosEnVivo(currentUser);
                 cargarDatosReferidos(currentUser);
                 generarEnlaceReferido(currentUser);
+                if (window.codInv) codInv.cargar();
                 setTimeout(() => inicializarRuleta(), 500);
                 inicializarIframeMuro('cpx');
                 iniciarEncuestasDisponibles();
@@ -4853,7 +4868,8 @@
 
         function obtenerMensajeCompartir() {
             const enlace = document.getElementById("referral-link-input").value;
-            return `${textoInvitacion()}\n\n👉 ${enlace}`;
+            const codigo = window.codInv ? codInv.codigo() : '';
+            return `${textoInvitacion()}\n\n👉 ${enlace}` + (codigo ? `\n\n¿Ya tienes cuenta? Usa mi código: ${codigo}` : '');
         }
         // Texto de invitación (sin el enlace), igual para WhatsApp y Telegram.
         function textoInvitacion() {
@@ -6451,7 +6467,7 @@
             <h3 class="font-bold text-white mb-2 mt-4">4. Tu cuenta</h3>
             <p>Para registrarte debes dar un correo válido, un nombre de usuario y una contraseña, y verificar tu correo con un código de un solo uso. Cada persona puede tener <strong>una sola cuenta</strong>. Eres responsable de la información que proporcionas, de cuidar tus credenciales y de la actividad realizada desde tu cuenta. Tu nombre de usuario no debe ser ofensivo, suplantar a otra persona ni infringir derechos de terceros.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Bono de bienvenida y referidos</h3>
-            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú puedes recibir <strong>10,000 NetCoins</strong> por cada persona invitada, y la persona invitada puede recibir <strong>5,000 NetCoins</strong>, cuando su registro se valide.</p>
+            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú puedes recibir <strong>10,000 NetCoins</strong> por cada persona invitada, y la persona invitada puede recibir <strong>5,000 NetCoins</strong>, cuando su registro se valide. Si una persona creó su cuenta sin un enlace de invitación, puede escribir una sola vez el código de invitación de alguien que se registró antes que ella, dentro de los 3 días siguientes a crear su cuenta, con los mismos montos.</p>
             <p>Para evitar abusos, NetGamer verifica la dirección IP de cada cuenta: <strong>solo se otorga un bono de bienvenida y un bono de referido por dirección IP</strong>. Los montos de los bonos pueden cambiar; el monto aplicable es el vigente al momento de reclamarlo.</p>
             <p><strong>Una cuenta por conexión:</strong> si creas una cuenta nueva desde una dirección IP que ya pertenece a otra cuenta que recibió el bono de bienvenida, la cuenta nueva <strong>quedará bloqueada automáticamente</strong> y no podrá usarse ni generar NetCoins, ya que los proveedores de encuestas y ofertas pueden cancelar los pagos cuando detectan varias cuentas en la misma conexión. Debes usar tu cuenta original. Si compartes internet con otras personas (familia, escuela o trabajo) y nunca habías creado una cuenta, escríbenos a soporte con el correo de la cuenta bloqueada para revisar tu caso.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Vidas, Premium y compras</h3>
@@ -7847,6 +7863,238 @@
     <i class="fa-solid fa-rocket"></i>
     <span id="pp-badge" class="pp-badge">3</span>
 </button>
+
+<!-- ================== CÓDIGO DE INVITACIÓN ==================
+     El botón solo aparece si Supabase (estado_invitacion) dice que esta cuenta
+     nunca ha sido referida. El código se revisa y se paga en el servidor. -->
+<style>
+    #cod-burbuja { position:fixed; right:1rem; bottom:calc(8rem + 8.75rem); z-index:50; width:3.5rem; height:3.5rem; border-radius:9999px;
+        display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; cursor:pointer;
+        background: radial-gradient(circle at 30% 25%, #6ee7b7, #059669 55%, #065f46); border:2px solid rgba(167,243,208,.65);
+        box-shadow: 0 10px 25px rgba(5,150,105,.45), inset 0 -3px 0 rgba(2,44,34,.35); transition: transform .2s; }
+    #cod-burbuja:hover { transform: scale(1.08); } #cod-burbuja:active { transform: scale(.94); }
+    #cod-burbuja[hidden] { display:none; }
+    #cod-burbuja span { position:absolute; left:50%; bottom:-.5rem; transform:translateX(-50%); padding:.1rem .4rem; border-radius:9999px; white-space:nowrap;
+        background:#fde047; color:#1c1206; font-size:.68rem; font-weight:900; line-height:1.3; border:2px solid #0f172a; }
+    /* Si el botón de misiones no está, baja a ocupar su lugar. */
+    #pp-burbuja[hidden] ~ #cod-burbuja { bottom:calc(8rem + 4.25rem); }
+    @media (min-width:640px) {
+        #cod-burbuja { right:1.5rem; bottom:calc(2rem + 9.3rem); }
+        #pp-burbuja[hidden] ~ #cod-burbuja { bottom:calc(2rem + 4.6rem); }
+    }
+
+    #cod-modal .pp-panel { border-color:rgba(52,211,153,.4); background: radial-gradient(120% 50% at 50% 0%, rgba(5,150,105,.32), transparent 60%), linear-gradient(170deg,#0c1f1c,#0b0f17 60%); }
+    .cod-cuerpo { padding:0 1.25rem 1.5rem; }
+    .cod-cuerpo p { margin:0; }
+    #cod-modal .pp-kicker { font-size:.78rem; letter-spacing:.02em; text-transform:none; color:#6ee7b7; }
+    #cod-modal .pp-titulo { font-size:1.4rem; line-height:1.25; padding-right:2.2rem; }
+    #cod-modal .pp-sub { font-size:1rem; line-height:1.5; color:#e2e8f0; margin-top:.45rem; padding-right:0; }
+    .cod-premio { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.2rem .6rem; padding:.8rem .6rem; border-radius:.95rem; background:rgba(2,6,23,.55); border:2px solid #34d399; }
+    .cod-premio i { color:#fcd34d; font-size:1.2rem; }
+    .cod-premio b { font-size:1.55rem; font-weight:900; line-height:1.2; color:#fcd34d; white-space:nowrap; }
+    .cod-premio span { font-size:.92rem; font-weight:700; color:#e2e8f0; }
+    .cod-etiqueta { display:block; margin:1.15rem 0 .45rem; font-size:.95rem; font-weight:800; color:#fff; }
+    #cod-entrada { display:block; width:100%; min-width:0; padding:.8rem .5rem; border-radius:.95rem; text-align:center; text-transform:uppercase;
+        font-size:1.7rem; font-weight:900; letter-spacing:.28em; text-indent:.28em; line-height:1.2; color:#fff; background:#020617; border:2px solid #475569; outline:none; transition:border-color .15s; }
+    #cod-entrada::placeholder { color:#475569; }
+    #cod-entrada:focus { border-color:#34d399; }
+    #cod-entrada.mal { border-color:#fb7185; }
+    .cod-ayuda { margin-top:.45rem !important; min-height:1.35rem; font-size:.88rem; line-height:1.45; color:#cbd5e1; text-align:center; }
+    .cod-ayuda.mal { color:#fda4af; font-weight:700; }
+    .cod-enviar { display:flex; align-items:center; justify-content:center; gap:.55rem; width:100%; min-height:3.3rem; margin-top:.8rem; padding:.7rem 1rem; border-radius:.95rem;
+        font-size:1.08rem; font-weight:900; color:#fff; background:#047857; border:1px solid rgba(110,231,183,.5); transition:filter .15s, transform .1s; }
+    .cod-enviar:hover:not(:disabled) { filter:brightness(1.12); }
+    .cod-enviar:active:not(:disabled) { transform:scale(.985); }
+    .cod-enviar:disabled { background:#334155; border-color:#475569; color:#cbd5e1; cursor:not-allowed; }
+    .cod-info { margin-top:1.2rem; padding:1rem; border-radius:.95rem; background:rgba(148,163,184,.1); }
+    .cod-info + .cod-info { margin-top:.65rem; }
+    .cod-info h3 { margin:0 0 .3rem; font-size:.98rem; font-weight:800; color:#fff; }
+    .cod-info p, .cod-info li { font-size:.9rem; line-height:1.5; color:#cbd5e1; }
+    .cod-info ul { list-style:none; margin:0; padding:0; display:grid; gap:.45rem; }
+    .cod-info li { display:flex; gap:.55rem; align-items:flex-start; }
+    .cod-info li i { color:#6ee7b7; font-size:.8rem; margin-top:.32rem; flex-shrink:0; }
+    .cod-info strong { color:#fff; }
+    #cod-exito { text-align:center; padding:2.4rem 1.4rem 1.6rem; }
+    #cod-exito .cod-palomita { width:4.5rem; height:4.5rem; margin:0 auto; border-radius:9999px; display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff; background:#059669; animation: ppPop .4s ease-out; }
+    #cod-exito h2 { margin:1rem 0 0; font-size:1.4rem; font-weight:900; color:#fff; }
+    #cod-exito .cod-ganado { margin:.35rem 0 0; font-size:2.3rem; font-weight:900; line-height:1.2; color:#fcd34d; }
+    #cod-exito p { margin:.5rem 0 0; font-size:.98rem; line-height:1.5; color:#e2e8f0; }
+    #cod-modal [hidden] { display:none !important; }
+    @media (max-width:359px) { #cod-entrada { font-size:1.4rem; } }
+    @media (prefers-reduced-motion: reduce) { #cod-modal .pp-panel, #cod-exito .cod-palomita { animation:none; } }
+</style>
+
+<button id="cod-burbuja" type="button" hidden onclick="codInv.abrir()" title="Tengo un código de invitación" aria-label="Usar un código de invitación y recibir 5,000 NC">
+    <i class="fa-solid fa-gift"></i><span>+5,000</span>
+</button>
+
+<div id="cod-modal" class="pp-capa" hidden>
+    <div class="pp-fondo" onclick="codInv.cerrar()"></div>
+    <div class="pp-panel" role="dialog" aria-modal="true" aria-labelledby="cod-titulo">
+        <div id="cod-paso">
+            <div class="pp-cabeza">
+                <button type="button" class="pp-x" onclick="codInv.cerrar()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+                <p class="pp-kicker">Código de invitación</p>
+                <h2 id="cod-titulo" class="pp-titulo">¿Te invitó un amigo?</h2>
+                <p class="pp-sub">Introduce el código de referido de tu amigo y recibe <b>5,000 NC</b> gratis.</p>
+            </div>
+            <div class="cod-cuerpo">
+                <div class="cod-premio"><i class="fa-solid fa-coins"></i><b>+5,000 NC</b><span>directo a tu saldo</span></div>
+                <form id="cod-form" novalidate>
+                    <label class="cod-etiqueta" for="cod-entrada">Escribe el código de tu amigo</label>
+                    <input id="cod-entrada" type="text" placeholder="ABC234" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="cod-ayuda">
+                    <p id="cod-ayuda" class="cod-ayuda" role="status">Son 6 letras y números.</p>
+                    <button id="cod-enviar" type="submit" class="cod-enviar" disabled><i class="fa-solid fa-gift"></i> <span>Recibir mis 5,000 NC</span></button>
+                </form>
+                <div class="cod-info">
+                    <h3>¿Dónde consigo un código?</h3>
+                    <p>Pídeselo a un amigo que ya use NetGamer. Lo encuentra en su sección <strong>Referidos</strong>, donde dice "Este es tu código".</p>
+                </div>
+                <div class="cod-info">
+                    <h3>Antes de usarlo</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i><span>Tienes <strong>3 días</strong> desde que creaste tu cuenta.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Solo puedes usar <strong>un código, una sola vez</strong>.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Debe ser de alguien que creó su cuenta <strong>antes que tú</strong>.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Usa <strong>tu propio internet</strong>, no el de tu amigo, y sin VPN.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="cod-exito" hidden>
+            <div class="cod-palomita"><i class="fa-solid fa-check"></i></div>
+            <h2>¡Código aceptado!</h2>
+            <p class="cod-ganado">+5,000 NC</p>
+            <p>Ya están en tu saldo. ¡Gracias por unirte a NetGamer!</p>
+            <button type="button" class="cod-enviar" onclick="codInv.cerrar()">Seguir ganando</button>
+        </div>
+    </div>
+</div>
+
+<script>
+window.codInv = (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var puede = false, enviando = false, miCodigo = '';
+    var MENSAJES = {
+        codigo_no_existe: 'Ese código no existe. Revísalo con tu amigo.',
+        demasiados_intentos: 'Llevas muchos intentos. Espera una hora y vuelve a probar.',
+        auto_referido: 'Ese es tu propio código. Necesitas el de un amigo.',
+        cuenta_mas_nueva: 'Ese código es de una cuenta más nueva que la tuya. Debe ser de alguien que ya estaba en NetGamer.',
+        misma_ip: 'Tú y tu amigo usan el mismo internet. Conéctate a otro, como tus datos móviles, e intenta de nuevo.',
+        ip_ya_fue_referida: 'Este internet ya se usó en otra invitación. Solo cuenta una por conexión.',
+        vpn: 'Apaga tu VPN o proxy e intenta de nuevo.',
+        cuenta_no_nueva: 'El tiempo para usar un código en tu cuenta ya terminó.',
+        ya_procesado: 'Tu cuenta ya recibió un bono por invitación.',
+        cuenta_bloqueada: 'Tu cuenta no puede usar códigos. Escríbenos por el chat de soporte.',
+        cuenta_suspendida: 'Este código no se puede usar.'
+    };
+
+    function limpiar(t) { return String(t || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6); }
+    function ayuda(texto, mal) {
+        $('cod-ayuda').textContent = texto;
+        $('cod-ayuda').classList.toggle('mal', !!mal);
+        $('cod-entrada').classList.toggle('mal', !!mal);
+    }
+    function boton(cargando) {
+        var b = $('cod-enviar');
+        b.disabled = cargando || $('cod-entrada').value.length !== 6;
+        b.innerHTML = cargando ? '<i class="fa-solid fa-spinner fa-spin"></i> <span>Revisando código...</span>'
+                               : '<i class="fa-solid fa-gift"></i> <span>Recibir mis 5,000 NC</span>';
+    }
+
+    async function cargar() {
+        puede = false;
+        try {
+            var r = await _supabase.rpc('estado_invitacion');
+            if (r.error || !r.data || r.data.error) throw 0;
+            puede = !!r.data.puede_usar;
+            miCodigo = r.data.codigo || '';
+        } catch (e) { /* sin código: la página sigue igual que siempre */ }
+        $('cod-burbuja').hidden = !puede;
+        if ($('ref-caja-codigo')) {
+            $('ref-caja-codigo').hidden = !miCodigo;
+            $('ref-mi-codigo').textContent = miCodigo;
+        }
+    }
+
+    function abrir() {
+        if (!puede) return;
+        $('cod-paso').hidden = false;
+        $('cod-exito').hidden = true;
+        $('cod-entrada').value = '';
+        ayuda('Son 6 letras y números.');
+        boton(false);
+        $('cod-modal').hidden = false;
+        document.documentElement.classList.add('aviso-canje-abierto');
+        // En celular no se abre el teclado solo, para que primero se pueda leer.
+        if (window.matchMedia && matchMedia('(pointer: fine)').matches) $('cod-entrada').focus();
+    }
+    function cerrar() {
+        if (enviando) return;
+        $('cod-modal').hidden = true;
+        document.documentElement.classList.remove('aviso-canje-abierto');
+    }
+
+    async function enviar(e) {
+        e.preventDefault();
+        var codigo = limpiar($('cod-entrada').value);
+        if (enviando || codigo.length !== 6) return;
+        if (codigo === miCodigo) return ayuda(MENSAJES.auto_referido, true);
+        enviando = true;
+        boton(true);
+        ayuda('Estamos revisando el código.');
+        var error = '';
+        try {
+            var s = await _supabase.auth.getSession();
+            var r = await _supabase.functions.invoke('procesar-referido', {
+                headers: { Authorization: 'Bearer ' + (s.data.session && s.data.session.access_token) },
+                body: { codigo: codigo }
+            });
+            if (r.error) error = 'red';
+            else if (!r.data || !r.data.ok) error = (r.data && r.data.error) || 'red';
+        } catch (x) { error = 'red'; }
+        enviando = false;
+        boton(false);
+        if (error) {
+            ayuda(MENSAJES[error] || 'No pudimos revisar el código. Revisa tu conexión e intenta otra vez.', true);
+            if (error === 'ya_procesado') { puede = false; $('cod-burbuja').hidden = true; }
+            return;
+        }
+        puede = false;
+        $('cod-burbuja').hidden = true;
+        $('cod-entrada').blur();
+        $('cod-paso').hidden = true;
+        $('cod-exito').hidden = false;
+        if (typeof refrescarPerfilLigero === 'function') refrescarPerfilLigero();
+        if (typeof historialCargado !== 'undefined') historialCargado.ganancias = false;
+    }
+
+    function copiar() {
+        var listo = function () {
+            mostrarNotificacion('¡Código copiado! Mándaselo a tu amigo.', 'success');
+            var b = $('ref-copiar-codigo');
+            b.classList.add('copiado');
+            b.innerHTML = '<i class="fa-solid fa-check"></i> <span>¡Código copiado!</span>';
+            clearTimeout(b._t);
+            b._t = setTimeout(function () { b.classList.remove('copiado'); b.innerHTML = '<i class="fa-solid fa-copy"></i> <span>Copiar código</span>'; }, 2500);
+        };
+        var fallo = function () { mostrarNotificacion('No se pudo copiar. Tu código es ' + miCodigo, 'info'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(miCodigo).then(listo, fallo);
+        else fallo();
+    }
+
+    $('cod-form').addEventListener('submit', enviar);
+    $('cod-entrada').addEventListener('input', function () {
+        this.value = limpiar(this.value);
+        ayuda(this.value.length === 6 ? 'Listo, toca el botón para recibir tus NC.' : 'Son 6 letras y números.');
+        boton(false);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('cod-modal').hidden) cerrar(); });
+
+    return { cargar: cargar, abrir: abrir, cerrar: cerrar, copiar: copiar, codigo: function () { return miCodigo; } };
+})();
+</script>
+
 
 <div id="pp-intro" hidden onclick="ppIntroCerrar(false)"></div>
 <div id="pp-intro-globo" hidden role="dialog" aria-label="Misiones">
