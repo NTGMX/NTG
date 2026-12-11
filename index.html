@@ -2275,8 +2275,8 @@
                             
                             <div class="shrink-0 w-full sm:w-auto flex flex-col items-center">
                                 <div class="text-amber-400 font-black text-xl mb-2">+250 NC <span class="text-slate-500 text-xs font-semibold uppercase">x noticia</span></div>
-                                <button onclick="irANoticias()" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-3 px-6 rounded-xl transition-all active:scale-95 text-sm shadow-lg shadow-sky-900/30 flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-book-open"></i> Leer Noticias
+                                <button data-nt onclick="irANoticias()" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-3 px-6 rounded-xl transition-all active:scale-95 text-sm shadow-lg shadow-sky-900/30 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-book-open"></i> Leer Noticias<span class="nt-x" aria-hidden="true"><span class="nt-red"><i></i><i></i><i></i><i></i></span><svg class="nt-lock"><use href="#nt-candado"/></svg></span>
                                 </button>
                             </div>
                         </div>
@@ -3366,6 +3366,123 @@
             <button type="button" class="candado-btn candado-btn-principal" onclick="candadoIrAEncuestas()"><i class="fa-solid fa-clipboard-list"></i> Ver encuestas disponibles</button>            <p class="candado-nota">El límite de 100 noticias al día y la recompensa de 250 NC por noticia no cambian.</p>
         </div>
     </div>
+
+    <!-- Botones de noticias encadenados mientras falte completar una encuesta -->
+    <style>
+        [data-nt] { position: relative; }
+        [data-nt].nt-on { padding-left: 2.9rem !important; padding-right: 2.9rem !important; }
+        .nt-x { display: none; position: absolute; inset: 0; pointer-events: none; }
+        .nt-on .nt-x { display: block; }
+        .nt-red { position: absolute; inset: -4px; overflow: hidden; border-radius: .95rem; }
+        .nt-red i { position: absolute; left: 20px; top: 50%; width: 140px; height: 11px; margin: -5.5px 0 0 -70px; transform: rotate(var(--g)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f8fafc'/%3E%3Cstop offset='.45' stop-color='%2394a3b8'/%3E%3Cstop offset='1' stop-color='%23475569'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='26' height='12' rx='6' fill='none' stroke='%230f172a' stroke-width='6'/%3E%3Crect x='3' y='3' width='26' height='12' rx='6' fill='none' stroke='url(%23a)' stroke-width='4'/%3E%3Cpath d='M26 9H40M0 9H6' stroke='%230f172a' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M26 9H40M0 9H6' stroke='%23cbd5e1' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M26 8H40M0 8H6' stroke='%23fff' stroke-opacity='.7' stroke-width='1.2'/%3E%3C/svg%3E") 50% 50% / 24px 11px repeat-x; filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.6)); transition: transform .5s cubic-bezier(.5,0,.9,.5), opacity .5s; }
+        .nt-red i:nth-child(odd) { --g: 50deg; } .nt-red i:nth-child(even) { --g: -50deg; }
+        .nt-red i:nth-child(n+3) { left: calc(100% - 20px); }
+        .nt-lock { position: absolute; right: 1px; top: 50%; width: 30px; height: 35px; margin-top: -18px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.55)); transform-origin: 50% 15%; }
+        .nt-roto { pointer-events: none; }
+        .nt-roto .nt-red i { transform: rotate(var(--g)) translateX(90px); opacity: 0; }
+        .nt-roto .nt-lock { animation: nt-cae .55s cubic-bezier(.5,0,.9,.5) forwards; }
+        @keyframes nt-cae { 25% { transform: translateY(-4px) rotate(-8deg); } 100% { transform: translateY(3rem) rotate(28deg); opacity: 0; } }
+        @keyframes nt-mueve { 20%, 60% { transform: rotate(-8deg); } 40%, 80% { transform: rotate(8deg); } }
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) { .nt-on:not(.nt-roto):hover .nt-lock { animation: nt-mueve .45s ease-in-out; } }
+        @media (prefers-reduced-motion: reduce) { .nt-red i { transition: none; } .nt-roto .nt-lock { animation: none; } }
+    </style>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="nt-oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></linearGradient>
+            <linearGradient id="nt-acero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+        </defs>
+        <symbol id="nt-candado" viewBox="0 0 48 56">
+            <path d="M13 27V17a11 11 0 0 1 22 0v10" fill="none" stroke="#0f172a" stroke-width="8.5"/>
+            <path d="M13 27V17a11 11 0 0 1 22 0v10" fill="none" stroke="url(#nt-acero)" stroke-width="6"/>
+            <rect x="5" y="23" width="38" height="30" rx="6" fill="url(#nt-oro)" stroke="#78350f" stroke-width="1.6"/>
+            <path d="M9 28.5h30" stroke="#fffbeb" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="24" cy="36" r="4.3" fill="#451a03"/><path d="M24 37l3 9.5h-6z" fill="#451a03"/>
+        </symbol>
+    </svg>
+    <script>
+    // Solo es la vista: quien decide si las noticias pagan es el servidor (pase-noticias).
+    window.ntCandado = (() => {
+        let bloqueado = false, confirmado = '', total = null, ultima = 0, pidiendo = null, animacion = null;
+        const CLAVE = 'ntCandado';
+        const hoy = () => new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10); // centro de México
+        const recordar = v => { try { v ? localStorage.setItem(CLAVE, v) : localStorage.removeItem(CLAVE); } catch (e) {} };
+        const recordado = () => { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } };
+        const firma = () => currentUser ? currentUser.id + '|' + hoy() : '';
+
+        function pintar(romper) {
+            clearTimeout(animacion);
+            const botones = document.querySelectorAll('[data-nt]');
+            const ver = () => botones.forEach(b => {
+                b.classList.remove('nt-roto');
+                b.classList.toggle('nt-on', bloqueado);
+                if (bloqueado) b.setAttribute('aria-label', 'Leer noticias. Bloqueado: completa 1 encuesta para desbloquear');
+                else b.removeAttribute('aria-label');
+            });
+            if (!romper || document.hidden) { ver(); return; }
+            botones.forEach(b => b.classList.add('nt-roto'));
+            animacion = setTimeout(ver, 560);
+        }
+        function poner(valor, seguro) {
+            const antes = bloqueado;
+            bloqueado = valor;
+            confirmado = seguro ? firma() : '';
+            recordar(valor ? firma() : null);
+            if (antes !== valor) pintar(antes);
+        }
+        // Respuesta de pase-noticias, venga de aquí o del botón "Leer Noticias".
+        function resultado(data) {
+            if (!data) return;
+            if (data.bloqueado) {
+                if (typeof data.encuestas === 'number') total = data.encuestas;
+                poner(true, true);
+            } else if (data.pase) poner(false, true);
+        }
+        function verificar() {
+            if (!currentUser) return Promise.resolve();
+            if (pidiendo) return pidiendo;
+            const id = currentUser.id;
+            ultima = Date.now();
+            pidiendo = _supabase.functions.invoke('pase-noticias')
+                .then(({ data }) => { if (currentUser && currentUser.id === id) resultado(data); })
+                .catch(() => {})
+                .finally(() => { pidiendo = null; });
+            return pidiendo;
+        }
+        // Cada vez que se sabe cuántas encuestas tiene el usuario (null = no se pudo saber).
+        function encuestas(n) {
+            if (n === 0) { total = 0; poner(false, false); return; }
+            if (n === null) { if (bloqueado) verificar(); return; }
+            total = n;
+            if (confirmado !== firma()) verificar();
+        }
+        // Subió el saldo o regresó a la página: puede que ya se haya acreditado su encuesta.
+        function revisar() {
+            if (bloqueado && !document.hidden && Date.now() - ultima > 20000) verificar();
+        }
+        async function clic() {
+            mostrarCandadoNoticias(total);
+            if (Date.now() - ultima < 4000) return;
+            await verificar();
+            if (bloqueado) return;
+            cerrarCandadoNoticias();
+            mostrarNotificacion('¡Noticias desbloqueadas! Ya puedes leer y ganar NetCoins.', 'success');
+        }
+        function iniciar() {
+            total = null; confirmado = ''; ultima = 0;
+            bloqueado = !!currentUser && recordado() === firma();
+            pintar(false);
+        }
+        document.addEventListener('visibilitychange', revisar);
+        // Encadenado: el toque abre la explicación en lugar de la acción normal del botón.
+        document.addEventListener('click', e => {
+            if (!bloqueado || !(e.target instanceof Element) || !e.target.closest('[data-nt]')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            clic();
+        }, true);
+        return { iniciar, encuestas, resultado, revisar };
+    })();
+    </script>
 
     <div id="modal-legal" class="hidden fixed inset-0 bg-slate-900/90 flex items-center justify-center z-[1000] p-4">
         <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
@@ -5080,6 +5197,7 @@
 
             actualizarTextosInterfaz(p.netcoins || 0);
             if (!esPrimeraVez) {
+                if (window.ntCandado) ntCandado.revisar();
                 const el = document.getElementById("user-balance");
                 if (el) {
                     el.classList.add("balance-bump");
@@ -5777,6 +5895,7 @@
         // Cuántas encuestas tiene CPX para este usuario: aviso en Inicio y bolita en el menú.
         let _encuestasIntervalo = null;
         function pintarEncuestasDisponibles(total) {
+            if (window.ntCandado) ntCandado.encuestas(total);
             const texto = document.getElementById('encuestas-disponibles-texto');
             if (texto) {
                 texto.textContent = total === null ? ''
@@ -5813,6 +5932,7 @@
             }
         }
         function iniciarEncuestasDisponibles() {
+            if (window.ntCandado) ntCandado.iniciar();
             actualizarEncuestasDisponibles();
             if (!_encuestasIntervalo) _encuestasIntervalo = setInterval(actualizarEncuestasDisponibles, 10 * 60 * 1000);
         }
@@ -6589,6 +6709,7 @@
             // servidor, el navegador la bloquea como ventana emergente).
             const ventana = window.open('about:blank', '_blank');
             _supabase.functions.invoke('pase-noticias').then(({ data }) => {
+                if (window.ntCandado) ntCandado.resultado(data);
                 // Tiene encuestas disponibles y hoy no ha completado ninguna: primero una encuesta.
                 if (data?.bloqueado) {
                     if (ventana && !ventana.closed) ventana.close();
