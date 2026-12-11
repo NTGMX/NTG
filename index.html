@@ -2071,6 +2071,7 @@
                         </span>
                         <div class="cf-tarjeta-txt">
                             <h3>Calendario de Navidad</h3>
+                            <p id="cf-tarjeta-hasta" class="cf-hasta">Gana hasta <b>1,000,000 NC</b></p>
                             <p id="cf-tarjeta-txt"></p>
                             <div class="cf-cuenta" data-cf-cuenta hidden><span></span><b role="timer"></b></div>
                             <button type="button" id="cf-tarjeta-btn" class="cf-btn" onclick="cofreNav.abrir()">Abrir mi cofre</button>
@@ -8033,10 +8034,17 @@ window.codInv = (function () {
     .cf-tarjeta-txt { flex:1; min-width:0; }
     .cf-tarjeta h3 { margin:0; font-size:1.12rem; font-weight:900; line-height:1.25; color:#fff; }
     .cf-tarjeta p { margin:.2rem 0 0; font-size:.9rem; line-height:1.4; color:#fde9c8; }
+    .cf-tarjeta .cf-hasta { margin:.6rem 0 .35rem; font-size:.95rem; font-weight:800; line-height:1.2; color:#fff; }
+    .cf-tarjeta .cf-hasta[hidden], .cf-gran[hidden] { display:none; }
+    .cf-hasta b { display:block; font-size:clamp(1.45rem,7.6vw,1.95rem); font-weight:900; line-height:1.1; color:#fde047; white-space:nowrap; text-shadow:0 2px 0 rgba(0,0,0,.35); }
+    .cf-gran { width:100%; max-width:32rem; display:flex; align-items:center; justify-content:center; gap:.85rem; margin:.9rem 0 0; padding:.7rem .9rem; border-radius:1.1rem; border:2px solid #facc15; background:linear-gradient(100deg,#7f1d1d,#b91c1c 50%,#7f1d1d); }
+    .cf-gran svg { width:3.2rem; height:3.2rem; flex-shrink:0; }
+    .cf-gran .cf-hasta { margin:0; text-align:left; font-size:1rem; font-weight:800; line-height:1.2; color:#fff; }
     .cf-tarjeta .cf-btn { margin-top:.7rem; min-height:2.75rem; padding:.5rem 1.1rem; font-size:.95rem; width:auto; }
     @media (min-width:640px) {
         .cf-tarjeta { gap:1.4rem; padding:1.6rem 1.6rem 1.3rem; }
         .cf-tarjeta .cf-tarjeta-cofre { width:7rem; } .cf-tarjeta h3 { font-size:1.4rem; } .cf-tarjeta p { font-size:1rem; }
+        .cf-tarjeta .cf-hasta { font-size:1.1rem; } .cf-tarjeta .cf-hasta b { font-size:2.5rem; } .cf-gran .cf-hasta b { font-size:2.3rem; }
     }
     .cf-btn { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; width:100%; min-height:3.3rem; padding:.7rem 1.2rem; border-radius:.95rem; border:1px solid rgba(254,240,138,.75);
         font-size:1.08rem; font-weight:900; color:#1c1206; background:linear-gradient(180deg,#fde047,#f59e0b); box-shadow:0 4px 0 #92400e; transition:transform .1s, filter .2s; }
@@ -8175,6 +8183,7 @@ window.codInv = (function () {
     <div id="cf-calendario" class="cf-paso cf-calendario">
         <h2 id="cf-titulo"></h2>
         <p id="cf-sub"></p>
+        <div id="cf-gran" class="cf-gran"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#cf-i4"/></svg><p class="cf-hasta">En cada cofre, gana hasta <b>1,000,000 NC</b></p></div>
         <ol id="cf-dias" class="cf-dias"></ol>
         <button type="button" id="cf-ir" class="cf-btn" onclick="cofreNav.irAlCofre()"><i class="fa-solid fa-gift"></i> Abrir mi cofre de hoy</button>
         <p id="cf-aviso" class="cf-aviso" hidden></p>
@@ -8267,6 +8276,7 @@ window.cofreNav = (function () {
         return l;
     }
 
+    const quedanCofres = () => est.puede || est.hoy < est.fin;
     function pintarTarjeta() {
         const t = $('cf-tarjeta');
         if (!t) return;
@@ -8274,8 +8284,9 @@ window.cofreNav = (function () {
         if (t.hidden) return;
         const ganado = est.abiertos[est.hoy];
         $('cf-tarjeta-txt').textContent = est.hoy < est.inicio ? `Desde el ${numero(est.inicio)} de diciembre tendrás un cofre gratis cada día.`
-            : est.puede ? 'Tu cofre gratis de hoy está listo. Puedes ganar hasta 1,000,000 NC.'
+            : est.puede ? 'Tu cofre gratis de hoy ya está listo.'
             : `Hoy ganaste ${fmt(ganado || 0)} NC. ` + (est.hoy === est.fin ? '¡Gracias por participar!' : '');
+        $('cf-tarjeta-hasta').hidden = !quedanCofres();
         const b = $('cf-tarjeta-btn');
         b.textContent = est.puede ? 'Abrir mi cofre' : 'Ver calendario';
         b.classList.toggle('cf-btn-sec', !est.puede);
@@ -8318,6 +8329,7 @@ window.cofreNav = (function () {
         const antes = est.hoy < est.inicio;
         $('cf-titulo').textContent = est.puede ? '¡Tu cofre de hoy está listo!' : antes ? 'Un cofre gratis cada día' : 'Tus cofres de Navidad';
         $('cf-sub').textContent = antes ? `Empieza el ${numero(est.inicio)} de diciembre. Desde ese día y hasta el 31, todos los usuarios reciben un cofre gratis cada día.` : 'Del 12 al 31 de diciembre, todos los usuarios reciben un cofre gratis cada día.';
+        $('cf-gran').hidden = !quedanCofres();
         const ol = $('cf-dias');
         ol.textContent = '';
         listaDias().forEach(dia => {
