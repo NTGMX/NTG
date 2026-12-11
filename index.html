@@ -2050,11 +2050,14 @@
 
             <header class="h-14 sm:h-16 bg-slate-800 border-b border-slate-700 flex items-center justify-between px-3 sm:px-6 z-10 gap-2">
                 <span class="text-xs sm:text-sm text-slate-400 truncate">Bienvenido, <strong id="user-display-name" class="text-white">...</strong></span>
-                <div class="bg-slate-950 px-3 sm:px-4 py-1.5 rounded-full border border-purple-500/50 flex items-center gap-1.5 sm:gap-2 shadow-inner shrink-0">
-                    <i class="fa-solid fa-coins text-amber-400 text-xs sm:text-sm"></i>
-                    <span id="user-balance" class="font-extrabold text-amber-300 text-sm sm:text-base transition-all duration-300">0</span>
-                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider hidden sm:inline">NetCoins</span>
-                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider sm:hidden">NC</span>
+                <div class="bg-slate-950 px-3 sm:px-4 rounded-2xl border border-purple-500/50 flex flex-col items-center shadow-inner shrink-0" style="padding-top:.3rem;padding-bottom:.3rem">
+                    <span class="text-slate-300 font-bold" style="font-size:.72rem;line-height:1.1">Tu balance</span>
+                    <div class="flex items-center gap-1.5 sm:gap-2" style="line-height:1.25">
+                        <i class="fa-solid fa-coins text-amber-400 text-xs sm:text-sm"></i>
+                        <span id="user-balance" class="font-extrabold text-amber-300 text-sm sm:text-base transition-all duration-300">0</span>
+                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider hidden sm:inline">NetCoins</span>
+                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider sm:hidden">NC</span>
+                    </div>
                 </div>
                 <div class="nv-luces nv-solo" aria-hidden="true"><i></i><i></i></div>
             </header>
@@ -2103,7 +2106,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div class="stat-card bg-slate-800 border border-slate-700 p-4 sm:p-6 rounded-2xl flex items-center justify-between">
                             <div>
-                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Balance Actual</span>
+                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Tu balance actual</span>
                                 <h3 class="text-xl sm:text-2xl font-black text-amber-300 mt-1"><span class="balance-placeholder">0</span> NC</h3>
                             </div>
                             <div class="p-2.5 sm:p-3 bg-amber-500/10 text-amber-400 rounded-xl text-lg sm:text-xl"><i class="fa-solid fa-wallet"></i></div>
