@@ -755,6 +755,13 @@
         .tn-faq details[open] summary::after { content: '−'; }
         .tn-faq details p { padding: 0 0.9rem 0.85rem; font-size: 0.82rem; line-height: 1.55; color: rgb(203, 213, 225); }
         .tn-faq details p strong { color: #fff; }
+        .tn-reparto-titulo { margin-top: 0.8rem; font-size: 0.72rem; font-weight: 700; color: rgb(226, 232, 240); }
+        .tn-premio .tn-pct { display: block; font-style: normal; font-size: 0.6rem; font-weight: 800; color: #fcd34d; margin-top: 0.1rem; }
+        .tn-reparto-lista { margin: 0 0.9rem 0.85rem; display: grid; gap: 0.4rem; list-style: none; padding: 0; }
+        .tn-reparto-lista li { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 0.7rem;
+            background: rgba(2, 6, 23, 0.45); font-size: 0.8rem; color: rgb(203, 213, 225); }
+        .tn-reparto-lista li b { color: #fff; }
+        .tn-reparto-lista li strong { color: #fcd34d; white-space: nowrap; font-variant-numeric: tabular-nums; }
         /* Computadora: el premio a la izquierda y tu lugar + botón a la derecha, sin espacios vacíos. */
         @media (min-width: 1024px) {
             .tn-cuerpo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
@@ -2811,11 +2818,13 @@
                                     <p class="tn-bote-valor"><span id="tn-bote">0</span><small>NC</small></p>
                                     <p class="tn-bote-sub">Empieza en <strong class="text-white"><span class="tn-base">10,000</span> NC</strong> y crece <strong class="text-white">+<span class="tn-nc-partida">500</span> NC</strong> cada vez que alguien juega una partida</p>
                                     <p id="tn-arrastre" class="hidden tn-bote-sub text-amber-300">Incluye <span id="tn-arrastre-nc">0</span> NC que nadie ganó la semana pasada</p>
+                                    <p class="tn-reparto-titulo">Este premio se reparte entre los 3 primeros del ranking:</p>
                                     <div class="tn-premios">
-                                        <div class="tn-premio oro"><span class="tn-medalla">🥇</span><p>1.er lugar</p><strong><span id="tn-premio-1">0</span> NC</strong></div>
-                                        <div class="tn-premio plata"><span class="tn-medalla">🥈</span><p>2.º lugar</p><strong><span id="tn-premio-2">0</span> NC</strong></div>
-                                        <div class="tn-premio bronce"><span class="tn-medalla">🥉</span><p>3.er lugar</p><strong><span id="tn-premio-3">0</span> NC</strong></div>
+                                        <div class="tn-premio oro"><span class="tn-medalla">🥇</span><p>1.er lugar</p><em class="tn-pct">50% del premio</em><strong><span id="tn-premio-1">0</span> NC</strong></div>
+                                        <div class="tn-premio plata"><span class="tn-medalla">🥈</span><p>2.º lugar</p><em class="tn-pct">30% del premio</em><strong><span id="tn-premio-2">0</span> NC</strong></div>
+                                        <div class="tn-premio bronce"><span class="tn-medalla">🥉</span><p>3.er lugar</p><em class="tn-pct">20% del premio</em><strong><span id="tn-premio-3">0</span> NC</strong></div>
                                     </div>
+                                    <p class="tn-bote-sub" style="margin-top: 0.55rem">Las cantidades suben hasta el cierre, porque cada partida agrega +<span class="tn-nc-partida">500</span> NC.</p>
                                     <p class="tn-cuenta"><i class="fa-solid fa-hourglass-half text-amber-300"></i> Se reparte en <strong id="tn-cuenta">—</strong></p>
                                 </div>
 
@@ -2848,11 +2857,8 @@
                     </div>
 
                     <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
-                        <div class="flex items-center justify-between gap-3 mb-1">
-                            <h3 class="font-extrabold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-ranking-star text-amber-300"></i> Ranking de esta semana</h3>
-                            <span id="tn-partidas" class="text-[11px] text-slate-400 font-semibold">0 partidas</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 mb-4">Se suman los puntos de todas tus partidas. Los 3 primeros ganan.</p>
+                        <h3 class="font-extrabold text-white text-sm flex items-center gap-2 mb-1"><i class="fa-solid fa-ranking-star text-amber-300"></i> Ranking de esta semana</h3>
+                        <p class="text-[11px] text-slate-400 mb-4 leading-relaxed">Se suman los puntos de todas tus partidas. Al cierre, el premio de esta semana se reparte: 🥇 1.º lugar 50% · 🥈 2.º lugar 30% · 🥉 3.º lugar 20%.</p>
                         <ol id="tn-ranking"><li class="tn-vacio">Cargando ranking...</li></ol>
                         <ol id="tn-mi-fila" class="hidden mt-3 pt-3 border-t border-slate-700/60"></ol>
                     </div>
@@ -2881,8 +2887,18 @@
                             <p>Lo pone NetGamer. Cada semana empieza en <strong><span class="tn-base">10,000</span> NC</strong> y crece <strong>+<span class="tn-nc-partida">500</span> NC</strong> con cada partida que juega cualquier persona. Tú no pagas NetCoins para jugar: solo usas tickets.</p>
                         </details>
                         <details>
+                            <summary>¿Cómo se reparte el premio?</summary>
+                            <p>Solo ganan los <strong>3 jugadores con más puntos</strong> del ranking al cerrar la semana. El premio de esta semana (ahora va en <strong><span class="tn-bote-txt">10,000</span> NC</strong>) se divide así:</p>
+                            <ul class="tn-reparto-lista">
+                                <li><span>🥇 <b>1.er lugar</b> · 50% del premio</span><strong><span class="tn-monto-1">5,000</span> NC</strong></li>
+                                <li><span>🥈 <b>2.º lugar</b> · 30% del premio</span><strong><span class="tn-monto-2">3,000</span> NC</strong></li>
+                                <li><span>🥉 <b>3.er lugar</b> · 20% del premio</span><strong><span class="tn-monto-3">2,000</span> NC</strong></li>
+                            </ul>
+                            <p>Del 4.º lugar para abajo no hay premio. <strong>Ejemplo:</strong> si al cierre el premio llega a 100,000 NC, el 1.º gana 50,000 NC, el 2.º gana 30,000 NC y el 3.º gana 20,000 NC.</p>
+                        </details>
+                        <details>
                             <summary>¿Cuándo y cómo me pagan?</summary>
-                            <p>El torneo termina el <strong>domingo a las 12 de la noche</strong> (hora del centro de México). Los NetCoins se depositan solos en tu cuenta el lunes cerca de la 1:05 a.m.: <strong>1.er lugar 50%</strong>, <strong>2.º lugar 30%</strong> y <strong>3.er lugar 20%</strong> del premio. Lo verás en tu Historial.</p>
+                            <p>El torneo cierra el <strong>domingo a las 12 de la noche</strong> (hora del centro de México). El <strong>lunes cerca de la 1:05 a.m.</strong> los NetCoins se depositan <strong>solos</strong> en la cuenta de los 3 ganadores: no tienes que reclamar nada. Los verás en tu saldo y en tu <strong>Historial</strong> como "🏆 Torneo Torre · 1er lugar" (o 2do / 3er). Después los puedes canjear como cualquier otro NetCoin.</p>
                         </details>
                         <details>
                             <summary>¿Qué pasa el lunes con mis puntos?</summary>
@@ -6911,8 +6927,9 @@
             [0, 1, 2].forEach(i => poner('tn-premio-' + (i + 1), _torreFmt(d.premios && d.premios[i])));
             poner('tn-mis-puntos', _torreFmt(d.mis_puntos));
             poner('tn-mi-pos', d.mi_posicion ? '#' + d.mi_posicion : '—');
-            poner('tn-partidas', Number(d.partidas_semana) === 1 ? '1 partida' : _torreFmt(d.partidas_semana) + ' partidas');
             document.querySelectorAll('.tn-nc-partida').forEach(el => { el.textContent = _torreFmt(d.nc_por_partida); });
+            document.querySelectorAll('.tn-bote-txt').forEach(el => { el.textContent = _torreFmt(d.bote); });
+            [1, 2, 3].forEach(i => document.querySelectorAll('.tn-monto-' + i).forEach(el => { el.textContent = _torreFmt(d.premios && d.premios[i - 1]); }));
             if (d.bote_base != null) document.querySelectorAll('.tn-base').forEach(el => { el.textContent = _torreFmt(d.bote_base); });
             document.getElementById('tn-arrastre')?.classList.toggle('hidden', !(Number(d.arrastre) > 0));
             poner('tn-arrastre-nc', _torreFmt(d.arrastre));
@@ -6958,10 +6975,9 @@
             const medalla = r.pos === 1 ? '🥇' : r.pos === 2 ? '🥈' : r.pos === 3 ? '🥉' : _torreFmt(r.pos);
             const yo = r.soy_yo || esMia;
             const nombre = esMia ? 'Tú' : _tnEsc(r.nombre) + (r.soy_yo ? ' <span class="text-purple-300">(tú)</span>' : '');
-            const partidas = Number(r.partidas) || 0;
             return '<li class="tn-fila' + (r.pos <= 3 ? ' p' + r.pos : '') + (yo ? ' yo' : '') + '">'
                 + '<span class="tn-pos">' + medalla + '</span>'
-                + '<span class="tn-nombre">' + nombre + '<small>' + _torreFmt(partidas) + (partidas === 1 ? ' partida' : ' partidas') + '</small></span>'
+                + '<span class="tn-nombre">' + nombre + '</span>'
                 + '<span class="tn-puntos"><span class="tn-etq">Puntos del usuario</span>' + _torreFmt(r.puntos) + ' pts'
                 + (premio != null ? '<span class="tn-etq">' + etiquetaPremio + '</span><small>+' + _torreFmt(premio) + ' NC</small>' : '') + '</span>'
                 + '</li>';
@@ -6978,7 +6994,7 @@
             const mia = document.getElementById('tn-mi-fila');
             if (!mia) return;
             if (d.mi_posicion && !filas.some(r => r.soy_yo)) {
-                mia.innerHTML = _tnFila({ pos: d.mi_posicion, puntos: d.mis_puntos, partidas: d.mis_partidas }, premio(d.mi_posicion), true);
+                mia.innerHTML = _tnFila({ pos: d.mi_posicion, puntos: d.mis_puntos }, premio(d.mi_posicion), true);
                 mia.classList.remove('hidden');
             } else {
                 mia.classList.add('hidden');
@@ -6997,8 +7013,7 @@
             const p = d.semana_pasada, g = p && Array.isArray(p.ganadores) ? p.ganadores : [];
             if (!g.length) { caja.classList.add('hidden'); return; }
             document.getElementById('tn-pasada-titulo').textContent = 'Ganadores de la semana pasada';
-            lista.innerHTML = g.map(x => _tnFila({ pos: Number(x.pos), nombre: x.nombre, puntos: x.puntos, soy_yo: x.soy_yo, partidas: null }, x.monto, false, 'Recompensa ganada')
-                .replace(/<small>0 partidas<\/small>/, '')).join('');
+            lista.innerHTML = g.map(x => _tnFila({ pos: Number(x.pos), nombre: x.nombre, puntos: x.puntos, soy_yo: x.soy_yo }, x.monto, false, 'Recompensa ganada')).join('');
             caja.classList.remove('hidden');
         }
 
