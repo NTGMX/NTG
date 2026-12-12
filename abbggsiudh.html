@@ -615,8 +615,20 @@
 
     <div id="modulo-juegos" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
         <div class="max-w-3xl mx-auto">
+            <div class="bg-slate-800 border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-8">
+                <h2 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-ticket text-amber-400"></i> Regalar tickets del torneo</h2>
+                <p class="text-sm text-slate-400 mt-1 mb-4">Dale tickets a cualquier cuenta (también a la tuya). Cada partida que se juegue con ellos suma +500 NC al bote. Queda registro de cada regalo.</p>
+                <form id="form-regalo-tickets" onsubmit="regalarTicketsTorneo(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+                    <input id="regalo-usuario" type="text" required maxlength="120" autocomplete="off" placeholder="Usuario, correo o ID" class="sm:col-span-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+                    <input id="regalo-cantidad" type="number" required min="1" max="1000" step="1" value="1" class="sm:col-span-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" aria-label="Cantidad de tickets">
+                    <input id="regalo-motivo" type="text" required maxlength="200" value="Regalo del admin" placeholder="Motivo" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+                    <button id="btn-regalo-tickets" type="submit" class="sm:col-span-6 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-900 font-extrabold text-sm rounded-xl py-2.5 transition"><i class="fa-solid fa-gift mr-1"></i>Regalar tickets</button>
+                </form>
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-5 mb-2">Últimos regalos</h3>
+                <div id="lista-regalos-tickets" class="space-y-1.5"><p class="text-sm text-slate-500">Cargando...</p></div>
+            </div>
             <div class="flex items-center justify-between mb-1">
-                <h2 class="text-lg font-black text-white">Torre NetGamer · Premios en revisión</h2>
+                <h2 class="text-lg font-black text-white">Torre NetGamer · Partidas en revisión</h2>
                 <button onclick="cargarRevisionTorre()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
                     <i class="fa-solid fa-rotate-right mr-1"></i>Actualizar
                 </button>
@@ -1675,7 +1687,7 @@ function cambiarModulo(modulo) {
     if (modulo === 'canjes') cargarCanjes();
     if (modulo === 'sitio') cargarEstadoSitio();
     if (modulo === 'usuarios') cargarUsuarios();
-    if (modulo === 'juegos') cargarRevisionTorre();
+    if (modulo === 'juegos') { cargarRevisionTorre(); cargarRegalosTickets(); }
     if (modulo === 'opiniones') cargarOpiniones();
     if (modulo === 'correos') cargarCorreos();
 }
@@ -1865,7 +1877,7 @@ async function cargarRevisionTorre() {
                     <p class="font-bold text-white truncate">${escapeHtml(p.usuario || '')}</p>
                     <p class="text-xs text-slate-500 truncate">${escapeHtml(p.email || '')} · ${fecha}</p>
                 </div>
-                <p class="text-lg font-black text-amber-400">${fmt(p.premio)} NC</p>
+                <p class="text-lg font-black text-amber-400 text-right">${p.premio > 0 ? fmt(p.premio) + ' NC' : fmt(p.puntos) + ' pts'}${p.semana ? '<span class="block text-[10px] font-semibold text-slate-500">Torneo · semana del ' + escapeHtml(String(p.semana).split('-').reverse().join('/')) + '</span>' : ''}</p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-center">
                 <div class="bg-slate-900 rounded-xl p-2"><p class="text-sm font-black text-white">${fmt(p.altura)}</p><p class="text-[10px] text-slate-500">pisos</p></div>
@@ -1892,6 +1904,65 @@ async function revisarPartidaTorre(id, aprobar, boton) {
     }
     mostrarToast(aprobar ? `Premio aprobado: ${Number(data.premio).toLocaleString('es-MX')} NC acreditados.` : 'Premio rechazado.', aprobar ? 'success' : 'info');
     cargarRevisionTorre();
+}
+
+// ---------- Torneo: regalar tickets ----------
+async function cargarRegalosTickets() {
+    const lista = document.getElementById('lista-regalos-tickets');
+    if (!lista) return;
+    const { data, error } = await _supabase.rpc('torneo_regalos_recientes');
+    if (error || !Array.isArray(data)) {
+        lista.innerHTML = '<p class="text-sm text-red-400">No se pudo cargar la lista.</p>';
+        return;
+    }
+    if (!data.length) {
+        lista.innerHTML = '<p class="text-sm text-slate-500">Todavía no has regalado tickets.</p>';
+        return;
+    }
+    lista.innerHTML = data.map(r => {
+        const fecha = new Date(r.creado_en).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        return `<div class="flex items-center justify-between gap-3 bg-slate-900/70 rounded-xl px-3 py-2 text-sm">
+            <div class="min-w-0"><p class="font-bold text-white truncate">${escapeHtml(r.usuario || '')}</p><p class="text-xs text-slate-500 truncate">${escapeHtml(r.motivo || '')} · ${fecha}</p></div>
+            <span class="shrink-0 font-black text-amber-400">+${Number(r.cantidad).toLocaleString('es-MX')} 🎟️</span>
+        </div>`;
+    }).join('');
+}
+
+async function regalarTicketsTorneo(e) {
+    e.preventDefault();
+    const usuario = document.getElementById('regalo-usuario').value.trim();
+    const cantidad = parseInt(document.getElementById('regalo-cantidad').value, 10);
+    const motivo = document.getElementById('regalo-motivo').value.trim();
+    const boton = document.getElementById('btn-regalo-tickets');
+    if (!usuario || !motivo || !Number.isInteger(cantidad) || cantidad < 1 || cantidad > 1000) {
+        mostrarToast('Revisa los datos: cantidad de 1 a 1000, usuario y motivo.', 'error');
+        return;
+    }
+    if (!await confirmarPanel(`¿Regalar ${cantidad} ${cantidad === 1 ? 'ticket' : 'tickets'} a "${usuario}"?`, 'Regalar')) return;
+    boton.disabled = true;
+    try {
+        const { data, error } = await _supabase.rpc('torneo_regalar_tickets', { p_usuario: usuario, p_cantidad: cantidad, p_motivo: motivo });
+        if (error || !data || data.error) {
+            const mensajes = {
+                usuario_no_encontrado: 'No encontré esa cuenta. Prueba con el correo.',
+                varios_usuarios: 'Hay varias cuentas con ese nombre de usuario. Escribe su correo.',
+                cuenta_suspendida: 'Esa cuenta está suspendida.',
+                cantidad_invalida: 'La cantidad debe ser de 1 a 1000.',
+                motivo_invalido: 'Escribe un motivo (máximo 200 letras).',
+                sin_permiso: 'Tu sesión no tiene permiso de admin (verificación en 2 pasos).'
+            };
+            mostrarToast(mensajes[data && data.error] || 'No se pudieron regalar los tickets.', 'error');
+            return;
+        }
+        mostrarToast(`Listo: +${data.regalados} para ${data.usuario}. Ahora tiene ${data.tickets} ${data.tickets === 1 ? 'ticket' : 'tickets'}.`, 'success');
+        document.getElementById('regalo-usuario').value = '';
+        document.getElementById('regalo-cantidad').value = '1';
+        cargarRegalosTickets();
+    } catch (err) {
+        mostrarToast('No se pudieron regalar los tickets. Revisa tu conexión.', 'error');
+    } finally {
+        boton.disabled = false;
+    }
 }
 
 function actualizarBadgeTorre(n) {
