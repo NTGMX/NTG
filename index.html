@@ -758,6 +758,9 @@
         .tn-faq details[open] summary::after { content: '−'; }
         .tn-faq details p { padding: 0 0.9rem 0.85rem; font-size: 0.82rem; line-height: 1.55; color: rgb(203, 213, 225); }
         .tn-faq details p strong { color: #fff; }
+        .tn-como details { border-radius: 1rem; border-color: rgba(251, 191, 36, 0.3); }
+        .tn-como summary { padding: 0.95rem 1rem; font-size: 0.9rem; }
+        .tn-como .tn-pasos { padding: 0 0.75rem 0.75rem; }
         .tn-reparto-titulo { margin-top: 0.8rem; font-size: 0.72rem; font-weight: 700; color: rgb(226, 232, 240); }
         .tn-premio .tn-pct { display: block; font-style: normal; font-size: 0.6rem; font-weight: 800; color: #fcd34d; margin-top: 0.1rem; }
         .tn-reparto-lista { margin: 0 0.9rem 0.85rem; display: grid; gap: 0.4rem; list-style: none; padding: 0; }
@@ -2802,13 +2805,18 @@
                         <button type="button" onclick="abrirRecargarVidas()" class="tn-btn-tickets"><i class="fa-solid fa-plus"></i> Conseguir tickets</button>
                     </div>
 
-                    <div class="tn-pasos" aria-label="Cómo funciona">
-                        <div class="tn-paso"><span class="tn-paso-num">1</span><span class="tn-paso-icono" aria-hidden="true">📋</span>
-                            <div><b>Contesta 1 encuesta</b><span>y ganas 1 ticket 🎟️</span></div></div>
-                        <div class="tn-paso"><span class="tn-paso-num">2</span><span class="tn-paso-icono" aria-hidden="true">🎮</span>
-                            <div><b>Usa el ticket para jugar</b><span>cada piso que apilas = 1 punto</span></div></div>
-                        <div class="tn-paso"><span class="tn-paso-num">3</span><span class="tn-paso-icono" aria-hidden="true">🏆</span>
-                            <div><b>Quedas en el top 3</b><span>y el domingo en la noche te cae el premio</span></div></div>
+                    <div class="tn-faq tn-como">
+                        <details>
+                            <summary><span><span aria-hidden="true">🏆</span> ¿Cómo participar en el torneo semanal?</span></summary>
+                            <div class="tn-pasos">
+                                <div class="tn-paso"><span class="tn-paso-num">1</span><span class="tn-paso-icono" aria-hidden="true">📋</span>
+                                    <div><b>Contesta 1 encuesta</b><span>y ganas 1 ticket 🎟️</span></div></div>
+                                <div class="tn-paso"><span class="tn-paso-num">2</span><span class="tn-paso-icono" aria-hidden="true">🎮</span>
+                                    <div><b>Usa el ticket para jugar</b><span>cada piso que apilas = 1 punto</span></div></div>
+                                <div class="tn-paso"><span class="tn-paso-num">3</span><span class="tn-paso-icono" aria-hidden="true">🏆</span>
+                                    <div><b>Quedas en el top 3</b><span>y el domingo en la noche te cae el premio</span></div></div>
+                            </div>
+                        </details>
                     </div>
 
                     <div class="torre-tarjeta relative overflow-hidden rounded-2xl border border-purple-500/30 p-5 sm:p-7">
