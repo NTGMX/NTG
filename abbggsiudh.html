@@ -573,6 +573,19 @@
             </div>
             <p class="text-sm text-slate-400 mb-5">Estado en línea en tiempo real y suspensión permanente de cuentas.</p>
 
+            <!-- Cuentas con las noticias desbloqueadas para siempre (sin tener que completar una encuesta) -->
+            <div class="bg-slate-800 border border-sky-500/30 rounded-2xl p-4 sm:p-5 mb-6">
+                <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-lock-open text-sky-400"></i> Noticias sin candado</h3>
+                <p class="text-sm text-slate-400 mt-1 mb-4">Estas cuentas pueden leer noticias y ganar NetCoins todos los días sin completar una encuesta, hasta que las quites. Se respeta el límite de 100 noticias al día y el bloqueo por VPN.</p>
+                <form id="form-sin-candado" onsubmit="desbloquearNoticiasCuenta(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input id="candado-usuario" type="text" required maxlength="120" autocomplete="off" placeholder="Usuario, correo o ID" aria-label="Usuario, correo o ID" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                    <input id="candado-motivo" type="text" required maxlength="200" value="Desbloqueo del admin" placeholder="Motivo" aria-label="Motivo" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                    <button id="btn-sin-candado" type="submit" class="sm:col-span-2 bg-sky-600 hover:bg-sky-500 disabled:opacity-60 text-white font-extrabold text-sm rounded-xl py-2.5 transition"><i class="fa-solid fa-lock-open mr-1"></i>Desbloquear para siempre</button>
+                </form>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-5 mb-2">Cuentas desbloqueadas <span id="candado-total"></span></h4>
+                <div id="lista-sin-candado" class="space-y-1.5 max-h-72 overflow-y-auto"><p class="text-sm text-slate-500">Cargando...</p></div>
+            </div>
+
             <input id="usuarios-buscador" type="text" placeholder="Buscar por correo, usuario o país..." oninput="filtrarListaUsuarios()"
                 class="w-full bg-slate-800 border border-slate-700 focus:border-purple-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition placeholder-slate-600 mb-3">
 
@@ -1686,7 +1699,7 @@ function cambiarModulo(modulo) {
     if (modulo === 'banners') cargarBanners();
     if (modulo === 'canjes') cargarCanjes();
     if (modulo === 'sitio') cargarEstadoSitio();
-    if (modulo === 'usuarios') cargarUsuarios();
+    if (modulo === 'usuarios') { cargarUsuarios(); cargarSinCandado(); }
     if (modulo === 'juegos') { cargarRevisionTorre(); cargarRegalosTickets(); }
     if (modulo === 'opiniones') cargarOpiniones();
     if (modulo === 'correos') cargarCorreos();
@@ -1960,6 +1973,84 @@ async function regalarTicketsTorneo(e) {
         cargarRegalosTickets();
     } catch (err) {
         mostrarToast('No se pudieron regalar los tickets. Revisa tu conexión.', 'error');
+    } finally {
+        boton.disabled = false;
+    }
+}
+
+// ---------- Noticias sin candado: cuentas desbloqueadas para siempre ----------
+async function cargarSinCandado() {
+    const lista = document.getElementById('lista-sin-candado');
+    const total = document.getElementById('candado-total');
+    if (!lista) return;
+    const { data, error } = await _supabase.rpc('noticias_cuentas_desbloqueadas');
+    if (error || !Array.isArray(data)) {
+        total.textContent = '';
+        lista.innerHTML = '<p class="text-sm text-red-400">No se pudo cargar la lista.</p>';
+        return;
+    }
+    total.textContent = data.length ? '(' + data.length + ')' : '';
+    if (!data.length) {
+        lista.innerHTML = '<p class="text-sm text-slate-500">Todavía no hay cuentas desbloqueadas.</p>';
+        return;
+    }
+    lista.innerHTML = data.map(r => {
+        const fecha = new Date(r.creado_en).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+        return `<div class="flex items-center justify-between gap-3 bg-slate-900/70 rounded-xl px-3 py-2 text-sm">
+            <div class="min-w-0"><p class="font-bold text-white truncate">${escapeHtml(r.usuario || '')}</p><p class="text-xs text-slate-500 truncate">${escapeHtml(r.email || '')}</p><p class="text-xs text-slate-500 truncate">${escapeHtml(r.motivo || '')} · ${fecha}</p></div>
+            <button type="button" data-id="${escapeHtml(r.user_id)}" data-usuario="${escapeHtml(r.usuario || '')}" onclick="quitarSinCandado(this)" class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 disabled:opacity-60 text-rose-300 transition"><i class="fa-solid fa-lock mr-1"></i>Quitar</button>
+        </div>`;
+    }).join('');
+}
+
+async function desbloquearNoticiasCuenta(e) {
+    e.preventDefault();
+    const usuario = document.getElementById('candado-usuario').value.trim();
+    const motivo = document.getElementById('candado-motivo').value.trim();
+    const boton = document.getElementById('btn-sin-candado');
+    if (!usuario || !motivo) {
+        mostrarToast('Escribe la cuenta y el motivo.', 'error');
+        return;
+    }
+    if (!await confirmarPanel(`¿Desbloquear las noticias para siempre a "${usuario}"?`, 'Desbloquear')) return;
+    boton.disabled = true;
+    try {
+        const { data, error } = await _supabase.rpc('noticias_desbloquear_cuenta', { p_usuario: usuario, p_motivo: motivo });
+        if (error || !data || data.error) {
+            const mensajes = {
+                usuario_no_encontrado: 'No encontré esa cuenta. Prueba con el correo.',
+                varios_usuarios: 'Hay varias cuentas con ese nombre de usuario. Escribe su correo.',
+                cuenta_suspendida: 'Esa cuenta está suspendida.',
+                ya_estaba: 'Esa cuenta ya tenía las noticias desbloqueadas.',
+                motivo_invalido: 'Escribe un motivo (máximo 200 letras).',
+                sin_permiso: 'Tu sesión no tiene permiso de admin (verificación en 2 pasos).'
+            };
+            mostrarToast(mensajes[data && data.error] || 'No se pudo desbloquear la cuenta.', 'error');
+            return;
+        }
+        mostrarToast(`Listo: ${data.usuario} ya tiene las noticias desbloqueadas.`, 'success');
+        document.getElementById('candado-usuario').value = '';
+        cargarSinCandado();
+    } catch (err) {
+        mostrarToast('No se pudo desbloquear la cuenta. Revisa tu conexión.', 'error');
+    } finally {
+        boton.disabled = false;
+    }
+}
+
+async function quitarSinCandado(boton) {
+    if (!await confirmarPanel(`¿Quitar el desbloqueo a "${boton.dataset.usuario}"? Volverá a necesitar una encuesta al día. Si ya abrió las noticias hoy, el cambio puede tardar hasta 12 horas.`, 'Quitar')) return;
+    boton.disabled = true;
+    try {
+        const { data, error } = await _supabase.rpc('noticias_quitar_desbloqueo', { p_user_id: boton.dataset.id });
+        if ((error || !data || data.error) && !(data && data.error === 'no_estaba')) {
+            mostrarToast('No se pudo quitar el desbloqueo.', 'error');
+            return;
+        }
+        mostrarToast('Listo: esa cuenta vuelve a tener el candado.', 'success');
+        cargarSinCandado();
+    } catch (err) {
+        mostrarToast('No se pudo quitar el desbloqueo. Revisa tu conexión.', 'error');
     } finally {
         boton.disabled = false;
     }
