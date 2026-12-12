@@ -727,6 +727,9 @@
         .tn-puntos .tn-etq { display: block; font-size: 0.58rem; font-weight: 600; color: rgb(148, 163, 184); letter-spacing: 0.01em; margin-bottom: 0.05rem; }
         .tn-puntos .tn-etq + small, .tn-puntos small + .tn-etq { margin-top: 0.3rem; }
         .tn-vacio { text-align: center; font-size: 0.8rem; color: rgb(148, 163, 184); padding: 1.25rem 0.5rem; list-style: none; }
+        .tn-bote-valor.tn-sube { animation: tnSube 1.1s ease-out; }
+        @keyframes tnSube { 0% { transform: scale(1); } 25% { transform: scale(1.08); color: #fde68a; } 100% { transform: scale(1); } }
+        @media (prefers-reduced-motion: reduce) { .tn-bote-valor.tn-sube { animation: none; } }
         .tn-pasada { border: 1px solid rgba(245, 158, 11, 0.25); background: rgba(69, 26, 3, 0.25); }
         .tn-barra { background: linear-gradient(90deg, #f59e0b, #facc15, #f59e0b); }
         .tn-btn-encuestas { background: linear-gradient(90deg, #fbbf24, #f59e0b); color: #0f172a; }
@@ -6895,11 +6898,14 @@
         let _tnReloj = null;
         let _tnCargando = null;
         let _tnUltimoRefresco = 0;
+        let _tnBoteMostrado = null;
+        const TN_REFRESCO_MS = 20000;   // premio y ranking se vuelven a pedir cada 20 s mientras ves Torneos
 
         // Estado del torneo: tickets, bote, premios y ranking. Si ya se está pidiendo, reutiliza esa petición.
         function cargarTorreResumen() {
             if (!currentUser) return Promise.resolve();
             if (_tnCargando) return _tnCargando;
+            _tnUltimoRefresco = Date.now();
             _tnCargando = (async () => {
                 try {
                     const { data, error } = await _supabase.rpc('torneo_estado');
@@ -6923,7 +6929,7 @@
             if (!d) return;
             const poner = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
             pintarTickets();
-            poner('tn-bote', _torreFmt(d.bote));
+            _tnAnimarBote(Number(d.bote) || 0);
             [0, 1, 2].forEach(i => poner('tn-premio-' + (i + 1), _torreFmt(d.premios && d.premios[i])));
             poner('tn-mis-puntos', _torreFmt(d.mis_puntos));
             poner('tn-mi-pos', d.mi_posicion ? '#' + d.mi_posicion : '—');
@@ -6937,6 +6943,25 @@
             pintarSituacion(d);
             pintarSemanaPasada(d);
             iniciarRelojTorneo();
+        }
+
+        // Si el premio subió desde la última vez, el número cuenta hacia arriba y brilla un momento.
+        function _tnAnimarBote(valor) {
+            const el = document.getElementById('tn-bote');
+            if (!el) return;
+            const desde = _tnBoteMostrado;
+            _tnBoteMostrado = valor;
+            if (desde == null || valor <= desde || document.hidden) { el.textContent = _torreFmt(valor); return; }
+            const t0 = performance.now();
+            const paso = ahora => {
+                const p = Math.min(1, (ahora - t0) / 900);
+                el.textContent = _torreFmt(Math.round(desde + (valor - desde) * (1 - Math.pow(1 - p, 3))));
+                if (p < 1 && _tnBoteMostrado === valor) requestAnimationFrame(paso);
+                else el.textContent = _torreFmt(_tnBoteMostrado);
+            };
+            requestAnimationFrame(paso);
+            const caja = el.closest('.tn-bote-valor');
+            if (caja) { caja.classList.remove('tn-sube'); void caja.offsetWidth; caja.classList.add('tn-sube'); }
         }
 
         function pintarTickets() {
@@ -7024,10 +7049,12 @@
             const tic = () => {
                 const d = _torreResumen, el = document.getElementById('tn-cuenta');
                 if (!d || !el || el.offsetParent === null) return;   // pestaña oculta: no hace nada
+                // Mientras ves Torneos (y no estás jugando), premio y ranking se actualizan solos cada 20 s.
+                const jugando = !document.getElementById('modal-torre')?.classList.contains('hidden');
+                if (!document.hidden && !jugando && Date.now() - _tnUltimoRefresco > TN_REFRESCO_MS) cargarTorreResumen();
                 const ms = Date.parse(d.cierre) - (Date.now() + _tnDesfase);
                 if (!(ms > 0)) {
                     el.textContent = 'cerrando...';
-                    if (Date.now() - _tnUltimoRefresco > 20000) { _tnUltimoRefresco = Date.now(); cargarTorreResumen(); }
                     return;
                 }
                 const s = Math.floor(ms / 1000), dias = Math.floor(s / 86400), hrs = Math.floor(s % 86400 / 3600), min = Math.floor(s % 3600 / 60);
