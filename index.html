@@ -5796,6 +5796,7 @@
 
             let datos = null, dueno = null, pidiendo = null;
             let tipo = null, elegida = null, porQuitar = null, verTodas = false;
+            let escrito = { banco: '', nombre: '' }; // lo que la persona había escrito antes de usar una tarjeta
             const $ = id => document.getElementById(id);
 
             // Las que la persona quitó: se guarda solo una huella, nunca la cuenta.
@@ -5818,7 +5819,7 @@
                             pidiendo = null;
                             if (error) { console.warn('[cuentas guardadas]', error.message); return; }
                             datos = data || [];
-                            if (tipo) elegida = coincide();
+                            if (tipo) reconocer();
                             pintar();
                         }, () => { if (pidiendo === mio) pidiendo = null; });
                 }
@@ -5838,16 +5839,29 @@
                 return [...m.values()].filter(c => !(fuera[huella(tipo + c.k)] >= Date.parse(c.r.created_at)));
             }
 
-            // Tarjeta con los mismos datos que hay escritos (en SPEI: banco, beneficiario y CLABE).
-            // Solo se perdonan mayúsculas y espacios de más.
-            const texto = t => String(t || '').trim().replace(/\s+/g, ' ').toLowerCase();
-            const cuenta = t => texto(t).replace(/[\s-]/g, tipo === 'paypal' ? '$&' : '');
+            // Tarjeta con la misma cuenta que hay escrita. En SPEI manda la CLABE: es única, aunque
+            // el banco o el nombre estén escritos distinto. Solo se perdonan mayúsculas y espacios.
+            const cuenta = t => String(t || '').trim().toLowerCase().replace(tipo === 'paypal' ? /^$/ : /[\s-]/g, '');
             function coincide() {
                 const d = cuenta($('retiro-destino').value);
-                if (!d) return null;
-                const c = lista().find(x => cuenta(x.r.cuenta_destino) === d && (tipo !== 'spei'
-                    || (texto($('retiro-banco').value) === texto(x.r.banco_plataforma) && texto($('retiro-beneficiario').value) === texto(x.r.nombre_beneficiario))));
-                return c ? c.k : null;
+                return (d && lista().find(x => cuenta(x.r.cuenta_destino) === d)) || null;
+            }
+
+            // Marca la que coincide; en SPEI completa banco y beneficiario con los datos guardados.
+            function reconocer() {
+                const c = coincide(), k = c ? c.k : null;
+                if (k === elegida) return false;
+                if (tipo === 'spei') {
+                    const banco = $('retiro-banco'), nombre = $('retiro-beneficiario');
+                    // Si la CLABE ya es otra, no se quedan el banco y el nombre de la tarjeta anterior.
+                    const previa = elegida && lista().find(x => x.k === elegida);
+                    if (previa && banco.value === previa.r.banco_plataforma) banco.value = escrito.banco;
+                    if (previa && nombre.value === previa.r.nombre_beneficiario) nombre.value = escrito.nombre;
+                    escrito = { banco: banco.value, nombre: nombre.value };
+                    if (c) { banco.value = c.r.banco_plataforma; nombre.value = c.r.nombre_beneficiario; }
+                }
+                elegida = k;
+                return true;
             }
 
             function pintar() {
@@ -5887,6 +5901,7 @@
             }
 
             function llenar(r) {
+                escrito = { banco: '', nombre: '' };
                 $('retiro-destino').value = r ? (tipo === 'paypal' ? r.cuenta_destino.trim() : soloDigitos(r.cuenta_destino)) : '';
                 if (tipo === 'spei') {
                     $('retiro-banco').value = r ? r.banco_plataforma : '';
@@ -5917,20 +5932,18 @@
                 if (foco) $('cg-caja').querySelector(foco)?.focus({ preventScroll: true });
             }
 
-            // Al escribir a mano se marca la tarjeta que tenga los mismos datos; si ya no son iguales, se desmarca.
+            // Al escribir la cuenta a mano se marca su tarjeta; si la cuenta ya no es igual, se desmarca.
             function escribio() {
-                if (!tipo || !datos) return;
-                const k = coincide();
-                if (k !== elegida) { elegida = k; pintar(); }
+                if (tipo && datos && reconocer()) pintar();
             }
 
             let conectado = false;
             function abrir(t) {
-                tipo = t; elegida = null; porQuitar = null; verTodas = false;
+                tipo = t; elegida = null; porQuitar = null; verTodas = false; escrito = { banco: '', nombre: '' };
                 if (!conectado) {
                     conectado = true;
                     $('cg-caja').addEventListener('click', clic);
-                    ['retiro-destino', 'retiro-banco', 'retiro-beneficiario'].forEach(id => $(id).addEventListener('input', escribio));
+                    $('retiro-destino').addEventListener('input', escribio);
                 }
                 cargar();
                 pintar();
