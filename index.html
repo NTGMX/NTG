@@ -5818,6 +5818,7 @@
                             pidiendo = null;
                             if (error) { console.warn('[cuentas guardadas]', error.message); return; }
                             datos = data || [];
+                            if (tipo) elegida = coincide();
                             pintar();
                         }, () => { if (pidiendo === mio) pidiendo = null; });
                 }
@@ -5837,7 +5838,17 @@
                 return [...m.values()].filter(c => !(fuera[huella(tipo + c.k)] >= Date.parse(c.r.created_at)));
             }
 
-            const actual = () => TIPOS[tipo].clave({ cuenta_destino: $('retiro-destino').value });
+            // Tarjeta con los mismos datos que hay escritos (en SPEI: banco, beneficiario y CLABE).
+            // Solo se perdonan mayúsculas y espacios de más.
+            const texto = t => String(t || '').trim().replace(/\s+/g, ' ').toLowerCase();
+            const cuenta = t => texto(t).replace(/[\s-]/g, tipo === 'paypal' ? '$&' : '');
+            function coincide() {
+                const d = cuenta($('retiro-destino').value);
+                if (!d) return null;
+                const c = lista().find(x => cuenta(x.r.cuenta_destino) === d && (tipo !== 'spei'
+                    || (texto($('retiro-banco').value) === texto(x.r.banco_plataforma) && texto($('retiro-beneficiario').value) === texto(x.r.nombre_beneficiario))));
+                return c ? c.k : null;
+            }
 
             function pintar() {
                 const caja = $('cg-caja');
@@ -5870,7 +5881,7 @@
                             + '<button type="button" class="cg-quitar" data-cg="quitar" data-i="' + i + '" aria-label="Quitar ' + escapeHtml(v.cuenta) + '" title="Quitar"><i class="fa-solid fa-trash-can"></i></button></div>';
                     }).join('') + '</div>'
                     + '<div class="cg-pie">'
-                    + (sel ? '<span class="cg-listo" role="status"><i class="fa-solid fa-circle-check"></i> Datos listos. Revísalos y envía tu solicitud.</span><button type="button" class="cg-enlace" data-cg="otra">Escribir otros datos</button>' : '')
+                    + (sel ? '<span class="cg-listo" role="status"><i class="fa-solid fa-circle-check"></i> Datos listos. Revísalos y envía tu solicitud.</span>' : '')
                     + (todas.length > VISIBLES ? '<button type="button" class="cg-enlace" data-cg="todas">' + (verTodas ? 'Ver menos' : 'Ver todo (' + todas.length + ')') + '</button>' : '')
                     + '</div>';
             }
@@ -5888,7 +5899,12 @@
                 if (!b) return;
                 const c = lista()[b.dataset.i], a = b.dataset.cg;
                 let foco = null;
-                if (a === 'elegir' && c) { elegida = c.k; porQuitar = null; llenar(c.r); foco = '[data-cg="elegir"][data-i="' + b.dataset.i + '"]'; }
+                if (a === 'elegir' && c) {
+                    // Tocar la que ya está elegida la deselecciona y vacía los datos.
+                    const soltar = elegida === c.k;
+                    elegida = soltar ? null : c.k; porQuitar = null; llenar(soltar ? null : c.r);
+                    foco = '[data-cg="elegir"][data-i="' + b.dataset.i + '"]';
+                }
                 else if (a === 'quitar' && c) { porQuitar = c.k; foco = '[data-cg="no"]'; }
                 else if (a === 'no') porQuitar = null;
                 else if (a === 'si' && c) {
@@ -5896,20 +5912,16 @@
                     if (elegida === c.k) { elegida = null; llenar(null); }
                     porQuitar = null;
                 }
-                else if (a === 'otra') { elegida = null; llenar(null); }
                 else if (a === 'todas') { verTodas = !verTodas; foco = '[data-cg="todas"]'; }
                 pintar();
-                if (a === 'otra') $(tipo === 'spei' ? 'retiro-banco' : 'retiro-destino').focus();
-                else if (foco) $('cg-caja').querySelector(foco)?.focus({ preventScroll: true });
+                if (foco) $('cg-caja').querySelector(foco)?.focus({ preventScroll: true });
             }
 
-            // Si cambia algo a mano, la tarjeta deja de estar marcada.
+            // Al escribir a mano se marca la tarjeta que tenga los mismos datos; si ya no son iguales, se desmarca.
             function escribio() {
-                if (!elegida) return;
-                const c = lista().find(x => x.k === elegida);
-                const igual = c && actual() === elegida && (tipo !== 'spei'
-                    || ($('retiro-banco').value === c.r.banco_plataforma && $('retiro-beneficiario').value === c.r.nombre_beneficiario));
-                if (!igual) { elegida = null; pintar(); }
+                if (!tipo || !datos) return;
+                const k = coincide();
+                if (k !== elegida) { elegida = k; pintar(); }
             }
 
             let conectado = false;
