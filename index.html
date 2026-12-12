@@ -724,6 +724,8 @@
         .tn-nombre small { display: block; font-size: 0.65rem; color: rgb(148, 163, 184); font-weight: 600; }
         .tn-puntos { text-align: right; font-weight: 900; color: #fff; font-size: 0.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .tn-puntos small { display: block; font-size: 0.62rem; color: #fcd34d; font-weight: 800; }
+        .tn-puntos .tn-etq { display: block; font-size: 0.58rem; font-weight: 600; color: rgb(148, 163, 184); letter-spacing: 0.01em; margin-bottom: 0.05rem; }
+        .tn-puntos .tn-etq + small, .tn-puntos small + .tn-etq { margin-top: 0.3rem; }
         .tn-vacio { text-align: center; font-size: 0.8rem; color: rgb(148, 163, 184); padding: 1.25rem 0.5rem; list-style: none; }
         .tn-pasada { border: 1px solid rgba(245, 158, 11, 0.25); background: rgba(69, 26, 3, 0.25); }
         .tn-barra { background: linear-gradient(90deg, #f59e0b, #facc15, #f59e0b); }
@@ -753,6 +755,16 @@
         .tn-faq details[open] summary::after { content: '−'; }
         .tn-faq details p { padding: 0 0.9rem 0.85rem; font-size: 0.82rem; line-height: 1.55; color: rgb(203, 213, 225); }
         .tn-faq details p strong { color: #fff; }
+        /* Computadora: el premio a la izquierda y tu lugar + botón a la derecha, sin espacios vacíos. */
+        @media (min-width: 1024px) {
+            .tn-cuerpo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+            .tn-cuerpo > * { max-width: none !important; }
+            .tn-cuerpo > .tn-bote { grid-column: 1; grid-row: 1 / span 4; }
+            .tn-cuerpo > :not(.tn-bote) { grid-column: 2; }
+            .tn-cuerpo > .tn-situacion { margin-top: 0; }
+        }
+        .tn-cuerpo > .btn-torre { width: 100%; max-width: 28rem; justify-content: center; }
+        @media (min-width: 1024px) { .tn-cuerpo > .btn-torre { max-width: none; } }
         @media (max-width: 520px) {
             .tn-pasos { grid-template-columns: 1fr; }
             .tn-paso { display: flex; align-items: center; gap: 0.8rem; text-align: left; padding: 0.75rem 0.85rem; }
@@ -2783,7 +2795,7 @@
                             <div class="min-w-0">
                                 <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Tus tickets</p>
                                 <p class="tn-tickets-num" id="tn-tickets">—</p>
-                                <p class="text-[10px] text-slate-400 mt-0.5 truncate" id="tn-tickets-nota">1 ticket = 1 partida</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5" id="tn-tickets-nota">1 ticket = 1 partida</p>
                             </div>
                         </div>
                         <button type="button" onclick="abrirRecargarVidas()" class="tn-btn-tickets"><i class="fa-solid fa-plus"></i> Conseguir tickets</button>
@@ -2793,11 +2805,11 @@
                         <span class="nv-capa nv-solo" aria-hidden="true"></span>
                         <div class="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-purple-600/25 blur-3xl"></div>
                         <div class="relative flex items-start gap-6">
-                            <div class="flex-1 min-w-0">
+                            <div class="tn-cuerpo flex-1 min-w-0">
                                 <div class="tn-bote max-w-md" style="margin-top: 0">
                                     <p class="tn-bote-etiqueta">🏆 Premio de esta semana</p>
                                     <p class="tn-bote-valor"><span id="tn-bote">0</span><small>NC</small></p>
-                                    <p class="tn-bote-sub">Crece <strong class="text-white">+<span class="tn-nc-partida">500</span> NC</strong> cada vez que alguien juega una partida</p>
+                                    <p class="tn-bote-sub">Empieza en <strong class="text-white"><span class="tn-base">10,000</span> NC</strong> y crece <strong class="text-white">+<span class="tn-nc-partida">500</span> NC</strong> cada vez que alguien juega una partida</p>
                                     <p id="tn-arrastre" class="hidden tn-bote-sub text-amber-300">Incluye <span id="tn-arrastre-nc">0</span> NC que nadie ganó la semana pasada</p>
                                     <div class="tn-premios">
                                         <div class="tn-premio oro"><span class="tn-medalla">🥇</span><p>1.er lugar</p><strong><span id="tn-premio-1">0</span> NC</strong></div>
@@ -2866,7 +2878,7 @@
                         </details>
                         <details>
                             <summary>¿De dónde sale el premio?</summary>
-                            <p>Lo pone NetGamer. Empieza en 0 cada semana y crece <strong>+<span class="tn-nc-partida">500</span> NC</strong> con cada partida que juega cualquier persona. Tú no pagas NetCoins para jugar: solo usas tickets.</p>
+                            <p>Lo pone NetGamer. Cada semana empieza en <strong><span class="tn-base">10,000</span> NC</strong> y crece <strong>+<span class="tn-nc-partida">500</span> NC</strong> con cada partida que juega cualquier persona. Tú no pagas NetCoins para jugar: solo usas tickets.</p>
                         </details>
                         <details>
                             <summary>¿Cuándo y cómo me pagan?</summary>
@@ -2874,7 +2886,7 @@
                         </details>
                         <details>
                             <summary>¿Qué pasa el lunes con mis puntos?</summary>
-                            <p>Cada lunes empieza un torneo nuevo y <strong>todos los puntos vuelven a 0</strong>. Tus tickets no se borran. Si jugaron menos de 3 personas, la parte del premio que nadie ganó se suma al premio de la siguiente semana.</p>
+                            <p>Cada lunes empieza un torneo nuevo y <strong>todos los puntos vuelven a 0</strong>. Tus tickets no se borran. Si jugaron menos de 3 personas, lo que sumaron las partidas en los lugares sin ganador pasa al premio de la siguiente semana (los <span class="tn-base">10,000</span> NC de base no se acumulan: cada semana vuelve a empezar en esa cantidad).</p>
                         </details>
                         <details>
                             <summary>¿Y si empatamos en puntos?</summary>
@@ -6661,7 +6673,7 @@
             <p><strong>Una cuenta por conexión:</strong> si creas una cuenta nueva desde una dirección IP que ya pertenece a otra cuenta que recibió el bono de bienvenida, la cuenta nueva <strong>quedará bloqueada automáticamente</strong> y no podrá usarse ni generar NetCoins, ya que los proveedores de encuestas y ofertas pueden cancelar los pagos cuando detectan varias cuentas en la misma conexión. Debes usar tu cuenta original. Si compartes internet con otras personas (familia, escuela o trabajo) y nunca habías creado una cuenta, escríbenos a soporte con el correo de la cuenta bloqueada para revisar tu caso.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Tickets, Torneo semanal, Premium y compras</h3>
             <p><strong>Tickets.</strong> Cada partida del torneo usa 1 ticket. Recibes 1 ticket por cada encuesta de CPX Research que completes correctamente a partir del 11 de diciembre de 2026; las encuestas en las que no calificas no dan ticket y, si CPX Research cancela una encuesta, se descuenta el ticket que otorgó. Los tickets no caducan, no se venden por separado y no se pueden transferir. Las vidas ya no existen.</p>
-            <p><strong>Torneo semanal.</strong> Cada partida iniciada suma 500 NetCoins al bote de la semana; el bote lo aporta NetGamer y los jugadores no ponen NetCoins. En cada partida ganas 1 punto por piso y 1 punto extra por cada bloque perfecto, y los puntos de todas tus partidas de la semana se suman. La semana va del lunes a las 00:00 al domingo a las 23:59 (hora del centro de México). Al cierre, el bote se reparte automáticamente entre los tres jugadores con más puntos: 50% para el primer lugar, 30% para el segundo y 20% para el tercero, y se acredita el lunes alrededor de la 1:05 a.m. En caso de empate gana quien alcanzó primero esa puntuación. Si hay menos de tres jugadores con puntos, la parte no asignada pasa al bote de la semana siguiente. Las partidas sospechosas, rechazadas o que sigan en revisión al momento del cierre no suman puntos. Las cuentas suspendidas no participan.</p>
+            <p><strong>Torneo semanal.</strong> Cada semana el bote empieza en 10,000 NetCoins y cada partida iniciada le suma 500 NetCoins más; el bote lo aporta NetGamer y los jugadores no ponen NetCoins. En cada partida ganas 1 punto por piso y 1 punto extra por cada bloque perfecto, y los puntos de todas tus partidas de la semana se suman. La semana va del lunes a las 00:00 al domingo a las 23:59 (hora del centro de México). Al cierre, el bote se reparte automáticamente entre los tres jugadores con más puntos: 50% para el primer lugar, 30% para el segundo y 20% para el tercero, y se acredita el lunes alrededor de la 1:05 a.m. En caso de empate gana quien alcanzó primero esa puntuación. Si hay menos de tres jugadores con puntos, la parte no asignada pasa al bote de la semana siguiente, excepto la parte correspondiente a los 10,000 NetCoins de base, que no se acumula. Las partidas sospechosas, rechazadas o que sigan en revisión al momento del cierre no suman puntos. Las cuentas suspendidas no participan.</p>
             <p>La suscripción <strong>Premium</strong> da 1 ticket gratis por día (se entrega al abrir la sección Torneos o al jugar), distintivo Premium y soporte prioritario durante el periodo pagado (no incluye giros adicionales en la Ruleta Diaria). Premium <strong>no se renueva automáticamente</strong>: al terminar el periodo, puedes renovarlo si lo deseas.</p>
             <p>El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar Premium no otorga NetCoins.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Canjes de recompensas</h3>
@@ -6901,6 +6913,7 @@
             poner('tn-mi-pos', d.mi_posicion ? '#' + d.mi_posicion : '—');
             poner('tn-partidas', Number(d.partidas_semana) === 1 ? '1 partida' : _torreFmt(d.partidas_semana) + ' partidas');
             document.querySelectorAll('.tn-nc-partida').forEach(el => { el.textContent = _torreFmt(d.nc_por_partida); });
+            if (d.bote_base != null) document.querySelectorAll('.tn-base').forEach(el => { el.textContent = _torreFmt(d.bote_base); });
             document.getElementById('tn-arrastre')?.classList.toggle('hidden', !(Number(d.arrastre) > 0));
             poner('tn-arrastre-nc', _torreFmt(d.arrastre));
             pintarRankingTorneo(d);
@@ -6941,7 +6954,7 @@
             el.classList.toggle('premio', pos >= 1 && pos <= 3);
         }
 
-        function _tnFila(r, premio, esMia) {
+        function _tnFila(r, premio, esMia, etiquetaPremio = 'Posible recompensa') {
             const medalla = r.pos === 1 ? '🥇' : r.pos === 2 ? '🥈' : r.pos === 3 ? '🥉' : _torreFmt(r.pos);
             const yo = r.soy_yo || esMia;
             const nombre = esMia ? 'Tú' : _tnEsc(r.nombre) + (r.soy_yo ? ' <span class="text-purple-300">(tú)</span>' : '');
@@ -6949,7 +6962,8 @@
             return '<li class="tn-fila' + (r.pos <= 3 ? ' p' + r.pos : '') + (yo ? ' yo' : '') + '">'
                 + '<span class="tn-pos">' + medalla + '</span>'
                 + '<span class="tn-nombre">' + nombre + '<small>' + _torreFmt(partidas) + (partidas === 1 ? ' partida' : ' partidas') + '</small></span>'
-                + '<span class="tn-puntos">' + _torreFmt(r.puntos) + ' pts' + (premio != null ? '<small>+' + _torreFmt(premio) + ' NC</small>' : '') + '</span>'
+                + '<span class="tn-puntos"><span class="tn-etq">Puntos del usuario</span>' + _torreFmt(r.puntos) + ' pts'
+                + (premio != null ? '<span class="tn-etq">' + etiquetaPremio + '</span><small>+' + _torreFmt(premio) + ' NC</small>' : '') + '</span>'
                 + '</li>';
         }
 
@@ -6983,7 +6997,7 @@
             const p = d.semana_pasada, g = p && Array.isArray(p.ganadores) ? p.ganadores : [];
             if (!g.length) { caja.classList.add('hidden'); return; }
             document.getElementById('tn-pasada-titulo').textContent = 'Ganadores de la semana pasada';
-            lista.innerHTML = g.map(x => _tnFila({ pos: Number(x.pos), nombre: x.nombre, puntos: x.puntos, soy_yo: x.soy_yo, partidas: null }, x.monto, false)
+            lista.innerHTML = g.map(x => _tnFila({ pos: Number(x.pos), nombre: x.nombre, puntos: x.puntos, soy_yo: x.soy_yo, partidas: null }, x.monto, false, 'Recompensa ganada')
                 .replace(/<small>0 partidas<\/small>/, '')).join('');
             caja.classList.remove('hidden');
         }
