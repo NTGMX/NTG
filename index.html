@@ -388,6 +388,8 @@
             .cg-quitar { width: 2.4rem; }
         }
         @media (prefers-reduced-motion: reduce) { .cg-fila, .cg-marca, .cg-quitar { transition: none; } }
+        .hc-benef { margin-top: 0.15rem; font-size: 0.78rem; line-height: 1.35; color: rgb(148, 163, 184); overflow-wrap: anywhere; }
+        .hc-benef b { font-weight: 700; color: rgb(226, 232, 240); font-variant-numeric: tabular-nums; }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
         ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 3px; }
@@ -6777,12 +6779,28 @@
             }).join('');
         }
 
+        function beneficiarioCanje(c) {
+            const premio = c.tipo_premio || '', destino = String(c.cuenta_destino || '').trim(), digitos = destino.replace(/\D/g, '');
+            let ver = '';
+            if (/^paypal/i.test(premio)) {
+                // pr••••@gmail.com: con nombres muy cortos se deja ver menos.
+                const i = destino.lastIndexOf('@');
+                if (i > 0) ver = destino.slice(0, i > 4 ? 2 : 1) + '••••' + destino.slice(i);
+            } else if (/^transferencia spei/i.test(premio)) {
+                const banco = String(c.banco_plataforma || '').trim();
+                if (digitos.length >= 10) ver = (banco && banco !== 'N/A' ? banco + ' ' : 'CLABE ') + '•••• ' + digitos.slice(-4);
+            } else if (/^diamantes/i.test(premio)) {
+                if (destino) ver = 'ID ' + destino;
+            }
+            return ver ? '<p class="hc-benef">Beneficiario: <b>' + escapeHtml(ver) + '</b></p>' : '';
+        }
+
         async function cargarHistorialCanjes() {
             if (!currentUser) return;
             const lista = document.getElementById('lista-historial-canjes');
             const { data, error } = await _supabase
                 .from('retiros_pendientes')
-                .select('tipo_premio, monto_mxn, netcoins_deducidos, estatus, created_at')
+                .select('tipo_premio, monto_mxn, netcoins_deducidos, banco_plataforma, cuenta_destino, estatus, created_at')
                 .eq('user_id', currentUser.id)
                 .order('created_at', { ascending: false })
                 .limit(50);
@@ -6816,6 +6834,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-sm font-semibold text-white truncate">${escapeHtml(/^(paypal|transferencia spei|diamantes)/i.test(c.tipo_premio || '') ? c.tipo_premio : 'Recompensa ya no disponible')}</p>
+                                ${beneficiarioCanje(c)}
                                 <p class="text-xs text-slate-500">${fechaStr} · ${horaStr}</p>
                             </div>
                         </div>
