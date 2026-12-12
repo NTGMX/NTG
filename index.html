@@ -1565,7 +1565,7 @@
                     <span class="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-400 bg-clip-text text-transparent">gana dinero real</span>
                 </h2>
                 <p class="text-xl text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10">
-                    Gana NetCoins contestando encuestas pagadas, jugando, leyendo noticias y girando la ruleta diaria. Canjéalos por PayPal, SPEI o Diamantes de Free Fire.
+                    Gana NetCoins contestando encuestas pagadas, jugando, leyendo noticias y girando la ruleta diaria. Canjéalos por PayPal<span class="spei-portada">, SPEI</span> o Diamantes de Free Fire.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-3 mb-8">
                     <button onclick="irARegistro()" class="btn-principal px-8 py-4 rounded-xl font-black text-lg inline-flex items-center justify-center gap-3">
@@ -1576,8 +1576,8 @@
                     </button>
                 </div>
                 <ul class="flex flex-col items-start pl-1 sm:pl-0 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Sin invertir un peso</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Retiros desde $20 MXN</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span class="texto-portada-usd" data-usd="Sin invertir dinero">Sin invertir un peso</span></li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span>Retiros desde <span class="texto-portada-usd" data-usd="$1 USD">$20 MXN</span></span></li>
                     <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Pagos en 24–72 h hábiles</li>
                 </ul>
 
@@ -1783,7 +1783,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>¿Cuál es el mínimo para retirar?</summary>
-                        <p>Desde $20 MXN por PayPal o SPEI y desde 100 Diamantes de Free Fire.</p>
+                        <p>Desde <span class="texto-portada-usd" data-usd="$1 USD">$20 MXN</span> por PayPal<span class="spei-portada"> o SPEI</span> y desde 100 Diamantes de Free Fire.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cuánto tarda en llegar mi pago?</summary>
@@ -3642,7 +3642,10 @@
             }
             
             if (estatPagos) {
-                const nuevoValor = '$' + statsContadores.pagadoAUsuarios.toLocaleString('es-MX');
+                const enUsd = window.MONEDA_PAYPAL === 'USD';
+                const nuevoValor = enUsd
+                    ? '$' + Math.round(statsContadores.pagadoAUsuarios * 0.057).toLocaleString('en-US') + ' USD'
+                    : '$' + statsContadores.pagadoAUsuarios.toLocaleString('es-MX');
                 estatPagos.textContent = nuevoValor;
             }
             
@@ -9633,6 +9636,10 @@ function aplicarConversionesMonedas() {
         }
     });
     
+    document.querySelectorAll('.texto-portada-usd').forEach(elem => { elem.textContent = elem.dataset.usd; });
+    document.querySelectorAll('.spei-portada').forEach(elem => { elem.style.display = 'none'; });
+    if (typeof actualizarEstadisticas === 'function' && typeof statsContadores !== 'undefined') actualizarEstadisticas();
+
     document.querySelectorAll('.spei-canje-item').forEach(elem => {
         elem.style.display = 'none';
     });
