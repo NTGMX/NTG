@@ -687,6 +687,50 @@
             border-color: rgba(71, 85, 105, 0.7) !important;
             outline: none !important;
         }
+        /* ---------- Torneo semanal de la Torre ---------- */
+        .tn-tickets { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-radius: 1rem; padding: 0.75rem 1rem;
+            border: 1px solid rgba(245, 158, 11, 0.3); background: linear-gradient(90deg, rgba(120, 53, 15, 0.35), rgba(30, 41, 59, 0.6)); }
+        .tn-ticket-icono { width: 2.6rem; height: 2.6rem; border-radius: 0.8rem; display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+            background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); flex-shrink: 0; }
+        .tn-tickets-num { font-size: 1.4rem; font-weight: 900; color: #fde68a; line-height: 1; font-variant-numeric: tabular-nums; }
+        .tn-btn-tickets { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 800; color: #1c1917; white-space: nowrap;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b); border-radius: 0.7rem; padding: 0.55rem 0.8rem; transition: transform 0.15s, filter 0.15s; }
+        .tn-btn-tickets:hover { filter: brightness(1.08); }
+        .tn-btn-tickets:active { transform: scale(0.96); }
+        .tn-bote { margin-top: 1.1rem; border-radius: 1.1rem; padding: 1rem; text-align: center;
+            background: radial-gradient(120% 140% at 50% 0%, rgba(245, 158, 11, 0.22), rgba(15, 23, 42, 0.6) 70%); border: 1px solid rgba(245, 158, 11, 0.35); }
+        .tn-bote-etiqueta { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #fcd34d; }
+        .tn-bote-valor { font-size: 2.4rem; font-weight: 900; color: #fff; line-height: 1.1; margin-top: 0.25rem; font-variant-numeric: tabular-nums;
+            text-shadow: 0 4px 24px rgba(245, 158, 11, 0.35); }
+        .tn-bote-valor small { font-size: 1rem; color: #fcd34d; margin-left: 0.25rem; }
+        .tn-bote-sub { font-size: 0.72rem; color: rgb(148, 163, 184); margin-top: 0.2rem; }
+        .tn-premios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+        .tn-premio { border-radius: 0.85rem; padding: 0.6rem 0.4rem; text-align: center; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.18); }
+        .tn-premio .tn-medalla { font-size: 1.25rem; line-height: 1; }
+        .tn-premio p { font-size: 0.62rem; color: rgb(148, 163, 184); font-weight: 700; margin-top: 0.2rem; }
+        .tn-premio strong { display: block; font-size: 0.95rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+        .tn-premio.oro { border-color: rgba(250, 204, 21, 0.45); }
+        .tn-premio.plata { border-color: rgba(203, 213, 225, 0.35); }
+        .tn-premio.bronce { border-color: rgba(217, 119, 6, 0.4); }
+        .tn-cuenta { margin-top: 0.75rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.35rem; font-size: 0.78rem; color: rgb(203, 213, 225); }
+        .tn-cuenta strong { color: #fff; font-variant-numeric: tabular-nums; }
+        .tn-fila { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.7rem; border-radius: 0.8rem; background: rgba(15, 23, 42, 0.45); border: 1px solid transparent; }
+        .tn-fila + .tn-fila { margin-top: 0.4rem; }
+        .tn-fila.yo { border-color: rgba(168, 85, 247, 0.6); background: rgba(88, 28, 135, 0.3); }
+        .tn-pos { width: 1.9rem; height: 1.9rem; border-radius: 0.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            font-weight: 900; font-size: 0.8rem; color: #cbd5e1; background: rgba(51, 65, 85, 0.6); }
+        .tn-fila.p1 .tn-pos, .tn-fila.p2 .tn-pos, .tn-fila.p3 .tn-pos { font-size: 1.1rem; background: transparent; }
+        .tn-nombre { flex: 1; min-width: 0; font-weight: 700; font-size: 0.85rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tn-nombre small { display: block; font-size: 0.65rem; color: rgb(148, 163, 184); font-weight: 600; }
+        .tn-puntos { text-align: right; font-weight: 900; color: #fff; font-size: 0.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .tn-puntos small { display: block; font-size: 0.62rem; color: #fcd34d; font-weight: 800; }
+        .tn-vacio { text-align: center; font-size: 0.8rem; color: rgb(148, 163, 184); padding: 1.25rem 0.5rem; list-style: none; }
+        .tn-pasada { border: 1px solid rgba(245, 158, 11, 0.25); background: rgba(69, 26, 3, 0.25); }
+        .tn-barra { background: linear-gradient(90deg, #f59e0b, #facc15, #f59e0b); }
+        .tn-btn-encuestas { background: linear-gradient(90deg, #fbbf24, #f59e0b); color: #0f172a; }
+        .tn-btn-encuestas:hover { filter: brightness(1.1); }
+        @media (max-width: 380px) { .tn-bote-valor { font-size: 2rem; } .tn-btn-tickets { padding: 0.5rem 0.6rem; } }
+
         /* ---------- Torre NetGamer ---------- */
         .torre-tarjeta {
             background:
@@ -781,7 +825,7 @@
             position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 1.25rem;
             background: rgba(2, 6, 23, 0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
         }
-        #torre-capa-inicio, #torre-capa-pausa { pointer-events: none; background: rgba(2, 6, 23, 0.35); }
+        #torre-capa-inicio, #torre-capa-pausa { pointer-events: none; background: rgba(2, 6, 23, 0.35); -webkit-backdrop-filter: none; backdrop-filter: none; }
         .torre-oculto { display: none !important; }
         .torre-panel {
             width: 100%; max-width: 21rem; padding: 1.5rem; border-radius: 1.5rem;
@@ -2689,45 +2733,61 @@
                 </div>
 
                 <div id="tab-juegos" class="tab-content space-y-4 sm:space-y-5">
-                    <div class="flex items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-slate-800/60 px-4 py-3">
-                        <div>
-                            <p class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Vidas de hoy</p>
-                            <div id="vidas-display" class="text-xl leading-none mt-1">❤️❤️❤️</div>
+                    <div class="tn-tickets">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="tn-ticket-icono" aria-hidden="true">🎟️</span>
+                            <div class="min-w-0">
+                                <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Tus tickets</p>
+                                <p class="tn-tickets-num" id="tn-tickets">—</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5 truncate" id="tn-tickets-nota">Cada partida usa 1</p>
+                            </div>
                         </div>
-                        <button id="btn-recargar-vidas" onclick="abrirRecargarVidas()" class="hidden text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 rounded-lg px-3 py-2 transition active:scale-95 items-center gap-1.5">
-                            <i class="fa-solid fa-clock"></i> ¿Cuándo vuelven?
-                        </button>
+                        <button type="button" onclick="abrirRecargarVidas()" class="tn-btn-tickets"><i class="fa-solid fa-plus"></i> Conseguir tickets</button>
                     </div>
+
                     <div class="torre-tarjeta relative overflow-hidden rounded-2xl border border-purple-500/30 p-5 sm:p-7">
                         <span class="nv-capa nv-solo" aria-hidden="true"></span>
                         <div class="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-purple-600/25 blur-3xl"></div>
-                        <div class="relative flex items-center gap-6">
+                        <div class="relative flex items-start gap-6">
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center gap-2 mb-2">
-                                    <span class="text-[10px] font-black tracking-widest uppercase text-purple-300">NetGamer Arcade</span>
+                                    <span class="text-[10px] font-black tracking-widest uppercase text-purple-300">Torneo semanal</span>
                                     <span class="text-[10px] bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-full px-2 py-0.5 font-bold">NUEVO</span>
                                 </div>
                                 <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">Torre NetGamer</h2>
-                                <p class="text-sm text-slate-300 mt-1.5 max-w-md leading-relaxed">Apila los bloques lo más alto que puedas. Cada piso suma NetCoins y los bloques perfectos dan extra.</p>
+                                <p class="text-sm text-slate-300 mt-1.5 max-w-md leading-relaxed">Juega, suma puntos y pelea por el bote. Cada domingo a las 12 de la noche los 3 primeros del ranking se lo reparten.</p>
 
-                                <div class="grid grid-cols-2 gap-2 mt-5 max-w-md">
+                                <div class="tn-bote max-w-md">
+                                    <p class="tn-bote-etiqueta">🏆 Bote de esta semana</p>
+                                    <p class="tn-bote-valor"><span id="tn-bote">0</span><small>NC</small></p>
+                                    <p class="tn-bote-sub">+<span class="tn-nc-partida">500</span> NC con cada partida que alguien juega</p>
+                                    <p id="tn-arrastre" class="hidden tn-bote-sub text-amber-300">Incluye <span id="tn-arrastre-nc">0</span> NC que sobraron la semana pasada</p>
+                                    <div class="tn-premios">
+                                        <div class="tn-premio oro"><span class="tn-medalla">🥇</span><p>1.er lugar · 50%</p><strong><span id="tn-premio-1">0</span> NC</strong></div>
+                                        <div class="tn-premio plata"><span class="tn-medalla">🥈</span><p>2.º lugar · 30%</p><strong><span id="tn-premio-2">0</span> NC</strong></div>
+                                        <div class="tn-premio bronce"><span class="tn-medalla">🥉</span><p>3.er lugar · 20%</p><strong><span id="tn-premio-3">0</span> NC</strong></div>
+                                    </div>
+                                    <p class="tn-cuenta"><i class="fa-solid fa-hourglass-half text-amber-300"></i> Cierra en <strong id="tn-cuenta">—</strong></p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2 mt-4 max-w-md">
                                     <div class="torre-stat">
-                                        <p class="torre-stat-valor" id="torre-record">—</p>
-                                        <p class="torre-stat-etiqueta">Tu récord</p>
+                                        <p class="torre-stat-valor" id="tn-mis-puntos">0</p>
+                                        <p class="torre-stat-etiqueta">Tus puntos esta semana</p>
                                     </div>
                                     <div class="torre-stat">
-                                        <p class="torre-stat-valor text-amber-300" id="torre-ganado-hoy">0</p>
-                                        <p class="torre-stat-etiqueta">NC hoy</p>
+                                        <p class="torre-stat-valor text-amber-300" id="tn-mi-pos">—</p>
+                                        <p class="torre-stat-etiqueta">Tu lugar</p>
                                     </div>
                                 </div>
 
                                 <button id="btn-torre-jugar" onclick="torreJugar()" class="btn-torre mt-5">
                                     <i class="fa-solid fa-play"></i> <span class="btn-torre-texto">Jugar ahora</span>
-                                    <span class="btn-torre-costo"><span class="torre-costo-nc">1,000</span> NC + 1 ❤️</span>
+                                    <span class="btn-torre-costo">1 🎟️</span>
                                 </button>
                                 <p class="torre-aviso-costo">
                                     <i class="fa-solid fa-circle-info"></i>
-                                    <span>Cada partida cuesta <strong><span class="torre-costo-nc">1,000</span> NetCoins</strong> y <strong>1 vida</strong>. Se cobran al tocar <strong>Jugar ahora</strong>, aunque salgas antes de terminar.</span>
+                                    <span>Cada partida usa <strong>1 ticket</strong> al tocar <strong>Jugar ahora</strong>, aunque salgas antes de terminar.</span>
                                 </p>
                             </div>
                             <div class="torre-ilustracion hidden sm:flex" aria-hidden="true">
@@ -2736,37 +2796,37 @@
                         </div>
                     </div>
 
-                    <div>
-                        <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
-                            <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-info text-purple-400"></i> Cómo se juega</h3>
-                            <ol class="space-y-3">
-                                <li class="torre-paso"><span>1</span><p>Toca la pantalla (o presiona espacio) para soltar el bloque que se mueve.</p></li>
-                                <li class="torre-paso"><span>2</span><p>Lo que sobresale se corta y tu siguiente bloque será más pequeño.</p></li>
-                                <li class="torre-paso"><span>3</span><p>Si lo dejas exacto es <strong class="text-amber-300">Perfecto</strong>: no se corta y sumas extra. Con 3 seguidos el bloque crece.</p></li>
-                            </ol>
-                            <div class="torre-entrada mt-5">
-                                <span><i class="fa-solid fa-ticket"></i> Entrada por partida</span>
-                                <strong><span class="torre-costo-nc">1,000</span> NC + 1 ❤️</strong>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-700/60 grid grid-cols-3 gap-2 text-center">
-                                <div>
-                                    <p class="text-base font-black text-amber-300">+<span id="torre-cfg-piso">20</span></p>
-                                    <p class="text-[10px] text-slate-400 font-semibold">NC por piso</p>
-                                </div>
-                                <div>
-                                    <p class="text-base font-black text-amber-300">+<span id="torre-cfg-perfecto">10</span></p>
-                                    <p class="text-[10px] text-slate-400 font-semibold">NC por perfecto</p>
-                                </div>
-                                <div>
-                                    <p class="text-base font-black text-emerald-300">Sin límite</p>
-                                    <p class="text-[10px] text-slate-400 font-semibold">de NC por partida</p>
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-4 text-center">No hay límite por partida ni por día: entre más alto llegues, más ganas.</p>
+                    <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <h3 class="font-extrabold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-ranking-star text-amber-300"></i> Ranking de la semana</h3>
+                            <span id="tn-partidas" class="text-[11px] text-slate-400 font-semibold">0 partidas</span>
                         </div>
+                        <ol id="tn-ranking"><li class="tn-vacio">Cargando ranking...</li></ol>
+                        <ol id="tn-mi-fila" class="hidden mt-3 pt-3 border-t border-slate-700/60"></ol>
+                        <p class="text-[11px] text-slate-500 mt-4 text-center">Si hay empate, gana quien llegó primero a esos puntos.</p>
                     </div>
 
-                    <p class="text-center text-xs text-slate-500"><i class="fa-solid fa-gamepad mr-1"></i> Más juegos muy pronto.</p>
+                    <div id="tn-pasada" class="hidden tn-pasada rounded-2xl p-5">
+                        <h3 class="font-extrabold text-white text-sm flex items-center gap-2 mb-3"><i class="fa-solid fa-trophy text-amber-300"></i> <span id="tn-pasada-titulo">Ganadores de la semana pasada</span></h3>
+                        <ol id="tn-pasada-lista"></ol>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
+                        <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-info text-purple-400"></i> Cómo funciona el torneo</h3>
+                        <ol class="space-y-3">
+                            <li class="torre-paso"><span>1</span><p>Contesta <strong class="text-white">1 encuesta completa</strong> y recibe <strong class="text-amber-300">1 ticket 🎟️</strong>. Tus tickets no caducan.</p></li>
+                            <li class="torre-paso"><span>2</span><p>Cada partida usa 1 ticket y suma <strong class="text-amber-300">+<span class="tn-nc-partida">500</span> NC</strong> al bote de la semana.</p></li>
+                            <li class="torre-paso"><span>3</span><p>Cada piso vale <strong class="text-white">1 punto</strong> y cada <strong class="text-amber-300">Perfecto</strong>, 1 punto extra. Los puntos de <strong class="text-white">todas tus partidas</strong> de la semana se suman.</p></li>
+                            <li class="torre-paso"><span>4</span><p>El <strong class="text-white">domingo a las 12 de la noche</strong> (hora del centro de México) se cierra el ranking y el bote se deposita solo: <strong class="text-amber-300">1.º 50%</strong>, <strong class="text-slate-200">2.º 30%</strong> y <strong class="text-amber-500">3.º 20%</strong>.</p></li>
+                        </ol>
+                        <h4 class="font-extrabold text-white text-xs mt-5 mb-3 uppercase tracking-wider">Cómo se juega</h4>
+                        <ol class="space-y-3">
+                            <li class="torre-paso"><span>1</span><p>Toca la pantalla (o presiona espacio) para soltar el bloque que se mueve.</p></li>
+                            <li class="torre-paso"><span>2</span><p>Lo que sobresale se corta y tu siguiente bloque será más pequeño.</p></li>
+                            <li class="torre-paso"><span>3</span><p>Si lo dejas exacto es <strong class="text-amber-300">Perfecto</strong>: no se corta y sumas extra. Con 3 seguidos el bloque crece.</p></li>
+                        </ol>
+                        <p class="text-[11px] text-slate-500 mt-5 leading-relaxed">Las encuestas en las que no calificas no dan ticket, y si una encuesta se cancela se descuenta su ticket. El premio se deposita el lunes cerca de la 1:05 a.m. Si juegan menos de 3 personas, lo que nadie gana pasa al bote de la siguiente semana. Las partidas sospechosas no suman puntos. 👑 Con Premium recibes 1 ticket gratis cada día.</p>
+                    </div>
                 </div>
 
                 <div id="tab-premium" class="tab-content space-y-4 sm:space-y-6">
@@ -2810,8 +2870,8 @@
                             <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-3">Tus beneficios activos</h3>
                             <ul class="space-y-3">
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
-                                    <span class="w-7 h-7 rounded-full bg-rose-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-heart text-rose-400 text-xs"></i></span>
-                                    <span><strong class="text-white">6 vidas al día</strong> <span class="text-slate-400 text-xs">en la Torre (el doble que sin Premium)</span></span>
+                                    <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-ticket text-amber-400 text-xs"></i></span>
+                                    <span><strong class="text-white">1 ticket gratis al día</strong> <span class="text-slate-400 text-xs">para el torneo de la Torre</span></span>
                                 </li>
 
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
@@ -2851,7 +2911,7 @@
                             <ul class="space-y-3 mb-6">
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
                                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
-                                    <span><strong class="text-white">6 vidas al día</strong> <span class="text-slate-400">en la Torre (el doble que sin Premium)</span></span>
+                                    <span><strong class="text-white">1 ticket gratis al día</strong> <span class="text-slate-400">para el torneo de la Torre</span></span>
                                 </li>
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
                                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Badge <span class="text-amber-400 font-bold">👑 Premium</span> en tu perfil
@@ -2903,8 +2963,8 @@
                             <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Referidos</p>
                         </div>
                         <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center">
-                            <div id="perfil-stat-vidas" class="text-lg font-black text-rose-400 leading-tight">—</div>
-                            <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Vidas hoy</p>
+                            <div id="perfil-stat-vidas" class="text-lg font-black text-amber-300 leading-tight">—</div>
+                            <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Tickets</p>
                         </div>
                     </div>
 
@@ -2957,17 +3017,17 @@
                                 <span class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-crown text-amber-400 text-sm"></i></span>
                                 <div class="text-left">
                                     <p class="text-sm font-extrabold text-amber-300">Obtener Premium</p>
-                                    <p class="text-[11px] text-slate-400">6 vidas al día · badge · más</p>
+                                    <p class="text-[11px] text-slate-400">1 ticket diario · badge · más</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-amber-500/60 text-xs group-hover:text-amber-400 transition"></i>
                         </button>
                         <button id="btn-recargar-vidas-perfil" onclick="abrirRecargarVidas()" class="w-full flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-rose-500/40 rounded-xl px-4 py-3 transition active:scale-95 group">
                             <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-lg bg-rose-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-heart-circle-plus text-rose-400 text-sm"></i></span>
+                                <span class="w-8 h-8 rounded-lg bg-rose-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-ticket text-amber-400 text-sm"></i></span>
                                 <div class="text-left">
-                                    <p class="text-sm font-bold text-white">Sin vidas por hoy</p>
-                                    <p class="text-[11px] text-slate-400">Mira cuándo se recargan tus vidas</p>
+                                    <p class="text-sm font-bold text-white">Sin tickets</p>
+                                    <p class="text-[11px] text-slate-400">Contesta 1 encuesta y gana 1 ticket</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-slate-600 text-xs group-hover:text-rose-400 transition"></i>
@@ -3185,44 +3245,45 @@
         </div>
     </div>
 
-    <div id="modal-recargar-vidas"class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center z-[6001] p-0 sm:p-4">
+    <div id="modal-recargar-vidas" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center z-[6001] p-0 sm:p-4" onclick="if (event.target === this) cerrarRecargarVidas()">
         <div class="bg-slate-900 border border-slate-700 rounded-t-3xl sm:rounded-2xl w-full sm:max-w-sm shadow-2xl overflow-hidden">
-            <div class="h-1 w-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500"></div>
+            <div class="h-1 w-full tn-barra"></div>
             <div class="p-5">
                 <div class="flex items-center justify-between mb-5">
                     <div>
-                        <h3 class="text-lg font-black text-white">💔 Sin vidas por hoy</h3>
-                        <p class="text-xs text-slate-400 mt-0.5">Usaste todas tus vidas de la Torre</p>
+                        <h3 class="text-lg font-black text-white">🎟️ Consigue tickets</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Cada partida del torneo usa 1 ticket</p>
                     </div>
-                    <button onclick="cerrarRecargarVidas()" class="w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-full flex items-center justify-center text-slate-400 hover:text-white transition">
+                    <button onclick="cerrarRecargarVidas()" class="w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-full flex items-center justify-center text-slate-400 hover:text-white transition" aria-label="Cerrar">
                         <i class="fa-solid fa-xmark text-sm"></i>
                     </button>
                 </div>
 
                 <div class="flex items-center gap-3 bg-slate-800 border border-slate-700 rounded-xl px-4 py-4 mb-3">
-                    <div class="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-xl shrink-0">⏰</div>
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-xl shrink-0">📋</div>
                     <div class="text-left min-w-0">
-                        <p class="text-sm font-extrabold text-white">Tus vidas se recargan solas</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Cada día a medianoche (hora del centro de México)<span id="vidas-recarga-local"></span>. Gratis, sin hacer nada.</p>
+                        <p class="text-sm font-extrabold text-white">1 encuesta completa = 1 ticket</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Contesta una encuesta hasta el final. Si no calificas, no cuenta. Tus tickets no caducan.</p>
                     </div>
                 </div>
+
+                <button onclick="torneoConseguirTickets()" class="tn-btn-encuestas w-full flex items-center justify-center gap-2 font-extrabold rounded-xl py-3 transition active:scale-95">
+                    <i class="fa-solid fa-clipboard-list"></i> Ir a encuestas
+                </button>
 
                 <div id="vidas-bloque-premium">
                 <div class="flex items-center gap-3 my-3">
                     <div class="flex-1 h-px bg-slate-700"></div>
-                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">¿Quieres jugar más?</p>
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">¿Quieres más?</p>
                     <div class="flex-1 h-px bg-slate-700"></div>
                 </div>
 
-                <button onclick="cerrarRecargarVidas(); switchTab('tab-premium', null)" class="w-full flex items-center justify-between bg-gradient-to-r from-amber-950/60 to-slate-800 hover:from-amber-900/60 border border-amber-500/40 hover:border-amber-500/70 rounded-xl px-4 py-4 transition active:scale-95 group mb-4">
+                <button onclick="cerrarRecargarVidas(); switchTab('tab-premium', null)" class="w-full flex items-center justify-between bg-gradient-to-r from-amber-950/60 to-slate-800 hover:from-amber-900/60 border border-amber-500/40 rounded-xl px-4 py-3.5 transition active:scale-95 group mb-3">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-xl">👑</div>
                         <div class="text-left">
-                            <div class="flex items-center gap-2">
-                                <p class="text-sm font-extrabold text-white">NetGamer Premium</p>
-                                <span class="text-[10px] bg-amber-500/20 border border-amber-500/30 text-amber-300 rounded-full px-2 py-0.5 font-bold">+BENEFICIOS</span>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-0.5">6 vidas al día + badge + más</p>
+                            <p class="text-sm font-extrabold text-white">NetGamer Premium</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">1 ticket gratis al día + badge + más</p>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
@@ -3232,7 +3293,9 @@
                 </button>
                 </div>
 
-                <button onclick="cerrarRecargarVidas()" class="w-full text-sm font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl py-3 transition active:scale-95">Entendido</button>
+                <button onclick="cerrarRecargarVidas()" class="w-full text-sm font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl py-3 mt-3 transition active:scale-95">
+                    Ahora no
+                </button>
             </div>
         </div>
     </div>
@@ -3255,7 +3318,7 @@
                 <div class="text-[10px] font-bold tracking-[0.3em] text-white/50 uppercase mt-1">pisos</div>
                 <div id="torre-combo" class="torre-combo"></div>
             </div>
-            <div class="torre-nc-vivo pointer-events-none"><i class="fa-solid fa-coins"></i> <span id="torre-nc-vivo">0</span></div>
+            <div class="torre-nc-vivo pointer-events-none"><i class="fa-solid fa-star"></i> <span id="torre-nc-vivo">0</span> pts</div>
 
             <div id="torre-capa-inicio" class="torre-capa">
                 <div class="text-center">
@@ -3277,7 +3340,7 @@
                 <div class="torre-panel text-center">
                     <div class="w-12 h-12 mx-auto rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-xl"><i class="fa-solid fa-door-open"></i></div>
                     <p class="text-lg font-black text-white mt-3">¿Terminar la partida?</p>
-                    <p class="text-sm text-slate-400 mt-1">Se guardará con los pisos que llevas y la vida ya no se recupera.</p>
+                    <p class="text-sm text-slate-400 mt-1">Se guardará con los pisos que llevas y el ticket ya no se recupera.</p>
                     <div class="grid gap-2 mt-5">
                         <button type="button" onclick="torreSeguirJugando()" class="btn-torre w-full justify-center">Seguir jugando</button>
                         <button type="button" onclick="torreTerminarAhora()" class="torre-btn-secundario">Terminar partida</button>
@@ -3288,7 +3351,7 @@
             <div id="torre-capa-cargando" class="torre-capa torre-oculto">
                 <div class="text-center">
                     <div class="torre-spinner"></div>
-                    <p class="text-sm font-bold text-white mt-4">Guardando tu partida...</p>
+                    <p id="torre-cargando-texto" class="text-sm font-bold text-white mt-4">Guardando tu partida...</p>
                 </div>
             </div>
 
@@ -3311,7 +3374,7 @@
                     </div>
 
                     <div class="torre-premio mt-3">
-                        <i class="fa-solid fa-coins"></i> +<span id="torre-res-premio">0</span> NC
+                        <i class="fa-solid fa-star"></i> +<span id="torre-res-premio">0</span> puntos
                     </div>
                     <p id="torre-res-nota" class="text-xs text-slate-400 mt-3 leading-relaxed"></p>
 
@@ -3319,7 +3382,7 @@
                         <button type="button" id="torre-res-reintentar" onclick="torreEnviarResultado()" class="btn-torre w-full justify-center torre-oculto"><i class="fa-solid fa-rotate-right"></i> Reintentar guardar</button>
                         <button type="button" id="torre-res-otra" onclick="torreJugarOtraVez()" class="btn-torre w-full justify-center">
                             <i class="fa-solid fa-play"></i> <span class="btn-torre-texto">Otra vez</span>
-                            <span class="btn-torre-costo"><span class="torre-costo-nc">1,000</span> NC + 1 ❤️</span>
+                            <span class="btn-torre-costo">1 🎟️</span>
                         </button>
                         <button type="button" onclick="torreCerrar()" class="torre-btn-secundario">Salir</button>
                     </div>
@@ -5190,7 +5253,7 @@
             _premiumFechas = { premium_desde: p.premium_desde, premium_hasta: p.premium_hasta };
             await aplicarEstadoPremium();
 
-            pintarVidas(p);
+            if (esPrimeraVez) pintarTickets(); else cargarTorreResumen();
             cargarTabPerfil(p);
         }
 
@@ -6451,18 +6514,15 @@
                 .single()).data;
 
             if (data) {
-                const { vidas: vidasHoy, max: maxVidas } = estadoVidas(data);
                 const isPremium = !!data.is_premium;
 
                 document.getElementById('perfil-stat-nc').textContent        = (data.netcoins || 0).toLocaleString('es-MX');
                 document.getElementById('perfil-stat-referidos').textContent = data.total_referidos || 0;
-                document.getElementById('perfil-stat-vidas').textContent = `${vidasHoy}/${maxVidas}`;
+                pintarTickets();
                 document.getElementById('perfil-info-plan').textContent      = isPremium ? '👑 Premium' : 'Gratuito';
                 document.getElementById('perfil-info-plan').className        = `text-xs font-bold ${isPremium ? 'text-amber-400' : 'text-slate-300'}`;
                 document.getElementById('perfil-badge-premium').classList.toggle('hidden', !isPremium);
                 document.getElementById('perfil-btn-premium').classList.toggle('hidden', isPremium);
-                const btnRecPerfil = document.getElementById('btn-recargar-vidas-perfil');
-                if (btnRecPerfil) btnRecPerfil.classList.toggle('hidden', vidasHoy > 0);
             }
         }
 
@@ -6519,7 +6579,7 @@
         `;
 
         const textoTerminos = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 10 de diciembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 11 de diciembre de 2026</p>
             <h3 class="font-bold text-white mb-2">1. Aceptación</h3>
             <p>Estos Términos y Condiciones regulan el uso de NetGamer (netgamermx.com, "la Plataforma"). Al crear una cuenta o usar la Plataforma aceptas estos Términos y el Aviso de Privacidad. Si no estás de acuerdo, no te registres ni uses la Plataforma.</p>
             <p>Debes tener al menos 13 años. Si eres menor de 18 años, necesitas el consentimiento y la supervisión de tu madre, padre o tutor, quien deberá autorizar cualquier compra y cualquier canje, y es responsable del uso que hagas de la Plataforma.</p>
@@ -6529,7 +6589,7 @@
             <p>En las encuestas debes responder con información verdadera y con atención. El proveedor decide si calificas para cada encuesta: puede terminarla antes si no cumples el perfil buscado, en cuyo caso puede no haber recompensa o solo un premio menor. Si el proveedor revierte o cancela después una encuesta u oferta ya acreditada (por ejemplo, por respuestas inconsistentes, apresuradas o fraudulentas), NetGamer descontará de tu saldo las NetCoins correspondientes.</p>
             <p>b) Leer noticias en la sección correspondiente, con un límite de 100 noticias con recompensa por día. Si al momento de entrar a las noticias tienes encuestas disponibles en la Plataforma, para recibir recompensa por noticias primero debes completar en su totalidad al menos una encuesta ese día; las encuestas en las que el proveedor te descalifica, aunque otorguen un premio de consolación, no cuentan como completadas, y una encuesta que después sea revertida o cancelada por el proveedor deja de contar. Una vez completada, las noticias con recompensa quedan desbloqueadas hasta el final de ese día (hora del centro de México). Si no tienes encuestas disponibles, puedes recibir recompensa por noticias sin este requisito. Siempre puedes leer noticias sin recompensa.</p>
             <p>c) Girar la Ruleta Diaria: 1 giro gratis por día natural (hora del centro de México), igual para todos los usuarios. Además, cada encuesta de CPX Research completada correctamente a partir del 14 de noviembre de 2026 da 1 giro extra gratis; los giros extra se acumulan, no caducan y se usan después del giro gratis del día. Las encuestas en las que el usuario no califica no dan giro extra, y si CPX Research cancela una encuesta, se descuenta el giro extra que otorgó. Ninguna compra ni suscripción da giros: los giros no se venden. El premio de cada giro es aleatorio entre los montos mostrados en la ruleta y lo determina el servidor.</p>
-            <p>d) Jugar los juegos de la Plataforma, en los que el premio depende de la habilidad del jugador conforme a las reglas publicadas en cada juego. Algunos juegos cobran una entrada en NetCoins y/o vidas al iniciar cada partida; la entrada no es reembolsable una vez iniciada la partida, aunque la abandones. Las partidas que no se terminan dentro del tiempo límite del juego se dan por finalizadas.</p>
+            <p>d) Participar en el Torneo semanal de la Torre NetGamer, un juego en el que el resultado depende de la habilidad del jugador conforme a las reglas publicadas en el juego y en la sección 6. Cada partida usa 1 ticket al iniciarse; el ticket no se devuelve una vez iniciada la partida, aunque la abandones. Las partidas que no se terminan dentro del tiempo límite del juego se dan por finalizadas.</p>
             <p>e) Invitar amigos con tu enlace o código de invitación.</p>
             <p>f) Reclamar el bono de bienvenida al registrarte por primera vez.</p>
             <p>g) Abrir el <strong>Cofre de Navidad</strong>: un cofre gratis por persona y por día, del 12 al 31 de diciembre de 2026 (hora del centro de México). No requiere compra. El premio se asigna al azar en nuestro servidor, con estas probabilidades: 500 NC (65%), 1,000 NC (25%), 2,000 NC (7.5%), 5,000 NC (2%), 10,000 NC (0.45%), 100,000 NC (0.049%) y 1,000,000 NC (0.001%). El cofre que no se abra en su día no se acumula ni se repone. Las cuentas suspendidas o bloqueadas no participan.</p>
@@ -6541,15 +6601,17 @@
             <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú puedes recibir <strong>10,000 NetCoins</strong> por cada persona invitada, y la persona invitada puede recibir <strong>5,000 NetCoins</strong>, cuando su registro se valide. Si una persona creó su cuenta sin un enlace de invitación, puede escribir una sola vez el código de invitación de alguien que se registró antes que ella, dentro de los 3 días siguientes a crear su cuenta, con los mismos montos: <strong>10,000 NetCoins</strong> para quien invita y <strong>5,000 NetCoins</strong> para la persona invitada. El enlace y el código no se acumulan: por cada persona invitada se paga una sola vez.</p>
             <p>Para evitar abusos, NetGamer verifica la dirección IP de cada cuenta: <strong>solo se otorga un bono de bienvenida y un bono de referido por dirección IP</strong>. Los montos de los bonos pueden cambiar; el monto aplicable es el vigente al momento de reclamarlo.</p>
             <p><strong>Una cuenta por conexión:</strong> si creas una cuenta nueva desde una dirección IP que ya pertenece a otra cuenta que recibió el bono de bienvenida, la cuenta nueva <strong>quedará bloqueada automáticamente</strong> y no podrá usarse ni generar NetCoins, ya que los proveedores de encuestas y ofertas pueden cancelar los pagos cuando detectan varias cuentas en la misma conexión. Debes usar tu cuenta original. Si compartes internet con otras personas (familia, escuela o trabajo) y nunca habías creado una cuenta, escríbenos a soporte con el correo de la cuenta bloqueada para revisar tu caso.</p>
-            <h3 class="font-bold text-white mb-2 mt-4">6. Vidas, Premium y compras</h3>
-            <p>Los juegos usan "vidas" que se consumen al iniciar cada partida. Sin Premium tienes 3 vidas al día; se recargan solas a medianoche (hora del centro de México) y las que no uses no se acumulan. La suscripción <strong>Premium</strong> da 6 vidas al día, distintivo Premium y soporte prioritario durante el periodo pagado (no incluye giros adicionales en la Ruleta Diaria). Premium <strong>no se renueva automáticamente</strong>: al terminar el periodo, puedes renovarlo si lo deseas. Las vidas ilimitadas ya no están disponibles.</p>
-            <p>El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar vidas o Premium no otorga NetCoins.</p>
+            <h3 class="font-bold text-white mb-2 mt-4">6. Tickets, Torneo semanal, Premium y compras</h3>
+            <p><strong>Tickets.</strong> Cada partida del torneo usa 1 ticket. Recibes 1 ticket por cada encuesta de CPX Research que completes correctamente a partir del 11 de diciembre de 2026; las encuestas en las que no calificas no dan ticket y, si CPX Research cancela una encuesta, se descuenta el ticket que otorgó. Los tickets no caducan, no se venden por separado y no se pueden transferir. Las vidas ya no existen.</p>
+            <p><strong>Torneo semanal.</strong> Cada partida iniciada suma 500 NetCoins al bote de la semana; el bote lo aporta NetGamer y los jugadores no ponen NetCoins. En cada partida ganas 1 punto por piso y 1 punto extra por cada bloque perfecto, y los puntos de todas tus partidas de la semana se suman. La semana va del lunes a las 00:00 al domingo a las 23:59 (hora del centro de México). Al cierre, el bote se reparte automáticamente entre los tres jugadores con más puntos: 50% para el primer lugar, 30% para el segundo y 20% para el tercero, y se acredita el lunes alrededor de la 1:05 a.m. En caso de empate gana quien alcanzó primero esa puntuación. Si hay menos de tres jugadores con puntos, la parte no asignada pasa al bote de la semana siguiente. Las partidas sospechosas, rechazadas o que sigan en revisión al momento del cierre no suman puntos. Las cuentas suspendidas no participan.</p>
+            <p>La suscripción <strong>Premium</strong> da 1 ticket gratis por día (se entrega al abrir la sección de juegos o al jugar), distintivo Premium y soporte prioritario durante el periodo pagado (no incluye giros adicionales en la Ruleta Diaria). Premium <strong>no se renueva automáticamente</strong>: al terminar el periodo, puedes renovarlo si lo deseas.</p>
+            <p>El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar Premium no otorga NetCoins.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Canjes de recompensas</h3>
             <p>Puedes solicitar el canje de tus NetCoins por recompensas como transferencia bancaria (SPEI), PayPal o Diamantes de Free Fire, según los montos mínimos y equivalencias que se muestran en la sección de canjes al momento de solicitarlo. Debes contar con saldo suficiente y dar datos de destino correctos; NetGamer no se hace responsable de envíos hechos a datos incorrectos proporcionados por el usuario.</p>
             <p>Todos los canjes pasan por revisión antes de enviarse. NetGamer puede revisar, de forma manual o automática, el origen de las NetCoins (ofertas, partidas, referidos, etc.) y pedirte información adicional. El tiempo estimado de envío de un canje aprobado es de <strong>24 a 72 horas hábiles</strong>, aunque puede variar. Si un canje se rechaza sin que haya incumplimiento de tu parte, se te devolverán las NetCoins descontadas. Las equivalencias y montos mínimos pueden cambiar para solicitudes futuras, avisándolo previamente dentro de la Plataforma; no afectan a canjes ya solicitados.</p>
             <p>Eres responsable de las obligaciones fiscales que, en su caso, te correspondan por las recompensas que recibas.</p>
-            <h3 class="font-bold text-white mb-2 mt-4">8. Revisión de premios en juegos</h3>
-            <p>El resultado de cada partida se valida en nuestros servidores. Las partidas con premios altos o con resultados estadísticamente inusuales pueden quedar <strong>en revisión</strong> antes de acreditarse; el premio se acredita al aprobarse. Las partidas en las que se detecte manipulación, o que no puedan validarse, no generan premio, y la entrada no se devuelve.</p>
+            <h3 class="font-bold text-white mb-2 mt-4">8. Revisión de partidas</h3>
+            <p>El resultado de cada partida se valida en nuestros servidores. Las partidas con puntuaciones muy altas o con resultados estadísticamente inusuales pueden quedar <strong>en revisión</strong>; sus puntos se suman al aprobarse, siempre que sea antes del cierre de la semana. Las partidas en las que se detecte manipulación, o que no puedan validarse, no suman puntos, y el ticket no se devuelve.</p>
             <h3 class="font-bold text-white mb-2 mt-4">9. Conducta prohibida</h3>
             <p>Está <strong>estrictamente prohibido</strong>:</p>
             <p>a) Usar VPN, proxies, emuladores u otras herramientas para ocultar o falsificar tu IP, ubicación o dispositivo.</p>
@@ -6719,70 +6781,154 @@
             return (nombre || '?').slice(0,2).toUpperCase();
         }
 
-        async function cargarVidas() {
-            if (!currentUser) return;
-            const { data } = await _supabase
-                .from('perfiles')
-                .select('vidas_hoy, vidas_reset_fecha, is_premium, vidas_ilimitadas, vidas_ilimitadas_permanente, premium_hasta')
-                .eq('id', currentUser.id)
-                .single();
-            if (data) pintarVidas(data);
-        }
+        // Tickets del torneo (antes "vidas"): vienen del servidor junto con el ranking.
+        function cargarVidas() { return cargarTorreResumen(); }
 
-        // Vidas de la Torre: 3 al día (6 con Premium vigente). El día es el de
-        // México: se recargan a medianoche CDMX, igual que en Supabase (torre_iniciar).
         function hoyCDMX() {
             try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date()); }
             catch (e) { return new Date().toISOString().split('T')[0]; }
         }
-        function estadoVidas(data) {
-            const premium = !!(data && data.is_premium && data.premium_hasta && new Date(data.premium_hasta) >= new Date());
-            const max = premium ? 6 : 3;
-            const guardadas = Number(data && data.vidas_hoy);
-            const vidas = (!data || data.vidas_reset_fecha !== hoyCDMX() || !Number.isFinite(guardadas)) ? max : Math.max(0, guardadas);
-            return { vidas, max, premium };
-        }
 
-        function pintarVidas(data) {
-            const { vidas, max } = estadoVidas(data);
-            const el = document.getElementById('vidas-display');
-            const btnRecargar = document.getElementById('btn-recargar-vidas');
-            if (el) el.textContent = '❤️'.repeat(Math.min(vidas, max)) + '🖤'.repeat(Math.max(0, max - vidas)) + (vidas > max ? ` +${vidas - max}` : '');
-            if (btnRecargar) { if (vidas <= 0) { btnRecargar.classList.remove('hidden'); btnRecargar.style.display='flex'; } else { btnRecargar.classList.add('hidden'); btnRecargar.style.display=''; } }
-        }
+        function pintarVidas() { pintarTickets(); }
 
         // ================== TORRE NETGAMER ==================
         // El juego corre en el navegador; el premio lo calcula y lo abona
         // Supabase (torre_iniciar / torre_terminar), que valida el resultado.
-        const TORRE_CFG_BASE = { costo_entrada: 1000, nc_por_piso: 20, nc_por_perfecto: 10 };
+        const TORRE_CFG_BASE = { pts_por_piso: 1, pts_por_perfecto: 1, nc_por_partida: 500 };
         let _torreCfg = { ...TORRE_CFG_BASE };
         let _torreResumen = null;
         let _torrePartidaId = null;
-        let _torreVidasRestantes = null;
+        let _torreTickets = null;
         let _torreIniciando = false;
         let _torreSonido = true;
         try { _torreSonido = localStorage.getItem('torre_sonido') !== 'off'; } catch (e) {}
 
         const _torreFmt = n => Number(n || 0).toLocaleString('es-MX');
+        const _tnEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        let _tnDesfase = 0;          // reloj del servidor menos reloj del celular
+        let _tnReloj = null;
+        let _tnCargando = null;
+        let _tnUltimoRefresco = 0;
 
-        async function cargarTorreResumen() {
-            if (!currentUser) return;
-            const { data, error } = await _supabase.rpc('torre_resumen');
-            if (error || !data) return;
-            _torreResumen = data;
-            Object.keys(TORRE_CFG_BASE).forEach(k => { if (data[k] != null) _torreCfg[k] = data[k]; });
-            pintarTorreResumen();
+        // Estado del torneo: tickets, bote, premios y ranking. Si ya se está pidiendo, reutiliza esa petición.
+        function cargarTorreResumen() {
+            if (!currentUser) return Promise.resolve();
+            if (_tnCargando) return _tnCargando;
+            _tnCargando = (async () => {
+                try {
+                    const { data, error } = await _supabase.rpc('torneo_estado');
+                    if (error || !data || data.error) return;
+                    _torreResumen = data;
+                    Object.keys(TORRE_CFG_BASE).forEach(k => { if (data[k] != null) _torreCfg[k] = Number(data[k]); });
+                    _torreTickets = Math.max(0, Number(data.tickets) || 0);
+                    const servidor = Date.parse(data.ahora);
+                    if (Number.isFinite(servidor)) _tnDesfase = servidor - Date.now();
+                    pintarTorreResumen();
+                } catch (e) {
+                } finally {
+                    _tnCargando = null;
+                }
+            })();
+            return _tnCargando;
         }
 
         function pintarTorreResumen() {
             const d = _torreResumen;
             if (!d) return;
             const poner = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-            poner('torre-record', d.mi_record ? _torreFmt(d.mi_record) : '—');
-            poner('torre-ganado-hoy', _torreFmt(d.ganado_hoy));
-            poner('torre-cfg-piso', _torreFmt(_torreCfg.nc_por_piso));
-            poner('torre-cfg-perfecto', _torreFmt(_torreCfg.nc_por_perfecto));
-            document.querySelectorAll('.torre-costo-nc').forEach(el => { el.textContent = _torreFmt(_torreCfg.costo_entrada); });
+            pintarTickets();
+            poner('tn-bote', _torreFmt(d.bote));
+            [0, 1, 2].forEach(i => poner('tn-premio-' + (i + 1), _torreFmt(d.premios && d.premios[i])));
+            poner('tn-mis-puntos', _torreFmt(d.mis_puntos));
+            poner('tn-mi-pos', d.mi_posicion ? '#' + d.mi_posicion : '—');
+            poner('tn-partidas', Number(d.partidas_semana) === 1 ? '1 partida' : _torreFmt(d.partidas_semana) + ' partidas');
+            document.querySelectorAll('.tn-nc-partida').forEach(el => { el.textContent = _torreFmt(d.nc_por_partida); });
+            document.getElementById('tn-arrastre')?.classList.toggle('hidden', !(Number(d.arrastre) > 0));
+            poner('tn-arrastre-nc', _torreFmt(d.arrastre));
+            pintarRankingTorneo(d);
+            pintarSemanaPasada(d);
+            iniciarRelojTorneo();
+        }
+
+        function pintarTickets() {
+            const t = _torreTickets;
+            const texto = t == null ? '—' : _torreFmt(t);
+            ['tn-tickets', 'perfil-stat-vidas'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = texto; });
+            document.getElementById('btn-recargar-vidas-perfil')?.classList.toggle('hidden', t !== 0);
+            const nota = document.getElementById('tn-tickets-nota');
+            if (nota) nota.textContent = t === 0 ? 'Contesta 1 encuesta para jugar' : (t === 1 ? 'Te alcanza para 1 partida' : 'Cada partida usa 1');
+        }
+
+        function _tnFila(r, premio, esMia) {
+            const medalla = r.pos === 1 ? '🥇' : r.pos === 2 ? '🥈' : r.pos === 3 ? '🥉' : _torreFmt(r.pos);
+            const yo = r.soy_yo || esMia;
+            const nombre = esMia ? 'Tú' : _tnEsc(r.nombre) + (r.soy_yo ? ' <span class="text-purple-300">(tú)</span>' : '');
+            const partidas = Number(r.partidas) || 0;
+            return '<li class="tn-fila' + (r.pos <= 3 ? ' p' + r.pos : '') + (yo ? ' yo' : '') + '">'
+                + '<span class="tn-pos">' + medalla + '</span>'
+                + '<span class="tn-nombre">' + nombre + '<small>' + _torreFmt(partidas) + (partidas === 1 ? ' partida' : ' partidas') + '</small></span>'
+                + '<span class="tn-puntos">' + _torreFmt(r.puntos) + ' pts' + (premio != null ? '<small>+' + _torreFmt(premio) + ' NC</small>' : '') + '</span>'
+                + '</li>';
+        }
+
+        function pintarRankingTorneo(d) {
+            const lista = document.getElementById('tn-ranking');
+            if (!lista) return;
+            const filas = Array.isArray(d.ranking) ? d.ranking : [];
+            const premio = pos => (pos <= 3 && Array.isArray(d.premios)) ? d.premios[pos - 1] : null;
+            lista.innerHTML = filas.length
+                ? filas.map(r => _tnFila(r, premio(r.pos), false)).join('')
+                : '<li class="tn-vacio">Nadie ha jugado esta semana. ¡El primer lugar está libre!</li>';
+            const mia = document.getElementById('tn-mi-fila');
+            if (!mia) return;
+            if (d.mi_posicion && !filas.some(r => r.soy_yo)) {
+                mia.innerHTML = _tnFila({ pos: d.mi_posicion, puntos: d.mis_puntos, partidas: d.mis_partidas }, premio(d.mi_posicion), true);
+                mia.classList.remove('hidden');
+            } else {
+                mia.classList.add('hidden');
+            }
+        }
+
+        function pintarSemanaPasada(d) {
+            const caja = document.getElementById('tn-pasada'), lista = document.getElementById('tn-pasada-lista');
+            if (!caja || !lista) return;
+            if (d.cierre_pendiente) {
+                document.getElementById('tn-pasada-titulo').textContent = 'Pagando los premios de la semana pasada';
+                lista.innerHTML = '<li class="tn-vacio">Los premios se depositan solos el lunes cerca de la 1:05 a.m. (hora del centro de México).</li>';
+                caja.classList.remove('hidden');
+                return;
+            }
+            const p = d.semana_pasada, g = p && Array.isArray(p.ganadores) ? p.ganadores : [];
+            if (!g.length) { caja.classList.add('hidden'); return; }
+            document.getElementById('tn-pasada-titulo').textContent = 'Ganadores de la semana pasada';
+            lista.innerHTML = g.map(x => _tnFila({ pos: Number(x.pos), nombre: x.nombre, puntos: x.puntos, soy_yo: x.soy_yo, partidas: null }, x.monto, false)
+                .replace(/<small>0 partidas<\/small>/, '')).join('');
+            caja.classList.remove('hidden');
+        }
+
+        // Cuenta regresiva al cierre (domingo 12 de la noche, hora del centro de México), con la hora del servidor.
+        function iniciarRelojTorneo() {
+            if (_tnReloj) return;
+            const dos = n => String(n).padStart(2, '0');
+            const tic = () => {
+                const d = _torreResumen, el = document.getElementById('tn-cuenta');
+                if (!d || !el || el.offsetParent === null) return;   // pestaña oculta: no hace nada
+                const ms = Date.parse(d.cierre) - (Date.now() + _tnDesfase);
+                if (!(ms > 0)) {
+                    el.textContent = 'cerrando...';
+                    if (Date.now() - _tnUltimoRefresco > 20000) { _tnUltimoRefresco = Date.now(); cargarTorreResumen(); }
+                    return;
+                }
+                const s = Math.floor(ms / 1000), dias = Math.floor(s / 86400), hrs = Math.floor(s % 86400 / 3600), min = Math.floor(s % 3600 / 60);
+                el.textContent = dias > 0 ? dias + (dias === 1 ? ' día ' : ' días ') + hrs + ' h ' + min + ' min' : dos(hrs) + ':' + dos(min) + ':' + dos(s % 60);
+            };
+            tic();
+            _tnReloj = setInterval(tic, 1000);
+        }
+
+        function _torreTextoCargando(t) {
+            const el = document.getElementById('torre-cargando-texto');
+            if (el) el.textContent = t;
         }
 
         function _torreBotonesCargando(cargando) {
@@ -6805,29 +6951,43 @@
             _torreBotonesCargando(true);
             if (window.nvMusica) nvMusica.preparar();
             try {
+                // Sin tickets: primero revisa si ya ganó uno (pudo acabar una encuesta hace poco).
+                if (_torreTickets === 0) {
+                    await cargarTorreResumen();
+                    if (_torreTickets === 0) {
+                        if (!document.getElementById('modal-torre').classList.contains('hidden')) torreCerrar();
+                        abrirRecargarVidas();
+                        return;
+                    }
+                }
+                // La pantalla del juego se abre al instante y el ticket se descuenta mientras tanto.
+                TorreJuego.abrir();
+                _torreTextoCargando('Preparando tu partida...');
+                _torreCapa('torre-capa-cargando');
                 const { data, error } = await _supabase.rpc('torre_iniciar');
                 if (error || !data || data.error) {
                     const codigo = data && data.error;
+                    torreCerrar();
+                    if (codigo === 'sin_tickets') {
+                        _torreTickets = 0;
+                        pintarTickets();
+                        setTimeout(abrirRecargarVidas, 250);
+                        return;
+                    }
                     const mensajes = {
-                        sin_vidas: `💔 Ya no tienes vidas hoy. Se recargan ${typeof textoHoraReinicio === 'function' ? textoHoraReinicio() : 'a medianoche'}.`,
-                        sin_netcoins: `💰 Necesitas ${_torreFmt((data && data.costo) || _torreCfg.costo_entrada)} NetCoins para jugar una partida.`,
                         cuenta_suspendida: 'Tu cuenta está suspendida y no puede jugar.',
                         sin_sesion: 'Tu sesión expiró. Vuelve a iniciar sesión.'
                     };
                     mostrarNotificacion(mensajes[codigo] || '⚠️ No se pudo iniciar la partida. Intenta de nuevo.', 'error');
-                    if (codigo === 'sin_vidas') {
-                        torreCerrar();
-                        setTimeout(abrirRecargarVidas, 400);
-                    }
                     return;
                 }
                 _torrePartidaId = data.partida_id;
-                _torreVidasRestantes = Number.isFinite(Number(data.vidas_restantes)) ? Number(data.vidas_restantes) : null;
-                if (data.costo != null) _torreCfg.costo_entrada = data.costo;
-                cargarVidas();
-                refrescarPerfilLigero();
-                TorreJuego.abrir();
+                const quedan = Number(data.tickets_restantes);
+                _torreTickets = Number.isFinite(quedan) ? Math.max(0, quedan) : null;
+                pintarTickets();
+                _torreCapa('torre-capa-inicio');
             } catch (e) {
+                torreCerrar();
                 mostrarNotificacion('⚠️ No se pudo iniciar la partida. Revisa tu conexión.', 'error');
             } finally {
                 _torreIniciando = false;
@@ -6836,11 +6996,6 @@
         }
 
         function torreJugarOtraVez() {
-            if (_torreVidasRestantes === 0) {
-                torreCerrar();
-                abrirRecargarVidas();
-                return;
-            }
             torreJugar();
         }
 
@@ -6852,6 +7007,7 @@
 
         let _torreEstadoAntesDeSalir = null;
         function torreSalir() {
+            if (_torreIniciando) return;
             const estado = TorreJuego.estado();
             if (estado === 'inactivo') { torreCerrar(); return; }
             if (estado === 'terminado') {
@@ -6923,6 +7079,7 @@
             const stats = TorreJuego.stats();
             document.getElementById('torre-res-reintentar').classList.add('torre-oculto');
             if (!_torrePartidaId) { torreMostrarResultado(null, 'partida_no_encontrada'); return; }
+            _torreTextoCargando('Guardando tu partida...');
             _torreCapa('torre-capa-cargando');
             let data = null, error = null;
             try {
@@ -6951,14 +7108,14 @@
             document.getElementById('torre-res-combo').textContent = stats.comboMax ? 'x' + stats.comboMax : '—';
             document.getElementById('torre-res-record').classList.toggle('torre-oculto', !(res && res.nuevo_record));
 
-            const premio = res ? (res.en_revision ? res.premio_revision : res.premio) : 0;
-            const premioEl = document.getElementById('torre-res-premio');
-            premioEl.textContent = '0';
-            if (premio > 0) {
+            const puntos = res ? Number(res.en_revision ? res.puntos_revision : res.puntos) || 0 : 0;
+            const puntosEl = document.getElementById('torre-res-premio');
+            puntosEl.textContent = '0';
+            if (puntos > 0) {
                 const inicio = performance.now();
                 const animar = ahora => {
                     const p = Math.min(1, (ahora - inicio) / 900);
-                    premioEl.textContent = _torreFmt(Math.round(premio * (1 - Math.pow(1 - p, 3))));
+                    puntosEl.textContent = _torreFmt(Math.round(puntos * (1 - Math.pow(1 - p, 3))));
                     if (p < 1) requestAnimationFrame(animar);
                 };
                 requestAnimationFrame(animar);
@@ -6973,26 +7130,30 @@
             } else if (codigoError) {
                 nota = 'Esta partida ya no se pudo guardar.';
             } else if (res.sospechosa) {
-                nota = 'No pudimos validar esta partida, así que no generó NetCoins.';
+                nota = 'No pudimos validar esta partida, así que no sumó puntos.';
             } else if (res.en_revision) {
-                nota = '¡Gran partida! Por seguridad, este premio queda en revisión y se agregará a tu saldo en cuanto lo aprobemos.';
-            } else if (premio > 0) {
-                nota = 'Las NetCoins ya están en tu saldo.';
+                nota = '¡Gran partida! Por seguridad queda en revisión: sus puntos se suman a tu total en cuanto la aprobemos.';
+            } else if (res.semana_cerrada) {
+                nota = 'Esta partida empezó antes del cierre, así que sus puntos contaron para la semana pasada.';
+            } else if (puntos > 0) {
+                const pos = Number(res.mi_posicion) || 0;
+                nota = 'Llevas ' + _torreFmt(res.mis_puntos) + ' puntos esta semana' + (pos ? ' y vas en el lugar #' + pos + '.' : '.')
+                    + (pos && pos <= 3 ? ' ¡Estás en zona de premio! 🏆' : '');
             } else {
-                nota = 'Coloca al menos un bloque para ganar NetCoins.';
+                nota = 'Coloca al menos un bloque para sumar puntos.';
             }
             document.getElementById('torre-res-nota').textContent = nota;
 
             const otra = document.getElementById('torre-res-otra');
             const textoOtra = otra.querySelector('.btn-torre-texto');
             const costoOtra = otra.querySelector('.btn-torre-costo');
-            const sinVidas = _torreVidasRestantes === 0;
-            textoOtra.textContent = textoOtra.dataset.original = sinVidas ? 'Sin vidas por hoy' : 'Otra vez';
-            costoOtra.classList.toggle('torre-oculto', sinVidas);
-            costoOtra.innerHTML = _torreFmt(_torreCfg.costo_entrada) + ' NC' + (_torreVidasRestantes === null ? '' : ' + 1 ❤️');
-            document.getElementById('torre-res-vidas').textContent = _torreVidasRestantes === null
+            const sinTickets = _torreTickets === 0;
+            textoOtra.textContent = textoOtra.dataset.original = sinTickets ? 'Conseguir tickets' : 'Otra vez';
+            costoOtra.classList.toggle('torre-oculto', sinTickets);
+            costoOtra.textContent = '1 🎟️';
+            document.getElementById('torre-res-vidas').textContent = _torreTickets == null
                 ? ''
-                : `Te ${_torreVidasRestantes === 1 ? 'queda 1 vida' : 'quedan ' + _torreVidasRestantes + ' vidas'} hoy`;
+                : (_torreTickets === 1 ? 'Te queda 1 ticket' : 'Te quedan ' + _torreFmt(_torreTickets) + ' tickets');
 
             _torreCapa('torre-capa-resultado');
             if (res && res.nuevo_record) _torreTono(880, 0.5, 'triangle', 0.12, 1320);
@@ -7119,7 +7280,7 @@
             function moverActual() {
                 actual.x = TorreReglas.posicion(actual.tx, altura, actual.t) / 1000;
             }
-            const ncAcumuladas = () => altura * _torreCfg.nc_por_piso + perfectos * _torreCfg.nc_por_perfecto;
+            const ncAcumuladas = () => altura * _torreCfg.pts_por_piso + perfectos * _torreCfg.pts_por_perfecto;
 
             function hud(pop) {
                 const a = document.getElementById('torre-altura');
@@ -7144,12 +7305,12 @@
                 actual.x = px / 1000;
                 if (r.perdio) { perder(); return; }
 
-                let ganado = _torreCfg.nc_por_piso;
+                let ganado = _torreCfg.pts_por_piso;
                 combo = r.combo;
                 if (r.perfecto) {
                     perfectos++;
                     comboMax = Math.max(comboMax, combo);
-                    ganado += _torreCfg.nc_por_perfecto;
+                    ganado += _torreCfg.pts_por_perfecto;
                     actual.x = r.x / 1000;
                     actual.w = r.w / 1000;
                     efectoPerfecto(actual);
@@ -7351,10 +7512,12 @@
 
                 if (actual) {
                     const y = ySup(actual.i * ALTO_BLOQUE);
-                    ctx.shadowColor = color(actual.i, 65);
-                    ctx.shadowBlur = 18;
+                    // Halo ligero: el desenfoque (shadowBlur) en cada cuadro trababa los celulares.
+                    ctx.globalAlpha = 0.22;
+                    ctx.fillStyle = color(actual.i, 65);
+                    ctx.fillRect(actual.x - 4, y - 4, actual.w + 8, ALTO_BLOQUE + 8);
+                    ctx.globalAlpha = 1;
                     bloque(actual.x, y, actual.w, color(actual.i));
-                    ctx.shadowBlur = 0;
                 }
 
                 caidas.forEach(c => {
@@ -7472,20 +7635,22 @@
         switchTab = function(tabId, event) {
             _switchTabOriginal(tabId, event);
             if (tabId === 'tab-juegos') {
-                cargarVidas();
                 cargarTorreResumen();
+                if (window.nvMusica) nvMusica.precalentar();
             }
         };
 
         function abrirRecargarVidas() {
-            const local = document.getElementById('vidas-recarga-local');
-            if (local) {
-                const t = typeof textoHoraReinicio === 'function' ? textoHoraReinicio() : 'a medianoche';
-                local.textContent = t === 'a medianoche' ? '' : `, o sea ${t}`;
-            }
             const yaPremium = !!(isPremium && _premiumFechas && _premiumFechas.premium_hasta && new Date(_premiumFechas.premium_hasta) >= new Date());
             document.getElementById('vidas-bloque-premium')?.classList.toggle('hidden', yaPremium);
             document.getElementById('modal-recargar-vidas').classList.remove('hidden');
+        }
+
+        function torneoConseguirTickets() {
+            cerrarRecargarVidas();
+            if (typeof window.irAEncuestasConGuia === 'function') { window.irAEncuestasConGuia(); return; }
+            switchTab('tab-ofertas', null);
+            if (typeof cambiarMuroTab === 'function') cambiarMuroTab('cpx');
         }
 
         function cerrarRecargarVidas() {
@@ -9717,21 +9882,30 @@ document.addEventListener('DOMContentLoaded', () => {
             return pista;
         }
 
-        var pista = null, generando = null, fuente = null, volumen = null, inicio = 0, punto = 0, quiere = false;
+        var pista = null, calculando = null, generando = null, fuente = null, volumen = null, inicio = 0, punto = 0, quiere = false;
 
-        function generar() {
-            if (generando) return generando;
-            generando = new Promise(function (ok, mal) {
+        // Calcula las notas en el Worker. Se hace antes (al abrir la sección de juegos) para que
+        // al tocar "Jugar" el celular no tenga que hacer ese trabajo mientras arranca la partida.
+        function calcular() {
+            if (calculando) return calculando;
+            calculando = new Promise(function (ok, mal) {
                 var url = URL.createObjectURL(new Blob(['onmessage=function(e){var p=(' + componer + ')(e.data);postMessage(p,[p.buffer])}'], { type: 'text/javascript' }));
                 var w = new Worker(url);
                 w.onmessage = function (e) { ok(e.data); w.terminate(); URL.revokeObjectURL(url); };
                 w.onerror = function () { mal(); w.terminate(); URL.revokeObjectURL(url); };
                 w.postMessage(FS);
-            }).then(function (datos) {
+            });
+            calculando.catch(function () { calculando = null; }); // si falla, se puede volver a intentar
+            return calculando;
+        }
+
+        function generar() {
+            if (generando) return generando;
+            generando = calcular().then(function (datos) {
                 pista = _torreAudio.createBuffer(1, datos.length, FS);
                 pista.getChannelData(0).set(datos);
                 if (quiere) sonar();
-            }).catch(function () { /* sin música: el juego sigue igual */ });
+            }).catch(function () { generando = null; /* sin música: el juego sigue igual */ });
             return generando;
         }
 
@@ -9767,6 +9941,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('visibilitychange', function () { if (document.hidden) { quiere = false; callar(); } });
 
         return {
+            // Al abrir la sección de juegos: deja las notas listas sin hacer ruido ni crear el audio.
+            precalentar: function () {
+                if (!_torreSonido) return;
+                try { calcular().catch(function () {}); } catch (e) {}
+            },
             // Se llama al tocar "Jugar": los celulares solo permiten sonido después de un toque.
             preparar: function () {
                 punto = 0;
