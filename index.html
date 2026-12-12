@@ -307,14 +307,6 @@
             #landing-scroll-hint .scroll-hint-circulo, #ofertas-scroll-hint .scroll-hint-circulo { animation: none; }
         }
 
-        #ad-native-banner, #ad-mobile-320-wrap, #ad-desktop-728 {
-            display: none !important;
-        }
-        body.ads-enabled #ad-native-banner,
-        body.ads-enabled #ad-mobile-320-wrap,
-        body.ads-enabled #ad-desktop-728 {
-            display: flex !important;
-        }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
@@ -867,6 +859,11 @@
         .tn-faq details[open] summary::after { content: '−'; }
         .tn-faq details p { padding: 0 0.9rem 0.85rem; font-size: 0.82rem; line-height: 1.55; color: rgb(203, 213, 225); }
         .tn-faq details p strong { color: #fff; }
+        .pm-lista { margin: -0.35rem 0 0; padding: 0 0.9rem 0.85rem 2rem; list-style: disc; font-size: 0.82rem; line-height: 1.55; color: rgb(203, 213, 225); }
+        .pm-lista li + li { margin-top: 0.3rem; }
+        .pm-lista strong { color: #fff; }
+        .pm-pie { margin-top: 1rem; font-size: 0.78rem; line-height: 1.6; color: rgb(148, 163, 184); text-align: center; }
+        .pm-pie button { color: #fbbf24; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
         .tn-como details { border-radius: 1rem; border-color: rgba(251, 191, 36, 0.3); }
         .tn-como summary { padding: 0.95rem 1rem; font-size: 0.9rem; }
         .tn-como .tn-pasos { padding: 0 0.75rem 0.75rem; }
@@ -1895,7 +1892,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>¿Tengo que pagar o invertir algo?</summary>
-                        <p>No. Registrarte y ganar NetCoins es gratis. Existe una membresía Premium opcional con beneficios extra (1 ticket diario para el torneo y sin anuncios en pantalla completa, entre otros), pero no la necesitas para ganar ni para retirar.</p>
+                        <p>No. Registrarte y ganar NetCoins es gratis. Existe una membresía Premium opcional con beneficios extra (1 ticket diario para el torneo y sin anuncios en NetGamer, entre otros), pero no la necesitas para ganar ni para retirar.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cómo gano NetCoins?</summary>
@@ -3094,7 +3091,7 @@
                                 </li>
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
                                     <span class="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-ban text-emerald-400 text-xs"></i></span>
-                                    <span><strong class="text-white">Sin anuncios en pantalla completa</strong> <span class="text-slate-400 text-xs">(solo verás los banners pequeños)</span></span>
+                                    <span><strong class="text-white">Sin anuncios en NetGamer</strong></span>
                                 </li>
 
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
@@ -3109,7 +3106,7 @@
                             </ul>
                         </div>
 
-                        <button onclick="iniciarPagoPremium()"
+                        <button onclick="iniciarPagoPremium()" id="btn-renovar-premium"
                             class="w-full bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 font-bold py-3 rounded-xl transition active:scale-95 text-sm flex items-center justify-center gap-2">
                             <i class="fa-solid fa-rotate-right text-amber-400"></i> Renovar suscripción — <span data-precio-mxn="49">$49 MXN</span>
                         </button>
@@ -3138,7 +3135,7 @@
                                 </li>
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
                                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
-                                    <span><strong class="text-white">Sin anuncios en pantalla completa</strong> <span class="text-slate-400">(solo verás los banners pequeños)</span></span>
+                                    <span><strong class="text-white">Sin anuncios en NetGamer</strong></span>
                                 </li>
                                 <li class="flex items-center gap-3 text-sm text-slate-200">
                                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Badge <span class="text-amber-400 font-bold">👑 Premium</span> en tu perfil
@@ -3160,6 +3157,68 @@
                             <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-store text-red-400"></i> OXXO</span>
                             <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-emerald-400"></i> Transferencia</span>
                         </div>
+                    </div>
+                    <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5 tn-faq" id="premium-preguntas">
+                        <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-question text-amber-400"></i> Preguntas frecuentes sobre Premium</h3>
+                        <details>
+                            <summary>¿Qué incluye Premium?</summary>
+                            <p>Mientras tu Premium esté activo tienes:</p>
+                            <ul class="pm-lista">
+                                <li><strong>1 ticket gratis al día</strong> para jugar en el torneo de la Torre.</li>
+                                <li><strong>Sin anuncios en NetGamer.</strong></li>
+                                <li><strong>Distintivo 👑 Premium</strong> en tu perfil.</li>
+                                <li><strong>Soporte prioritario:</strong> tu chat nos aparece marcado como Premium para atenderlo antes.</li>
+                            </ul>
+                        </details>
+                        <details>
+                            <summary>¿Qué anuncios se quitan?</summary>
+                            <p>Los anuncios de imagen y video que aparecen en <strong>pantalla completa</strong> mientras usas NetGamer. Con Premium activo ya no te sale ninguno, en cualquier celular o computadora donde entres con tu cuenta.</p><p>Lo que sí puedes ver son <strong>avisos de NetGamer</strong> (por ejemplo, una novedad o un evento) y el contenido propio de las páginas de encuestas, que son de otras empresas.</p>
+                        </details>
+                        <details>
+                            <summary>¿También se quitan los anuncios de PulsoMX?</summary>
+                            <p><strong>No.</strong> Premium solo quita los anuncios <strong>dentro de NetGamer</strong> (netgamermx.com). PulsoMX, la página donde lees las noticias, es un sitio aparte y ahí los anuncios se siguen mostrando aunque tengas Premium.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cuánto cuesta y cuánto dura?</summary>
+                            <p>Cuesta <strong data-precio-mxn="49">$49 MXN</strong> y dura <strong>1 mes</strong> desde que se confirma tu pago. Ese es el total: no hay cargos extra de NetGamer. En esta misma sección verás la fecha en que empieza y la fecha en que vence.</p>
+                        </details>
+                        <details>
+                            <summary>¿Se cobra solo cada mes?</summary>
+                            <p><strong>No.</strong> Es un solo pago por un mes. No guardamos tu tarjeta y no hay cobros automáticos, así que no tienes que cancelar nada. Si quieres seguir, tú decides cuándo renovar.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cómo puedo pagar?</summary>
+                            <p><strong>En México:</strong> con MercadoPago, usando tarjeta, OXXO o transferencia.</p><p><strong>En otros países:</strong> con PayPal, usando tu cuenta de PayPal o una tarjeta de crédito o débito. El cobro es en dólares.</p><p>NetGamer nunca ve ni guarda los datos de tu tarjeta.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cuándo se activa mi Premium?</summary>
+                            <p>Se activa <strong>solo</strong>, en cuanto MercadoPago o PayPal nos confirma el pago. Con tarjeta o PayPal normalmente es en poco tiempo. Con OXXO o transferencia puede tardar más, porque depende de que se acredite tu pago. Si ya pagaste y no lo ves, recarga la página.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cómo recibo mi ticket diario?</summary>
+                            <p>Entra a la sección <strong>Torneos</strong> y se agrega solo a tus tickets, una vez por día. El día cambia a la medianoche (hora del centro de México).</p><p><strong>Importante:</strong> si un día no entras a Torneos, el ticket de ese día no se guarda para después. Los que ya recibiste <strong>no caducan</strong>.</p>
+                        </details>
+                        <details>
+                            <summary>¿Con Premium gano más NetCoins o me pagan más rápido?</summary>
+                            <p><strong>No.</strong> Comprar Premium no da NetCoins, ni giros extra en la ruleta, ni más encuestas, y los canjes tienen el mismo plazo para todos: de 24 a 72 horas hábiles. El ticket diario te da una partida más en el torneo, pero no asegura que ganes un premio.</p><p>Premium es <strong>opcional</strong>: puedes ganar y canjear sin comprarlo.</p>
+                        </details>
+                        <details>
+                            <summary>¿Puedo renovar antes de que se venza?</summary>
+                            <p><strong>Sí, y no pierdes días.</strong> El mes nuevo se suma a los días que todavía te quedan. Solo toca "Renovar suscripción" en esta sección.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué pasa cuando se termina?</summary>
+                            <p>Tu cuenta vuelve a ser gratuita: regresan los anuncios y dejas de recibir el ticket diario, el distintivo y el soporte prioritario. <strong>Conservas</strong> tus NetCoins, tu historial, tus giros extra y los tickets que no usaste.</p>
+                        </details>
+                        <details>
+                            <summary>¿Puedo pedir un reembolso?</summary>
+                            <p>Como es un beneficio digital que se activa al momento, una vez activado no hay reembolso. <strong>Sí lo corregimos o te devolvemos tu dinero</strong> si te cobraron dos veces, si te cobraron y Premium no se activó, o si la falla fue de NetGamer. Esto no limita tus derechos como consumidor.</p>
+                        </details>
+                        <details>
+                            <summary>Pagué y no se activó, ¿qué hago?</summary>
+                            <p>Primero recarga la página. Si pagaste en OXXO o por transferencia, espera a que se acredite tu pago. Si ya se acreditó y sigue sin activarse, escríbenos por el chat de soporte con tu <strong>comprobante</strong>, la <strong>fecha</strong> y el <strong>correo de tu cuenta</strong> de NetGamer. Nunca nos mandes los datos de tu tarjeta ni tu contraseña.</p>
+                        </details>
+                        <p class="pm-pie">¿Te quedó otra duda? <button type="button" onclick="abrirSoporte()">Escríbenos por el chat</button>. Al comprar Premium aceptas los <button type="button" onclick="abrirTerminos()">Términos y Condiciones</button> (sección 6).</p>
                     </div>
                 </div>
 
@@ -3244,7 +3303,7 @@
                                 <span class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-crown text-amber-400 text-sm"></i></span>
                                 <div class="text-left">
                                     <p class="text-sm font-extrabold text-amber-300">Obtener Premium</p>
-                                    <p class="text-[11px] text-slate-400">Sin anuncios en pantalla completa · 1 ticket diario</p>
+                                    <p class="text-[11px] text-slate-400">Sin anuncios en NetGamer · 1 ticket diario</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-amber-500/60 text-xs group-hover:text-amber-400 transition"></i>
@@ -3267,53 +3326,7 @@
 
                 </div>
 
-                <script>
-                if (!window.crearIframeAdSandbox) {
-                    window.crearIframeAdSandbox = function(srcdocHtml, cssTexto) {
-                        var ifr = document.createElement('iframe');
-                        ifr.title = 'Publicidad';
-                        ifr.setAttribute('sandbox', 'allow-popups allow-scripts allow-popups-to-escape-sandbox allow-forms');
-                        ifr.setAttribute('frameborder', '0');
-                        ifr.setAttribute('scrolling', 'no');
-                        ifr.style.cssText = cssTexto;
-                        ifr.srcdoc = srcdocHtml;
-                        return ifr;
-                    };
-                }
-                </script>
-                <div class="hidden sm:flex justify-center mt-4 mb-2" id="ad-desktop-728">
-                    <script>
-                    (function(){
-                        var wrap = document.currentScript.parentElement;
-                        wrap.appendChild(window.crearIframeAdSandbox(
-                            "<html><body style='margin:0;overflow:hidden;'><script>atOptions = {'key':'1e445d6376d731d4b4b8b14f689c49ee','format':'iframe','height':90,'width':728,'params':{}};<\/script><script src='https://www.highperformanceformat.com/1e445d6376d731d4b4b8b14f689c49ee/invoke.js'><\/script></body></html>",
-                            'width:728px;height:90px;border:none;overflow:hidden;'
-                        ));
-                    })();
-                    </script>
-                </div>
-
-                <div id="ad-native-banner" class="flex justify-center mt-6 mb-2">
-                    <div id="container-08103591ba362aeb7a7ee360f307d4ac"></div>
-                </div>
-
             </main>
-        </div>
-
-        <div class="sm:hidden fixed bottom-[72px] left-0 right-0 z-40 flex justify-center pointer-events-none">
-            <div class="pointer-events-auto" id="ad-mobile-320-wrap">
-                <script>
-                (function(){
-                    var wrap = document.currentScript.parentElement;
-                    if (window.crearIframeAdSandbox) {
-                        wrap.appendChild(window.crearIframeAdSandbox(
-                            "<html><body style='margin:0;overflow:hidden;'><script>atOptions = {'key':'c63e0cc3b3ff8e73aa2120d125f516eb','format':'iframe','height':50,'width':320,'params':{}};<\/script><script src='https://www.highperformanceformat.com/c63e0cc3b3ff8e73aa2120d125f516eb/invoke.js'><\/script></body></html>",
-                            'width:320px;height:50px;max-width:100%;border:none;'
-                        ));
-                    }
-                })();
-                </script>
-            </div>
         </div>
 
         <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-slate-800 border-t border-slate-700 z-50 justify-around items-center px-2 py-2">
@@ -3510,7 +3523,7 @@
                         <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-xl">👑</div>
                         <div class="text-left">
                             <p class="text-sm font-extrabold text-white">NetGamer Premium</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">1 ticket gratis al día + sin anuncios en pantalla completa</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">1 ticket gratis al día + sin anuncios en NetGamer</p>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
@@ -7154,11 +7167,11 @@
             <p><strong>Finalidades primarias</strong> (necesarias para darte el servicio): (i) crear y administrar tu cuenta; (ii) acreditar bonos, recompensas de referidos, de ofertas, de noticias, de la ruleta y de los juegos; (iii) procesar y enviar tus canjes; (iv) procesar tus compras de vidas o Premium; (v) prevenir fraude, uso de múltiples cuentas, bots y abuso de bonos, incluida la revisión de partidas y canjes; (vi) atenderte por el chat de soporte; y (vii) cumplir obligaciones legales y atender requerimientos de autoridad.</p>
             <p><strong>Finalidades secundarias</strong> (no necesarias para el servicio): (i) generar estadísticas de uso para mejorar la Plataforma; y (ii) mostrar en la sección pública de "Canjes recientes" un nombre o alias abreviado, el método y el monto de canjes aprobados. Puedes pedirnos por el chat de soporte que no usemos tus datos para estas finalidades; tu negativa no afectará tu cuenta ni tus canjes.</p>
             <h3 class="font-bold text-white mb-2 mt-4">4. Transferencias y encargados</h3>
-            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); MercadoPago y PayPal (pagos); los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti; y redes publicitarias que muestran anuncios en la Plataforma. Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
+            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); MercadoPago y PayPal (pagos); y los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti. Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
             <p>Las respuestas que des dentro de una encuesta u oferta las recaba directamente el proveedor correspondiente (y, en su caso, el cliente que realiza el estudio), conforme a su propio aviso de privacidad, que te recomendamos leer antes de participar. NetGamer no recibe tus respuestas; solo recibe la confirmación de que completaste la encuesta u oferta y la recompensa correspondiente.</p>
             <p>También podremos compartir datos con autoridades competentes cuando la ley lo exija. Estas comunicaciones no requieren tu consentimiento conforme a la ley aplicable.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Cookies y tecnologías similares</h3>
-            <p>NetGamer usa el almacenamiento local del navegador (localStorage y sessionStorage) para mantener tu sesión iniciada, recordar tu código de referido durante el registro y guardar preferencias como el sonido de los juegos o el menú lateral. No usamos cookies de rastreo propias. Las redes publicitarias y los muros de ofertas que se muestran dentro de la Plataforma pueden usar sus propias cookies conforme a sus políticas; puedes bloquearlas o borrarlas desde la configuración de tu navegador.</p>
+            <p>NetGamer usa el almacenamiento local del navegador (localStorage y sessionStorage) para mantener tu sesión iniciada, recordar tu código de referido durante el registro y guardar preferencias como el sonido de los juegos o el menú lateral. No usamos cookies de rastreo propias. Los muros de ofertas que se muestran dentro de la Plataforma y los sitios que abras desde un anuncio pueden usar sus propias cookies conforme a sus políticas; puedes bloquearlas o borrarlas desde la configuración de tu navegador.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Seguridad y conservación</h3>
             <p>Aplicamos medidas de seguridad administrativas, técnicas y físicas razonables: conexión cifrada (HTTPS), contraseñas cifradas, reglas de acceso a nivel de base de datos y operaciones sensibles (saldo, canjes, partidas, Premium) procesadas solo en el servidor. Ningún sistema es 100% infalible; si ocurriera una vulneración que afecte de forma significativa tus derechos, te lo informaremos.</p>
             <p>Conservamos tus datos mientras tu cuenta esté activa. Al eliminar tu cuenta, borraremos o anonimizaremos tus datos, salvo los registros de canjes, pagos y prevención de fraude que debamos conservar por obligaciones legales o para atender disputas, durante el plazo que la ley señale.</p>
@@ -7197,8 +7210,15 @@
             <h3 class="font-bold text-white mb-2 mt-4">6. Tickets, Torneo semanal, Premium y compras</h3>
             <p><strong>Tickets.</strong> Cada partida del torneo usa 1 ticket. Recibes 1 ticket por cada encuesta de CPX Research que completes correctamente a partir del 11 de diciembre de 2026; las encuestas en las que no calificas no dan ticket y, si CPX Research cancela una encuesta, se descuenta el ticket que otorgó. Los tickets no caducan, no se venden por separado y no se pueden transferir. Las vidas ya no existen.</p>
             <p><strong>Torneo semanal.</strong> Cada semana el bote empieza en 10,000 NetCoins y cada partida iniciada le suma 1,000 NetCoins más; el bote lo aporta NetGamer y los jugadores no ponen NetCoins. En cada partida ganas 1 punto por piso y 1 punto extra por cada bloque perfecto, y los puntos de todas tus partidas de la semana se suman. La semana va del lunes a las 00:00 al domingo a las 23:59 (hora del centro de México). Al cierre, el bote se reparte automáticamente entre los tres jugadores con más puntos: 50% para el primer lugar, 30% para el segundo y 20% para el tercero, y se acredita el lunes alrededor de la 1:05 a.m. En caso de empate gana quien alcanzó primero esa puntuación. Si hay menos de tres jugadores con puntos, la parte no asignada pasa al bote de la semana siguiente, excepto la parte correspondiente a los 10,000 NetCoins de base, que no se acumula. Las partidas sospechosas, rechazadas o que sigan en revisión al momento del cierre no suman puntos. Las cuentas suspendidas no participan.</p>
-            <p>La suscripción <strong>Premium</strong> da 1 ticket gratis por día (se entrega al abrir la sección Torneos o al jugar), navegación sin los anuncios personalizados que aparecen en pantalla completa, distintivo Premium y soporte prioritario durante el periodo pagado (no incluye giros adicionales en la Ruleta Diaria). Los banners pequeños de redes publicitarias, los avisos de novedades de NetGamer y la publicidad de sitios externos, como los muros de encuestas o PulsoMX, se siguen mostrando. Premium <strong>no se renueva automáticamente</strong>: al terminar el periodo, puedes renovarlo si lo deseas.</p>
-            <p>El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar Premium no otorga NetCoins.</p>
+            <p><strong>Premium.</strong> Es una membresía opcional. No es necesaria para registrarse, ganar NetCoins, participar en el torneo ni solicitar canjes. Se rige por las siguientes condiciones:</p>
+            <p><strong>a) Beneficios.</strong> Durante el periodo pagado incluye: (i) 1 ticket gratis por día para el Torneo semanal; (ii) navegación sin anuncios en NetGamer, en los términos del inciso c); (iii) distintivo Premium en tu perfil; y (iv) atención prioritaria en el chat de soporte. No incluye NetCoins, giros adicionales en la Ruleta Diaria, más encuestas ni plazos distintos para los canjes, y no garantiza obtener premios en el torneo.</p>
+            <p><strong>b) Ticket diario.</strong> Se entrega una vez por día (hora del centro de México) al abrir la sección Torneos o al jugar. El ticket de un día en el que no hagas ninguna de las dos cosas no se entrega después. Los tickets ya entregados no caducan, aunque termine tu Premium.</p>
+            <p><strong>c) Sin anuncios en NetGamer.</strong> Con Premium activo no se muestran los anuncios de imagen o video en pantalla completa dentro de netgamermx.com. Este beneficio <strong>no aplica en PulsoMX ni en ningún otro sitio externo</strong>, donde la publicidad se sigue mostrando. Tampoco abarca los avisos propios de NetGamer (novedades, eventos o mensajes sobre tu cuenta) ni el contenido de los muros de encuestas y ofertas, que pertenece a terceros.</p>
+            <p><strong>d) Duración y renovación.</strong> Cada pago cubre un mes a partir de que se confirma. Premium <strong>no se renueva automáticamente</strong> y no genera cobros recurrentes. Si renuevas antes del vencimiento, el nuevo mes se suma al tiempo que te quede. Al terminar el periodo, tu cuenta vuelve a ser gratuita y conservas tus NetCoins, giros extra y tickets disponibles.</p>
+            <p><strong>e) Activación.</strong> Premium se activa automáticamente cuando MercadoPago o PayPal confirma el pago. Los pagos en OXXO o por transferencia pueden tardar más en confirmarse. La membresía corresponde a la cuenta desde la que se hizo la compra y no se puede transferir a otra.</p>
+            <p><strong>f) Menores de edad.</strong> Si eres menor de 18 años, tu madre, padre o tutor debe autorizar la compra.</p>
+            <p><strong>g) Cambios.</strong> El precio y los beneficios pueden cambiar para compras futuras; los cambios no reducen los beneficios del periodo que ya pagaste.</p>
+            <p><strong>Pagos y reembolsos.</strong> El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar Premium no otorga NetCoins.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Canjes de recompensas</h3>
             <p>Puedes solicitar el canje de tus NetCoins por recompensas como transferencia bancaria (SPEI), PayPal o Diamantes de Free Fire, según los montos mínimos y equivalencias que se muestran en la sección de canjes al momento de solicitarlo. Debes contar con saldo suficiente y dar datos de destino correctos; NetGamer no se hace responsable de envíos hechos a datos incorrectos proporcionados por el usuario.</p>
             <p>Todos los canjes pasan por revisión antes de enviarse. NetGamer puede revisar, de forma manual o automática, el origen de las NetCoins (ofertas, partidas, referidos, etc.) y pedirte información adicional. El tiempo estimado de envío de un canje aprobado es de <strong>24 a 72 horas hábiles</strong>, aunque puede variar. Si un canje se rechaza sin que haya incumplimiento de tu parte, se te devolverán las NetCoins descontadas. Las equivalencias y montos mínimos pueden cambiar para solicitudes futuras, avisándolo previamente dentro de la Plataforma; no afectan a canjes ya solicitados.</p>
@@ -7216,13 +7236,13 @@
             <p>g) Dar respuestas falsas, aleatorias o contradictorias en las encuestas, o completar ofertas y encuestas a nombre de otra persona.</p>
             <p>Si detectamos una infracción, podremos anular las NetCoins obtenidas indebidamente, rechazar canjes y suspender o cancelar la cuenta. En casos graves (fraude, múltiples cuentas, bots o manipulación) la cancelación será definitiva y se perderá el saldo de NetCoins. Si consideras que se trata de un error, puedes aclararlo por el chat de soporte.</p>
             <h3 class="font-bold text-white mb-2 mt-4">10. Publicidad y sitios de terceros</h3>
-            <p>La Plataforma muestra publicidad (banners, anuncios de imagen o video y anuncios de redes publicitarias), que ayuda a financiar las recompensas. Los usuarios con Premium activo no ven los anuncios personalizados en pantalla completa. Registramos impresiones y clics con fines estadísticos y de facturación. Los anuncios, muros de ofertas y enlaces externos pertenecen a terceros: sus productos, ofertas y políticas son responsabilidad de cada tercero.</p>
+            <p>La Plataforma muestra anuncios de imagen o video en pantalla completa, que ayudan a financiar las recompensas. Las cuentas con Premium activo no ven estos anuncios, conforme a la sección 6. Registramos impresiones y clics con fines estadísticos y de facturación. Los anuncios, muros de ofertas y enlaces externos pertenecen a terceros: sus productos, ofertas y políticas son responsabilidad de cada tercero.</p>
             <h3 class="font-bold text-white mb-2 mt-4">11. Marcas de terceros</h3>
             <p>NetGamer no está afiliado, patrocinado ni respaldado por Garena, PayPal, MercadoPago ni ninguna otra marca mencionada en la Plataforma. Free Fire, PayPal, MercadoPago y demás nombres y logotipos son marcas de sus respectivos titulares y se usan solo para identificar las recompensas y métodos de pago disponibles.</p>
             <h3 class="font-bold text-white mb-2 mt-4">12. Soporte</h3>
             <p>Puedes contactarnos por el chat de soporte integrado${_correoLegal} para dudas, aclaraciones, problemas con tu cuenta o canjes, y para ejercer tus derechos sobre tus datos personales.</p>
             <h3 class="font-bold text-white mb-2 mt-4">13. Disponibilidad y responsabilidad</h3>
-            <p>Hacemos nuestro mejor esfuerzo para que la Plataforma funcione correctamente, pero no garantizamos que esté libre de errores o interrupciones. Si un error técnico acredita NetCoins de forma incorrecta, podremos corregir el saldo. NetGamer no es responsable por fallas de tu conexión o dispositivo, ni por interrupciones de proveedores externos (muros de ofertas, pasarelas de pago, redes publicitarias, plataformas de juego). Nada en estos Términos limita los derechos que te otorgan las leyes de protección al consumidor.</p>
+            <p>Hacemos nuestro mejor esfuerzo para que la Plataforma funcione correctamente, pero no garantizamos que esté libre de errores o interrupciones. Si un error técnico acredita NetCoins de forma incorrecta, podremos corregir el saldo. NetGamer no es responsable por fallas de tu conexión o dispositivo, ni por interrupciones de proveedores externos (muros de ofertas, pasarelas de pago, plataformas de juego). Nada en estos Términos limita los derechos que te otorgan las leyes de protección al consumidor.</p>
             <h3 class="font-bold text-white mb-2 mt-4">14. Cambios a la Plataforma y a estos Términos</h3>
             <p>Podemos modificar, suspender o retirar funciones de la Plataforma, así como actualizar estos Términos. Publicaremos la versión vigente con su fecha de actualización y, si el cambio es relevante, lo avisaremos dentro de la Plataforma antes de que entre en vigor. Si continúas usando la Plataforma después de esa fecha, aceptas los Términos actualizados; si no estás de acuerdo, puedes dejar de usarla y solicitar el canje de tu saldo conforme a la sección 7.</p>
             <h3 class="font-bold text-white mb-2 mt-4">15. Terminación</h3>
@@ -8315,19 +8335,7 @@
         }
 
         async function aplicarEstadoPremium() {
-            document.body.classList.add('ads-enabled');
             if (isPremium && typeof _anuncioMostrandose !== 'undefined' && _anuncioMostrandose) cerrarAnuncioPersonalizado();
-
-            const adEls = [
-                document.getElementById('ad-native-banner'),
-                document.getElementById('ad-mobile-320-wrap'),
-                document.getElementById('ad-desktop-728'),
-            ];
-
-            const nativeContainer = document.getElementById('container-08103591ba362aeb7a7ee360f307d4ac');
-
-            adEls.forEach(el => { if (el) el.style.display = ''; });
-            if (nativeContainer) nativeContainer.style.display = '';
 
             const premiumActivoEl = document.getElementById('premium-activo');
             const premiumOfertaEl2 = document.getElementById('premium-oferta');
@@ -8381,7 +8389,7 @@
         }
 
         async function iniciarPagoPremiumMercadoPago() {
-            const btn = document.getElementById('btn-pagar-premium');
+            const btn = document.getElementById(isPremium ? 'btn-renovar-premium' : 'btn-pagar-premium');
             const htmlOriginal = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando link de pago...';
@@ -8432,7 +8440,7 @@
         }
 
         async function iniciarPagoPremiumPayPal() {
-            const btn = document.getElementById('btn-pagar-premium');
+            const btn = document.getElementById(isPremium ? 'btn-renovar-premium' : 'btn-pagar-premium');
             const htmlOriginal = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Abriendo PayPal...';
@@ -8444,10 +8452,10 @@
                     paypalContainer = document.createElement('div');
                     paypalContainer.id = 'paypal-buttons-premium';
                     paypalContainer.className = 'w-full mt-4';
-                    btn.parentNode.insertBefore(paypalContainer, btn.nextSibling);
                 } else {
                     paypalContainer.innerHTML = '';
                 }
+                btn.parentNode.insertBefore(paypalContainer, btn.nextSibling);
 
                 paypal.Buttons({
                     createOrder: (data, actions) => {
@@ -8471,7 +8479,7 @@
                                 items: [{
                                     name: 'Premium Mensual',
                                     category: 'DIGITAL_GOODS',
-                                    description: '1 ticket diario, sin anuncios en pantalla completa y badge Premium',
+                                    description: '1 ticket diario, sin anuncios en NetGamer y badge Premium',
                                     unit_amount: {
                                         currency_code: 'USD',
                                         value: '2.50',
