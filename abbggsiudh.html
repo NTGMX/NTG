@@ -26,11 +26,20 @@
         #mfa-screen { display: none; }
         textarea { resize: none; }
 
+        #admin-reply-input { resize: none; }
+        #app-screen { height: 100vh; height: 100dvh; }
+        /* Cada sección usa todo el ancho disponible, sin importar cuánto contenido tenga */
+        #app-screen > [id^="modulo-"] > div { width: 100%; min-width: 0; }
+
+        /* Celular: en Soporte se ve la lista o la conversación, una a la vez */
         @media (max-width: 767px) {
-            #sidebar-panel { width: 120px !important; min-width: 120px !important; }
-            #sidebar-panel .ticket-email { font-size: 10px; }
-            #sidebar-panel .ticket-date { display: none; }
-            #sidebar-panel .ticket-id { display: none; }
+            #sidebar-panel { width: 100% !important; border-right: 0; }
+            #chat-panel { display: none; }
+            #main-body:has(#chat-active:not(.hidden)) #sidebar-panel { display: none; }
+            #main-body:has(#chat-active:not(.hidden)) #chat-panel { display: flex; }
+            #chat-caja-respuesta { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+            /* Con letra de 16px el iPhone no hace zoom al escribir */
+            input:not([type="checkbox"]):not(#mfa-codigo), textarea { font-size: 16px !important; }
         }
     </style>
 </head>
@@ -122,16 +131,16 @@
 
 <div id="app-screen" class="h-screen flex flex-col">
 
-    <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-slate-700/80 flex-shrink-0">
-        <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
+    <div class="flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 py-3 bg-slate-900 border-b border-slate-700/80 flex-shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="w-8 h-8 shrink-0 bg-purple-600 rounded-lg flex items-center justify-center">
                 <i class="fa-solid fa-headset text-white text-sm"></i>
             </div>
-            <div>
-                <h1 class="font-black text-sm text-white">NetGamer MX Admin</h1>
-                <p class="text-xs text-slate-500">Panel de administración</p>
+            <div class="min-w-0">
+                <h1 class="font-black text-sm text-white truncate">NetGamer <span class="hidden sm:inline">MX </span>Admin</h1>
+                <p class="text-xs text-slate-500 truncate">Panel de administración</p>
             </div>
-            <div class="hidden sm:flex items-center gap-1.5 ml-4 bg-slate-800 rounded-xl p-1">
+            <div class="hidden 2xl:flex items-center gap-1 ml-4 bg-slate-800 rounded-xl p-1">
                 <button id="modulo-btn-soporte" onclick="cambiarModulo('soporte')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white transition">
                     <i class="fa-solid fa-headset mr-1.5"></i>Soporte
                 </button>
@@ -161,17 +170,17 @@
                 </button>
             </div>
         </div>
-        <div class="flex items-center gap-3">
-            <span id="admin-email-label" class="text-xs text-slate-500 hidden sm:block"></span>
-            <div class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2.5 py-1">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span id="admin-email-label" class="text-xs text-slate-500 hidden md:block 2xl:hidden min-[1720px]:block truncate max-w-[16rem]"></span>
+            <div class="hidden sm:flex items-center gap-1.5 shrink-0 whitespace-nowrap bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2.5 py-1">
                 <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                 <span class="text-xs text-emerald-400 font-semibold">En línea</span>
             </div>
-            <div class="flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full px-2.5 py-1">
+            <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap bg-blue-500/10 border border-blue-500/20 rounded-full px-2.5 py-1">
                 <i class="fa-solid fa-users text-blue-400 text-xs"></i>
                 <span id="contador-usuarios-activos" class="text-xs text-blue-400 font-semibold">-- activos ahora</span>
             </div>
-            <button onclick="cerrarSesionAdmin()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition" title="Cerrar sesión">
+            <button onclick="cerrarSesionAdmin()" aria-label="Cerrar sesión" class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition" title="Cerrar sesión">
                 <i class="fa-solid fa-right-from-bracket text-slate-400 text-sm"></i>
             </button>
         </div>
@@ -183,7 +192,7 @@
         #menu-modulos-movil::-webkit-scrollbar { display: none; }
         #menu-modulos-movil > .modulo-btn { flex: 1 0 auto; padding-left: .6rem; padding-right: .6rem; white-space: nowrap; }
     </style>
-    <div id="menu-modulos-movil" class="sm:hidden flex items-center gap-1.5 px-3 py-2 bg-slate-900 border-b border-slate-700/50 overflow-x-auto">
+    <div id="menu-modulos-movil" class="2xl:hidden flex items-center gap-1.5 px-3 py-2 bg-slate-900 border-b border-slate-700/50 overflow-x-auto flex-shrink-0">
         <button id="modulo-btn-soporte-mobile" onclick="cambiarModulo('soporte')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-purple-600 text-white transition">
             <i class="fa-solid fa-headset mr-1.5"></i>Soporte
         </button>
@@ -203,10 +212,10 @@
             <i class="fa-solid fa-users mr-1.5"></i>Usuarios
         </button>
         <button id="modulo-btn-juegos-mobile" onclick="cambiarModulo('juegos')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
-            <i class="fa-solid fa-gamepad mr-1.5"></i>Juegos
+            <i class="fa-solid fa-gamepad mr-1.5"></i>Juegos <span id="badge-juegos-pendientes-mobile" class="hidden ml-1 bg-amber-500 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
         </button>
         <button id="modulo-btn-opiniones-mobile" onclick="cambiarModulo('opiniones')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
-            <i class="fa-solid fa-comment-dots mr-1.5"></i>Opiniones
+            <i class="fa-solid fa-comment-dots mr-1.5"></i>Opiniones <span id="badge-opiniones-mobile" class="hidden ml-1 bg-emerald-500 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
         </button>
         <button id="modulo-btn-correos-mobile" onclick="cambiarModulo('correos')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
             <i class="fa-solid fa-envelope mr-1.5"></i>Correos
@@ -265,16 +274,19 @@
 
             <div id="chat-active" class="hidden flex-1 flex flex-col overflow-hidden">
 
-                <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-slate-700/50 flex-shrink-0">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-9 h-9 rounded-full bg-purple-600/30 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
+                <div class="flex items-center justify-between gap-2 px-3 md:px-5 py-3 bg-slate-900 border-b border-slate-700/50 flex-shrink-0">
+                    <div class="flex items-center gap-2 md:gap-3 min-w-0">
+                        <button type="button" onclick="volverAListaTickets()" aria-label="Volver a las conversaciones" class="md:hidden w-9 h-9 shrink-0 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </button>
+                        <div class="hidden md:flex w-9 h-9 rounded-full bg-purple-600/30 border border-purple-500/30 items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-user text-purple-400 text-sm"></i>
                         </div>
                         <div class="min-w-0">
                             <p class="flex items-center gap-1.5 min-w-0">
                                 <span id="chat-user-email" class="font-bold text-sm text-white truncate">—</span>
                                 <span id="chat-user-premium-badge" class="hidden shrink-0 text-[10px] font-black uppercase tracking-wide text-amber-950 bg-gradient-to-r from-amber-400 to-yellow-500 px-1.5 py-0.5 rounded-md">
-                                    <i class="fa-solid fa-crown mr-0.5"></i>Premium
+                                    <i class="fa-solid fa-crown md:mr-0.5"></i><span class="hidden md:inline">Premium</span>
                                 </span>
                             </p>
                             <p id="chat-user-id" class="text-xs text-slate-500 truncate font-mono">—</p>
@@ -283,18 +295,18 @@
                     <div class="flex items-center gap-2 flex-shrink-0">
                         <span id="chat-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full border"></span>
                         <button onclick="toggleEstadoTicket()" id="toggle-status-btn"
-                            class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5">
+                            class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5 whitespace-nowrap">
                         </button>
                     </div>
                 </div>
 
-                <div id="chat-messages" class="flex-1 overflow-y-auto px-5 py-5 space-y-3"></div>
+                <div id="chat-messages" class="flex-1 overflow-y-auto px-3 md:px-5 py-5 space-y-3"></div>
 
                 <div id="admin-preview-container" class="hidden px-4 pt-3 pb-1 bg-slate-900 border-t border-slate-700/50">
                     <div id="admin-preview-grid" class="flex gap-2 flex-wrap"></div>
                 </div>
 
-                <div class="px-4 py-3 bg-slate-900 border-t border-slate-700 flex-shrink-0">
+                <div id="chat-caja-respuesta" class="px-3 md:px-4 py-3 bg-slate-900 border-t border-slate-700 flex-shrink-0">
                     <div class="flex items-end gap-2 bg-slate-800 rounded-2xl px-3 py-2 border border-slate-700 focus-within:border-purple-500/70 transition">
                         <label for="admin-file-input" class="cursor-pointer flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-700 transition mb-0.5" title="Adjuntar imagen">
                             <i class="fa-solid fa-paperclip text-slate-400 hover:text-purple-400 text-sm transition"></i>
@@ -311,7 +323,7 @@
                             <i class="fa-solid fa-paper-plane text-white text-xs"></i>
                         </button>
                     </div>
-                    <p class="text-xs text-slate-600 mt-1.5 text-center">Enter para enviar · Shift+Enter para nueva línea</p>
+                    <p class="hidden md:block text-xs text-slate-600 mt-1.5 text-center">Enter para enviar · Shift+Enter para nueva línea</p>
                 </div>
             </div>
         </div>
@@ -321,22 +333,22 @@
     <div id="modulo-canjes" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
         <div class="max-w-5xl mx-auto space-y-6">
 
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-lg font-black text-white">Solicitudes de Canjes</h2>
                     <p class="text-xs text-slate-500 mt-0.5">Gestiona las solicitudes de retiro de los usuarios</p>
                 </div>
-                <div class="flex items-center gap-2 bg-slate-800 rounded-xl p-2">
-                    <button onclick="filtrarCanjesPor('todos')" class="canjes-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white transition">
+                <div class="flex items-center gap-1 sm:gap-2 bg-slate-800 rounded-xl p-1.5 sm:p-2">
+                    <button onclick="filtrarCanjesPor('todos')" class="canjes-filter-btn flex-1 md:flex-none text-[11px] sm:text-xs font-bold px-1.5 sm:px-3 py-2 md:py-1.5 rounded-lg bg-purple-600 text-white transition">
                         Todos
                     </button>
-                    <button onclick="filtrarCanjesPor('pendientes')" class="canjes-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 transition">
+                    <button onclick="filtrarCanjesPor('pendientes')" class="canjes-filter-btn flex-1 md:flex-none text-[11px] sm:text-xs font-bold px-1.5 sm:px-3 py-2 md:py-1.5 rounded-lg bg-slate-700 text-slate-300 transition">
                         Pendientes
                     </button>
-                    <button onclick="filtrarCanjesPor('procesados')" class="canjes-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 transition">
+                    <button onclick="filtrarCanjesPor('procesados')" class="canjes-filter-btn flex-1 md:flex-none text-[11px] sm:text-xs font-bold px-1.5 sm:px-3 py-2 md:py-1.5 rounded-lg bg-slate-700 text-slate-300 transition">
                         Procesados
                     </button>
-                    <button onclick="filtrarCanjesPor('rechazados')" class="canjes-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 transition">
+                    <button onclick="filtrarCanjesPor('rechazados')" class="canjes-filter-btn flex-1 md:flex-none text-[11px] sm:text-xs font-bold px-1.5 sm:px-3 py-2 md:py-1.5 rounded-lg bg-slate-700 text-slate-300 transition">
                         Rechazados
                     </button>
                 </div>
@@ -377,26 +389,26 @@
     <div id="modulo-anuncios" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
         <div class="max-w-4xl mx-auto space-y-5">
 
-            <div class="flex items-center justify-between">
-                <div>
+            <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
                     <h2 class="text-lg font-black text-white">Anuncios Personalizados</h2>
                     <p class="text-xs text-slate-500 mt-0.5">Aparecen aleatoriamente cada 2-3 min a usuarios no premium</p>
                 </div>
                 <button onclick="abrirFormNuevoAnuncio()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 flex items-center gap-2 flex-shrink-0">
-                    <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Nuevo Anuncio</span>
+                    <i class="fa-solid fa-plus"></i> <span>Nuevo<span class="hidden sm:inline"> Anuncio</span></span>
                 </button>
             </div>
 
-            <div class="grid grid-cols-3 gap-3">
-                <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5 text-center">
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-2.5 sm:p-3.5 text-center">
                     <p id="stat-anuncios-total" class="text-xl font-black text-white">0</p>
                     <p class="text-[11px] text-slate-500 font-semibold mt-0.5">Anuncios activos</p>
                 </div>
-                <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5 text-center">
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-2.5 sm:p-3.5 text-center">
                     <p id="stat-anuncios-impresiones" class="text-xl font-black text-amber-400">0</p>
                     <p class="text-[11px] text-slate-500 font-semibold mt-0.5">Impresiones totales</p>
                 </div>
-                <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5 text-center">
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-2.5 sm:p-3.5 text-center">
                     <p id="stat-anuncios-clics" class="text-xl font-black text-emerald-400">0</p>
                     <p class="text-[11px] text-slate-500 font-semibold mt-0.5">Clics totales</p>
                 </div>
@@ -452,7 +464,7 @@
                         <input type="file" id="input-anuncio-imagen" accept="image/*" class="hidden" onchange="previewImagenAnuncio(this)">
                         <label for="input-anuncio-imagen" class="cursor-pointer w-full border-2 border-dashed border-slate-700 hover:border-purple-500/50 rounded-xl flex flex-col items-center justify-center gap-2 py-6 transition">
                             <i class="fa-solid fa-cloud-arrow-up text-slate-500 text-2xl"></i>
-                            <span class="text-xs text-slate-400" id="texto-anuncio-archivo">Click para subir imagen o video (máx 30 segundos para videos)</span>
+                            <span class="text-xs text-slate-400 text-center px-3" id="texto-anuncio-archivo">Click para subir imagen o video (máx 30 segundos para videos)</span>
                         </label>
                         <div id="preview-anuncio-imagen-container" class="hidden mt-3">
                             <img id="preview-anuncio-imagen" class="max-h-64 rounded-xl border border-slate-700 mx-auto" />
@@ -482,13 +494,13 @@
     <!-- ══ MÓDULO BANNERS PANTALLA COMPLETA ══ -->
     <div id="modulo-banners" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
         <div class="max-w-4xl mx-auto">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center justify-between gap-3 mb-6">
                 <div>
                     <h2 class="text-lg font-black text-white">Banners Pantalla Completa</h2>
                     <p class="text-xs text-slate-500 mt-1">Imágenes que ven los usuarios cada que ingresan</p>
                 </div>
                 <button onclick="abrirFormNuevoBanner()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 flex items-center gap-2 flex-shrink-0">
-                    <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Nuevo Banner</span>
+                    <i class="fa-solid fa-plus"></i> <span>Nuevo<span class="hidden sm:inline"> Banner</span></span>
                 </button>
             </div>
 
@@ -636,7 +648,7 @@
         <div class="max-w-3xl mx-auto">
             <div class="bg-slate-800 border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-8">
                 <h2 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-ticket text-amber-400"></i> Regalar tickets del torneo</h2>
-                <p class="text-sm text-slate-400 mt-1 mb-4">Dale tickets a cualquier cuenta (también a la tuya). Cada partida que se juegue con ellos suma +500 NC al bote. Queda registro de cada regalo.</p>
+                <p class="text-sm text-slate-400 mt-1 mb-4">Dale tickets a cualquier cuenta (también a la tuya). Cada partida que se juegue con ellos suma +1,000 NC al bote. Queda registro de cada regalo.</p>
                 <form id="form-regalo-tickets" onsubmit="regalarTicketsTorneo(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2">
                     <input id="regalo-usuario" type="text" required maxlength="120" autocomplete="off" placeholder="Usuario, correo o ID" class="sm:col-span-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
                     <input id="regalo-cantidad" type="number" required min="1" max="1000" step="1" value="1" class="sm:col-span-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" aria-label="Cantidad de tickets">
@@ -646,9 +658,9 @@
                 <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-5 mb-2">Últimos regalos</h3>
                 <div id="lista-regalos-tickets" class="space-y-1.5"><p class="text-sm text-slate-500">Cargando...</p></div>
             </div>
-            <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center justify-between gap-3 mb-1">
                 <h2 class="text-lg font-black text-white">Torre NetGamer · Partidas en revisión</h2>
-                <button onclick="cargarRevisionTorre()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                <button onclick="cargarRevisionTorre()" class="shrink-0 whitespace-nowrap text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
                     <i class="fa-solid fa-rotate-right mr-1"></i>Actualizar
                 </button>
             </div>
@@ -814,7 +826,7 @@
         <div class="px-5 pt-5 pb-3 border-b border-slate-700/70">
             <h3 class="font-extrabold text-white text-base flex items-center gap-2">
                 <i class="fa-solid fa-user-slash text-rose-500"></i>
-                <span>¿Estás seguro que quieres suspender a <span id="suspender-usuario-email" class="text-rose-400"></span> permanentemente?</span>
+                <span>¿Estás seguro que quieres suspender a <span id="suspender-usuario-email" class="text-rose-400 break-all"></span> permanentemente?</span>
             </h3>
         </div>
         <div class="px-5 py-4 space-y-3">
@@ -827,34 +839,34 @@
         </div>
         <div class="px-5 pb-5 flex gap-2">
             <button onclick="cerrarModalSuspenderUsuario()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition">Cancelar</button>
-            <button id="btn-confirmar-suspender-usuario" onclick="confirmarSuspenderUsuarioPermanente()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl transition">Confirmar suspensión permanente</button>
+            <button id="btn-confirmar-suspender-usuario" onclick="confirmarSuspenderUsuarioPermanente()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl transition">Suspender para siempre</button>
         </div>
     </div>
 </div>
 
 <div id="modal-historial-usuario" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[9999] p-4 overflow-y-auto">
-    <div class="bg-slate-900 border border-blue-500/40 rounded-2xl w-full max-w-2xl shadow-2xl my-8">
-        <div class="px-5 pt-5 pb-3 border-b border-slate-700/70 flex items-center justify-between">
+    <div class="bg-slate-900 border border-blue-500/40 rounded-2xl w-full max-w-2xl shadow-2xl m-auto flex flex-col max-h-full">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-700/70 flex items-start justify-between gap-3">
             <h3 class="font-extrabold text-white text-base flex items-center gap-2">
                 <i class="fa-solid fa-history text-blue-500"></i>
-                <span>Historial de <span id="historial-usuario-email" class="text-blue-400"></span></span>
+                <span class="min-w-0 break-all">Historial de <span id="historial-usuario-email" class="text-blue-400"></span></span>
             </h3>
-            <button onclick="cerrarModalHistorialUsuario()" class="text-slate-400 hover:text-white text-xl">✕</button>
+            <button onclick="cerrarModalHistorialUsuario()" aria-label="Cerrar" class="w-8 h-8 shrink-0 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
         <div class="flex border-b border-slate-700">
-            <button onclick="cambiarTabHistorial('ganancias')" id="tab-ganancias" class="flex-1 px-4 py-3 text-sm font-bold text-blue-400 border-b-2 border-blue-500 bg-blue-500/10">
+            <button onclick="cambiarTabHistorial('ganancias')" id="tab-ganancias" class="flex-1 px-1 sm:px-4 py-3 text-xs sm:text-sm font-bold text-blue-400 border-b-2 border-blue-500 bg-blue-500/10">
                 <i class="fa-solid fa-wallet mr-1"></i>Ganancias
             </button>
-            <button onclick="cambiarTabHistorial('retiros')" id="tab-retiros" class="flex-1 px-4 py-3 text-sm font-bold text-slate-400 hover:text-slate-300 transition">
-                <i class="fa-solid fa-arrow-up-from-bracket mr-1"></i>Retiros Pendientes
+            <button onclick="cambiarTabHistorial('retiros')" id="tab-retiros" class="flex-1 px-1 sm:px-4 py-3 text-xs sm:text-sm font-bold text-slate-400 hover:text-slate-300 transition">
+                <i class="fa-solid fa-arrow-up-from-bracket mr-1"></i>Canjes
             </button>
-            <button onclick="cambiarTabHistorial('actividad')" id="tab-actividad" class="flex-1 px-4 py-3 text-sm font-bold text-slate-400 hover:text-slate-300 transition">
+            <button onclick="cambiarTabHistorial('actividad')" id="tab-actividad" class="flex-1 px-1 sm:px-4 py-3 text-xs sm:text-sm font-bold text-slate-400 hover:text-slate-300 transition">
                 <i class="fa-solid fa-route mr-1"></i>Actividad
             </button>
         </div>
 
-        <div class="px-5 py-4 max-h-[65vh] overflow-y-auto">
+        <div class="px-3 sm:px-5 py-4 flex-1 min-h-0 overflow-y-auto">
             <div id="tab-content-ganancias" class="space-y-3">
                 <div id="ganancias-loading" class="text-center text-slate-500 py-8">
                     <i class="fa-solid fa-spinner fa-spin mr-2"></i>Cargando ganancias...
@@ -877,7 +889,7 @@
             </div>
         </div>
 
-        <div class="px-5 pb-5 border-t border-slate-700">
+        <div class="px-3 sm:px-5 py-3 border-t border-slate-700">
             <button onclick="cerrarModalHistorialUsuario()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition">Cerrar</button>
         </div>
     </div>
@@ -1162,14 +1174,13 @@ function renderTicketsList() {
 
     container.innerHTML = lista.map(t => {
         const email = t.perfiles?.email || 'Usuario desconocido';
-        const emailCorto = email.length > 18 ? email.slice(0, 15) + '...' : email;
         const fecha = formatFecha(t.updated_at);
         const esActivo = t.id === ticketActivoId;
         const sinLeerT = t.unread_admin || 0;
         const statusColor = t.status === 'open' ? 'bg-emerald-400' : 'bg-slate-500';
 
         return `<div onclick="abrirTicket('${t.id}')" data-ticket-id="${t.id}"
-            class="ticket-item cursor-pointer px-2 sm:px-4 py-3 border-b border-slate-800 ${esActivo ? 'active' : ''}">
+            class="ticket-item cursor-pointer px-4 py-3 border-b border-slate-800 ${esActivo ? 'active' : ''}">
             <div class="flex items-start gap-2">
                 <div class="relative flex-shrink-0 mt-0.5">
                     <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-purple-600/20 border border-purple-500/20 flex items-center justify-center">
@@ -1179,7 +1190,7 @@ function renderTicketsList() {
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-1">
-                        <p class="ticket-email text-xs sm:text-sm font-semibold text-white truncate">${_ticketEsPremium(t) ? '<i class="fa-solid fa-crown text-amber-400 mr-1" title="Premium"></i>' : ''}${escapeHtml(emailCorto)}</p>
+                        <p class="ticket-email text-sm font-semibold text-white truncate">${_ticketEsPremium(t) ? '<i class="fa-solid fa-crown text-amber-400 mr-1" title="Premium"></i>' : ''}${escapeHtml(email)}</p>
                         <span class="ticket-date text-xs text-slate-500 flex-shrink-0">${fecha}</span>
                     </div>
                     <div class="flex items-center justify-between mt-0.5">
@@ -1274,7 +1285,18 @@ async function abrirTicket(ticketId) {
         })
         .subscribe();
 
-    document.getElementById('admin-reply-input').focus();
+    // En el celular no se abre el teclado solo: primero se lee la conversación.
+    if (window.innerWidth >= 768) document.getElementById('admin-reply-input').focus();
+}
+
+// Celular: regresa de la conversación a la lista.
+function volverAListaTickets() {
+    ticketActivoId = null;
+    if (chatRealtimeChannel) { _supabase.removeChannel(chatRealtimeChannel); chatRealtimeChannel = null; }
+    document.getElementById('chat-active').classList.add('hidden');
+    document.getElementById('chat-active').classList.remove('flex');
+    document.getElementById('chat-empty').classList.remove('hidden');
+    renderTicketsList();
 }
 
 async function cargarMensajesChat(ticketId) {
@@ -1320,12 +1342,12 @@ function renderMensajeAdmin(msg) {
 
     if (esAdmin) {
         div.innerHTML = `
-            <div class="flex flex-col items-end gap-1 max-w-[72%]">
+            <div class="flex flex-col items-end gap-1 max-w-[82%] md:max-w-[72%]">
                 <p class="text-xs text-slate-500 mr-1">Tú · ${fecha} ${hora}</p>
                 ${tieneImagenes ? `<div class="flex flex-wrap gap-1.5 justify-end">${imagenes}</div>` : ''}
                 ${tieneTexto ? `
                 <div class="msg-admin px-4 py-2.5 ${tieneImagenes ? 'rounded-tr-sm' : ''}">
-                    <p class="text-sm text-slate-200 leading-relaxed break-words overflow-hidden">${escapeHtml(msg.message)}</p>
+                    <p class="text-sm text-slate-200 leading-relaxed break-words whitespace-pre-line overflow-hidden">${escapeHtml(msg.message)}</p>
                 </div>` : ''}
             </div>`;
     } else {
@@ -1333,12 +1355,12 @@ function renderMensajeAdmin(msg) {
             <div class="w-7 h-7 rounded-full bg-purple-600/20 border border-purple-500/20 flex items-center justify-center flex-shrink-0 mb-1">
                 <i class="fa-solid fa-user text-purple-400 text-xs"></i>
             </div>
-            <div class="flex flex-col gap-1 max-w-[72%]">
+            <div class="flex flex-col gap-1 max-w-[82%] md:max-w-[72%]">
                 <p class="text-xs text-slate-500 ml-1">${fecha} ${hora}</p>
                 ${tieneImagenes ? `<div class="flex flex-wrap gap-1.5">${imagenes}</div>` : ''}
                 ${tieneTexto ? `
                 <div class="msg-user px-4 py-2.5 ${tieneImagenes ? 'rounded-tl-sm' : ''}">
-                    <p class="text-sm text-white leading-relaxed break-words overflow-hidden">${escapeHtml(msg.message)}</p>
+                    <p class="text-sm text-white leading-relaxed break-words whitespace-pre-line overflow-hidden">${escapeHtml(msg.message)}</p>
                 </div>` : ''}
             </div>`;
     }
@@ -1465,11 +1487,11 @@ function actualizarBadgeStatus(status) {
     const btn = document.getElementById('toggle-status-btn');
     if (status === 'open') {
         badge.textContent = '● Abierto';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full border bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+        badge.className = 'hidden md:inline-block whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full border bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
         btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Marcar resuelto';
     } else {
         badge.textContent = '● Resuelto';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full border bg-slate-700/50 text-slate-400 border-slate-600';
+        badge.className = 'hidden md:inline-block whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full border bg-slate-700/50 text-slate-400 border-slate-600';
         btn.innerHTML = '<i class="fa-solid fa-rotate-left mr-1"></i>Reabrir';
     }
 }
@@ -1606,7 +1628,7 @@ function formatFecha(iso) {
 function mostrarToast(msg, tipo) {
     const el = document.createElement('div');
     const colores = { info: 'bg-slate-800 border-slate-700 text-white', error: 'bg-red-500/20 border-red-500/30 text-red-300', success: 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300' };
-    el.className = `fixed top-4 right-4 z-[9999] px-4 py-3 rounded-xl border text-sm font-semibold shadow-2xl ${colores[tipo] || colores.info} transition-all`;
+    el.className = `fixed top-4 right-4 left-4 sm:left-auto sm:max-w-sm z-[10001] px-4 py-3 rounded-xl border text-sm font-semibold shadow-2xl ${colores[tipo] || colores.info} transition-all`;
     el.textContent = msg;
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 3500);
@@ -1725,6 +1747,10 @@ function cambiarModulo(modulo) {
         el.classList.toggle('bg-slate-800', !esEsteBtn && (id.includes('mobile') || id.includes('canjes') || id.includes('anuncios') || id.includes('banners') || id.includes('sitio') || id.includes('usuarios') || id.includes('juegos') || id.includes('opiniones') || id.includes('correos')));
         el.classList.toggle('text-slate-400', !esEsteBtn);
     });
+
+    // En pantallas chicas el menú se desliza: la sección elegida siempre queda a la vista.
+    const menu = document.getElementById('menu-modulos-movil'), elegido = document.getElementById(`modulo-btn-${modulo}-mobile`);
+    if (elegido) menu.scrollTo({ left: elegido.offsetLeft - (menu.clientWidth - elegido.offsetWidth) / 2, behavior: 'smooth' });
 
     if (modulo === 'anuncios') cargarAnuncios();
     if (modulo === 'banners') cargarBanners();
@@ -1873,10 +1899,10 @@ async function eliminarOpinion(id) {
 }
 
 function pintarBadgeOpiniones(n) {
-    const b = document.getElementById('badge-opiniones');
-    if (!b) return;
-    b.textContent = n > 99 ? '99+' : n;
-    b.classList.toggle('hidden', !n);
+    document.querySelectorAll('[id^="badge-opiniones"]').forEach(b => {
+        b.textContent = n > 99 ? '99+' : n;
+        b.classList.toggle('hidden', !n);
+    });
 }
 
 async function actualizarBadgeOpiniones() {
@@ -2088,10 +2114,10 @@ async function quitarSinCandado(boton) {
 }
 
 function actualizarBadgeTorre(n) {
-    const b = document.getElementById('badge-juegos-pendientes');
-    if (!b) return;
-    b.textContent = n;
-    b.classList.toggle('hidden', !n);
+    document.querySelectorAll('[id^="badge-juegos-pendientes"]').forEach(b => {
+        b.textContent = n;
+        b.classList.toggle('hidden', !n);
+    });
 }
 
 
@@ -2265,7 +2291,7 @@ function renderListaAnuncios() {
 
     container.innerHTML = todosLosAnuncios.map(a => {
         const ctr = a.impresiones > 0 ? ((a.clics / a.impresiones) * 100).toFixed(1) : '0.0';
-        return `<div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 flex gap-4">
+        return `<div class="bg-slate-800 border border-slate-700 rounded-2xl p-3 sm:p-4 flex gap-3 sm:gap-4">
             ${a.imagen_url
                 ? `<img src="${escapeHtml(urlSegura(a.imagen_url))}" class="w-20 h-28 object-cover rounded-xl border border-slate-700 flex-shrink-0" />`
                 : `<div class="w-20 h-28 rounded-xl border border-slate-700 bg-slate-900 flex-shrink-0 flex items-center justify-center">
@@ -2286,7 +2312,7 @@ function renderListaAnuncios() {
                     <span class="text-purple-400 font-semibold">CTR ${ctr}%</span>
                     <span class="font-semibold ${a.pais === 'MX' ? 'text-emerald-400' : 'text-sky-400'}"><i class="fa-solid ${a.pais === 'MX' ? 'fa-location-dot' : 'fa-earth-americas'} mr-1"></i>${a.pais === 'MX' ? 'Solo México' : 'Todo el mundo'}</span>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <button onclick="toggleActivoAnuncio('${a.id}', ${!a.activo})" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
                         ${a.activo ? '<i class="fa-solid fa-pause mr-1"></i>Pausar' : '<i class="fa-solid fa-play mr-1"></i>Activar'}
                     </button>
@@ -2573,13 +2599,13 @@ function renderListaCanjes() {
 
     lista.innerHTML = canjesFiltrados.map(canje => `
         <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 hover:border-slate-600 transition">
-            <div class="flex items-start justify-between mb-3">
-                <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="min-w-0">
                     <p class="text-sm font-bold text-white">${escapeHtml(canje.tipo_premio)}</p>
-                    <p class="text-xs text-slate-400 mt-1">${escapeHtml(canje.perfiles?.email || 'Sin correo')}</p>
+                    <p class="text-xs text-slate-400 mt-1 break-all">${escapeHtml(canje.perfiles?.email || 'Sin correo')}</p>
                     <p class="text-xs text-slate-500 mt-0.5">Folio ${folioCanje(canje.id)}</p>
                 </div>
-                <div class="text-right">
+                <div class="text-right shrink-0">
                     <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg ${
                         canje.estatus === 'Procesado' ? 'bg-emerald-500/20 text-emerald-400' :
                         canje.estatus === 'Rechazado' ? 'bg-red-500/20 text-red-400' :
@@ -2602,11 +2628,11 @@ function renderListaCanjes() {
                 </div>
                 <div>
                     <p class="text-slate-500">Banco</p>
-                    <p class="font-bold text-white">${escapeHtml(canje.banco_plataforma || '-')}</p>
+                    <p class="font-bold text-white break-words">${escapeHtml(canje.banco_plataforma || '-')}</p>
                 </div>
                 <div>
                     <p class="text-slate-500">Beneficiario</p>
-                    <p class="font-bold text-white">${escapeHtml(canje.nombre_beneficiario || '-')}</p>
+                    <p class="font-bold text-white break-words">${escapeHtml(canje.nombre_beneficiario || '-')}</p>
                 </div>
             </div>
 
@@ -2615,14 +2641,14 @@ function renderListaCanjes() {
                 <p class="font-bold text-white break-all">${escapeHtml(canje.cuenta_destino || '-')}</p>
             </div>
             ${canje.resuelto_en ? `<p class="text-xs text-slate-500">${canje.estatus === 'Rechazado' ? 'Rechazado' : 'Procesado'} el ${new Date(canje.resuelto_en).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })}</p>` : ''}
-            ${canje.motivo_rechazo ? `<p class="text-xs text-rose-300 mt-1">Motivo: ${escapeHtml(canje.motivo_rechazo)}</p>` : ''}
+            ${canje.motivo_rechazo ? `<p class="text-xs text-rose-300 mt-1 break-words">Motivo: ${escapeHtml(canje.motivo_rechazo)}</p>` : ''}
 
             ${canje.estatus === 'Pendiente' ? `
                 <div class="flex gap-2">
-                    <button onclick="procesarCanje('${canje.id}', 'Procesado')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 rounded-lg transition">
+                    <button onclick="procesarCanje('${canje.id}', 'Procesado')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-2.5 rounded-xl transition">
                         <i class="fa-solid fa-check mr-1"></i>Confirmar
                     </button>
-                    <button onclick="procesarCanje('${canje.id}', 'Rechazado')" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-bold text-xs py-2 rounded-lg transition">
+                    <button onclick="procesarCanje('${canje.id}', 'Rechazado')" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-bold text-sm py-2.5 rounded-xl transition">
                         <i class="fa-solid fa-xmark mr-1"></i>Rechazar
                     </button>
                 </div>
@@ -3004,21 +3030,21 @@ function renderizarListaUsuarios() {
     }
 
     cont.innerHTML = usuariosFiltrados.map(u => `
-        <div class="flex items-center justify-between gap-3 bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3">
             <div class="min-w-0">
                 <div class="flex items-center gap-2 min-w-0">
                     ${iconoDispositivo(u.dispositivo)}
                     ${banderaPais(u.pais)}
                     <p class="font-bold text-white text-sm truncate">${_escaparHtmlAdmin(u.email || 'Sin correo')}</p>
                 </div>
-                <div class="flex items-center gap-3 mt-0.5 text-xs flex-wrap">
+                <div class="flex items-center gap-x-3 gap-y-1 mt-1 text-xs flex-wrap">
                     <span class="font-bold text-amber-400"><i class="fa-solid fa-coins mr-1"></i>${Number(u.netcoins || 0).toLocaleString('es-MX')} NC</span>
                     ${_formatearEncuestas(u)}
                     ${_formatearUltimaConexion(u)}
                     ${u.username ? `<span class="text-slate-600">@${_escaparHtmlAdmin(u.username)}</span>` : ''}
                 </div>
             </div>
-            <div class="shrink-0 flex items-center gap-2">
+            <div class="shrink-0 flex items-center gap-2 text-center [&>*]:flex-1 sm:[&>*]:flex-none">
                 <button onclick="abrirModalHistorialUsuario(${escapeHtml(JSON.stringify(u.id))}, ${escapeHtml(JSON.stringify(u.email || ''))})" class="text-xs font-bold text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 rounded-lg px-3 py-2 transition">
                     <i class="fa-solid fa-history mr-1"></i>Historial
                 </button>
@@ -3304,18 +3330,18 @@ async function cargarGananciasUsuario(userId) {
             const nc = Number(g.netcoins) || 0;
             const negativo = nc < 0;
             const tieneSaldo = g.saldo_despues !== null && g.saldo_despues !== undefined;
-            return `<div class="flex items-center justify-between bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 hover:border-slate-600 transition">
+            return `<div class="flex items-center justify-between bg-slate-800 border border-slate-700 rounded-xl px-3 sm:px-4 py-3 hover:border-slate-600 transition">
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-9 h-9 bg-amber-500/10 rounded-xl flex items-center justify-center shrink-0 text-base">${escapeHtml(String(g.concepto || '').split(' ')[0])}</div>
                     <div class="min-w-0">
-                        <p class="text-sm font-semibold text-white truncate">${escapeHtml(String(g.concepto || '').replace(/^.\s/, ''))}</p>
+                        <p class="text-sm font-semibold text-white break-words">${escapeHtml(String(g.concepto || '').replace(/^.\s/, ''))}</p>
                         <p class="text-xs text-slate-500">${fechaStr} · ${horaStr}</p>
                     </div>
                 </div>
                 <div class="shrink-0 ml-3 text-right">
                     <p class="${negativo ? 'text-rose-400' : 'text-amber-400'} font-extrabold text-sm leading-tight">${negativo ? '−' : '+'}${Math.abs(nc).toLocaleString('en-US')} NC</p>
                     ${tieneSaldo
-                        ? `<p class="text-[11px] text-slate-400 mt-1 leading-tight" title="Saldo del usuario justo después de este movimiento">Nuevo saldo: <span class="font-bold text-slate-200">${Number(g.saldo_despues).toLocaleString('en-US')} NC</span></p>`
+                        ? `<p class="text-[11px] text-slate-400 mt-1 leading-tight" title="Saldo del usuario justo después de este movimiento"><span class="hidden sm:inline">Nuevo saldo:</span><span class="sm:hidden">Saldo:</span> <span class="font-bold text-slate-200">${Number(g.saldo_despues).toLocaleString('en-US')} NC</span></p>`
                         : `<p class="text-[11px] text-slate-600 mt-1 leading-tight" title="Este movimiento es anterior a que se empezara a guardar el saldo">Saldo no registrado</p>`}
                 </div>
             </div>`;
@@ -3433,7 +3459,7 @@ async function confirmarSuspenderUsuarioPermanente() {
         }
     } finally {
         btn.disabled = false;
-        btn.innerText = 'Confirmar suspensión permanente';
+        btn.innerText = 'Suspender para siempre';
     }
 }
 
@@ -3651,29 +3677,29 @@ function renderizarListaBanners(banners) {
     lista.innerHTML = banners.map(banner => `
         <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 hover:border-slate-600 transition">
             <div class="flex gap-4">
-                <img src="${escapeHtml(urlSegura(banner.url_imagen))}" alt="${escapeHtml(banner.titulo)}" class="w-24 h-24 object-cover rounded-lg border border-slate-700">
+                <img src="${escapeHtml(urlSegura(banner.url_imagen))}" alt="${escapeHtml(banner.titulo)}" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 object-cover rounded-lg border border-slate-700">
                 
-                <div class="flex-1">
-                    <div class="flex items-start justify-between mb-2">
-                        <div>
-                            <h3 class="font-bold text-white">${escapeHtml(banner.titulo)}</h3>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-white break-words">${escapeHtml(banner.titulo)}</h3>
                             <div class="flex items-center gap-3 text-xs text-slate-400 mt-1">
                                 <span><i class="fa-solid fa-arrow-up-1-9 mr-1 text-slate-500"></i>Orden ${banner.orden || 0}</span>
                             </div>
                         </div>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${banner.activo ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}">
+                        <span class="shrink-0 whitespace-nowrap text-xs font-bold px-2.5 py-1 rounded-lg ${banner.activo ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}">
                             ${banner.activo ? '● Activo' : '○ Inactivo'}
                         </span>
                     </div>
 
-                    <div class="flex gap-2 mt-3">
-                        <button onclick="editarBanner('${banner.id}')" class="text-xs font-bold text-blue-400 hover:text-blue-300 transition">
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <button onclick="editarBanner('${banner.id}')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
                             <i class="fa-solid fa-pen mr-1"></i>Editar
                         </button>
-                        <button onclick="toggleActivoBanner('${banner.id}', ${!banner.activo})" class="text-xs font-bold text-slate-400 hover:text-slate-200 transition">
+                        <button onclick="toggleActivoBanner('${banner.id}', ${!banner.activo})" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
                             ${banner.activo ? '<i class="fa-solid fa-pause mr-1"></i>Pausar' : '<i class="fa-solid fa-play mr-1"></i>Activar'}
                         </button>
-                        <button onclick="eliminarBanner('${banner.id}')" class="text-xs font-bold text-red-400 hover:text-red-300 transition">
+                        <button onclick="eliminarBanner('${banner.id}')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 transition">
                             <i class="fa-solid fa-trash mr-1"></i>Eliminar
                         </button>
                     </div>
