@@ -3676,11 +3676,18 @@
 
         const FEED_INTERVALO_MS = 60 * 1000;
         const FEED_METODOS = {
-            paypal:   { img: 'https://pngimg.com/uploads/paypal/paypal_PNG7.png', texto: c => `$${c.toLocaleString('es-MX')} MXN por PayPal` },
-            spei:     { img: null, texto: c => `$${c.toLocaleString('es-MX')} MXN por SPEI` },
+            paypal:   { img: 'https://pngimg.com/uploads/paypal/paypal_PNG7.png', texto: c => feedMonto(c) + ' por PayPal' },
+            spei:     { img: null, texto: c => feedMonto(c) + (window.MONEDA_PAYPAL === 'USD' ? ' por transferencia bancaria' : ' por SPEI') },
             freefire: { img: 'https://1.bp.blogspot.com/-TdUX5b7Caq8/XOwOun9Bq8I/AAAAAAAABvE/SoQnWkyMhHQDAcPmLAUmR7uF4HnsVSMsQCLcBGAs/s1600/DIAMANTES.png', texto: c => `${c.toLocaleString('es-MX')} Diamantes para Free Fire` }
         };
         let feedUltimoId = null;
+
+        // En México: "$20 MXN". Fuera de México: "$1 USD" (si el monto no está en la tabla, se convierte a la misma tasa).
+        function feedMonto(c) {
+            if (window.MONEDA_PAYPAL !== 'USD') return '$' + c.toLocaleString('es-MX') + ' MXN';
+            const t = window.PAYPAL_CONVERSIONES && window.PAYPAL_CONVERSIONES[String(c)];
+            return t ? t.label : '$' + Math.max(1, Math.round(c * 0.057)).toLocaleString('en-US') + ' USD';
+        }
 
         function feedHace(fecha) {
             const min = Math.floor((Date.now() - new Date(fecha).getTime()) / 60000);
@@ -9639,6 +9646,11 @@ function aplicarConversionesMonedas() {
     document.querySelectorAll('.texto-portada-usd').forEach(elem => { elem.textContent = elem.dataset.usd; });
     document.querySelectorAll('.spei-portada').forEach(elem => { elem.style.display = 'none'; });
     if (typeof actualizarEstadisticas === 'function' && typeof statsContadores !== 'undefined') actualizarEstadisticas();
+    if (!window._feedEnUsd && typeof cargarFeedCanjes === 'function') {
+        window._feedEnUsd = true;
+        feedUltimoId = null;
+        cargarFeedCanjes();
+    }
 
     document.querySelectorAll('.spei-canje-item').forEach(elem => {
         elem.style.display = 'none';
