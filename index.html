@@ -6871,7 +6871,7 @@
             const $ = id => document.getElementById(id);
             let canjes = [], actual = null, regresarA = null, enHistorial = false;
 
-            const folio = c => 'NG-' + String(c.id || '').slice(0, 8).toUpperCase();
+            const folio = c => 'NG-' + String(c.id || '').slice(0, 13).toUpperCase();
             const nc = n => Number(n || 0).toLocaleString('es-MX') + ' NC';
             const fecha = t => {
                 const d = new Date(t);
