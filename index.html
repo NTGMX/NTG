@@ -731,6 +731,36 @@
         .tn-btn-encuestas:hover { filter: brightness(1.1); }
         @media (max-width: 380px) { .tn-bote-valor { font-size: 2rem; } .tn-btn-tickets { padding: 0.5rem 0.6rem; } }
 
+        /* ---------- Torneos: explicación sencilla ---------- */
+        .tn-pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+        .tn-paso { position: relative; border-radius: 1rem; padding: 0.9rem 0.75rem; text-align: center;
+            background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.18); }
+        .tn-paso-num { position: absolute; top: 0.5rem; left: 0.6rem; width: 1.3rem; height: 1.3rem; border-radius: 9999px; font-size: 0.68rem; font-weight: 900;
+            display: flex; align-items: center; justify-content: center; color: #0f172a; background: #fbbf24; }
+        .tn-paso-icono { font-size: 1.7rem; line-height: 1; }
+        .tn-paso b { display: block; font-size: 0.82rem; font-weight: 900; color: #fff; margin-top: 0.45rem; line-height: 1.25; }
+        .tn-paso div span { display: block; font-size: 0.7rem; color: rgb(148, 163, 184); margin-top: 0.25rem; line-height: 1.35; }
+        .tn-situacion { margin-top: 1rem; border-radius: 0.9rem; padding: 0.8rem 0.9rem; font-size: 0.85rem; line-height: 1.45; color: rgb(226, 232, 240);
+            background: rgba(88, 28, 135, 0.28); border: 1px solid rgba(168, 85, 247, 0.4); }
+        .tn-situacion b { color: #fff; }
+        .tn-situacion.premio { background: rgba(120, 53, 15, 0.35); border-color: rgba(245, 158, 11, 0.5); }
+        .tn-faq details { border-radius: 0.8rem; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(148, 163, 184, 0.14); }
+        .tn-faq details + details { margin-top: 0.45rem; }
+        .tn-faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+            padding: 0.75rem 0.9rem; font-size: 0.85rem; font-weight: 800; color: #fff; }
+        .tn-faq summary::-webkit-details-marker { display: none; }
+        .tn-faq summary::after { content: '+'; font-size: 1.1rem; font-weight: 900; color: #fbbf24; flex-shrink: 0; }
+        .tn-faq details[open] summary::after { content: '−'; }
+        .tn-faq details p { padding: 0 0.9rem 0.85rem; font-size: 0.82rem; line-height: 1.55; color: rgb(203, 213, 225); }
+        .tn-faq details p strong { color: #fff; }
+        @media (max-width: 520px) {
+            .tn-pasos { grid-template-columns: 1fr; }
+            .tn-paso { display: flex; align-items: center; gap: 0.8rem; text-align: left; padding: 0.75rem 0.85rem; }
+            .tn-paso-num { position: static; flex-shrink: 0; }
+            .tn-paso-icono { font-size: 1.4rem; }
+            .tn-paso b { margin-top: 0; }
+        }
+
         /* ---------- Torre NetGamer ---------- */
         .torre-tarjeta {
             background:
@@ -1625,10 +1655,10 @@
                         <span class="tarjeta-premio">1 giro gratis al día + giros extra</span>
                     </div>
                     <div class="tarjeta-landing">
-                        <span class="icono-caja bg-purple-500/10 text-purple-400"><i class="fa-solid fa-gamepad"></i></span>
-                        <h4 class="text-lg font-black mt-5 mb-2">Juegos</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Pon a prueba tu habilidad en nuestros juegos y gana NetCoins según tu resultado en cada partida.</p>
-                        <span class="tarjeta-premio">Nuevos juegos en camino</span>
+                        <span class="icono-caja bg-purple-500/10 text-purple-400"><i class="fa-solid fa-trophy"></i></span>
+                        <h4 class="text-lg font-black mt-5 mb-2">Torneo semanal</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Cada encuesta te da un ticket para jugar. Junta puntos en la semana y los 3 mejores se reparten el premio.</p>
+                        <span class="tarjeta-premio">Premios cada domingo</span>
                     </div>
                     <div class="tarjeta-landing">
                         <span class="icono-caja bg-indigo-500/10 text-indigo-400"><i class="fa-solid fa-list-check"></i></span>
@@ -2061,7 +2091,7 @@
                         <i class="fa-solid fa-clock-rotate-left shrink-0"></i> <span class="sidebar-label">Historial</span>
                     </button>
                     <button onclick="switchTab('tab-juegos', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
-                        <i class="fa-solid fa-dice shrink-0"></i> <span class="sidebar-label">Juegos</span>
+                        <i class="fa-solid fa-trophy shrink-0"></i> <span class="sidebar-label">Torneos</span>
                     </button>
                     <button id="sidebar-btn-premium" onclick="switchTab('tab-premium', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-amber-400 hover:bg-amber-500/10 transition text-left text-sm font-bold border border-amber-500/30">
                         <i class="fa-solid fa-crown shrink-0"></i> <span class="sidebar-label">Premium</span>
@@ -2733,13 +2763,27 @@
                 </div>
 
                 <div id="tab-juegos" class="tab-content space-y-4 sm:space-y-5">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">🏆 Torneo de la semana</h2>
+                        <p class="text-sm text-slate-300 mt-1 leading-relaxed">Juega a la Torre, junta puntos y, si quedas entre los 3 mejores de la semana, te llevas NetCoins.</p>
+                    </div>
+
+                    <div class="tn-pasos" aria-label="Cómo funciona">
+                        <div class="tn-paso"><span class="tn-paso-num">1</span><span class="tn-paso-icono" aria-hidden="true">📋</span>
+                            <div><b>Contesta 1 encuesta</b><span>y ganas 1 ticket 🎟️</span></div></div>
+                        <div class="tn-paso"><span class="tn-paso-num">2</span><span class="tn-paso-icono" aria-hidden="true">🎮</span>
+                            <div><b>Usa el ticket para jugar</b><span>cada piso que apilas = 1 punto</span></div></div>
+                        <div class="tn-paso"><span class="tn-paso-num">3</span><span class="tn-paso-icono" aria-hidden="true">🏆</span>
+                            <div><b>Quedas en el top 3</b><span>y el domingo en la noche te cae el premio</span></div></div>
+                    </div>
+
                     <div class="tn-tickets">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="tn-ticket-icono" aria-hidden="true">🎟️</span>
                             <div class="min-w-0">
                                 <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Tus tickets</p>
                                 <p class="tn-tickets-num" id="tn-tickets">—</p>
-                                <p class="text-[10px] text-slate-400 mt-0.5 truncate" id="tn-tickets-nota">Cada partida usa 1</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5 truncate" id="tn-tickets-nota">1 ticket = 1 partida</p>
                             </div>
                         </div>
                         <button type="button" onclick="abrirRecargarVidas()" class="tn-btn-tickets"><i class="fa-solid fa-plus"></i> Conseguir tickets</button>
@@ -2750,44 +2794,39 @@
                         <div class="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-purple-600/25 blur-3xl"></div>
                         <div class="relative flex items-start gap-6">
                             <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-2 mb-2">
-                                    <span class="text-[10px] font-black tracking-widest uppercase text-purple-300">Torneo semanal</span>
-                                    <span class="text-[10px] bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-full px-2 py-0.5 font-bold">NUEVO</span>
-                                </div>
-                                <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">Torre NetGamer</h2>
-                                <p class="text-sm text-slate-300 mt-1.5 max-w-md leading-relaxed">Juega, suma puntos y pelea por el bote. Cada domingo a las 12 de la noche los 3 primeros del ranking se lo reparten.</p>
-
-                                <div class="tn-bote max-w-md">
-                                    <p class="tn-bote-etiqueta">🏆 Bote de esta semana</p>
+                                <div class="tn-bote max-w-md" style="margin-top: 0">
+                                    <p class="tn-bote-etiqueta">🏆 Premio de esta semana</p>
                                     <p class="tn-bote-valor"><span id="tn-bote">0</span><small>NC</small></p>
-                                    <p class="tn-bote-sub">+<span class="tn-nc-partida">500</span> NC con cada partida que alguien juega</p>
-                                    <p id="tn-arrastre" class="hidden tn-bote-sub text-amber-300">Incluye <span id="tn-arrastre-nc">0</span> NC que sobraron la semana pasada</p>
+                                    <p class="tn-bote-sub">Crece <strong class="text-white">+<span class="tn-nc-partida">500</span> NC</strong> cada vez que alguien juega una partida</p>
+                                    <p id="tn-arrastre" class="hidden tn-bote-sub text-amber-300">Incluye <span id="tn-arrastre-nc">0</span> NC que nadie ganó la semana pasada</p>
                                     <div class="tn-premios">
-                                        <div class="tn-premio oro"><span class="tn-medalla">🥇</span><p>1.er lugar · 50%</p><strong><span id="tn-premio-1">0</span> NC</strong></div>
-                                        <div class="tn-premio plata"><span class="tn-medalla">🥈</span><p>2.º lugar · 30%</p><strong><span id="tn-premio-2">0</span> NC</strong></div>
-                                        <div class="tn-premio bronce"><span class="tn-medalla">🥉</span><p>3.er lugar · 20%</p><strong><span id="tn-premio-3">0</span> NC</strong></div>
+                                        <div class="tn-premio oro"><span class="tn-medalla">🥇</span><p>1.er lugar</p><strong><span id="tn-premio-1">0</span> NC</strong></div>
+                                        <div class="tn-premio plata"><span class="tn-medalla">🥈</span><p>2.º lugar</p><strong><span id="tn-premio-2">0</span> NC</strong></div>
+                                        <div class="tn-premio bronce"><span class="tn-medalla">🥉</span><p>3.er lugar</p><strong><span id="tn-premio-3">0</span> NC</strong></div>
                                     </div>
-                                    <p class="tn-cuenta"><i class="fa-solid fa-hourglass-half text-amber-300"></i> Cierra en <strong id="tn-cuenta">—</strong></p>
+                                    <p class="tn-cuenta"><i class="fa-solid fa-hourglass-half text-amber-300"></i> Se reparte en <strong id="tn-cuenta">—</strong></p>
                                 </div>
 
-                                <div class="grid grid-cols-2 gap-2 mt-4 max-w-md">
+                                <div id="tn-situacion" class="tn-situacion max-w-md">Cargando tu lugar...</div>
+
+                                <div class="grid grid-cols-2 gap-2 mt-3 max-w-md">
                                     <div class="torre-stat">
                                         <p class="torre-stat-valor" id="tn-mis-puntos">0</p>
                                         <p class="torre-stat-etiqueta">Tus puntos esta semana</p>
                                     </div>
                                     <div class="torre-stat">
                                         <p class="torre-stat-valor text-amber-300" id="tn-mi-pos">—</p>
-                                        <p class="torre-stat-etiqueta">Tu lugar</p>
+                                        <p class="torre-stat-etiqueta">Tu lugar en el ranking</p>
                                     </div>
                                 </div>
 
                                 <button id="btn-torre-jugar" onclick="torreJugar()" class="btn-torre mt-5">
-                                    <i class="fa-solid fa-play"></i> <span class="btn-torre-texto">Jugar ahora</span>
-                                    <span class="btn-torre-costo">1 🎟️</span>
+                                    <i class="fa-solid fa-play"></i> <span class="btn-torre-texto">Jugar</span>
+                                    <span class="btn-torre-costo">usa 1 🎟️</span>
                                 </button>
                                 <p class="torre-aviso-costo">
                                     <i class="fa-solid fa-circle-info"></i>
-                                    <span>Cada partida usa <strong>1 ticket</strong> al tocar <strong>Jugar ahora</strong>, aunque salgas antes de terminar.</span>
+                                    <span>Al tocar <strong>Jugar</strong> se usa 1 ticket, aunque salgas antes de terminar.</span>
                                 </p>
                             </div>
                             <div class="torre-ilustracion hidden sm:flex" aria-hidden="true">
@@ -2797,13 +2836,13 @@
                     </div>
 
                     <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
-                        <div class="flex items-center justify-between gap-3 mb-4">
-                            <h3 class="font-extrabold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-ranking-star text-amber-300"></i> Ranking de la semana</h3>
+                        <div class="flex items-center justify-between gap-3 mb-1">
+                            <h3 class="font-extrabold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-ranking-star text-amber-300"></i> Ranking de esta semana</h3>
                             <span id="tn-partidas" class="text-[11px] text-slate-400 font-semibold">0 partidas</span>
                         </div>
+                        <p class="text-[11px] text-slate-400 mb-4">Se suman los puntos de todas tus partidas. Los 3 primeros ganan.</p>
                         <ol id="tn-ranking"><li class="tn-vacio">Cargando ranking...</li></ol>
                         <ol id="tn-mi-fila" class="hidden mt-3 pt-3 border-t border-slate-700/60"></ol>
-                        <p class="text-[11px] text-slate-500 mt-4 text-center">Si hay empate, gana quien llegó primero a esos puntos.</p>
                     </div>
 
                     <div id="tn-pasada" class="hidden tn-pasada rounded-2xl p-5">
@@ -2811,21 +2850,40 @@
                         <ol id="tn-pasada-lista"></ol>
                     </div>
 
-                    <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5">
-                        <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-info text-purple-400"></i> Cómo funciona el torneo</h3>
-                        <ol class="space-y-3">
-                            <li class="torre-paso"><span>1</span><p>Contesta <strong class="text-white">1 encuesta completa</strong> y recibe <strong class="text-amber-300">1 ticket 🎟️</strong>. Tus tickets no caducan.</p></li>
-                            <li class="torre-paso"><span>2</span><p>Cada partida usa 1 ticket y suma <strong class="text-amber-300">+<span class="tn-nc-partida">500</span> NC</strong> al bote de la semana.</p></li>
-                            <li class="torre-paso"><span>3</span><p>Cada piso vale <strong class="text-white">1 punto</strong> y cada <strong class="text-amber-300">Perfecto</strong>, 1 punto extra. Los puntos de <strong class="text-white">todas tus partidas</strong> de la semana se suman.</p></li>
-                            <li class="torre-paso"><span>4</span><p>El <strong class="text-white">domingo a las 12 de la noche</strong> (hora del centro de México) se cierra el ranking y el bote se deposita solo: <strong class="text-amber-300">1.º 50%</strong>, <strong class="text-slate-200">2.º 30%</strong> y <strong class="text-amber-500">3.º 20%</strong>.</p></li>
-                        </ol>
-                        <h4 class="font-extrabold text-white text-xs mt-5 mb-3 uppercase tracking-wider">Cómo se juega</h4>
-                        <ol class="space-y-3">
-                            <li class="torre-paso"><span>1</span><p>Toca la pantalla (o presiona espacio) para soltar el bloque que se mueve.</p></li>
-                            <li class="torre-paso"><span>2</span><p>Lo que sobresale se corta y tu siguiente bloque será más pequeño.</p></li>
-                            <li class="torre-paso"><span>3</span><p>Si lo dejas exacto es <strong class="text-amber-300">Perfecto</strong>: no se corta y sumas extra. Con 3 seguidos el bloque crece.</p></li>
-                        </ol>
-                        <p class="text-[11px] text-slate-500 mt-5 leading-relaxed">Las encuestas en las que no calificas no dan ticket, y si una encuesta se cancela se descuenta su ticket. El premio se deposita el lunes cerca de la 1:05 a.m. Si juegan menos de 3 personas, lo que nadie gana pasa al bote de la siguiente semana. Las partidas sospechosas no suman puntos. 👑 Con Premium recibes 1 ticket gratis cada día.</p>
+                    <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5 tn-faq">
+                        <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-question text-purple-400"></i> Preguntas frecuentes</h3>
+                        <details>
+                            <summary>¿Qué es un ticket y cómo lo consigo?</summary>
+                            <p>Es tu pase para jugar: <strong>1 ticket = 1 partida</strong>. Ganas <strong>1 ticket por cada encuesta que completes</strong> en Ofertas. Si en una encuesta no calificas, esa no cuenta. Tus tickets no caducan: los puedes guardar. Con Premium recibes 1 ticket gratis cada día.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cómo se juega?</summary>
+                            <p>Un bloque se mueve de lado a lado. <strong>Toca la pantalla</strong> (o presiona espacio) para soltarlo encima de la torre. Lo que quede afuera se corta y el siguiente bloque sale más chico. Si lo dejas exacto es un <strong>Perfecto</strong>: no se corta nada. Pierdes cuando fallas por completo.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cómo gano puntos?</summary>
+                            <p>Cada piso que apilas vale <strong>1 punto</strong> y cada Perfecto vale <strong>1 punto extra</strong>. Los puntos de <strong>todas tus partidas</strong> de la semana se suman: entre más juegues, más puntos juntas.</p>
+                        </details>
+                        <details>
+                            <summary>¿De dónde sale el premio?</summary>
+                            <p>Lo pone NetGamer. Empieza en 0 cada semana y crece <strong>+<span class="tn-nc-partida">500</span> NC</strong> con cada partida que juega cualquier persona. Tú no pagas NetCoins para jugar: solo usas tickets.</p>
+                        </details>
+                        <details>
+                            <summary>¿Cuándo y cómo me pagan?</summary>
+                            <p>El torneo termina el <strong>domingo a las 12 de la noche</strong> (hora del centro de México). Los NetCoins se depositan solos en tu cuenta el lunes cerca de la 1:05 a.m.: <strong>1.er lugar 50%</strong>, <strong>2.º lugar 30%</strong> y <strong>3.er lugar 20%</strong> del premio. Lo verás en tu Historial.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué pasa el lunes con mis puntos?</summary>
+                            <p>Cada lunes empieza un torneo nuevo y <strong>todos los puntos vuelven a 0</strong>. Tus tickets no se borran. Si jugaron menos de 3 personas, la parte del premio que nadie ganó se suma al premio de la siguiente semana.</p>
+                        </details>
+                        <details>
+                            <summary>¿Y si empatamos en puntos?</summary>
+                            <p>Gana quien llegó primero a esos puntos.</p>
+                        </details>
+                        <details>
+                            <summary>¿Por qué una partida dice "en revisión"?</summary>
+                            <p>Las partidas con resultados muy altos las revisamos para evitar trampas. Si está todo bien, sus puntos se suman a tu total. Las partidas con trampa no cuentan.</p>
+                        </details>
                     </div>
                 </div>
 
@@ -3111,8 +3169,8 @@
                 <span class="text-[10px] font-semibold">Historial</span>
             </button>
             <button onclick="switchTab('tab-juegos', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
-                <i class="fa-solid fa-dice text-base"></i>
-                <span class="text-[10px] font-semibold">Juegos</span>
+                <i class="fa-solid fa-trophy text-base"></i>
+                <span class="text-[10px] font-semibold">Torneos</span>
             </button>
             <button onclick="switchTab('tab-premium', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-amber-400 transition min-w-0">
                 <i class="fa-solid fa-crown text-base"></i>
@@ -6604,7 +6662,7 @@
             <h3 class="font-bold text-white mb-2 mt-4">6. Tickets, Torneo semanal, Premium y compras</h3>
             <p><strong>Tickets.</strong> Cada partida del torneo usa 1 ticket. Recibes 1 ticket por cada encuesta de CPX Research que completes correctamente a partir del 11 de diciembre de 2026; las encuestas en las que no calificas no dan ticket y, si CPX Research cancela una encuesta, se descuenta el ticket que otorgó. Los tickets no caducan, no se venden por separado y no se pueden transferir. Las vidas ya no existen.</p>
             <p><strong>Torneo semanal.</strong> Cada partida iniciada suma 500 NetCoins al bote de la semana; el bote lo aporta NetGamer y los jugadores no ponen NetCoins. En cada partida ganas 1 punto por piso y 1 punto extra por cada bloque perfecto, y los puntos de todas tus partidas de la semana se suman. La semana va del lunes a las 00:00 al domingo a las 23:59 (hora del centro de México). Al cierre, el bote se reparte automáticamente entre los tres jugadores con más puntos: 50% para el primer lugar, 30% para el segundo y 20% para el tercero, y se acredita el lunes alrededor de la 1:05 a.m. En caso de empate gana quien alcanzó primero esa puntuación. Si hay menos de tres jugadores con puntos, la parte no asignada pasa al bote de la semana siguiente. Las partidas sospechosas, rechazadas o que sigan en revisión al momento del cierre no suman puntos. Las cuentas suspendidas no participan.</p>
-            <p>La suscripción <strong>Premium</strong> da 1 ticket gratis por día (se entrega al abrir la sección de juegos o al jugar), distintivo Premium y soporte prioritario durante el periodo pagado (no incluye giros adicionales en la Ruleta Diaria). Premium <strong>no se renueva automáticamente</strong>: al terminar el periodo, puedes renovarlo si lo deseas.</p>
+            <p>La suscripción <strong>Premium</strong> da 1 ticket gratis por día (se entrega al abrir la sección Torneos o al jugar), distintivo Premium y soporte prioritario durante el periodo pagado (no incluye giros adicionales en la Ruleta Diaria). Premium <strong>no se renueva automáticamente</strong>: al terminar el periodo, puedes renovarlo si lo deseas.</p>
             <p>El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar Premium no otorga NetCoins.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Canjes de recompensas</h3>
             <p>Puedes solicitar el canje de tus NetCoins por recompensas como transferencia bancaria (SPEI), PayPal o Diamantes de Free Fire, según los montos mínimos y equivalencias que se muestran en la sección de canjes al momento de solicitarlo. Debes contar con saldo suficiente y dar datos de destino correctos; NetGamer no se hace responsable de envíos hechos a datos incorrectos proporcionados por el usuario.</p>
@@ -6691,7 +6749,7 @@
         // Links de los correos: netgamermx.com/#canjear, #historial, #juegos, #referidos, #premium, #inicio
         // abren esa sección en cuanto el usuario tenga sesión (espera hasta 3 minutos por si inicia sesión).
         function abrirSeccionPorLink() {
-            const secciones = { '#canjear': 'tab-canjear', '#historial': 'tab-historial', '#juegos': 'tab-juegos',
+            const secciones = { '#canjear': 'tab-canjear', '#historial': 'tab-historial', '#juegos': 'tab-juegos', '#torneos': 'tab-juegos',
                                 '#referidos': 'tab-referidos', '#premium': 'tab-premium', '#inicio': 'tab-inicio' };
             const tab = secciones[(location.hash || '').toLowerCase()];
             if (!tab) return;
@@ -6846,6 +6904,7 @@
             document.getElementById('tn-arrastre')?.classList.toggle('hidden', !(Number(d.arrastre) > 0));
             poner('tn-arrastre-nc', _torreFmt(d.arrastre));
             pintarRankingTorneo(d);
+            pintarSituacion(d);
             pintarSemanaPasada(d);
             iniciarRelojTorneo();
         }
@@ -6856,7 +6915,30 @@
             ['tn-tickets', 'perfil-stat-vidas'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = texto; });
             document.getElementById('btn-recargar-vidas-perfil')?.classList.toggle('hidden', t !== 0);
             const nota = document.getElementById('tn-tickets-nota');
-            if (nota) nota.textContent = t === 0 ? 'Contesta 1 encuesta para jugar' : (t === 1 ? 'Te alcanza para 1 partida' : 'Cada partida usa 1');
+            if (nota) nota.textContent = t === 0 ? 'Contesta 1 encuesta y gana 1 ticket' : (t === 1 ? 'Te alcanza para 1 partida' : 'Te alcanza para ' + _torreFmt(t) + ' partidas');
+        }
+
+        // Explica en una frase cómo vas: tu lugar y cuántos puntos te faltan para el top 3.
+        function pintarSituacion(d) {
+            const el = document.getElementById('tn-situacion');
+            if (!el) return;
+            const filas = Array.isArray(d.ranking) ? d.ranking : [];
+            const mis = Number(d.mis_puntos) || 0, pos = Number(d.mi_posicion) || 0;
+            const premio = pos >= 1 && pos <= 3 && Array.isArray(d.premios) ? Number(d.premios[pos - 1]) || 0 : 0;
+            const tercero = filas.length >= 3 ? Number(filas[2].puntos) || 0 : null;
+            let html;
+            if (pos >= 1 && pos <= 3) {
+                html = '🔥 <b>¡Vas en ' + pos + '.º lugar con ' + _torreFmt(mis) + ' puntos!</b> Si terminas así, ganas <b>' + _torreFmt(premio) + ' NC</b>. Sigue jugando para que no te alcancen.';
+            } else if (pos) {
+                const faltan = tercero == null ? 1 : Math.max(1, tercero - mis + 1);
+                html = '📈 Vas en el <b>lugar #' + pos + '</b> con ' + _torreFmt(mis) + ' puntos. Te faltan <b>' + _torreFmt(faltan) + ' puntos</b> para entrar al top 3 y ganar premio.';
+            } else if (tercero == null) {
+                html = '👀 <b>Todavía hay lugares libres en el top 3.</b> Juega una partida, suma puntos y entras a zona de premio.';
+            } else {
+                html = '🎯 Aún no tienes puntos esta semana. Para entrar al top 3 necesitas <b>' + _torreFmt(tercero + 1) + ' puntos</b> (puedes juntarlos en varias partidas).';
+            }
+            el.innerHTML = html;
+            el.classList.toggle('premio', pos >= 1 && pos <= 3);
         }
 
         function _tnFila(r, premio, esMia) {
