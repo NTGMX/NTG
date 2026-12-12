@@ -5772,21 +5772,21 @@
             const soloDigitos = t => String(t || '').replace(/\D/g, '');
             const TIPOS = {
                 paypal: {
-                    icono: 'fa-brands fa-paypal', premio: /^paypal/i, plural: 'Tus cuentas de PayPal', singular: 'Tu cuenta de PayPal',
+                    icono: 'fa-brands fa-paypal', premio: /^paypal/i, plural: 'Tus cuentas de PayPal guardadas', singular: 'Tu cuenta de PayPal guardada',
                     vacio: 'Guardaremos este correo para que tu próximo canje sea más rápido.',
                     clave: r => String(r.cuenta_destino || '').trim().toLowerCase(),
                     valida: k => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(k),
                     ver: r => ({ cuenta: r.cuenta_destino.trim(), detalle: '' })
                 },
                 spei: {
-                    icono: 'fa-solid fa-building-columns', premio: /^transferencia spei/i, plural: 'Tus cuentas bancarias', singular: 'Tu cuenta bancaria',
+                    icono: 'fa-solid fa-building-columns', premio: /^transferencia spei/i, plural: 'Tus cuentas bancarias guardadas', singular: 'Tu cuenta bancaria guardada',
                     vacio: 'Guardaremos esta cuenta para que tu próximo canje sea más rápido.',
                     clave: r => soloDigitos(r.cuenta_destino),
                     valida: k => /^(\d{16}|\d{18})$/.test(k),
                     ver: r => ({ cuenta: r.banco_plataforma + ' •••• ' + soloDigitos(r.cuenta_destino).slice(-4), detalle: r.nombre_beneficiario })
                 },
                 freefire: {
-                    icono: 'fa-solid fa-gem', premio: /^diamantes/i, plural: 'Tus jugadores de Free Fire', singular: 'Tu jugador de Free Fire',
+                    icono: 'fa-solid fa-gem', premio: /^diamantes/i, plural: 'Tus IDs de Free Fire guardados', singular: 'Tu ID de Free Fire guardado',
                     vacio: 'Guardaremos este ID para que tu próximo canje sea más rápido.',
                     clave: r => soloDigitos(r.cuenta_destino),
                     valida: k => /^\d{6,14}$/.test(k),
@@ -5854,7 +5854,7 @@
                 const sel = todas.find(c => c.k === elegida);
                 if (sel && !ver.includes(sel)) ver.push(sel);
                 caja.innerHTML = '<p class="cg-titulo" id="cg-titulo"><i class="fa-solid fa-bookmark" aria-hidden="true"></i>' + (todas.length > 1 ? t.plural : t.singular) + '</p>'
-                    + '<p class="cg-nota">Toca una para llenar tus datos sin volver a escribirlos. Solo aparecen en tu cuenta.</p>'
+                    + '<p class="cg-nota">Toca ' + (todas.length > 1 ? 'una' : 'la') + ' tarjeta y tus datos se llenarán automáticamente. Esta información solo aparece en tu cuenta.</p>'
                     + '<div class="cg-lista">' + ver.map(c => {
                         const v = t.ver(c.r), i = todas.indexOf(c), si = c.k === elegida;
                         if (porQuitar === c.k) return '<div class="cg-fila"><div class="cg-confirmar"><span>¿Quitar ' + escapeHtml(v.cuenta) + '?</span><div class="cg-botones">'
@@ -5865,13 +5865,13 @@
                             + '<span class="cg-icono" aria-hidden="true"><i class="' + t.icono + '"></i></span>'
                             + '<span class="cg-datos"><span class="cg-cuenta">' + escapeHtml(v.cuenta) + '</span>'
                             + (v.detalle ? '<span class="cg-detalle">' + escapeHtml(v.detalle) + '</span>' : '')
-                            + '<span class="cg-uso">' + (i === 0 && todas.length > 1 ? '<b>La más reciente</b> · ' : '') + 'Último canje: ' + fecha + '</span></span>'
+                            + '<span class="cg-uso">' + (i === 0 && todas.length > 1 ? '<b>Más reciente</b> · ' : '') + 'Último uso: ' + fecha + '</span></span>'
                             + '<span class="cg-marca" aria-hidden="true"><i class="fa-solid fa-check"></i></span></button>'
                             + '<button type="button" class="cg-quitar" data-cg="quitar" data-i="' + i + '" aria-label="Quitar ' + escapeHtml(v.cuenta) + '" title="Quitar"><i class="fa-solid fa-trash-can"></i></button></div>';
                     }).join('') + '</div>'
                     + '<div class="cg-pie">'
-                    + (sel ? '<span class="cg-listo" role="status"><i class="fa-solid fa-circle-check"></i> Datos listos. Revísalos y envía tu solicitud.</span><button type="button" class="cg-enlace" data-cg="otra">Usar otra</button>' : '')
-                    + (todas.length > VISIBLES ? '<button type="button" class="cg-enlace" data-cg="todas">' + (verTodas ? 'Ver menos' : 'Ver las ' + todas.length) + '</button>' : '')
+                    + (sel ? '<span class="cg-listo" role="status"><i class="fa-solid fa-circle-check"></i> Datos listos. Revísalos y envía tu solicitud.</span><button type="button" class="cg-enlace" data-cg="otra">Escribir otros datos</button>' : '')
+                    + (todas.length > VISIBLES ? '<button type="button" class="cg-enlace" data-cg="todas">' + (verTodas ? 'Ver menos' : 'Ver todo (' + todas.length + ')') + '</button>' : '')
                     + '</div>';
             }
 
