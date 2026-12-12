@@ -361,6 +361,12 @@
                 </div>
             </div>
 
+            <div>
+                <input id="canjes-buscador" type="text" autocomplete="off" aria-label="Buscar canjes" placeholder="Buscar por folio, correo, usuario, user ID, CLABE..." oninput="renderListaCanjes()"
+                    class="w-full bg-slate-800 border border-slate-700 focus:border-purple-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition placeholder-slate-600">
+                <p id="canjes-conteo" class="text-xs text-slate-500 mt-2" aria-live="polite"></p>
+            </div>
+
             <div id="lista-canjes" class="space-y-3">
                 <p class="text-center text-slate-500 py-8">Cargando canjes...</p>
             </div>
@@ -2484,7 +2490,7 @@ async function cargarCanjes() {
         if (idsUsuarios.length > 0) {
             const { data: perfilesData, error: errorPerfiles } = await _supabase
                 .from('perfiles')
-                .select('id, email')
+                .select('id, email, username')
                 .in('id', idsUsuarios);
             if (errorPerfiles) throw errorPerfiles;
             perfiles = perfilesData || [];
@@ -2519,6 +2525,28 @@ function filtrarCanjesPor(filtro) {
     renderListaCanjes();
 }
 
+// Busca por folio (completo, de 8 o pegado con texto), correo, usuario, user ID, cuenta, beneficiario, banco o premio.
+function canjeCoincide(c, texto) {
+    const limpiar = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const q = limpiar(texto).trim();
+    if (!q) return true;
+    const id = limpiar(c.id), userId = limpiar(c.user_id);
+    const folio = q.match(/ng-?([0-9a-f]{4,8}(?:-?[0-9a-f]{1,4})?)(?![0-9a-z])/);
+    if (folio && id.replace(/-/g, '').startsWith(folio[1].replace('-', ''))) return true;
+
+    const destino = limpiar(c.cuenta_destino);
+    // La CLABE se puede pegar con espacios o guiones.
+    const numero = q.replace(/[\s-]/g, '');
+    if (/^\d{4,}$/.test(numero) && destino.replace(/[\s-]/g, '').includes(numero)) return true;
+
+    const textos = [c.perfiles?.email, c.perfiles?.username, c.nombre_beneficiario, c.banco_plataforma, c.tipo_premio].map(limpiar).concat(destino);
+    return q.split(/\s+/).every(p => {
+        const sinArroba = p.replace(/^@/, '');
+        return textos.some(t => t.includes(p) || (sinArroba && t.includes(sinArroba)))
+            || (p.length >= 4 && [id, userId].some(x => x.startsWith(p) || x.replace(/-/g, '').startsWith(p)));
+    });
+}
+
 function renderListaCanjes() {
     const lista = document.getElementById('lista-canjes');
     
@@ -2531,8 +2559,15 @@ function renderListaCanjes() {
         canjesFiltrados = todosLosCanjes.filter(c => c.estatus === 'Rechazado');
     }
 
+    const busqueda = document.getElementById('canjes-buscador').value.trim();
+    if (busqueda) canjesFiltrados = canjesFiltrados.filter(c => canjeCoincide(c, busqueda));
+    document.getElementById('canjes-conteo').textContent = `Mostrando ${canjesFiltrados.length.toLocaleString('es-MX')} de ${todosLosCanjes.length.toLocaleString('es-MX')} canje(s)`;
+
     if (canjesFiltrados.length === 0) {
-        lista.innerHTML = '<p class="text-center text-slate-500 py-8">No hay canjes para mostrar</p>';
+        // Si lo que busca está en otro filtro, se avisa en vez de decir que no existe.
+        const enTodos = busqueda && filtroCanjesActual !== 'todos' ? todosLosCanjes.filter(c => canjeCoincide(c, busqueda)).length : 0;
+        lista.innerHTML = '<div class="text-center text-slate-500 py-8"><p>' + (busqueda ? 'No se encontraron canjes' + (filtroCanjesActual !== 'todos' ? ' con este filtro.' : '.') : 'No hay canjes para mostrar') + '</p>'
+            + (enTodos ? `<button type="button" onclick="filtrarCanjesPor('todos')" class="mt-3 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition">Ver ${enTodos} en Todos</button>` : '') + '</div>';
         return;
     }
 
