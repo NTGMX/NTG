@@ -2926,7 +2926,7 @@
                             <p class="text-xs text-slate-600 pt-2">NetGamer</p>
                         </div>
                     </div>
-                    <p id="tn-aviso-admin"><strong>Torneos está suspendido.</strong> Los usuarios ven la pantalla de bloqueo. Tú sí puedes entrar porque eres el admin.</p>
+                    <p id="tn-aviso-admin"><strong>Torneos está suspendido.</strong> Los usuarios ven la pantalla de bloqueo. Tú sí puedes entrar porque no activaste el bloqueo para el admin.</p>
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">🏆 Torneo de la semana</h2>
                         <p class="text-sm text-slate-300 mt-1 leading-relaxed">Juega a la Torre, junta puntos y, si quedas entre los 3 mejores de la semana, te llevas NetCoins.</p>
@@ -4095,10 +4095,12 @@
         function aplicarBloqueoTorneo(estado) {
             _torneoSuspendido = !!(estado && estado.torneo_suspendido);
             const esAdmin = !!currentUser && currentUser.id === ADMIN_ID_SITIO;
+            // El admin solo ve el bloqueo si lo activó al suspender.
+            const bloquear = _torneoSuspendido && (!esAdmin || !!estado.torneo_bloquear_admin);
             const tab = document.getElementById('tab-juegos');
             document.getElementById('tn-motivo').textContent = (estado && estado.torneo_motivo) || '';
-            tab.classList.toggle('tn-suspendido', _torneoSuspendido && !esAdmin);
-            tab.classList.toggle('tn-suspendido-admin', _torneoSuspendido && esAdmin);
+            tab.classList.toggle('tn-suspendido', bloquear);
+            tab.classList.toggle('tn-suspendido-admin', _torneoSuspendido && !bloquear);
         }
         async function verificarTorneoSuspendido() {
             try {
