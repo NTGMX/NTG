@@ -648,7 +648,7 @@
         <div class="max-w-3xl mx-auto">
             <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 sm:p-5 mb-8">
                 <h2 class="text-lg font-black text-white mb-1">Estado de Torneos</h2>
-                <p class="text-sm text-slate-400 mb-4">Suspende solo la sección de Torneos para todos los usuarios (menos tú). El resto de NetGamer sigue funcionando.</p>
+                <p class="text-sm text-slate-400 mb-4">Suspende solo la sección de Torneos. El resto de NetGamer sigue funcionando. Al suspender eliges si tú también ves el bloqueo.</p>
                 <div class="flex items-center gap-3 mb-4">
                     <div id="icono-estado-torneo" class="w-11 h-11 rounded-xl bg-slate-700/40 border border-slate-600 flex items-center justify-center text-slate-400 text-lg shrink-0">
                         <i class="fa-solid fa-trophy"></i>
@@ -656,6 +656,7 @@
                     <div class="min-w-0">
                         <p id="texto-estado-torneo" class="font-bold text-white text-sm">Cargando estado...</p>
                         <p id="submotivo-estado-torneo" class="text-xs text-slate-500 mt-0.5 break-words"></p>
+                        <p id="admin-estado-torneo" class="hidden text-xs font-semibold text-amber-400 mt-1"></p>
                     </div>
                 </div>
                 <button id="btn-abrir-suspender-torneo" onclick="abrirModalSuspenderTorneo()" class="hidden w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 rounded-xl transition items-center justify-center gap-2">
@@ -953,6 +954,11 @@
                 <label for="input-motivo-torneo" class="text-xs font-semibold text-slate-400 block mb-1.5">Motivo (se mostrará a todos los usuarios)</label>
                 <textarea id="input-motivo-torneo" rows="4" maxlength="500" placeholder="Ej. Estamos mejorando el juego de la Torre. Volvemos en unas horas." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500 transition resize-none"></textarea>
             </div>
+            <label class="flex items-start gap-3 bg-slate-800/70 border border-slate-700 rounded-xl px-3 py-3 cursor-pointer">
+                <input id="input-torneo-admin" type="checkbox" class="mt-0.5 w-5 h-5 shrink-0 accent-rose-500 cursor-pointer">
+                <span><span class="block text-sm font-bold text-white">El admin también ve el bloqueo</span>
+                <span class="block text-xs text-slate-400 mt-0.5">Activado: a ti también te sale la pantalla de bloqueo y no puedes jugar. Desactivado: tú entras normal.</span></span>
+            </label>
         </div>
         <div class="px-5 pb-5 flex gap-2">
             <button onclick="cerrarModalSuspenderTorneo()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition">Cancelar</button>
@@ -2018,13 +2024,16 @@ async function revisarPartidaTorre(id, aprobar, boton) {
 }
 
 // ---------- Torneo: suspender y reactivar la sección ----------
-function actualizarTarjetaEstadoTorneo(suspendido, motivo) {
+function actualizarTarjetaEstadoTorneo(suspendido, motivo, incluirAdmin) {
     const icono = document.getElementById('icono-estado-torneo');
     icono.className = 'w-11 h-11 rounded-xl border flex items-center justify-center text-lg shrink-0 '
         + (suspendido ? 'bg-rose-500/15 border-rose-500/30 text-rose-400' : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400');
     icono.innerHTML = `<i class="fa-solid ${suspendido ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i>`;
     document.getElementById('texto-estado-torneo').innerText = suspendido ? 'Torneos está SUSPENDIDO' : 'Torneos está activo';
     document.getElementById('submotivo-estado-torneo').innerText = suspendido ? (motivo || '') : 'Todos los usuarios pueden entrar y jugar normalmente.';
+    const notaAdmin = document.getElementById('admin-estado-torneo');
+    notaAdmin.classList.toggle('hidden', !suspendido);
+    notaAdmin.innerText = incluirAdmin ? 'Tú también ves el bloqueo en NetGamer.' : 'Tú no ves el bloqueo: puedes entrar normal.';
     [['btn-abrir-suspender-torneo', !suspendido], ['btn-reactivar-torneo', suspendido]].forEach(([id, ver]) => {
         document.getElementById(id).classList.toggle('hidden', !ver);
         document.getElementById(id).classList.toggle('flex', ver);
@@ -2032,17 +2041,18 @@ function actualizarTarjetaEstadoTorneo(suspendido, motivo) {
 }
 
 async function cargarEstadoTorneo() {
-    const { data, error } = await _supabase.from('estado_sitio').select('torneo_suspendido, torneo_motivo').eq('id', 1).single();
+    const { data, error } = await _supabase.from('estado_sitio').select('torneo_suspendido, torneo_motivo, torneo_bloquear_admin').eq('id', 1).single();
     if (error || !data) {
         document.getElementById('texto-estado-torneo').innerText = 'No se pudo cargar el estado';
         document.getElementById('submotivo-estado-torneo').innerText = 'Vuelve a entrar a esta sección para intentarlo otra vez.';
         return;
     }
-    actualizarTarjetaEstadoTorneo(data.torneo_suspendido, data.torneo_motivo);
+    actualizarTarjetaEstadoTorneo(data.torneo_suspendido, data.torneo_motivo, data.torneo_bloquear_admin);
 }
 
 function abrirModalSuspenderTorneo() {
     document.getElementById('input-motivo-torneo').value = '';
+    document.getElementById('input-torneo-admin').checked = false;
     document.getElementById('modal-suspender-torneo').classList.remove('hidden');
 }
 
@@ -2051,8 +2061,8 @@ function cerrarModalSuspenderTorneo() {
 }
 
 // Devuelve true si el servidor guardó el cambio.
-async function guardarEstadoTorneo(suspendido, motivo) {
-    const { data, error } = await _supabase.rpc('torneo_suspender', { p_suspendido: suspendido, p_motivo: motivo });
+async function guardarEstadoTorneo(suspendido, motivo, incluirAdmin) {
+    const { data, error } = await _supabase.rpc('torneo_suspender', { p_suspendido: suspendido, p_motivo: motivo, p_bloquear_admin: incluirAdmin });
     if (!error && data && data.ok) return true;
     avisoPanel(data && data.error === 'sin_permiso'
         ? 'Tu sesión no tiene permiso de admin. Vuelve a entrar con tu código de verificación.'
@@ -2066,13 +2076,14 @@ async function confirmarSuspenderTorneo() {
         avisoPanel('Escribe un motivo para mostrar a los usuarios.');
         return;
     }
+    const incluirAdmin = document.getElementById('input-torneo-admin').checked;
     const btn = document.getElementById('btn-confirmar-suspender-torneo');
     btn.disabled = true;
     btn.innerText = 'Cerrando...';
     try {
-        if (!await guardarEstadoTorneo(true, motivo)) return;
+        if (!await guardarEstadoTorneo(true, motivo, incluirAdmin)) return;
         cerrarModalSuspenderTorneo();
-        actualizarTarjetaEstadoTorneo(true, motivo);
+        actualizarTarjetaEstadoTorneo(true, motivo, incluirAdmin);
         mostrarToast('Torneos quedó suspendido', 'success');
     } finally {
         btn.disabled = false;
@@ -2084,8 +2095,8 @@ async function reactivarTorneo() {
     const btn = document.getElementById('btn-reactivar-torneo');
     btn.disabled = true;
     try {
-        if (!await guardarEstadoTorneo(false, null)) return;
-        actualizarTarjetaEstadoTorneo(false, null);
+        if (!await guardarEstadoTorneo(false, null, false)) return;
+        actualizarTarjetaEstadoTorneo(false, null, false);
         mostrarToast('Torneos está activo otra vez', 'success');
     } finally {
         btn.disabled = false;
