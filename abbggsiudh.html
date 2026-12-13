@@ -147,6 +147,9 @@
                 <button id="modulo-btn-canjes" onclick="cambiarModulo('canjes')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
                     <i class="fa-solid fa-gift mr-1.5"></i>Canjes
                 </button>
+                <button id="modulo-btn-estadisticas" onclick="cambiarModulo('estadisticas')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-chart-line mr-1.5"></i>Estadísticas
+                </button>
                 <button id="modulo-btn-anuncios" onclick="cambiarModulo('anuncios')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
                     <i class="fa-solid fa-rectangle-ad mr-1.5"></i>Anuncios
                 </button>
@@ -198,6 +201,9 @@
         </button>
         <button id="modulo-btn-canjes-mobile" onclick="cambiarModulo('canjes')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
             <i class="fa-solid fa-gift mr-1.5"></i>Canjes
+        </button>
+        <button id="modulo-btn-estadisticas-mobile" onclick="cambiarModulo('estadisticas')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
+            <i class="fa-solid fa-chart-line mr-1.5"></i>Estadísticas
         </button>
         <button id="modulo-btn-anuncios-mobile" onclick="cambiarModulo('anuncios')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
             <i class="fa-solid fa-rectangle-ad mr-1.5"></i>Anuncios
@@ -641,6 +647,90 @@
             </div>
 
             <div id="lista-usuarios" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <style>
+        #modulo-estadisticas { --es-in: #338ced; --es-out: #e76624; --es-3: #00a888; --es-tarjeta: #172033; --es-linea: rgba(148, 163, 184, .18); --es-tenue: #94a3b8; }
+        .es-tarjeta { background: var(--es-tarjeta); border: 1px solid var(--es-linea); border-radius: 1rem; padding: 1rem 1.1rem; min-width: 0; }
+        .es-tarjeta h3 { font-weight: 800; color: #fff; font-size: .92rem; }
+        .es-sub { font-size: .74rem; color: var(--es-tenue); line-height: 1.45; margin-top: .15rem; }
+        .es-rejilla { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.6rem), 1fr)); }
+        .es-dos { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+        .es-dato-n { font-size: .74rem; font-weight: 600; color: var(--es-tenue); }
+        .es-dato-v { font-size: clamp(1.15rem, 4.6vw, 1.45rem); font-weight: 800; color: #fff; line-height: 1.2; margin-top: .2rem; overflow-wrap: anywhere; }
+        .es-delta { font-size: .72rem; font-weight: 700; margin-top: .3rem; color: var(--es-tenue); }
+        .es-delta.bien { color: #4ade80; } .es-delta.mal { color: #fda4af; }
+        .es-chip { font-size: .76rem; font-weight: 700; padding: .45rem .8rem; border-radius: .65rem; background: #1e293b; color: #cbd5e1; white-space: nowrap; transition: background .15s; }
+        .es-chip:hover { background: #334155; } .es-chip[aria-pressed="true"], .es-chip[aria-selected="true"] { background: #7c3aed; color: #fff; }
+        .es-chip:focus-visible, .es-graf svg:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+        .es-fila { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; } .es-fila::-webkit-scrollbar { display: none; }
+        .es-campo { background: #0f172a; border: 1px solid #334155; border-radius: .65rem; padding: .5rem .7rem; font-size: .82rem; color: #fff; min-width: 0; width: 100%; color-scheme: dark; }
+        .es-campo:focus { outline: none; border-color: #a855f7; }
+        .es-graf { position: relative; margin-top: .75rem; min-height: 220px; } .es-graf svg { display: block; width: 100%; border-radius: .5rem; touch-action: pan-y; }
+        .es-globo { position: absolute; pointer-events: none; top: 0; left: 0; z-index: 5; background: #020617; border: 1px solid #475569; border-radius: .6rem; padding: .5rem .65rem; font-size: .74rem; color: #cbd5e1; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+        .es-globo b { color: #fff; font-weight: 800; } .es-globo i { display: inline-block; width: .8rem; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
+        .es-leyenda { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .6rem; font-size: .74rem; color: #cbd5e1; } .es-leyenda i { display: inline-block; width: .65rem; height: .65rem; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+        .es-tabla-caja { overflow-x: auto; margin-top: .7rem; }
+        .es-tabla { width: 100%; border-collapse: collapse; font-size: .78rem; font-variant-numeric: tabular-nums; }
+        .es-tabla th { text-align: right; font-weight: 700; color: var(--es-tenue); padding: .45rem .5rem; border-bottom: 1px solid var(--es-linea); white-space: nowrap; }
+        .es-tabla td { text-align: right; padding: .5rem; border-bottom: 1px solid rgba(148, 163, 184, .09); color: #e2e8f0; white-space: nowrap; }
+        .es-tabla th:first-child, .es-tabla td:first-child, .es-tabla .izq { text-align: left; }
+        .es-tabla td.larga { white-space: normal; min-width: 9rem; overflow-wrap: anywhere; }
+        .es-tabla tr.total td { font-weight: 800; color: #fff; border-top: 1px solid #475569; } .es-tabla tr.grupo td { color: var(--es-tenue); font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; padding-top: .9rem; }
+        @media (max-width: 639px) { .es-ancho { display: none; } .es-tabla th, .es-tabla td { padding-left: .3rem; padding-right: .3rem; } .es-tabla th:first-child, .es-tabla td:first-child { padding-left: 0; } .es-tabla td:last-child, .es-tabla th:last-child { padding-right: 0; } }
+        .es-barra { margin-top: .7rem; } .es-barra-t { display: flex; justify-content: space-between; gap: .75rem; font-size: .78rem; color: #cbd5e1; } .es-barra-t b { color: #fff; white-space: nowrap; }
+        .es-barra-f { height: 10px; margin-top: .3rem; background: rgba(148, 163, 184, .12); border-radius: 0 4px 4px 0; } .es-barra-f > span { display: block; height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
+        .es-barra small { color: var(--es-tenue); font-size: .7rem; }
+        .es-ver summary { cursor: pointer; font-size: .74rem; font-weight: 700; color: #a78bfa; margin-top: .7rem; } .es-ver .es-tabla-caja { max-height: 18rem; overflow: auto; }
+        .es-vacio { font-size: .8rem; color: var(--es-tenue); padding: 1.2rem 0; text-align: center; }
+        .es-cuentas { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .8rem; font-size: .8rem; color: #cbd5e1; } .es-cuentas b { color: #fff; }
+        .es-notas li { margin-top: .45rem; font-size: .78rem; line-height: 1.55; color: #cbd5e1; } .es-notas b { color: #fff; }
+    </style>
+    <div id="modulo-estadisticas" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="min-w-0">
+                    <h2 class="text-lg font-black text-white">Estadísticas del negocio</h2>
+                    <p id="es-rango" class="text-sm text-slate-400">Cargando...</p>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                    <button onclick="esDescargar()" class="es-chip" aria-label="Descargar movimientos en Excel"><i class="fa-solid fa-download"></i><span class="hidden sm:inline ml-1.5">Descargar</span></button>
+                    <button onclick="cargarEstadisticas()" class="es-chip" aria-label="Actualizar"><i class="fa-solid fa-rotate-right"></i><span class="hidden sm:inline ml-1.5">Actualizar</span></button>
+                </div>
+            </div>
+
+            <div class="es-fila mb-2" id="es-periodos" role="group" aria-label="Periodo"></div>
+            <div id="es-fechas" class="hidden flex items-end gap-2 mb-2 max-w-md">
+                <label class="flex-1 min-w-0 text-xs text-slate-400">Desde<input type="date" id="es-desde" class="es-campo mt-1"></label>
+                <label class="flex-1 min-w-0 text-xs text-slate-400">Hasta<input type="date" id="es-hasta" class="es-campo mt-1"></label>
+                <button onclick="esAplicarFechas()" class="es-chip" style="padding-top:.6rem;padding-bottom:.6rem">Ver</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-xs text-slate-300">
+                <div class="flex gap-1" role="group" aria-label="Moneda">
+                    <button class="es-chip" data-moneda="MXN" onclick="esMoneda('MXN')">Pesos</button>
+                    <button class="es-chip" data-moneda="USD" onclick="esMoneda('USD')">Dólares</button>
+                </div>
+                <button onclick="esCambiarTC()" class="underline decoration-dotted underline-offset-4 text-left" id="es-tc">Tipo de cambio...</button>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="es-admin" class="w-4 h-4 accent-purple-500" onchange="ES.admin = this.checked; cargarEstadisticas()"> Incluir mi cuenta de admin</label>
+            </div>
+
+            <div class="es-fila mb-4" id="es-pestanas" role="tablist" aria-label="Secciones"></div>
+            <div id="es-cuerpo" class="space-y-3" style="transition: opacity .2s"><p class="es-vacio">Cargando...</p></div>
+
+            <details class="es-tarjeta es-ver mt-4 mb-6">
+                <summary style="margin-top:0">¿Cómo se calculan estos números?</summary>
+                <ul class="es-notas list-disc pl-5 mt-2">
+                    <li><b>Encuestas y ofertas:</b> es lo que CPX y los demás muros reportan que te deben por cada encuesta. El dinero te llega cuando ellos te pagan, y pueden cancelar alguna después (aquí se resta sola).</li>
+                    <li><b>Premium:</b> es el precio completo que pagó el usuario. MercadoPago y PayPal te descuentan su comisión: anótala en Dinero como gasto si quieres una ganancia exacta.</li>
+                    <li><b>Canjes pagados:</b> cuentan el día en que los marcaste como procesados, con el valor en pesos del premio.</li>
+                    <li><b>Lo que NetGamer no puede saber</b> (hosting, dominio, publicidad, lo que ganas con los anuncios de PulsoMX) se anota a mano en Dinero.</li>
+                    <li><b>Pesos y dólares:</b> todo se convierte con un solo tipo de cambio, el que ves arriba. No es el que había el día de cada movimiento.</li>
+                    <li><b>Tu cuenta de admin</b> no se cuenta, para que tus pruebas no cambien los resultados. Puedes incluirla con la casilla de arriba.</li>
+                    <li><b>Cuentas borradas:</b> sus encuestas, pagos y canjes sí se siguen contando, pero ya no aparecen como usuarios registrados.</li>
+                    <li><b>Días:</b> van en hora del centro de México. La comparación es contra el periodo anterior de la misma duración.</li>
+                </ul>
+            </details>
         </div>
     </div>
 
@@ -1766,6 +1856,7 @@ function cambiarModulo(modulo) {
     const esJuegos = modulo === 'juegos';
     const esOpiniones = modulo === 'opiniones';
     const esCorreos = modulo === 'correos';
+    const esEstadisticas = modulo === 'estadisticas';
 
     document.getElementById('main-body').classList.toggle('hidden', !esSoporte);
     document.getElementById('modulo-canjes').classList.toggle('hidden', !esCanjes);
@@ -1784,14 +1875,15 @@ function cambiarModulo(modulo) {
     document.getElementById('modulo-opiniones').classList.toggle('flex', esOpiniones);
     document.getElementById('modulo-correos').classList.toggle('hidden', !esCorreos);
     document.getElementById('modulo-correos').classList.toggle('flex', esCorreos);
+    document.getElementById('modulo-estadisticas').classList.toggle('hidden', !esEstadisticas);
 
-    ['modulo-btn-soporte', 'modulo-btn-canjes', 'modulo-btn-anuncios', 'modulo-btn-banners', 'modulo-btn-sitio', 'modulo-btn-usuarios', 'modulo-btn-soporte-mobile', 'modulo-btn-canjes-mobile', 'modulo-btn-anuncios-mobile', 'modulo-btn-banners-mobile','modulo-btn-sitio-mobile', 'modulo-btn-usuarios-mobile', 'modulo-btn-juegos', 'modulo-btn-juegos-mobile', 'modulo-btn-opiniones', 'modulo-btn-opiniones-mobile', 'modulo-btn-correos', 'modulo-btn-correos-mobile'].forEach(id => {
+    ['modulo-btn-soporte', 'modulo-btn-canjes', 'modulo-btn-anuncios', 'modulo-btn-banners', 'modulo-btn-sitio', 'modulo-btn-usuarios', 'modulo-btn-soporte-mobile', 'modulo-btn-canjes-mobile', 'modulo-btn-anuncios-mobile', 'modulo-btn-banners-mobile','modulo-btn-sitio-mobile', 'modulo-btn-usuarios-mobile', 'modulo-btn-juegos', 'modulo-btn-juegos-mobile', 'modulo-btn-opiniones', 'modulo-btn-opiniones-mobile', 'modulo-btn-correos', 'modulo-btn-correos-mobile', 'modulo-btn-estadisticas', 'modulo-btn-estadisticas-mobile'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         const esEsteBtn = id.includes(modulo);
         el.classList.toggle('bg-purple-600', esEsteBtn);
         el.classList.toggle('text-white', esEsteBtn);
-        el.classList.toggle('bg-slate-800', !esEsteBtn && (id.includes('mobile') || id.includes('canjes') || id.includes('anuncios') || id.includes('banners') || id.includes('sitio') || id.includes('usuarios') || id.includes('juegos') || id.includes('opiniones') || id.includes('correos')));
+        el.classList.toggle('bg-slate-800', !esEsteBtn && (id.includes('mobile') || id.includes('canjes') || id.includes('anuncios') || id.includes('banners') || id.includes('sitio') || id.includes('usuarios') || id.includes('juegos') || id.includes('opiniones') || id.includes('correos') || id.includes('estadisticas')));
         el.classList.toggle('text-slate-400', !esEsteBtn);
     });
 
@@ -1803,6 +1895,7 @@ function cambiarModulo(modulo) {
     if (modulo === 'banners') cargarBanners();
     if (modulo === 'canjes') cargarCanjes();
     if (modulo === 'sitio') cargarEstadoSitio();
+    if (modulo === 'estadisticas') cargarEstadisticas();
     if (modulo === 'usuarios') { cargarUsuarios(); cargarSinCandado(); }
     if (modulo === 'juegos') { cargarEstadoTorneo(); cargarRevisionTorre(); cargarRegalosTickets(); }
     if (modulo === 'opiniones') cargarOpiniones();
@@ -4000,6 +4093,512 @@ async function eliminarBanner(id) {
         console.error('Error:', err);
         avisoPanel('Error al eliminar banner: ' + err.message);
     }
+}
+</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════
+// ESTADÍSTICAS DEL NEGOCIO (funciones-pagos/estadisticas-negocio.sql)
+// ════════════════════════════════════════════════════════════════════════
+const ES = { d: null, periodo: '30', desde: null, hasta: null, admin: false, moneda: 'MXN', tc: null, tcTexto: '', tcPedido: null,
+    pest: 'resumen', turno: 0, filasLibro: 25, graf: [] };
+try { if (localStorage.getItem('es_moneda') === 'USD') ES.moneda = 'USD'; } catch (e) {}
+
+const ES_PERIODOS = [['1', 'Hoy'], ['7', '7 días'], ['30', '30 días'], ['90', '90 días'], ['mes', 'Este mes'], ['todo', 'Todo'], ['fechas', 'Elegir fechas']];
+const ES_PESTANAS = [['resumen', 'Resumen'], ['dinero', 'Dinero'], ['usuarios', 'Usuarios'], ['encuestas', 'Encuestas'], ['canjes', 'Canjes'], ['netcoins', 'NetCoins'], ['actividad', 'Actividad']];
+const ES_CATEGORIAS = {
+    ingreso: ['Anuncios de PulsoMX', 'Anunciante directo', 'Otro ingreso'],
+    gasto: ['Hosting y dominio', 'Publicidad', 'Comisiones de pago', 'Herramientas', 'Premios y promociones', 'Otro gasto']
+};
+
+// ---------- Fechas, números y dinero ----------
+const esHoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+const esMas = (f, n) => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const esFecha = (f, op) => new Date(f + 'T12:00:00Z').toLocaleDateString('es-MX', { timeZone: 'UTC', ...(op || { day: 'numeric', month: 'short', year: 'numeric' }) });
+const esN = (n, dec) => Number(n || 0).toLocaleString('es-MX', { maximumFractionDigits: dec || 0 });
+const esPct = (a, b, dec) => b > 0 ? (a / b * 100).toLocaleString('es-MX', { maximumFractionDigits: dec == null ? 1 : dec }) + '%' : '—';
+// Une pesos y dólares en la moneda elegida. Sin tipo de cambio devuelve null: nunca se inventa.
+function esJunta(mxn, usd) {
+    mxn = Number(mxn || 0); usd = Number(usd || 0);
+    if (ES.moneda === 'MXN') return usd === 0 ? mxn : ES.tc ? mxn + usd * ES.tc : null;
+    return mxn === 0 ? usd : ES.tc ? mxn / ES.tc + usd : null;
+}
+function esD(v) {
+    if (v == null || !Number.isFinite(v)) return '—';
+    const x = Math.abs(v) < 0.005 ? 0 : v;
+    return (x < 0 ? '−' : '') + '$' + Math.abs(x).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+const esDM = v => v == null ? '—' : esD(v) + ' ' + ES.moneda;
+const esSuma = (...v) => v.some(x => x == null) ? null : v.reduce((a, b) => a + b, 0);
+
+function esTotales(r) {
+    if (!r) return null;
+    const t = {
+        muros: esJunta(0, r.muros_usd), premium: esJunta(r.premium_mxn, r.premium_usd), otros: esJunta(r.manual_in_mxn, r.manual_in_usd),
+        canjes: esJunta(r.canjes_mxn, 0), gastos: esJunta(r.gastos_mxn, r.gastos_usd)
+    };
+    t.entra = esSuma(t.muros, t.premium, t.otros);
+    t.sale = esSuma(t.canjes, t.gastos);
+    t.ganancia = t.entra == null || t.sale == null ? null : t.entra - t.sale;
+    return t;
+}
+
+// ---------- Tipo de cambio ----------
+function esPedirTC() {
+    if (ES.tcPedido) return ES.tcPedido;
+    ES.tcPedido = (async () => {
+        let guardado = null, manual = null;
+        try { manual = Number(localStorage.getItem('es_tc_manual')); guardado = JSON.parse(localStorage.getItem('es_tc') || 'null'); } catch (e) {}
+        if (manual > 0) { ES.tc = manual; ES.tcTexto = 'puesto por ti'; return; }
+        try {
+            const r = await fetch('https://api.frankfurter.dev/v2/rates?base=USD&quotes=MXN', { signal: AbortSignal.timeout(6000) });
+            const j = await r.json(), x = Array.isArray(j) ? j.find(y => y.quote === 'MXN') : null;
+            if (!(x && x.rate > 5 && x.rate < 100)) throw new Error('sin dato');
+            ES.tc = x.rate; ES.tcTexto = 'del ' + esFecha(x.date, { day: 'numeric', month: 'short' });
+            try { localStorage.setItem('es_tc', JSON.stringify({ v: x.rate, f: x.date })); } catch (e) {}
+        } catch (e) {
+            if (guardado && guardado.v > 5) { ES.tc = guardado.v; ES.tcTexto = 'guardado el ' + esFecha(guardado.f, { day: 'numeric', month: 'short' }); }
+            else { ES.tc = null; ES.tcPedido = null; }
+        }
+    })();
+    return ES.tcPedido;
+}
+
+function esCambiarTC() {
+    const fondo = document.createElement('div');
+    fondo.className = 'fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[9999] p-4';
+    fondo.innerHTML = `<form class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm p-5 shadow-2xl" role="dialog" aria-modal="true" aria-label="Tipo de cambio">
+        <h3 class="font-extrabold text-white">Tipo de cambio</h3>
+        <p class="text-xs text-slate-400 mt-1 mb-3">¿Cuántos pesos vale 1 dólar? Déjalo vacío para usar el automático del día.</p>
+        <input class="es-campo" type="number" step="0.0001" min="5" max="100" inputmode="decimal" placeholder="Automático" aria-label="Pesos por dólar">
+        <div class="flex gap-2 mt-4"><button type="button" class="es-chip flex-1" style="padding:.65rem">Cancelar</button><button type="submit" class="es-chip flex-1" aria-pressed="true" style="padding:.65rem">Guardar</button></div></form>`;
+    const campo = fondo.querySelector('input');
+    try { campo.value = localStorage.getItem('es_tc_manual') || ''; } catch (e) {}
+    const cerrar = () => { document.removeEventListener('keydown', tecla); fondo.remove(); };
+    const tecla = e => { if (e.key === 'Escape') cerrar(); };
+    fondo.querySelector('button[type=button]').onclick = cerrar;
+    fondo.onclick = e => { if (e.target === fondo) cerrar(); };
+    document.addEventListener('keydown', tecla);
+    fondo.querySelector('form').onsubmit = async e => {
+        e.preventDefault();
+        const v = Number(campo.value);
+        try { if (v > 0) localStorage.setItem('es_tc_manual', String(v)); else localStorage.removeItem('es_tc_manual'); } catch (err) {}
+        cerrar();
+        ES.tcPedido = null;
+        await esPedirTC();
+        esPintar();
+    };
+    document.body.appendChild(fondo);
+    campo.focus();
+}
+
+// ---------- Carga ----------
+function esRango() {
+    const hoy = esHoy();
+    if (ES.periodo === 'todo') return [null, null];
+    if (ES.periodo === 'mes') return [hoy.slice(0, 8) + '01', hoy];
+    if (ES.periodo === 'fechas') return [ES.desde, ES.hasta];
+    return [esMas(hoy, 1 - Number(ES.periodo)), hoy];
+}
+
+async function cargarEstadisticas() {
+    const turno = ++ES.turno, cuerpo = document.getElementById('es-cuerpo');
+    esPintarFiltros();
+    cuerpo.style.opacity = ES.d ? '.45' : '1';
+    const [desde, hasta] = esRango();
+    const [res] = await Promise.all([
+        _supabase.rpc('admin_estadisticas', { p_desde: desde, p_hasta: hasta, p_incluir_admin: ES.admin }).then(x => x, e => ({ error: e })),
+        esPedirTC()
+    ]);
+    if (turno !== ES.turno) return;   // el usuario ya pidió otro periodo
+    cuerpo.style.opacity = '1';
+    const codigo = res.data && res.data.error;
+    if (res.error || !res.data || codigo) {
+        ES.d = null;
+        document.getElementById('es-rango').textContent = 'No se pudieron cargar los datos';
+        cuerpo.innerHTML = `<div class="es-tarjeta"><p class="es-vacio">${codigo === 'sin_permiso' ? 'Tu sesión no tiene permiso de admin. Vuelve a entrar con tu código de verificación.'
+            : codigo === 'fechas_invalidas' ? 'Revisa las fechas: la primera debe ser anterior a la segunda.' : 'No se pudieron cargar las estadísticas. Toca Actualizar para intentarlo otra vez.'}</p></div>`;
+        return;
+    }
+    ES.d = res.data;
+    ES.filasLibro = 25;
+    esPintar();
+}
+
+function esPeriodo(p) {
+    ES.periodo = p;
+    const caja = document.getElementById('es-fechas');
+    caja.classList.toggle('hidden', p !== 'fechas');
+    if (p === 'fechas') {
+        const hoy = esHoy(), a = document.getElementById('es-desde'), b = document.getElementById('es-hasta');
+        a.max = b.max = hoy;
+        if (!a.value) a.value = ES.d ? ES.d.desde : esMas(hoy, -29);
+        if (!b.value) b.value = ES.d ? ES.d.hasta : hoy;
+        esPintarFiltros();
+        return;   // espera a que toque "Ver"
+    }
+    cargarEstadisticas();
+}
+function esAplicarFechas() {
+    const a = document.getElementById('es-desde').value, b = document.getElementById('es-hasta').value;
+    if (!a || !b || a > b) return mostrarToast('Revisa las fechas: la primera debe ser anterior a la segunda.', 'error');
+    ES.desde = a; ES.hasta = b;
+    cargarEstadisticas();
+}
+function esMoneda(m) { ES.moneda = m; try { localStorage.setItem('es_moneda', m); } catch (e) {} esPintar(); }
+function esPestana(p) { ES.pest = p; esPintar(); }
+
+// ---------- Piezas ----------
+function esPintarFiltros() {
+    document.getElementById('es-periodos').innerHTML = ES_PERIODOS.map(([id, t]) => `<button class="es-chip" aria-pressed="${ES.periodo === id}" onclick="esPeriodo('${id}')">${t}</button>`).join('');
+    document.getElementById('es-pestanas').innerHTML = ES_PESTANAS.map(([id, t]) => `<button class="es-chip" role="tab" aria-selected="${ES.pest === id}" onclick="esPestana('${id}')">${t}</button>`).join('');
+    document.querySelectorAll('[data-moneda]').forEach(b => b.setAttribute('aria-pressed', b.dataset.moneda === ES.moneda));
+    document.getElementById('es-tc').textContent = ES.tc ? `1 USD = $${ES.tc.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} MXN (${ES.tcTexto})` : 'Falta el tipo de cambio: tócalo para ponerlo';
+    document.querySelectorAll('#es-periodos [aria-pressed=true], #es-pestanas [aria-selected=true]').forEach(b => {
+        const f = b.parentElement; f.scrollLeft = b.offsetLeft - f.offsetLeft - (f.clientWidth - b.offsetWidth) / 2;
+    });
+}
+
+// Cambio contra el periodo anterior. bueno: 1 = subir es bueno, -1 = subir es malo, 0 = neutro.
+function esDelta(a, b, bueno) {
+    if (!ES.d.anterior || a == null || b == null) return '';
+    const dif = a - b, dinero = Math.abs(dif) < 0.005;
+    if (dinero) return '<p class="es-delta">Igual que el periodo anterior</p>';
+    const clase = !bueno ? '' : (dif > 0) === (bueno > 0) ? ' bien' : ' mal';
+    const txt = b > 0 && a >= 0 ? esN(Math.abs(dif) / b * 100) + '% ' + (dif > 0 ? 'más' : 'menos') : dif > 0 ? 'Más que antes' : 'Menos que antes';
+    return `<p class="es-delta${clase}">${dif > 0 ? '▲' : '▼'} ${txt} que el periodo anterior</p>`.replace('antes que el periodo anterior', 'en el periodo anterior');
+}
+const esDato = (n, v, sub, delta) => `<div class="es-tarjeta"><p class="es-dato-n">${n}</p><p class="es-dato-v">${v}</p>${delta || ''}${sub ? `<p class="es-sub">${sub}</p>` : ''}</div>`;
+const esTarjeta = (t, sub, dentro) => `<section class="es-tarjeta"><h3>${t}</h3>${sub ? `<p class="es-sub">${sub}</p>` : ''}${dentro}</section>`;
+const esVacio = t => `<p class="es-vacio">${t}</p>`;
+const esTabla = (cab, filas) => `<div class="es-tabla-caja"><table class="es-tabla"><thead><tr>${cab.map(c => `<th scope="col"${c === 'Cambio' ? ' class="es-ancho"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${filas.join('')}</tbody></table></div>`;
+// Barras horizontales: { nombre, valor, texto, nota }
+function esBarras(items, color, vacio) {
+    items = items.filter(i => i.valor > 0);
+    if (!items.length) return esVacio(vacio || 'No hay datos en este periodo.');
+    const max = Math.max(...items.map(i => i.valor));
+    return items.map(i => `<div class="es-barra"><div class="es-barra-t"><span class="min-w-0">${escapeHtml(i.nombre)}</span><b>${i.texto}</b></div>
+        <div class="es-barra-f"><span style="width:${Math.max(0.5, i.valor / max * 100)}%;background:${color}"></span></div>${i.nota ? `<small>${i.nota}</small>` : ''}</div>`).join('');
+}
+
+// Días → semanas → meses, según lo largo del periodo.
+function esGrupos() {
+    const s = ES.d.serie, n = s.length, modo = n <= 31 ? 'dia' : n <= 140 ? 'semana' : 'mes', mapa = new Map();
+    s.forEach(x => {
+        let k = x.dia;
+        if (modo === 'semana') { const dd = new Date(x.dia + 'T12:00:00Z').getUTCDay(); k = esMas(x.dia, -((dd + 6) % 7)); }
+        if (modo === 'mes') k = x.dia.slice(0, 7) + '-01';
+        if (!mapa.has(k)) mapa.set(k, { k, dias: 0, filas: [] });
+        const g = mapa.get(k); g.dias++; g.filas.push(x);
+    });
+    const grupos = [...mapa.values()];
+    grupos.forEach(g => {
+        g.corto = modo === 'mes' ? esFecha(g.k, { month: 'short' }).replace('.', '') : esFecha(g.k, { day: 'numeric', month: 'short' }).replace('.', '');
+        g.largo = modo === 'mes' ? esFecha(g.k, { month: 'long', year: 'numeric' }) : modo === 'semana' ? 'Semana del ' + esFecha(g.k) : esFecha(g.k, { weekday: 'long', day: 'numeric', month: 'long' });
+        g.suma = c => g.filas.reduce((a, x) => a + Number(x[c] || 0), 0);
+    });
+    grupos.modo = modo;
+    grupos.texto = { dia: 'por día', semana: 'por semana', mes: 'por mes' }[modo];
+    return grupos;
+}
+
+// Gráfica de columnas. series: [{ nombre, color, valores }]
+function esGrafica(etiquetas, largas, series, fmt, op) {
+    op = op || {};
+    if (etiquetas.length < 2) return esVacio('Elige un periodo más largo para ver la gráfica.');
+    if (series.some(s => s.valores.some(v => v == null))) return esVacio('Pon el tipo de cambio para ver esta gráfica.');
+    if (!series.some(s => s.valores.some(v => v !== 0))) return esVacio('No hay datos en este periodo.');
+    const i = ES.graf.push({ etiquetas, largas, series, fmt, op }) - 1;
+    const leyenda = series.length > 1 ? `<div class="es-leyenda">${series.map(s => `<span><i style="background:${s.color}"></i>${s.nombre}</span>`).join('')}</div>` : '';
+    const tabla = `<details class="es-ver"><summary>Ver en tabla</summary>${esTabla(['', ...series.map(s => s.nombre)], largas.map((l, j) => `<tr><td>${l}</td>${series.map(s => `<td>${fmt(s.valores[j])}</td>`).join('')}</tr>`))}</details>`;
+    return `${leyenda}<div class="es-graf" data-graf="${i}"></div>${tabla}`;
+}
+function esEscala(max, entero) {
+    const bruto = max / 4, p = Math.pow(10, Math.floor(Math.log10(bruto))), m = bruto / p;
+    let paso = (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+    if (entero) paso = Math.max(1, Math.ceil(paso));
+    const n = Math.max(1, Math.ceil(max / paso - 1e-9));
+    return Array.from({ length: n + 1 }, (_, i) => i * paso);
+}
+function esDibujar(caja) {
+    const g = ES.graf[caja.dataset.graf], W = Math.floor(caja.clientWidth);
+    if (!g || W < 40) return;
+    const H = 220, ab = 24, ar = 10, k = g.series.length, n = g.etiquetas.length;
+    const marcas = esEscala(Math.max(...g.series.flatMap(s => s.valores), 1e-9), g.op.entero), tope = marcas[marcas.length - 1];
+    const eje = v => v >= 10000 ? (v / (v >= 1e6 ? 1e6 : 1e3)).toLocaleString('es-MX', { maximumFractionDigits: 1 }) + (v >= 1e6 ? 'M' : 'K') : v.toLocaleString('es-MX', { maximumFractionDigits: 2 });
+    const iz = Math.max(...marcas.map(v => eje(v).length)) * 6.6 + (g.op.dinero ? 14 : 8), pw = W - iz - 2, ph = H - ab - ar, banda = pw / n;
+    const y = v => ar + ph - Math.max(0, v) / tope * ph;
+    const ancho = Math.max(1.5, Math.min(24, (banda * 0.72 - 2 * (k - 1)) / k)), grupo = ancho * k + 2 * (k - 1);
+    let s = marcas.map(v => `<line x1="${iz}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? 'rgba(148,163,184,.14)' : 'rgba(148,163,184,.4)'}"/><text x="${iz - 6}" y="${y(v) + 3.5}" text-anchor="end">${g.op.dinero ? '$' : ''}${eje(v)}</text>`).join('');
+    s += '<rect class="es-marca" y="' + ar + '" height="' + ph + '" width="' + banda + '" fill="rgba(148,163,184,.12)" visibility="hidden"/>';
+    for (let i = 0; i < n; i++) g.series.forEach((se, j) => {
+        const v = se.valores[i]; if (!(v > 0)) return;
+        const x = iz + banda * i + (banda - grupo) / 2 + j * (ancho + 2), t = y(v), b = y(0), r = Math.min(4, ancho / 2, b - t);
+        s += `<path fill="${se.color}" d="M${x} ${b}V${t + r}Q${x} ${t} ${x + r} ${t}H${x + ancho - r}Q${x + ancho} ${t} ${x + ancho} ${t + r}V${b}Z"/>`;
+    });
+    const cada = Math.max(1, Math.ceil(52 / banda));
+    for (let i = 0; i < n; i += cada) {
+        const cx = iz + banda * (i + .5), largo = g.etiquetas[i].length * 3;
+        if (cx + largo > W + 4) continue;
+        s += `<text x="${Math.max(largo, cx)}" y="${H - 7}" text-anchor="middle">${g.etiquetas[i]}</text>`;
+    }
+    caja.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" tabindex="0" role="img" aria-label="${escapeHtml(g.op.titulo || 'Gráfica')}. Usa las flechas para leer cada valor." style="font-size:11px;fill:#94a3b8;font-variant-numeric:tabular-nums">${s}</svg><div class="es-globo" hidden></div>`;
+    const svg = caja.querySelector('svg'), globo = caja.querySelector('.es-globo'), marca = caja.querySelector('.es-marca');
+    let act = -1;
+    const ver = i => {
+        act = i;
+        if (i < 0) { globo.hidden = true; marca.setAttribute('visibility', 'hidden'); return; }
+        marca.setAttribute('x', iz + banda * i); marca.setAttribute('visibility', 'visible');
+        globo.hidden = false;
+        globo.innerHTML = `<div style="margin-bottom:.25rem">${g.largas[i]}</div>` + g.series.map(se => `<div><i style="background:${se.color}"></i><b>${g.fmt(se.valores[i])}</b> ${se.nombre}</div>`).join('') + (g.op.extra ? g.op.extra(i) : '');
+        const cx = iz + banda * (i + .5), gw = globo.offsetWidth;
+        globo.style.left = Math.min(W - gw, Math.max(0, cx > W / 2 ? cx - gw - banda / 2 - 8 : cx + banda / 2 + 8)) + 'px';
+    };
+    const mover = e => { const x = e.clientX - svg.getBoundingClientRect().left - iz; ver(x < 0 ? -1 : Math.min(n - 1, Math.floor(x / banda))); };
+    svg.onpointermove = svg.onpointerdown = mover;
+    svg.onpointerleave = e => { if (e.pointerType === 'mouse') ver(-1); };
+    svg.onblur = () => ver(-1);
+    svg.onkeydown = e => {
+        const i = { ArrowRight: Math.min(n - 1, act + 1), ArrowLeft: Math.max(0, act < 0 ? n - 1 : act - 1), Home: 0, End: n - 1 }[e.key];
+        if (i != null) { e.preventDefault(); ver(i); } else if (e.key === 'Escape') ver(-1);
+    };
+}
+let _esAncho = 0;
+new ResizeObserver(() => {
+    const c = document.getElementById('es-cuerpo'), w = c.clientWidth;
+    if (w && w !== _esAncho) { _esAncho = w; c.querySelectorAll('[data-graf]').forEach(esDibujar); }
+}).observe(document.getElementById('es-cuerpo'));
+
+// ---------- Pantalla ----------
+function esPintar() {
+    esPintarFiltros();
+    const d = ES.d, cuerpo = document.getElementById('es-cuerpo');
+    if (!d) return;
+    document.getElementById('es-rango').textContent = (d.desde === d.hasta ? esFecha(d.desde) : `${esFecha(d.desde)} al ${esFecha(d.hasta)}`) + ` · ${esN(d.dias)} ${d.dias === 1 ? 'día' : 'días'}`;
+    ES.graf = [];
+    const aviso = (!ES.tc ? `<div class="es-tarjeta"><p class="text-sm text-amber-300"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>No se pudo obtener el tipo de cambio. <button class="underline font-bold" onclick="esCambiarTC()">Ponlo tú</button> para sumar pesos y dólares.</p></div>` : '')
+        + (!d.incluye_admin && d.hoy.admin_canjes_n > 0 && ['resumen', 'dinero', 'canjes'].includes(ES.pest) ? `<p class="es-sub"><i class="fa-solid fa-circle-info mr-1"></i>No se cuentan los canjes de tu cuenta de admin (${esN(d.hoy.admin_canjes_n)} en total, por $${esN(d.hoy.admin_canjes_mxn)} MXN). Para verlos, marca "Incluir mi cuenta de admin".</p>` : '');
+    cuerpo.innerHTML = aviso + { resumen: esResumen, dinero: esDinero, usuarios: esUsuarios, encuestas: esEncuestas, canjes: esCanjes, netcoins: esNetcoins, actividad: esActividad }[ES.pest](d, d.actual, d.anterior, esTotales(d.actual), esTotales(d.anterior));
+    _esAncho = cuerpo.clientWidth;
+    cuerpo.querySelectorAll('[data-graf]').forEach(esDibujar);
+    if (ES.pest === 'dinero') esCategorias();
+}
+
+const esDeuda = (d, nc) => esJunta(nc / d.nc_por_mxn, 0);
+function esMetodos(d) { return d.canjes_metodo.map(m => ({ nombre: 'Canjes por ' + m.metodo, valor: esJunta(m.mxn, 0) || 0, texto: esDM(esJunta(m.mxn, 0)), nota: `${esN(m.n)} ${m.n === 1 ? 'canje pagado' : 'canjes pagados'}` })); }
+function esManualPor(d, tipo) {
+    const m = new Map();
+    d.manuales.filter(x => x.tipo === tipo).forEach(x => { const a = m.get(x.categoria) || [0, 0]; a[x.moneda === 'MXN' ? 0 : 1] += Number(x.monto); m.set(x.categoria, a); });
+    return [...m].map(([nombre, [mx, us]]) => ({ nombre, valor: esJunta(mx, us) || 0, texto: esDM(esJunta(mx, us)), nota: 'Anotado a mano' }));
+}
+function esGrafDinero() {
+    const g = esGrupos(), ent = g.map(x => esJunta(x.suma('premium_mxn') + x.suma('in_mxn'), x.suma('muros_usd') + x.suma('premium_usd') + x.suma('in_usd'))),
+        sal = g.map(x => esJunta(x.suma('canjes_mxn') + x.suma('out_mxn'), x.suma('out_usd')));
+    return esTarjeta('Lo que entra y lo que sale', `En ${ES.moneda === 'MXN' ? 'pesos' : 'dólares'}, ${g.texto}`, esGrafica(g.map(x => x.corto), g.map(x => x.largo),
+        [{ nombre: 'Entra', color: 'var(--es-in)', valores: ent }, { nombre: 'Sale', color: 'var(--es-out)', valores: sal }], esDM,
+        { dinero: true, titulo: 'Dinero que entra y sale', extra: i => `<div style="margin-top:.25rem">Ganancia: <b>${esDM(ent[i] - sal[i])}</b></div>` }));
+}
+
+function esResumen(d, a, b, t, u) {
+    const fuentes = [
+        ...d.muros.reduce((m, x) => { const f = m.find(y => y.red === x.red); if (f) { f.usd += Number(x.usd); f.n += x.n; } else m.push({ red: x.red, usd: Number(x.usd), n: x.n }); return m; }, [])
+            .map(x => ({ nombre: ({ cpx: 'Encuestas CPX', adgem: 'Ofertas AdGem', bitlabs: 'Encuestas BitLabs' })[x.red] || x.red, valor: esJunta(0, x.usd) || 0, texto: esDM(esJunta(0, x.usd)) })),
+        { nombre: 'Premium', valor: t.premium || 0, texto: esDM(t.premium), nota: `${esN(a.premium_n)} ${a.premium_n === 1 ? 'pago' : 'pagos'}` }, ...esManualPor(d, 'ingreso')].sort((x, y) => y.valor - x.valor);
+    const salidas = [...esMetodos(d), ...esManualPor(d, 'gasto')].sort((x, y) => y.valor - x.valor);
+    const puntos = [];
+    const mejor = d.serie.reduce((m, x) => Number(x.muros_usd) > Number(m.muros_usd) ? x : m, d.serie[0]);
+    if (Number(mejor.muros_usd) > 0 && d.dias > 1) puntos.push(`Tu <b>mejor día de encuestas</b> fue el ${esFecha(mejor.dia, { weekday: 'long', day: 'numeric', month: 'long' })}, con <b>${esDM(esJunta(0, mejor.muros_usd))}</b>.`);
+    const pais = [...d.paises].sort((x, y) => y.usd - x.usd)[0];
+    if (pais && Number(pais.usd) > 0) puntos.push(`<b>${escapeHtml(esPais(pais.pais))}</b> es el país que más dinero genera en encuestas: <b>${esDM(esJunta(0, pais.usd))}</b>.`);
+    if (a.encuestados > 0) puntos.push(`Solo <b>${esN(a.encuestados)}</b> ${a.encuestados === 1 ? 'persona completó' : 'personas completaron'} encuestas, de <b>${esN(a.activos)}</b> con actividad. Cada una dejó en promedio <b>${esDM(esJunta(0, a.completas_usd / a.encuestados))}</b>.`);
+    if (d.hoy.pendientes_n > 0) puntos.push(`Tienes <b>${esN(d.hoy.pendientes_n)} canjes por pagar</b>, por <b>$${esN(d.hoy.pendientes_mxn)} MXN</b>.`);
+    if (d.hoy.canjeadores > 0) puntos.push(`<b>${esN(d.hoy.canjeadores)}</b> ${d.hoy.canjeadores === 1 ? 'usuario ya junta' : 'usuarios ya juntan'} lo mínimo para canjear. Si todos canjearan hoy, pagarías hasta <b>${esDM(esDeuda(d, d.hoy.nc_canjeable))}</b>.`);
+    return `<section class="es-tarjeta">
+            <p class="es-dato-n">Ganancia del periodo</p>
+            <p style="font-size:clamp(2.1rem,9vw,3.2rem);font-weight:800;line-height:1.1;color:#fff;margin-top:.15rem">${esD(t.ganancia)} <span style="font-size:1rem;color:var(--es-tenue)">${ES.moneda}</span></p>
+            ${u ? esDelta(t.ganancia, u.ganancia, 1) : ''}
+            <div class="es-cuentas"><span>Entró <b>${esD(t.entra)}</b></span><span>− Canjes pagados <b>${esD(t.canjes)}</b></span><span>− Otros gastos <b>${esD(t.gastos)}</b></span></div>
+            ${a.gastos_mxn == 0 && a.gastos_usd == 0 ? '<p class="es-sub">Todavía no anotas gastos en este periodo (hosting, dominio, publicidad). Hazlo en la pestaña Dinero para que la ganancia sea la real.</p>' : ''}
+        </section>
+        <div class="es-rejilla">
+            ${esDato('Dinero que entró', esD(t.entra), '', u && esDelta(t.entra, u.entra, 1))}
+            ${esDato('Pagado a usuarios', esD(t.canjes), `${esN(a.canjes_n)} ${a.canjes_n === 1 ? 'canje' : 'canjes'}`, u && esDelta(t.canjes, u.canjes, 0))}
+            ${esDato('Margen', t.entra > 0 ? esPct(t.ganancia, t.entra) : '—', 'De cada peso que entra, lo que te queda')}
+            ${esDato('Encuestas completadas', esN(a.completas), '', b && esDelta(a.completas, b.completas, 1))}
+            ${esDato('Usuarios nuevos', esN(a.nuevos), '', b && esDelta(a.nuevos, b.nuevos, 1))}
+            ${esDato('Usuarios con actividad', esN(a.activos), 'Ganaron NetCoins al menos una vez', b && esDelta(a.activos, b.activos, 1))}
+        </div>
+        ${esGrafDinero()}
+        <div class="es-dos">${esTarjeta('De dónde viene el dinero', '', esBarras(fuentes, 'var(--es-in)'))}${esTarjeta('En qué se va', '', esBarras(salidas, 'var(--es-out)', 'No hubo pagos ni gastos en este periodo.'))}</div>
+        ${puntos.length ? esTarjeta('Lo más importante', '', `<ul class="es-notas list-disc pl-5">${puntos.map(p => `<li>${p}</li>`).join('')}</ul>`) : ''}`;
+}
+
+function esDinero(d, a, b, t, u) {
+    const fila = (n, x, y, clase) => `<tr class="${clase || ''}"><td>${n}</td><td>${esD(x)}</td>${u ? `<td>${esD(y)}</td><td class="es-ancho">${x == null || y == null ? '—' : (x - y >= 0.005 ? '+' : '') + esD(x - y)}</td>` : ''}</tr>`;
+    const g = t2 => t2 || {};
+    const grupo = n => `<tr class="grupo"><td colspan="${u ? 4 : 2}">${n}</td></tr>`;
+    const tabla = esTabla(['', 'Este periodo', ...(u ? ['Anterior', 'Cambio'] : [])], [
+        grupo('Entra'), fila('Encuestas y ofertas', t.muros, g(u).muros), fila('Premium', t.premium, g(u).premium), fila('Otros ingresos', t.otros, g(u).otros), fila('Total que entra', t.entra, g(u).entra, 'total'),
+        grupo('Sale'), fila('Canjes pagados', t.canjes, g(u).canjes), fila('Otros gastos', t.gastos, g(u).gastos), fila('Total que sale', t.sale, g(u).sale, 'total'),
+        grupo('Resultado'), fila('Ganancia', t.ganancia, g(u).ganancia, 'total')]);
+    const manuales = d.manuales.length ? esTabla(['Movimiento', 'Monto', ''], d.manuales.map(m => `<tr><td class="larga"><b class="text-white">${escapeHtml(m.concepto)}</b><br><span class="es-sub">${esFecha(m.fecha)} · ${escapeHtml(m.categoria)}</span></td>
+        <td>${m.tipo === 'ingreso' ? '+' : '−'}${esD(Number(m.monto))} ${m.moneda}</td><td><button onclick="esBorrar(${Number(m.id)})" class="text-slate-400 hover:text-rose-400 p-2" aria-label="Borrar ${escapeHtml(m.concepto)}"><i class="fa-solid fa-trash"></i></button></td></tr>`)) : esVacio('No has anotado nada en este periodo.');
+    const libro = d.libro.slice(0, ES.filasLibro);
+    return `${esTarjeta('Estado de resultados', `Todo en ${ES.moneda === 'MXN' ? 'pesos (MXN)' : 'dólares (USD)'}`, tabla)}
+        ${esGrafDinero()}
+        <div class="es-rejilla">
+            ${esDato('Pagos Premium recibidos', esN(a.premium_n), `${esN(d.premium.iniciados)} intentos de pago en el periodo · ${esN(d.premium.devueltos)} devueltos`)}
+            ${esDato('Ingreso por usuario activo', esDM(a.activos > 0 && t.entra != null ? t.entra / a.activos : null), 'Lo que entró entre los usuarios con actividad')}
+            ${esDato('Canjes por pagar hoy', `$${esN(d.hoy.pendientes_mxn)} MXN`, `${esN(d.hoy.pendientes_n)} pendientes`)}
+        </div>
+        ${esTarjeta('Anotar un ingreso o un gasto', 'Para lo que NetGamer no puede saber solo. No anotes aquí encuestas, Premium ni canjes: ya se cuentan.', `
+            <form onsubmit="esGuardar(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-2 mt-3">
+                <select id="es-m-tipo" class="es-campo sm:col-span-1" onchange="esCategorias()" aria-label="Tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select>
+                <select id="es-m-cat" class="es-campo sm:col-span-2" aria-label="Categoría"></select>
+                <input id="es-m-monto" class="es-campo sm:col-span-1" type="number" step="0.01" min="0.01" max="10000000" inputmode="decimal" required placeholder="Monto" aria-label="Monto">
+                <select id="es-m-moneda" class="es-campo sm:col-span-1" aria-label="Moneda"><option>MXN</option><option>USD</option></select>
+                <input id="es-m-fecha" class="es-campo col-span-2 sm:col-span-1" type="date" required min="2026-01-01" max="${esHoy()}" value="${esHoy()}" aria-label="Fecha">
+                <input id="es-m-concepto" class="es-campo col-span-2 sm:col-span-4" maxlength="120" required placeholder="¿De qué fue? Ej. Pago del dominio" aria-label="Concepto">
+                <button id="es-m-btn" class="es-chip col-span-2" aria-pressed="true" style="padding:.6rem">Guardar</button>
+            </form>${manuales}`)}
+        ${esTarjeta('Todos los movimientos de dinero', `${esN(d.libro.length)} movimientos, del más reciente al más viejo${d.libro.length === 2000 ? ' (se muestran los últimos 2,000)' : ''}`,
+            libro.length ? esTabla(['Movimiento', 'Monto'], libro.map(m => `<tr><td class="larga"><b class="text-white">${escapeHtml(m.detalle)}</b><br><span class="es-sub">${new Date(m.fecha).toLocaleString('es-MX', { timeZone: 'America/Mexico_City', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${escapeHtml(m.usuario)}</span></td><td>${(m.tipo === 'ingreso') === (Number(m.monto) >= 0) ? '+' : '−'}${esD(Math.abs(Number(m.monto)))} ${m.moneda}</td></tr>`))
+                + (d.libro.length > ES.filasLibro ? '<button class="es-chip mt-3 w-full" onclick="ES.filasLibro += 100; esPintar()">Ver más</button>' : '') : esVacio('No hubo movimientos en este periodo.'))}`;
+}
+
+const esPais = c => { try { return /^[A-Z]{2}$/.test(c) ? new Intl.DisplayNames(['es'], { type: 'region' }).of(c) : 'Sin identificar'; } catch (e) { return c; } };
+function esUsuarios(d, a, b) {
+    const h = d.hoy, g = esGrupos(), col = (campo, prom) => g.map(x => prom ? x.suma(campo) / x.dias : x.suma(campo));
+    const e = d.embudo, paso = (n, v) => ({ nombre: n, valor: v, texto: esN(v), nota: esPct(v, e.registrados) + ' de los registrados' });
+    const disp = d.dispositivos.reduce((s, x) => s + x.n, 0);
+    const paises = d.paises.slice(0, 12);
+    return `<div class="es-rejilla">
+            ${esDato('Usuarios registrados', esN(h.registrados), `${esN(h.verificados)} verificaron su correo`)}
+            ${esDato('Nuevos en el periodo', esN(a.nuevos), '', b && esDelta(a.nuevos, b.nuevos, 1))}
+            ${esDato('Entraron en 24 horas', esN(h.activos_1), `${esN(h.activos_7)} en 7 días · ${esN(h.activos_30)} en 30 días`)}
+            ${esDato('Premium activos', esN(h.premium), esPct(h.premium, h.registrados) + ' de los registrados')}
+            ${esDato('Invitados por amigos', esN(h.referidos), 'Desde el inicio')}
+            ${esDato('Cuentas suspendidas', esN(h.suspendidos), 'Incluye las bloqueadas por IP repetida')}
+        </div>
+        <div class="es-dos">
+            ${esTarjeta('Usuarios nuevos', 'Registros ' + g.texto, esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: 'Registros', color: 'var(--es-in)', valores: col('nuevos') }], v => esN(v), { entero: true, titulo: 'Usuarios nuevos' }))}
+            ${esTarjeta('Usuarios con actividad', g.modo === 'dia' ? 'Ganaron NetCoins ese día' : 'Promedio por día, ' + g.texto, esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: g.modo === 'dia' ? 'Usuarios' : 'Usuarios al día', color: 'var(--es-in)', valores: col('activos', g.modo !== 'dia') }], v => esN(v, 1), { titulo: 'Usuarios con actividad' }))}
+        </div>
+        <div class="es-dos">
+            ${esTarjeta('Hasta dónde llegan', 'De quienes se registraron en este periodo, cuántos llegaron a cada paso', e.registrados ? esBarras([paso('Se registraron', e.registrados), paso('Verificaron su correo', e.verificados), paso('Ganaron algo además del bono', e.ganaron), paso('Completaron una encuesta', e.encuesta), paso('Recibieron un canje', e.canje), paso('Compraron Premium', e.premium)], 'var(--es-in)') : esVacio('Nadie se registró en este periodo.'))}
+            ${esTarjeta('Dispositivos', disp ? `De ${esN(disp)} usuarios; este dato se guarda desde hace poco` : '', esBarras(d.dispositivos.map(x => ({ nombre: x.nombre.charAt(0).toUpperCase() + x.nombre.slice(1), valor: x.n, texto: esPct(x.n, disp, 0), nota: esN(x.n) + (x.n === 1 ? ' usuario' : ' usuarios') })), 'var(--es-in)', 'Todavía no hay datos.'))}
+        </div>
+        ${esTarjeta('Países', 'Usuarios de siempre, y lo que pasó en este periodo', esTabla(['País', 'Usuarios', 'Nuevos', 'Encuestas', `Generó (${ES.moneda})`], paises.map(p => `<tr><td>${escapeHtml(esPais(p.pais))}</td><td>${esN(p.total)}</td><td>${esN(p.nuevos)}</td><td>${esN(p.completas)}</td><td>${esD(esJunta(0, p.usd))}</td></tr>`)) + (d.paises.length > 12 ? `<p class="es-sub">Y ${d.paises.length - 12} países más.</p>` : ''))}
+        ${esTarjeta('Usuarios que más dinero generan', 'Por encuestas y ofertas en este periodo', d.top.length ? esTabla(['Usuario', 'País', 'Encuestas', `Generó (${ES.moneda})`, 'Se le pagó', 'Saldo'], d.top.map(x => `<tr><td class="larga">${escapeHtml(x.usuario)}</td><td>${escapeHtml(x.pais || '—')}</td><td>${esN(x.completas)}</td><td>${esD(esJunta(0, x.usd))}</td><td>${esD(esJunta(x.canjes_mxn, 0))}</td><td>${esN(x.saldo)} NC</td></tr>`)) : esVacio('Nadie generó dinero en este periodo.'))}`;
+}
+
+function esEncuestas(d, a, b) {
+    const g = esGrupos(), horas = Array.from({ length: 24 }, (_, i) => i), hTxt = h => (h % 12 || 12) + (h < 12 ? ' a.m.' : ' p.m.');
+    const nc = esDeuda(d, a.muros_nc), ing = esJunta(0, a.muros_usd);
+    const tipos = { complete: 'Completadas', out: 'No calificó', bonus: 'Bonos', reverso: 'Canceladas', oferta: 'Ofertas', desconocido: 'Otras' };
+    return `<div class="es-rejilla">
+            ${esDato('Encuestas completadas', esN(a.completas), `Por ${esN(a.encuestados)} ${a.encuestados === 1 ? 'persona' : 'personas'}`, b && esDelta(a.completas, b.completas, 1))}
+            ${esDato('Generado', esDM(ing), 'Encuestas, bonos y ofertas', b && esDelta(ing, esJunta(0, b.muros_usd), 1))}
+            ${esDato('Pago promedio', esDM(a.completas > 0 ? esJunta(0, a.completas_usd / a.completas) : null), 'Lo que te dejan por encuesta completada')}
+            ${esDato('Sí calificaron', esPct(a.completas, a.completas + a.descalificadas), `${esN(a.descalificadas)} intentos no calificaron`)}
+            ${esDato('Te queda de cada encuesta', ing > 0 && nc != null ? esPct(ing - nc, ing) : '—', `Das ${esN(a.muros_nc)} NC, que valen ${esDM(nc)} al canjearse`)}
+            ${esDato('Canceladas por el muro', esN(a.canceladas), 'Se descuentan solas')}
+        </div>
+        ${esTarjeta('Encuestas', 'Intentos ' + g.texto, esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: 'Completadas', color: 'var(--es-in)', valores: g.map(x => x.suma('completas')) }, { nombre: 'No calificó', color: 'var(--es-out)', valores: g.map(x => x.suma('descalificadas')) }], v => esN(v), { entero: true, titulo: 'Encuestas completadas y no calificadas' }))}
+        ${esTarjeta('¿A qué hora completan encuestas?', 'Hora del centro de México', esGrafica(horas.map(h => h % 12 === 0 ? (h ? '12 pm' : '12 am') : (h % 12) + (h < 12 ? ' am' : ' pm')), horas.map(h => 'De ' + hTxt(h) + ' a ' + hTxt((h + 1) % 24)), [{ nombre: 'Completadas', color: 'var(--es-in)', valores: d.horas }], v => esN(v), { entero: true, titulo: 'Encuestas por hora' }))}
+        ${esTarjeta('Detalle por tipo', '', d.muros.length ? esTabla(['Origen', 'Cantidad', 'Usuarios', `Generó (${ES.moneda})`, 'NC entregadas'], d.muros.map(m => `<tr><td>${escapeHtml(String(m.red).toUpperCase())} · ${escapeHtml(tipos[m.tipo] || m.tipo)}</td><td>${esN(m.n)}</td><td>${esN(m.usuarios)}</td><td>${esD(esJunta(0, m.usd))}</td><td>${esN(m.nc)}</td></tr>`)) : esVacio('No hubo encuestas en este periodo.'))}`;
+}
+
+function esCanjes(d, a, b, t, u) {
+    const g = esGrupos(), res = a.canjes_n + a.rechazados_n, hr = a.horas_canje;
+    return `<div class="es-rejilla">
+            ${esDato('Pagado a usuarios', esDM(t.canjes), '', u && esDelta(t.canjes, u.canjes, 0))}
+            ${esDato('Canjes pagados', esN(a.canjes_n), `A ${esN(a.canjes_usuarios)} ${a.canjes_usuarios === 1 ? 'persona' : 'personas'}`, b && esDelta(a.canjes_n, b.canjes_n, 0))}
+            ${esDato('Canje promedio', esDM(a.canjes_n > 0 && t.canjes != null ? t.canjes / a.canjes_n : null), '')}
+            ${esDato('Tardas en pagar', hr == null ? '—' : hr < 1 ? esN(hr * 60) + ' min' : hr < 48 ? esN(hr, 1) + ' h' : esN(hr / 24, 1) + ' días', 'Promedio desde que lo piden')}
+            ${esDato('Rechazados', esN(a.rechazados_n), `${esPct(a.rechazados_n, res)} de los revisados · $${esN(a.rechazados_mxn)} MXN`)}
+            ${esDato('Pendientes hoy', esN(d.hoy.pendientes_n), `Por $${esN(d.hoy.pendientes_mxn)} MXN`)}
+        </div>
+        ${esTarjeta('Dinero pagado en canjes', `En ${ES.moneda === 'MXN' ? 'pesos' : 'dólares'}, ${g.texto}`, esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: 'Pagado', color: 'var(--es-out)', valores: g.map(x => esJunta(x.suma('canjes_mxn'), 0)) }], esDM, { dinero: true, titulo: 'Dinero pagado en canjes', extra: i => `<div>${esN(g[i].suma('canjes_n'))} canjes</div>` }))}
+        ${esTarjeta('Por método', '', d.canjes_metodo.length ? esTabla(['Método', 'Pagados', ES.moneda, 'Rechazados'], d.canjes_metodo.map(m => `<tr><td>${escapeHtml(m.metodo)}</td><td>${esN(m.n)}</td><td>${esD(esJunta(m.mxn, 0))}</td><td>${esN(m.rechazados)}</td></tr>`)) : esVacio('No hubo canjes en este periodo.'))}`;
+}
+
+function esNetcoins(d, a, b) {
+    const h = d.hoy, g = esGrupos(), tot = d.nc_actividad.reduce((s, x) => s + Math.max(0, Number(x.nc)), 0);
+    return `<div class="es-rejilla">
+            ${esDato('NetCoins entregadas', esN(a.nc_emitidas), `Valen ${esDM(esDeuda(d, a.nc_emitidas))} si se canjearan`, b && esDelta(a.nc_emitidas, b.nc_emitidas, 0))}
+            ${esDato('NetCoins canjeadas', esN(a.canjes_nc), esPct(a.canjes_nc, a.nc_emitidas) + ' de las entregadas')}
+            ${esDato('En manos de usuarios hoy', esN(h.nc_circulando), `Valen ${esDM(esDeuda(d, h.nc_circulando))}, pero la mayoría aún no junta el mínimo`)}
+            ${esDato('Se pueden canjear ya', esDM(esDeuda(d, h.nc_canjeable)), `${esN(h.canjeadores)} ${h.canjeadores === 1 ? 'usuario tiene' : 'usuarios tienen'} ${esN(d.nc_minimo)} NC o más`)}
+        </div>
+        <p class="es-sub">Equivalencia usada: ${esN(d.nc_por_mxn)} NC = $1 MXN, la del canje de $20.</p>
+        ${esTarjeta('NetCoins entregadas', g.texto.charAt(0).toUpperCase() + g.texto.slice(1), esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: 'NC', color: 'var(--es-in)', valores: g.map(x => x.suma('nc')) }], v => esN(v), { entero: true, titulo: 'NetCoins entregadas' }))}
+        ${esTarjeta('En qué se reparten', 'Cuántas NetCoins dio cada actividad en este periodo', esBarras(d.nc_actividad.map(x => ({ nombre: x.nombre, valor: Number(x.nc), texto: esN(x.nc) + ' NC', nota: `${esPct(Number(x.nc), tot)} · ${esN(x.usuarios)} ${x.usuarios === 1 ? 'usuario' : 'usuarios'} · vale ${esDM(esDeuda(d, x.nc))}` })), 'var(--es-in)'))}`;
+}
+
+function esActividad(d) {
+    const x = d.actividad, h = d.hoy, g = esGrupos(), gente = n => `${esN(n)} ${n === 1 ? 'persona' : 'personas'}`;
+    const correos = { bienvenida: 'Bienvenida', canje_entregado: 'Canje entregado', canje_disponible: 'Ya puedes canjear', canje_recibido: 'Canje recibido', te_extranamos: 'Te extrañamos', novedad: 'Novedades' };
+    return `<div class="es-rejilla">
+            ${esDato('Partidas en la Torre', esN(x.partidas.n), `${gente(x.partidas.usuarios)} · récord de ${esN(x.partidas.record)} pisos`)}
+            ${esDato('Noticias leídas', esN(x.noticias.n), gente(x.noticias.usuarios))}
+            ${esDato('Giros de ruleta', esN(x.ruleta.n), gente(x.ruleta.usuarios))}
+            ${esDato('Cofres de Navidad', esN(x.cofres.n), gente(x.cofres.usuarios))}
+            ${esDato('Opiniones', h.opiniones.n ? '★ ' + esN(h.opiniones.promedio, 1) : '—', `${esN(h.opiniones.n)} en total`)}
+            ${esDato('Chats de soporte', esN(h.soporte.n), `${esN(h.soporte.sin_leer)} sin leer hoy`)}
+        </div>
+        <div class="es-dos">
+            ${esTarjeta('Partidas en la Torre', g.texto.charAt(0).toUpperCase() + g.texto.slice(1), esGrafica(g.map(y => y.corto), g.map(y => y.largo), [{ nombre: 'Partidas', color: 'var(--es-in)', valores: g.map(y => y.suma('partidas')) }], v => esN(v), { entero: true, titulo: 'Partidas en la Torre' }))}
+            ${esTarjeta('Noticias leídas', g.texto.charAt(0).toUpperCase() + g.texto.slice(1), esGrafica(g.map(y => y.corto), g.map(y => y.largo), [{ nombre: 'Noticias', color: 'var(--es-in)', valores: g.map(y => y.suma('noticias')) }], v => esN(v), { entero: true, titulo: 'Noticias leídas' }))}
+        </div>
+        ${esTarjeta('Torneos terminados', '', x.torneos.length ? esTabla(['Semana', 'Partidas', 'Premio', 'Repartido'], x.torneos.map(s => `<tr><td>Del ${esFecha(s.semana)}</td><td>${esN(s.partidas)}</td><td>${esN(s.bote)} NC</td><td>${esN(s.pagado)} NC</td></tr>`)) : esVacio('Todavía no termina ningún torneo en este periodo.'))}
+        <div class="es-dos">
+            ${esTarjeta('Correos enviados', '', esBarras(x.correos.map(c => ({ nombre: correos[c.nombre] || c.nombre, valor: c.n, texto: esN(c.n) })), 'var(--es-in)', 'No se enviaron correos en este periodo.'))}
+            ${esTarjeta('Anuncios personalizados', 'Desde que se crearon', h.anuncios.length ? esTabla(['Anuncio', 'Vistas', 'Clics', '% de clics'], h.anuncios.map(n => `<tr><td class="larga">${escapeHtml(n.nombre)}${n.activo ? '' : ' (apagado)'}</td><td>${esN(n.impresiones)}</td><td>${esN(n.clics)}</td><td>${esPct(n.clics, n.impresiones)}</td></tr>`)) : esVacio('No hay anuncios.'))}
+        </div>`;
+}
+
+// ---------- Ingresos y gastos anotados a mano ----------
+function esCategorias() {
+    const t = document.getElementById('es-m-tipo');
+    if (t) document.getElementById('es-m-cat').innerHTML = ES_CATEGORIAS[t.value].map(c => `<option>${c}</option>`).join('');
+}
+async function esGuardar(e) {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value, btn = document.getElementById('es-m-btn'), monto = Number(v('es-m-monto')), fecha = v('es-m-fecha');
+    if (!(monto >= 0.01) || !v('es-m-concepto').trim() || !fecha) return mostrarToast('Escribe el monto, la fecha y de qué fue.', 'error');
+    btn.disabled = true;
+    const { data, error } = await _supabase.rpc('negocio_movimiento_guardar', { p_tipo: v('es-m-tipo'), p_categoria: v('es-m-cat'), p_concepto: v('es-m-concepto').trim(), p_monto: monto, p_moneda: v('es-m-moneda'), p_fecha: fecha });
+    btn.disabled = false;
+    if (error || !data || data.error) return mostrarToast(data && data.error === 'sin_permiso' ? 'Tu sesión no tiene permiso de admin. Vuelve a entrar.' : data && data.error ? 'Revisa los datos e intenta otra vez.' : 'No se pudo guardar. Revisa tu conexión.', 'error');
+    const fuera = fecha < ES.d.desde || fecha > ES.d.hasta;
+    mostrarToast(fuera ? 'Guardado. No lo ves aquí porque su fecha está fuera del periodo elegido.' : 'Guardado', 'success');
+    cargarEstadisticas();
+}
+async function esBorrar(id) {
+    const m = ES.d.manuales.find(x => Number(x.id) === id);
+    if (!m || !await confirmarPanel(`¿Borrar "${m.concepto}" por ${esD(Number(m.monto))} ${m.moneda}? No se puede deshacer.`, 'Borrar')) return;
+    const { data, error } = await _supabase.rpc('negocio_movimiento_borrar', { p_id: id });
+    if (error || !data || data.error) return mostrarToast('No se pudo borrar. Intenta otra vez.', 'error');
+    mostrarToast('Borrado', 'success');
+    cargarEstadisticas();
+}
+
+// Archivo CSV (se abre en Excel) con todos los movimientos de dinero del periodo.
+function esDescargar() {
+    const d = ES.d;
+    if (!d || !d.libro.length) return mostrarToast('No hay movimientos para descargar en este periodo.', 'info');
+    // Un texto que empieza con = + - @ se ejecutaría como fórmula en Excel: se le antepone un apóstrofo.
+    const celda = t => { let s = String(t == null ? '' : t); if (typeof t === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const filas = [['Fecha', 'Tipo', 'Movimiento', 'Usuario', 'Monto', 'Moneda', 'Monto en MXN', 'Tipo de cambio usado']];
+    d.libro.forEach(m => {
+        const monto = (m.tipo === 'ingreso' ? 1 : -1) * Number(m.monto), mxn = m.moneda === 'MXN' ? monto : ES.tc ? monto * ES.tc : null;
+        filas.push([new Date(m.fecha).toLocaleString('sv-SE', { timeZone: 'America/Mexico_City' }), m.tipo === 'ingreso' ? 'Entra' : 'Sale', m.detalle, m.usuario, monto, m.moneda, mxn == null ? '' : Math.round(mxn * 100) / 100, m.moneda === 'USD' && ES.tc ? ES.tc : '']);
+    });
+    const url = URL.createObjectURL(new Blob(['﻿' + filas.map(f => f.map(celda).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = `netgamer-movimientos-${d.desde}-a-${d.hasta}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 </script>
 
