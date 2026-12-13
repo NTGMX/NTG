@@ -392,7 +392,7 @@
             <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <h2 class="text-lg font-black text-white">Anuncios Personalizados</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Aparecen aleatoriamente cada 2-3 min a usuarios no premium</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Salen en pantalla completa cada 1-2 min. Los usuarios Premium no los ven.</p>
                 </div>
                 <button onclick="abrirFormNuevoAnuncio()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 flex items-center gap-2 flex-shrink-0">
                     <i class="fa-solid fa-plus"></i> <span>Nuevo<span class="hidden sm:inline"> Anuncio</span></span>
@@ -646,6 +646,25 @@
 
     <div id="modulo-juegos" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
         <div class="max-w-3xl mx-auto">
+            <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 sm:p-5 mb-8">
+                <h2 class="text-lg font-black text-white mb-1">Estado de Torneos</h2>
+                <p class="text-sm text-slate-400 mb-4">Suspende solo la sección de Torneos para todos los usuarios (menos tú). El resto de NetGamer sigue funcionando.</p>
+                <div class="flex items-center gap-3 mb-4">
+                    <div id="icono-estado-torneo" class="w-11 h-11 rounded-xl bg-slate-700/40 border border-slate-600 flex items-center justify-center text-slate-400 text-lg shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p id="texto-estado-torneo" class="font-bold text-white text-sm">Cargando estado...</p>
+                        <p id="submotivo-estado-torneo" class="text-xs text-slate-500 mt-0.5 break-words"></p>
+                    </div>
+                </div>
+                <button id="btn-abrir-suspender-torneo" onclick="abrirModalSuspenderTorneo()" class="hidden w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 rounded-xl transition items-center justify-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Suspender Torneos
+                </button>
+                <button id="btn-reactivar-torneo" onclick="reactivarTorneo()" class="hidden w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> Reactivar Torneos
+                </button>
+            </div>
             <div class="bg-slate-800 border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-8">
                 <h2 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-ticket text-amber-400"></i> Regalar tickets del torneo</h2>
                 <p class="text-sm text-slate-400 mt-1 mb-4">Dale tickets a cualquier cuenta (también a la tuya). Cada partida que se juegue con ellos suma +1,000 NC al bote. Queda registro de cada regalo.</p>
@@ -916,6 +935,28 @@
         <div class="px-5 pb-5 flex gap-2">
             <button type="button" onclick="cerrarModalRechazo(null)" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition">Cancelar</button>
             <button type="button" onclick="confirmarRechazo()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl transition">Rechazar canje</button>
+        </div>
+    </div>
+</div>
+
+<div id="modal-suspender-torneo" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
+    <div class="bg-slate-900 border border-rose-500/40 rounded-2xl w-full max-w-md shadow-2xl">
+        <div class="px-5 pt-5 pb-3 border-b border-slate-700/70">
+            <h3 class="font-extrabold text-white text-base flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
+                <span>¿Estás seguro de suspender la sección de Torneos?</span>
+            </h3>
+        </div>
+        <div class="px-5 py-4 space-y-3">
+            <p class="text-xs text-slate-400">Al entrar a Torneos, los usuarios verán una pantalla de bloqueo con el motivo que escribas abajo y nadie podrá iniciar partidas. No se borran tickets, puntos ni el bote. Ojo: la semana no se pausa, el premio se reparte el lunes como siempre.</p>
+            <div>
+                <label for="input-motivo-torneo" class="text-xs font-semibold text-slate-400 block mb-1.5">Motivo (se mostrará a todos los usuarios)</label>
+                <textarea id="input-motivo-torneo" rows="4" maxlength="500" placeholder="Ej. Estamos mejorando el juego de la Torre. Volvemos en unas horas." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500 transition resize-none"></textarea>
+            </div>
+        </div>
+        <div class="px-5 pb-5 flex gap-2">
+            <button onclick="cerrarModalSuspenderTorneo()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition">Cancelar</button>
+            <button id="btn-confirmar-suspender-torneo" onclick="confirmarSuspenderTorneo()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl transition">Cerrar Torneos</button>
         </div>
     </div>
 </div>
@@ -1757,7 +1798,7 @@ function cambiarModulo(modulo) {
     if (modulo === 'canjes') cargarCanjes();
     if (modulo === 'sitio') cargarEstadoSitio();
     if (modulo === 'usuarios') { cargarUsuarios(); cargarSinCandado(); }
-    if (modulo === 'juegos') { cargarRevisionTorre(); cargarRegalosTickets(); }
+    if (modulo === 'juegos') { cargarEstadoTorneo(); cargarRevisionTorre(); cargarRegalosTickets(); }
     if (modulo === 'opiniones') cargarOpiniones();
     if (modulo === 'correos') cargarCorreos();
 }
@@ -1974,6 +2015,81 @@ async function revisarPartidaTorre(id, aprobar, boton) {
     }
     mostrarToast(aprobar ? `Premio aprobado: ${Number(data.premio).toLocaleString('es-MX')} NC acreditados.` : 'Premio rechazado.', aprobar ? 'success' : 'info');
     cargarRevisionTorre();
+}
+
+// ---------- Torneo: suspender y reactivar la sección ----------
+function actualizarTarjetaEstadoTorneo(suspendido, motivo) {
+    const icono = document.getElementById('icono-estado-torneo');
+    icono.className = 'w-11 h-11 rounded-xl border flex items-center justify-center text-lg shrink-0 '
+        + (suspendido ? 'bg-rose-500/15 border-rose-500/30 text-rose-400' : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400');
+    icono.innerHTML = `<i class="fa-solid ${suspendido ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i>`;
+    document.getElementById('texto-estado-torneo').innerText = suspendido ? 'Torneos está SUSPENDIDO' : 'Torneos está activo';
+    document.getElementById('submotivo-estado-torneo').innerText = suspendido ? (motivo || '') : 'Todos los usuarios pueden entrar y jugar normalmente.';
+    [['btn-abrir-suspender-torneo', !suspendido], ['btn-reactivar-torneo', suspendido]].forEach(([id, ver]) => {
+        document.getElementById(id).classList.toggle('hidden', !ver);
+        document.getElementById(id).classList.toggle('flex', ver);
+    });
+}
+
+async function cargarEstadoTorneo() {
+    const { data, error } = await _supabase.from('estado_sitio').select('torneo_suspendido, torneo_motivo').eq('id', 1).single();
+    if (error || !data) {
+        document.getElementById('texto-estado-torneo').innerText = 'No se pudo cargar el estado';
+        document.getElementById('submotivo-estado-torneo').innerText = 'Vuelve a entrar a esta sección para intentarlo otra vez.';
+        return;
+    }
+    actualizarTarjetaEstadoTorneo(data.torneo_suspendido, data.torneo_motivo);
+}
+
+function abrirModalSuspenderTorneo() {
+    document.getElementById('input-motivo-torneo').value = '';
+    document.getElementById('modal-suspender-torneo').classList.remove('hidden');
+}
+
+function cerrarModalSuspenderTorneo() {
+    document.getElementById('modal-suspender-torneo').classList.add('hidden');
+}
+
+// Devuelve true si el servidor guardó el cambio.
+async function guardarEstadoTorneo(suspendido, motivo) {
+    const { data, error } = await _supabase.rpc('torneo_suspender', { p_suspendido: suspendido, p_motivo: motivo });
+    if (!error && data && data.ok) return true;
+    avisoPanel(data && data.error === 'sin_permiso'
+        ? 'Tu sesión no tiene permiso de admin. Vuelve a entrar con tu código de verificación.'
+        : 'No se pudo guardar el cambio. Revisa tu conexión e intenta otra vez.');
+    return false;
+}
+
+async function confirmarSuspenderTorneo() {
+    const motivo = document.getElementById('input-motivo-torneo').value.trim();
+    if (!motivo) {
+        avisoPanel('Escribe un motivo para mostrar a los usuarios.');
+        return;
+    }
+    const btn = document.getElementById('btn-confirmar-suspender-torneo');
+    btn.disabled = true;
+    btn.innerText = 'Cerrando...';
+    try {
+        if (!await guardarEstadoTorneo(true, motivo)) return;
+        cerrarModalSuspenderTorneo();
+        actualizarTarjetaEstadoTorneo(true, motivo);
+        mostrarToast('Torneos quedó suspendido', 'success');
+    } finally {
+        btn.disabled = false;
+        btn.innerText = 'Cerrar Torneos';
+    }
+}
+
+async function reactivarTorneo() {
+    const btn = document.getElementById('btn-reactivar-torneo');
+    btn.disabled = true;
+    try {
+        if (!await guardarEstadoTorneo(false, null)) return;
+        actualizarTarjetaEstadoTorneo(false, null);
+        mostrarToast('Torneos está activo otra vez', 'success');
+    } finally {
+        btn.disabled = false;
+    }
 }
 
 // ---------- Torneo: regalar tickets ----------
