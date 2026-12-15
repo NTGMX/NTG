@@ -3248,18 +3248,36 @@
 
                     <div class="grid grid-cols-3 gap-2">
                         <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center">
-                            <div id="perfil-stat-nc" class="text-lg font-black text-amber-400 leading-tight">—</div>
+                            <div id="perfil-stat-nc" data-cabe class="text-lg font-black whitespace-nowrap overflow-hidden text-amber-400 leading-tight">—</div>
                             <p class="text-[10px] text-slate-400 font-semibold mt-0.5">NetCoins</p>
                         </div>
                         <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center">
-                            <div id="perfil-stat-referidos" class="text-lg font-black text-purple-400 leading-tight">—</div>
+                            <div id="perfil-stat-referidos" data-cabe class="text-lg font-black whitespace-nowrap overflow-hidden text-purple-400 leading-tight">—</div>
                             <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Referidos</p>
                         </div>
                         <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center">
-                            <div id="perfil-stat-vidas" class="text-lg font-black text-amber-300 leading-tight">—</div>
+                            <div id="perfil-stat-vidas" data-cabe class="text-lg font-black whitespace-nowrap overflow-hidden text-amber-300 leading-tight">—</div>
                             <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Tickets</p>
                         </div>
                     </div>
+                    <script>
+                    (function () {
+                        // Achica la letra lo justo para que el número quepa (mínimo 9 px).
+                        function ajustar(el) {
+                            el.style.fontSize = ''; el.style.lineHeight = '';
+                            const ancho = el.clientWidth;
+                            if (!ancho || el.scrollWidth <= ancho) return;
+                            const base = parseFloat(getComputedStyle(el).fontSize);
+                            el.style.lineHeight = (base * 1.25) + 'px'; // misma altura que los otros cuadros
+                            el.style.fontSize = Math.max(9, Math.floor(base * ancho / el.scrollWidth * 10) / 10) + 'px';
+                        }
+                        document.querySelectorAll('[data-cabe]').forEach(function (el) {
+                            new MutationObserver(function () { ajustar(el); }).observe(el, { childList: true, characterData: true, subtree: true });
+                            if (window.ResizeObserver) new ResizeObserver(function () { ajustar(el); }).observe(el.parentElement);
+                            ajustar(el);
+                        });
+                    })();
+                    </script>
 
                     <div class="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden">
                         <div class="px-4 py-2.5 border-b border-slate-700">
