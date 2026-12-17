@@ -1515,6 +1515,9 @@
         var pantalla = $('ng-vpn');
         var activo = false, revisando = false, temporizador = null, observador = null, salida = [];
         var inertes = [];
+        // Otros filtros (como el de las encuestas) se enteran cuando se bloquea o se libera.
+        var ganchos = { bloquear: [], liberar: [] };
+        function avisar(tipo) { ganchos[tipo].forEach(function (f) { try { f(); } catch (e) {} }); }
         var TIPOS = {
             vpn:   { nombre: 'VPN', titulo: 'Detectamos una VPN activa', icono: 'fa-user-secret' },
             proxy: { nombre: 'Proxy', titulo: 'Detectamos un proxy activo', icono: 'fa-route' },
@@ -1580,6 +1583,7 @@
                 document.documentElement.style.overflow = 'hidden';
                 document.body.style.overflow = 'hidden';
                 aislar();
+                avisar('bloquear');
                 if (!observador) {
                     observador = new MutationObserver(function () { if (activo) aislar(); });
                     observador.observe(document.body, { childList: true });
@@ -1612,15 +1616,16 @@
                     $('vpn-estado').style.removeProperty('color');
                     aviso('Revisamos tu conexión automáticamente cada 10 segundos.');
                     liberar();
+                    avisar('liberar');
                     document.documentElement.style.overflow = '';
                     document.body.style.overflow = '';
                 }, 450));
             }, 1400));
         }
         // Pregunta al servidor. Ante cualquier falla responde "sin VPN" (nunca bloquea por error).
-        function consultar() {
+        function consultar(espera) {
             var ctrl = window.AbortController ? new AbortController() : null;
-            var corte = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+            var corte = setTimeout(function () { if (ctrl) ctrl.abort(); }, espera || 8000);
             return fetch(URL_REVISAR + '?t=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
                 .then(function (r) { return r.ok ? r.json() : {}; })
                 .catch(function () { return {}; })
@@ -1651,6 +1656,21 @@
                 }
             });
         }
+
+        // Revisión al momento para otros filtros (por ejemplo, antes de abrir una encuesta).
+        // Responde true si hay VPN (y ya puso el bloqueo). Si el servidor falla o tarda, false.
+        window.ngVpn = {
+            revisarAhora: function () {
+                return consultar(5000).then(function (d) {
+                    ultima = Date.now();
+                    if (d.vpn === true) { mostrar(d); programar(CADA_BLOQUEADO); return true; }
+                    if (activo) { quitar(); programar(CADA_NORMAL); }
+                    return false;
+                });
+            },
+            alBloquear: function (f) { ganchos.bloquear.push(f); },
+            alLiberar: function (f) { ganchos.liberar.push(f); }
+        };
 
         $('vpn-reintentar').addEventListener('click', function () { revisar(true); });
         function elegir(cel) {
@@ -6669,7 +6689,10 @@
             if (!cfg) return;
             const iframe = document.getElementById(cfg.id);
             if (iframe && iframe.src === 'about:blank') {
-                iframe.src = cfg.url;
+                // Filtro de seguridad: el muro solo se carga si no hay VPN.
+                hayVpnAhora().then(hayVpn => {
+                    if (!hayVpn && iframe.src === 'about:blank') iframe.src = cfg.url;
+                });
             }
         }
 
@@ -6818,6 +6841,65 @@
             cargarTarjetasCpx(true);
         });
 
+        // ---------- Filtro de seguridad: sin VPN antes de cualquier encuesta ----------
+        // true = hay VPN (la pantalla de bloqueo ya se mostró). Si no se pudo revisar, false.
+        function hayVpnAhora() {
+            return window.ngVpn ? ngVpn.revisarAhora().catch(() => false) : Promise.resolve(false);
+        }
+        function paginaVerificando(v) {
+            try {
+                v.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                    + '<title>Verificando tu conexión…</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;'
+                    + 'background:#05060f;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:20px;box-sizing:border-box}'
+                    + '.g{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:4px solid #1e293b;border-top-color:#14b8a6;animation:g .8s linear infinite}'
+                    + 'b{display:block;color:#fff;font-size:17px;margin-bottom:6px}p{margin:0;font-size:13px;line-height:1.5}.l{margin-top:18px;font-size:12px;font-weight:800;color:#fff}'
+                    + '.l span{color:#a855f7}@keyframes g{to{transform:rotate(360deg)}}</style></head><body><div><div class="g"></div>'
+                    + '<b>Verificando tu conexión…</b><p>Revisamos que no uses VPN.<br>Te llevamos a tu encuesta en un momento.</p>'
+                    + '<div class="l">Net<span>Gamer</span></div></div></body></html>');
+                v.document.close();
+            } catch (e) {}
+        }
+        // La pestaña se abre al instante (si se abre después de esperar al servidor,
+        // el navegador la bloquea como ventana emergente) y se manda a la encuesta al confirmar.
+        function abrirEncuestaSegura(url) {
+            const v = window.open('about:blank', '_blank');
+            if (v) paginaVerificando(v);
+            hayVpnAhora().then(hayVpn => {
+                if (hayVpn) { if (v && !v.closed) v.close(); return; }
+                if (v && !v.closed) {
+                    try { v.opener = null; } catch (e) {}
+                    v.location.replace(url);
+                } else {
+                    window.open(url, '_blank', 'noopener');
+                }
+            });
+        }
+        function clicEncuesta(e) {
+            const a = e.target && e.target.closest ? e.target.closest('a.cpx-tj') : null;
+            if (!a || !a.href) return;
+            e.preventDefault();
+            abrirEncuestaSegura(a.href);
+        }
+        document.addEventListener('click', clicEncuesta, true);
+        document.addEventListener('auxclick', e => { if (e.button === 1) clicEncuesta(e); }, true);
+        // Si se detecta una VPN, los muros se vacían; al quitarla se recarga el que estaba abierto.
+        const MUROS_VPN = ['iframe-cpx', 'iframe-adgem', 'iframe-bitlabs'];
+        if (window.ngVpn) {
+            ngVpn.alBloquear(() => {
+                MUROS_VPN.forEach(id => {
+                    const f = document.getElementById(id);
+                    if (f && f.src !== 'about:blank') f.src = 'about:blank';
+                });
+            });
+            ngVpn.alLiberar(() => {
+                const panel = document.querySelector('.muro-panel:not(.hidden)');
+                if (!panel || !panel.offsetParent) return;
+                const muro = panel.id.replace('muro-', '');
+                if (muro === 'cpx') { if (panel.dataset.modo === 'muro' || !panel.classList.contains('cpx-modo-tarjetas')) cargarMuroCpx(); }
+                else inicializarIframeMuro(muro);
+            });
+        }
+
         // Solo cambia estilos: el iframe no se mueve para no reiniciar la encuesta.
         function pantallaCompletaCpx(activar) {
             document.getElementById('muro-cpx').classList.toggle('cpx-completa', activar);
@@ -6829,6 +6911,8 @@
             if (!iframe || iframe.src !== 'about:blank' || _cpxCargando) return;
             _cpxCargando = true;
             try {
+                // Filtro de seguridad: el muro solo se carga si no hay VPN.
+                if (await hayVpnAhora()) return;
                 const { data } = await _supabase.functions.invoke('cpx-url', { body: {} });
                 if (data && data.url) {
                     estado.classList.add('hidden');
