@@ -1510,7 +1510,7 @@
     <script>
     (function () {
         var URL_REVISAR = 'https://meiwuluwrdjszxeyoqtt.supabase.co/functions/v1/revisar-conexion';
-        var CADA_BLOQUEADO = 10000, CADA_NORMAL = 60000;
+        var CADA_BLOQUEADO = 10000, CADA_NORMAL = 300000, ESPERA_EVENTO = 120000, ultima = 0;
         var $ = function (id) { return document.getElementById(id); };
         var pantalla = $('ng-vpn');
         var activo = false, revisando = false, temporizador = null, observador = null, salida = [];
@@ -1626,13 +1626,16 @@
                 .catch(function () { return {}; })
                 .then(function (d) { clearTimeout(corte); return d || {}; });
         }
-        function revisar(manual) {
+        // porEvento: al volver a la pestaña o al recuperar internet.
+        function revisar(manual, porEvento) {
+            if (porEvento && !activo && Date.now() - ultima < ESPERA_EVENTO) return;
             if (revisando) return;
             if (!manual && !activo && document.visibilityState === 'hidden') { programar(CADA_NORMAL); return; }
             revisando = true;
             if (manual) { boton(true); aviso('Revisando tu conexión...'); }
             consultar().then(function (d) {
                 revisando = false;
+                ultima = Date.now();
                 if (manual) boton(false);
                 if (d.vpn === true) {
                     var yaEstaba = activo;
@@ -1665,8 +1668,8 @@
         // En compu se abren primero los pasos de computadora.
         if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) elegir(false);
 
-        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') revisar(); });
-        window.addEventListener('online', function () { revisar(); });
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') revisar(false, true); });
+        window.addEventListener('online', function () { revisar(false, true); });
         revisar();
     })();
     </script>
