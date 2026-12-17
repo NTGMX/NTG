@@ -1373,6 +1373,305 @@
     <div id="nv-nieve" class="nv-solo" aria-hidden="true"><span class="lejos"><i></i></span><span class="cerca"><i></i></span></div>
 
 
+    <!-- Bloqueo por VPN / proxy / Tor: lo decide el servidor (función revisar-conexion). -->
+    <style>
+        #ng-vpn { position:fixed !important; inset:0; z-index:2147483647 !important; overflow-y:auto; overscroll-behavior:contain; color:#e2e8f0;
+            background: radial-gradient(90% 60% at 50% 0%, rgba(249,115,22,.20), transparent 60%), radial-gradient(70% 50% at 50% 100%, rgba(124,58,237,.20), transparent 60%), #05060f;
+            display:flex; align-items:flex-start; justify-content:center; padding: calc(1.25rem + env(safe-area-inset-top)) .9rem calc(1.25rem + env(safe-area-inset-bottom));
+            font-family: inherit; -webkit-tap-highlight-color: transparent; }
+        #ng-vpn[hidden] { display:none !important; }
+        #ng-vpn::before { content:''; position:fixed; inset:0; pointer-events:none; opacity:.35;
+            background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 16px 16px; }
+        @media (min-height: 820px) { #ng-vpn { align-items:center; } }
+        #ng-vpn * { box-sizing:border-box; }
+        .vpn-tarjeta { position:relative; width:100%; max-width:480px; border-radius:1.5rem; padding:1.5rem 1.25rem 1.25rem;
+            background: linear-gradient(170deg, rgba(38,20,14,.95), rgba(10,10,22,.97)); border:1px solid rgba(251,146,60,.35);
+            box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.03) inset; animation: vpnEntra .45s ease-out; }
+        @keyframes vpnEntra { from { opacity:0; transform: translateY(14px) scale(.98); } to { opacity:1; transform:none; } }
+        .vpn-logo { display:flex; align-items:center; justify-content:center; gap:0; font-weight:900; font-size:.95rem; letter-spacing:.02em; margin-bottom:1.1rem; color:#fff; }
+        .vpn-logo span { color:#a855f7; }
+        .vpn-icono { position:relative; width:5rem; height:5rem; margin:0 auto 1.1rem; border-radius:1.4rem; display:flex; align-items:center; justify-content:center;
+            font-size:2.1rem; color:#fdba74; background: linear-gradient(145deg, rgba(249,115,22,.28), rgba(124,45,18,.25)); border:1px solid rgba(251,146,60,.45); transition: all .3s; }
+        .vpn-icono::after { content:''; position:absolute; inset:-8px; border-radius:1.8rem; border:2px solid rgba(251,146,60,.35); animation: vpnOnda 2.2s ease-out infinite; }
+        @keyframes vpnOnda { from { transform: scale(.92); opacity:1; } to { transform: scale(1.18); opacity:0; } }
+        .vpn-icono .vpn-mini { position:absolute; bottom:-6px; right:-6px; width:1.9rem; height:1.9rem; border-radius:9999px; background:#ea580c; color:#fff;
+            font-size:.85rem; display:flex; align-items:center; justify-content:center; border:3px solid #0b0b17; transition: background .3s; }
+        .vpn-etiqueta { display:table; margin:0 auto .6rem; font-size:10px; font-weight:900; letter-spacing:.22em; text-transform:uppercase; color:#fdba74;
+            background:rgba(249,115,22,.12); border:1px solid rgba(251,146,60,.3); padding:.25rem .7rem; border-radius:9999px; }
+        .vpn-titulo { text-align:center; font-size:1.45rem; line-height:1.2; font-weight:900; color:#fff; margin:0; }
+        .vpn-texto { text-align:center; font-size:.88rem; line-height:1.6; color:#cbd5e1; margin:.7rem 0 0; }
+        .vpn-texto b { color:#fff; }
+        .vpn-datos { margin-top:1.1rem; border-radius:.95rem; overflow:hidden; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08); }
+        .vpn-fila { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.62rem .9rem; font-size:.78rem; color:#94a3b8; }
+        .vpn-fila[hidden] { display:none; }
+        .vpn-fila + .vpn-fila { border-top:1px solid rgba(255,255,255,.06); }
+        .vpn-fila i { width:1.1rem; margin-right:.35rem; color:#64748b; text-align:center; }
+        .vpn-fila b { color:#f1f5f9; font-weight:800; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+        .vpn-fila b.vpn-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.82rem; letter-spacing:.03em; color:#fdba74; }
+        .vpn-estado { display:inline-flex; align-items:center; gap:.4rem; color:#fdba74 !important; }
+        .vpn-punto { width:.5rem; height:.5rem; border-radius:9999px; background:#f97316; box-shadow:0 0 0 0 rgba(249,115,22,.6); animation: vpnLatido 1.6s infinite; flex:none; }
+        @keyframes vpnLatido { 0% { box-shadow:0 0 0 0 rgba(249,115,22,.55); } 70% { box-shadow:0 0 0 7px rgba(249,115,22,0); } 100% { box-shadow:0 0 0 0 rgba(249,115,22,0); } }
+        .vpn-seccion { margin-top:1.15rem; }
+        .vpn-seccion h3 { font-size:.7rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; color:#a78bfa; margin:0 0 .55rem; }
+        .vpn-tabs { display:grid; grid-template-columns:1fr 1fr; gap:.35rem; padding:.3rem; border-radius:.9rem; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); margin-bottom:.6rem; }
+        .vpn-tab { display:flex; align-items:center; justify-content:center; gap:.45rem; padding:.55rem .5rem; border-radius:.65rem; border:0; cursor:pointer;
+            font: inherit; font-size:.8rem; font-weight:800; color:#94a3b8; background:transparent; transition: background .2s, color .2s; }
+        .vpn-tab[aria-selected="true"] { color:#fff; background: linear-gradient(180deg, rgba(124,58,237,.55), rgba(79,70,229,.45)); box-shadow: 0 4px 14px rgba(124,58,237,.25); }
+        .vpn-tab:focus-visible, .vpn-boton:focus-visible, .vpn-porque summary:focus-visible { outline:2px solid #c4b5fd; outline-offset:2px; }
+        .vpn-pasos { display:flex; flex-direction:column; gap:.5rem; counter-reset: vpn; list-style:none; margin:0; padding:0; }
+        .vpn-pasos[hidden] { display:none; }
+        .vpn-pasos li { position:relative; padding:.65rem .8rem .65rem 2.7rem; border-radius:.85rem; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.07);
+            font-size:.8rem; line-height:1.5; color:#cbd5e1; }
+        .vpn-pasos li::before { counter-increment: vpn; content: counter(vpn); position:absolute; left:.7rem; top:.65rem; width:1.45rem; height:1.45rem; border-radius:.5rem;
+            background:rgba(124,58,237,.25); border:1px solid rgba(167,139,250,.4); color:#c4b5fd; font-size:.72rem; font-weight:900; display:flex; align-items:center; justify-content:center; }
+        .vpn-pasos li b { color:#fff; }
+        .vpn-pasos code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.74rem; color:#e9d5ff; background:rgba(124,58,237,.18); padding:.05rem .3rem; border-radius:.3rem; }
+        .vpn-porque { margin-top:1rem; border-radius:.9rem; font-size:.76rem; line-height:1.55; color:#fed7aa; background:rgba(124,45,18,.22); border:1px solid rgba(251,146,60,.28); }
+        .vpn-porque summary { list-style:none; cursor:pointer; padding:.75rem .9rem; display:flex; align-items:center; justify-content:space-between; gap:.5rem; color:#fff; font-weight:800; }
+        .vpn-porque summary::-webkit-details-marker { display:none; }
+        .vpn-porque summary .fa-chevron-down { transition: transform .2s; font-size:.7rem; color:#fdba74; }
+        .vpn-porque[open] summary .fa-chevron-down { transform: rotate(180deg); }
+        .vpn-porque ul { margin:0; padding:0 .9rem .8rem 2rem; display:flex; flex-direction:column; gap:.35rem; }
+        .vpn-porque b { color:#fff; }
+        .vpn-boton { margin-top:1.2rem; width:100%; display:flex; align-items:center; justify-content:center; gap:.55rem; padding:.95rem 1rem; border-radius:1rem;
+            font: inherit; font-weight:900; font-size:.95rem; color:#fff; cursor:pointer; border:1px solid rgba(196,181,253,.45);
+            background: linear-gradient(180deg, #8b5cf6, #6d28d9); box-shadow: 0 5px 0 #4c1d95, 0 12px 28px rgba(124,58,237,.35); transition: transform .1s, filter .2s; }
+        .vpn-boton:hover { filter: brightness(1.07); }
+        .vpn-boton:active { transform: translateY(3px); box-shadow: 0 2px 0 #4c1d95; }
+        .vpn-boton:disabled { opacity:.75; cursor:wait; transform:none; }
+        .vpn-aviso { min-height:1.2rem; margin-top:.7rem; text-align:center; font-size:.76rem; line-height:1.45; color:#94a3b8; }
+        .vpn-aviso.mal { color:#fdba74; }
+        .vpn-aviso.bien { color:#86efac; font-weight:800; }
+        .vpn-barra { height:3px; margin-top:.55rem; border-radius:9999px; background:rgba(255,255,255,.07); overflow:hidden; }
+        .vpn-barra span { display:block; height:100%; width:100%; background: linear-gradient(90deg, #a855f7, #f97316); transform-origin:left; }
+        .vpn-pie { margin-top:1rem; text-align:center; font-size:.68rem; color:#64748b; line-height:1.55; }
+        .vpn-pie a { color:#a78bfa; }
+        .vpn-sacude { animation: vpnSacude .4s; }
+        @keyframes vpnSacude { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+        #ng-vpn.vpn-ok .vpn-icono { color:#86efac; background: linear-gradient(145deg, rgba(34,197,94,.28), rgba(20,83,45,.25)); border-color: rgba(74,222,128,.45); }
+        #ng-vpn.vpn-ok .vpn-icono::after { border-color: rgba(74,222,128,.35); }
+        #ng-vpn.vpn-ok .vpn-mini { background:#16a34a; }
+        #ng-vpn.vpn-sale { opacity:0; transition: opacity .45s ease; }
+        @media (max-width: 380px) { .vpn-tarjeta { padding:1.25rem 1rem 1.1rem; } .vpn-titulo { font-size:1.28rem; } .vpn-icono { width:4.4rem; height:4.4rem; font-size:1.8rem; } }
+        @media (prefers-reduced-motion: reduce) { .vpn-icono::after, .vpn-tarjeta, .vpn-punto, .vpn-sacude { animation:none; } }
+    </style>
+    <div id="ng-vpn" hidden role="alertdialog" aria-modal="true" aria-labelledby="vpn-titulo" aria-describedby="vpn-texto">
+        <div class="vpn-tarjeta" id="vpn-tarjeta">
+            <div class="vpn-logo">Net<span>Gamer</span></div>
+            <div class="vpn-icono" aria-hidden="true"><i class="fa-solid fa-user-secret" id="vpn-icono"></i><span class="vpn-mini"><i class="fa-solid fa-lock" id="vpn-mini"></i></span></div>
+            <p class="vpn-etiqueta" id="vpn-etiqueta">Conexión no permitida</p>
+            <h1 id="vpn-titulo" class="vpn-titulo">Detectamos una VPN activa</h1>
+            <p id="vpn-texto" class="vpn-texto">Por seguridad, <b>NetGamer no se puede usar con VPN, proxy ni Tor</b>. Desactívala y la página se abrirá sola, sin perder nada de tu cuenta ni de tus NetCoins.</p>
+
+            <div class="vpn-datos" aria-label="Detalles de la conexión">
+                <div class="vpn-fila"><span><i class="fa-solid fa-shield-halved"></i>Tipo detectado</span><b id="vpn-tipo">VPN</b></div>
+                <div class="vpn-fila" id="vpn-fila-proveedor" hidden><span><i class="fa-solid fa-server"></i>Servicio</span><b id="vpn-proveedor"></b></div>
+                <div class="vpn-fila"><span><i class="fa-solid fa-wifi"></i>Tu conexión (IP)</span><b class="vpn-mono" id="vpn-ip">•••.•••.•••.•••</b></div>
+                <div class="vpn-fila"><span><i class="fa-solid fa-circle-info"></i>Estado</span><b class="vpn-estado" id="vpn-estado"><span class="vpn-punto"></span>Acceso en pausa</b></div>
+            </div>
+
+            <div class="vpn-seccion">
+                <h3>Cómo desactivarla</h3>
+                <div class="vpn-tabs" role="tablist" aria-label="Tu dispositivo">
+                    <button type="button" class="vpn-tab" role="tab" id="vpn-tab-cel" aria-controls="vpn-pasos-cel" aria-selected="true"><i class="fa-solid fa-mobile-screen"></i> Celular</button>
+                    <button type="button" class="vpn-tab" role="tab" id="vpn-tab-pc" aria-controls="vpn-pasos-pc" aria-selected="false" tabindex="-1"><i class="fa-solid fa-desktop"></i> Computadora</button>
+                </div>
+                <ol class="vpn-pasos" id="vpn-pasos-cel" role="tabpanel" aria-labelledby="vpn-tab-cel">
+                    <li>Abre tu app de VPN (por ejemplo NordVPN, Proton, Surfshark o <b>1.1.1.1 / WARP</b>) y toca <b>Desconectar</b>.</li>
+                    <li><b>iPhone:</b> Ajustes → General → <b>VPN y administración de dispositivos</b> → apaga la VPN. Si tienes iCloud+, apaga también <b>Relay privado</b> en Ajustes → tu nombre → iCloud.</li>
+                    <li><b>Android:</b> Ajustes → Conexiones (o Redes e internet) → <b>VPN</b> → desconéctala o desactiva “VPN siempre activa”.</li>
+                    <li>Si usas <b>Opera</b> u <b>Opera GX</b>, apaga su VPN integrada desde el menú del navegador.</li>
+                    <li>Conéctate a tus <b>datos móviles</b> o al <b>wifi de tu casa</b> y toca el botón de abajo.</li>
+                </ol>
+                <ol class="vpn-pasos" id="vpn-pasos-pc" role="tabpanel" aria-labelledby="vpn-tab-pc" hidden>
+                    <li>Cierra o desconecta tu programa de VPN (normalmente está junto al reloj de la barra de tareas).</li>
+                    <li>Desactiva las <b>extensiones de VPN o proxy</b> del navegador: en Chrome o Edge entra a <code>chrome://extensions</code> o <code>edge://extensions</code>.</li>
+                    <li><b>Opera:</b> Configuración → Privacidad y seguridad → <b>VPN</b> → apágala. <b>Edge:</b> apaga “Secure Network” si lo tienes activo.</li>
+                    <li><b>Windows:</b> Configuración → Red e Internet → <b>Proxy</b> → apaga “Usar un servidor proxy”.</li>
+                    <li>Si estás en <b>Tor Browser</b>, abre NetGamer en Chrome, Edge, Firefox o Safari normal.</li>
+                </ol>
+            </div>
+
+            <details class="vpn-porque">
+                <summary><span><i class="fa-solid fa-circle-question" style="margin-right:.4rem"></i>¿Por qué no se permite?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                <ul>
+                    <li>Las NetCoins se cambian por <b>dinero real</b>; las VPN se usan para crear cuentas falsas y hacer trampa.</li>
+                    <li>Los proveedores de encuestas y ofertas <b>cancelan lo que se completa con VPN</b>, y esas NetCoins se descuentan.</li>
+                    <li>Está en los <b>Términos y Condiciones, sección 9</b>. Solo tu conexión normal mantiene tu cuenta segura.</li>
+                </ul>
+            </details>
+
+            <button type="button" class="vpn-boton" id="vpn-reintentar"><i class="fa-solid fa-rotate-right"></i> <span>Ya la apagué — Revisar</span></button>
+            <p class="vpn-aviso" id="vpn-aviso" role="status" aria-live="polite">Revisamos tu conexión automáticamente cada 10 segundos.</p>
+            <div class="vpn-barra" aria-hidden="true"><span id="vpn-barra"></span></div>
+            <p class="vpn-pie">¿No usas VPN? Algunos internets de escuelas, trabajos o cafés pasan por un proxy: prueba con tus datos móviles. Si sigue saliendo, escríbenos a <a href="mailto:soporte@netgamermx.com">soporte@netgamermx.com</a>.<br>NetGamer · Código VPN-01</p>
+        </div>
+    </div>
+    <script>
+    (function () {
+        var URL_REVISAR = 'https://meiwuluwrdjszxeyoqtt.supabase.co/functions/v1/revisar-conexion';
+        var CADA_BLOQUEADO = 10000, CADA_NORMAL = 60000;
+        var $ = function (id) { return document.getElementById(id); };
+        var pantalla = $('ng-vpn');
+        var activo = false, revisando = false, temporizador = null, observador = null, salida = [];
+        var inertes = [];
+        var TIPOS = {
+            vpn:   { nombre: 'VPN', titulo: 'Detectamos una VPN activa', icono: 'fa-user-secret' },
+            proxy: { nombre: 'Proxy', titulo: 'Detectamos un proxy activo', icono: 'fa-route' },
+            tor:   { nombre: 'Red Tor', titulo: 'Detectamos la red Tor', icono: 'fa-mask' }
+        };
+
+        function ocultarIp(ip) {
+            ip = String(ip || '');
+            if (ip.indexOf('.') > 0) { var p = ip.split('.'); return p[0] + '.' + p[1] + '.•••.' + p[3]; }
+            if (ip.indexOf(':') > 0) { return ip.split(':').slice(0, 2).join(':') + ':••••:••••'; }
+            return '•••.•••.•••.•••';
+        }
+        // Mientras está el aviso, lo demás de la página no se puede tocar ni leer.
+        function aislar() {
+            if (pantalla.parentElement !== document.body || document.body.lastElementChild !== pantalla) document.body.appendChild(pantalla);
+            for (var i = 0; i < document.body.children.length; i++) {
+                var el = document.body.children[i];
+                if (el === pantalla || el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.inert) continue;
+                el.inert = true; el.setAttribute('aria-hidden', 'true'); inertes.push(el);
+            }
+        }
+        function liberar() {
+            inertes.forEach(function (el) { el.inert = false; el.removeAttribute('aria-hidden'); });
+            inertes = [];
+        }
+        function programar(ms) {
+            clearTimeout(temporizador);
+            temporizador = setTimeout(revisar, ms);
+            if (activo) {
+                var barra = $('vpn-barra');
+                barra.style.transition = 'none'; barra.style.transform = 'scaleX(1)';
+                void barra.offsetWidth;
+                barra.style.transition = 'transform ' + (ms / 1000) + 's linear'; barra.style.transform = 'scaleX(0)';
+            }
+        }
+        function aviso(texto, clase) {
+            var a = $('vpn-aviso');
+            a.textContent = texto; a.className = 'vpn-aviso' + (clase ? ' ' + clase : '');
+        }
+        function boton(cargando) {
+            var b = $('vpn-reintentar');
+            b.disabled = cargando;
+            b.innerHTML = cargando ? '<i class="fa-solid fa-spinner fa-spin"></i> <span>Revisando tu conexión...</span>'
+                                   : '<i class="fa-solid fa-rotate-right"></i> <span>Ya la apagué — Revisar</span>';
+        }
+        function mostrar(d) {
+            var t = TIPOS[d.tipo] || TIPOS.vpn;
+            $('vpn-tipo').textContent = t.nombre;
+            $('vpn-titulo').textContent = t.titulo;
+            $('vpn-icono').className = 'fa-solid ' + t.icono;
+            $('vpn-ip').textContent = ocultarIp(d.ip);
+            $('vpn-proveedor').textContent = d.proveedor || '';
+            $('vpn-fila-proveedor').hidden = !d.proveedor;
+            if (!activo) {
+                activo = true;
+                salida.forEach(clearTimeout); salida = [];
+                $('vpn-mini').className = 'fa-solid fa-lock';
+                $('vpn-etiqueta').textContent = 'Conexión no permitida';
+                $('vpn-estado').innerHTML = '<span class="vpn-punto"></span>Acceso en pausa';
+                $('vpn-estado').style.removeProperty('color');
+                pantalla.classList.remove('vpn-ok', 'vpn-sale');
+                pantalla.hidden = false;
+                document.documentElement.style.overflow = 'hidden';
+                document.body.style.overflow = 'hidden';
+                aislar();
+                if (!observador) {
+                    observador = new MutationObserver(function () { if (activo) aislar(); });
+                    observador.observe(document.body, { childList: true });
+                }
+                pantalla.scrollTop = 0;
+                setTimeout(function () { if (activo) $('vpn-reintentar').focus({ preventScroll: true }); }, 350);
+            }
+        }
+        function quitar() {
+            if (!activo) return;
+            activo = false;
+            if (observador) { observador.disconnect(); observador = null; }
+            pantalla.classList.add('vpn-ok');
+            $('vpn-icono').className = 'fa-solid fa-circle-check';
+            $('vpn-mini').className = 'fa-solid fa-check';
+            $('vpn-etiqueta').textContent = 'Conexión verificada';
+            $('vpn-titulo').textContent = '¡Listo! Ya puedes entrar';
+            $('vpn-estado').innerHTML = '<span class="vpn-punto" style="background:#22c55e;animation:none"></span>Acceso permitido';
+            $('vpn-estado').style.setProperty('color', '#86efac', 'important');
+            aviso('Tu conexión está limpia. Abriendo NetGamer...', 'bien');
+            $('vpn-barra').style.transition = 'none'; $('vpn-barra').style.transform = 'scaleX(1)';
+            salida.push(setTimeout(function () {
+                pantalla.classList.add('vpn-sale');
+                salida.push(setTimeout(function () {
+                    pantalla.hidden = true;
+                    pantalla.classList.remove('vpn-ok', 'vpn-sale');
+                    $('vpn-mini').className = 'fa-solid fa-lock';
+                    $('vpn-etiqueta').textContent = 'Conexión no permitida';
+                    $('vpn-estado').innerHTML = '<span class="vpn-punto"></span>Acceso en pausa';
+                    $('vpn-estado').style.removeProperty('color');
+                    aviso('Revisamos tu conexión automáticamente cada 10 segundos.');
+                    liberar();
+                    document.documentElement.style.overflow = '';
+                    document.body.style.overflow = '';
+                }, 450));
+            }, 1400));
+        }
+        // Pregunta al servidor. Ante cualquier falla responde "sin VPN" (nunca bloquea por error).
+        function consultar() {
+            var ctrl = window.AbortController ? new AbortController() : null;
+            var corte = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+            return fetch(URL_REVISAR + '?t=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+                .then(function (r) { return r.ok ? r.json() : {}; })
+                .catch(function () { return {}; })
+                .then(function (d) { clearTimeout(corte); return d || {}; });
+        }
+        function revisar(manual) {
+            if (revisando) return;
+            if (!manual && !activo && document.visibilityState === 'hidden') { programar(CADA_NORMAL); return; }
+            revisando = true;
+            if (manual) { boton(true); aviso('Revisando tu conexión...'); }
+            consultar().then(function (d) {
+                revisando = false;
+                if (manual) boton(false);
+                if (d.vpn === true) {
+                    var yaEstaba = activo;
+                    mostrar(d);
+                    if (manual || yaEstaba) {
+                        aviso(manual ? 'Todavía detectamos ' + (TIPOS[d.tipo] || TIPOS.vpn).nombre + '. Espera unos segundos después de desconectarla e intenta de nuevo.' : 'Revisamos tu conexión automáticamente cada 10 segundos.', manual ? 'mal' : '');
+                        if (manual) { var c = $('vpn-tarjeta'); c.classList.remove('vpn-sacude'); void c.offsetWidth; c.classList.add('vpn-sacude'); }
+                    }
+                    programar(CADA_BLOQUEADO);
+                } else {
+                    quitar();
+                    programar(CADA_NORMAL);
+                }
+            });
+        }
+
+        $('vpn-reintentar').addEventListener('click', function () { revisar(true); });
+        function elegir(cel) {
+            $('vpn-tab-cel').setAttribute('aria-selected', cel); $('vpn-tab-cel').tabIndex = cel ? 0 : -1;
+            $('vpn-tab-pc').setAttribute('aria-selected', !cel); $('vpn-tab-pc').tabIndex = cel ? -1 : 0;
+            $('vpn-pasos-cel').hidden = !cel; $('vpn-pasos-pc').hidden = cel;
+        }
+        $('vpn-tab-cel').addEventListener('click', function () { elegir(true); });
+        $('vpn-tab-pc').addEventListener('click', function () { elegir(false); });
+        document.querySelector('#ng-vpn .vpn-tabs').addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            var cel = $('vpn-tab-cel').getAttribute('aria-selected') !== 'true';
+            elegir(cel); $(cel ? 'vpn-tab-cel' : 'vpn-tab-pc').focus();
+        });
+        // En compu se abren primero los pasos de computadora.
+        if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) elegir(false);
+
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') revisar(); });
+        window.addEventListener('online', function () { revisar(); });
+        revisar();
+    })();
+    </script>
+
+
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <linearGradient id="ng-grad" x1="0" y1="0" x2="1" y2="1">
@@ -7185,7 +7484,7 @@
             <h3 class="font-bold text-white mb-2 mt-4">2. Datos personales que recabamos</h3>
             <p>Recabamos únicamente los datos necesarios para operar la Plataforma:</p>
             <p><strong>a) Datos de identificación y contacto:</strong> correo electrónico, nombre de usuario y tu confirmación de que eres mayor de edad. Tu contraseña la administra nuestro proveedor de autenticación y se guarda cifrada; nadie en NetGamer puede verla.</p>
-            <p><strong>b) Datos técnicos:</strong> dirección IP (al registrarte y al consultar las encuestas disponibles para ti), fecha de tu última conexión e información técnica básica del navegador y dispositivo, utilizados para seguridad, prevención de fraude (incluida la detección y el bloqueo de cuentas duplicadas en una misma conexión) y para mostrarte las encuestas que corresponden a tu país y dispositivo.</p>
+            <p><strong>b) Datos técnicos:</strong> dirección IP (al registrarte, al abrir la página para revisar que no uses VPN, proxy ni Tor, y al consultar las encuestas disponibles para ti), fecha de tu última conexión e información técnica básica del navegador y dispositivo, utilizados para seguridad, prevención de fraude (incluida la detección y el bloqueo de cuentas duplicadas en una misma conexión) y para mostrarte las encuestas que corresponden a tu país y dispositivo.</p>
             <p><strong>c) Datos de actividad:</strong> saldo e historial de NetCoins, canjes solicitados, ofertas y encuestas completadas en los muros de ofertas, noticias leídas, uso de la ruleta diaria, vidas, suscripción Premium y referidos.</p>
             <p><strong>d) Datos de juego:</strong> resultados de cada partida (altura, perfectos, duración, premio) y, solo en partidas que requieren revisión de seguridad, los tiempos de cada toque.</p>
             <p><strong>e) Datos de soporte y opiniones:</strong> mensajes, imágenes y archivos que nos envíes por el chat de soporte, así como las calificaciones y comentarios que nos dejes después de recibir un canje.</p>
@@ -7196,7 +7495,7 @@
             <p><strong>Finalidades primarias</strong> (necesarias para darte el servicio): (i) crear y administrar tu cuenta; (ii) acreditar bonos, recompensas de referidos, de ofertas, de noticias, de la ruleta y de los juegos; (iii) procesar y enviar tus canjes; (iv) procesar tus compras de vidas o Premium; (v) prevenir fraude, uso de múltiples cuentas, bots y abuso de bonos, incluida la revisión de partidas y canjes; (vi) atenderte por el chat de soporte; y (vii) cumplir obligaciones legales y atender requerimientos de autoridad.</p>
             <p><strong>Finalidades secundarias</strong> (no necesarias para el servicio): (i) generar estadísticas de uso para mejorar la Plataforma; y (ii) mostrar en la sección pública de "Canjes recientes" un nombre o alias abreviado, el método y el monto de canjes aprobados. Puedes pedirnos por el chat de soporte que no usemos tus datos para estas finalidades; tu negativa no afectará tu cuenta ni tus canjes.</p>
             <h3 class="font-bold text-white mb-2 mt-4">4. Transferencias y encargados</h3>
-            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); MercadoPago y PayPal (pagos); y los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti. Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
+            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); MercadoPago y PayPal (pagos); y los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti. Para revisar que no uses VPN, proxy ni Tor, también podemos consultar tu dirección IP con proxycheck.io (esa revisión no se guarda en tu cuenta). Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
             <p>Las respuestas que des dentro de una encuesta u oferta las recaba directamente el proveedor correspondiente (y, en su caso, el cliente que realiza el estudio), conforme a su propio aviso de privacidad, que te recomendamos leer antes de participar. NetGamer no recibe tus respuestas; solo recibe la confirmación de que completaste la encuesta u oferta y la recompensa correspondiente.</p>
             <p>También podremos compartir datos con autoridades competentes cuando la ley lo exija. Estas comunicaciones no requieren tu consentimiento conforme a la ley aplicable.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Cookies y tecnologías similares</h3>
@@ -7256,7 +7555,7 @@
             <p>El resultado de cada partida se valida en nuestros servidores. Las partidas con puntuaciones muy altas o con resultados estadísticamente inusuales pueden quedar <strong>en revisión</strong>; sus puntos se suman al aprobarse, siempre que sea antes del cierre de la semana. Las partidas en las que se detecte manipulación, o que no puedan validarse, no suman puntos, y el ticket no se devuelve.</p>
             <h3 class="font-bold text-white mb-2 mt-4">9. Conducta prohibida</h3>
             <p>Está <strong>estrictamente prohibido</strong>:</p>
-            <p>a) Usar VPN, proxies, emuladores u otras herramientas para ocultar o falsificar tu IP, ubicación o dispositivo.</p>
+            <p>a) Usar VPN, proxies, emuladores u otras herramientas para ocultar o falsificar tu IP, ubicación o dispositivo. Si la Plataforma detecta una VPN, un proxy o la red Tor, no podrás usarla mientras siga activa.</p>
             <p>b) Crear o usar más de una cuenta por persona, o cuentas de terceros, incluyendo para obtener más de un bono de bienvenida o de referido.</p>
             <p>c) Usar bots, scripts, programas de automatización, trucos o cualquier medio para manipular ofertas, encuestas, noticias, la ruleta, los juegos o cualquier otra función.</p>
             <p>d) Falsificar o alterar comprobantes, capturas de pantalla o cualquier evidencia enviada a soporte o en un canje.</p>
