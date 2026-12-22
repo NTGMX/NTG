@@ -614,6 +614,25 @@
         /* Pantallas grandes: estas secciones no se estiran a todo lo ancho */
         #tab-premium.active, #tab-perfil.active { max-width: 46rem; margin-left: auto; margin-right: auto; }
         #tab-canjear.active { max-width: 60rem; margin-left: auto; margin-right: auto; }
+        /* Ruleta horizontal en pantallas anchas */
+        #tab-inicio { container-type: inline-size; container-name: inicio; }
+        @container inicio (min-width: 960px) {
+            #tab-inicio > .ruleta-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; align-content: start; }
+            #tab-inicio > .ruleta-card > div.justify-between { grid-column: 1 / -1; }
+            #tab-inicio > .ruleta-card .rl-cuerpo { display: contents; }
+            #tab-inicio > .ruleta-card #ruleta-escenario { grid-column: 1; grid-row: 2 / span 5; width: 230px; margin-top: .25rem !important; align-self: center; }
+            #tab-inicio > .ruleta-card > .rl-kicker { grid-column: 2; grid-row: 2; margin: 0 !important; text-align: left !important; align-self: end; }
+            #tab-inicio > .ruleta-card .rl-premios { grid-column: 2; grid-row: 3; margin-top: .5rem !important; }
+            #tab-inicio > .ruleta-card #btn-girar { grid-column: 2; grid-row: 4; margin-top: 1rem; width: 100%; font-size: .85rem !important; padding: .85rem .75rem !important; }
+            #tab-inicio > .ruleta-card #ruleta-resultado { grid-column: 2; grid-row: 5; }
+            #tab-inicio > .ruleta-card #rl-extra { grid-column: 2; grid-row: 6; }
+        }
+        @container inicio (min-width: 1300px) { #tab-inicio > .ruleta-card #ruleta-escenario { width: 300px; } }
+        @media (min-width: 1100px) {
+            #tab-inicio.active { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; }
+            #tab-inicio.active > .ng-inicio-lado { display: flex; flex-direction: column; }
+            #tab-inicio.active > .ng-inicio-lado > * { flex: 1 1 auto; }
+        }
         /* Perfil sin el cuadro de tickets */
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
