@@ -653,6 +653,78 @@
         }
         @media (max-width: 340px) { .ng-balance-ico { display: none; } .ng-balance { padding-left: .7rem; } }
         @media (max-width: 380px) { #bottom-nav { padding-left: .25rem; padding-right: .25rem; } #bottom-nav .tab-btn-mobile { padding-left: .3rem; padding-right: .3rem; } }
+        /* Perfil: secciones tipo app */
+        .pf-grupo { margin-top: 1.25rem; }
+        .pf-grupo-titulo { font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #64748b; margin: 0 0 .5rem .25rem; }
+        .pf-lista { border-radius: 1rem; border: 1px solid #334155; background: #1e293b; overflow: hidden; }
+        .pf-fila { width: 100%; display: flex; align-items: center; gap: .8rem; padding: .85rem 1rem; text-align: left; transition: background .15s; }
+        .pf-fila + .pf-fila { border-top: 1px solid rgba(51,65,85,.7); }
+        .pf-fila:hover { background: #243146; }
+        .pf-fila:focus-visible { outline: 2px solid #a78bfa; outline-offset: -2px; }
+        .pf-fila-ico { width: 2.1rem; height: 2.1rem; flex-shrink: 0; border-radius: .65rem; display: flex; align-items: center; justify-content: center; font-size: .85rem;
+            color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 26%, transparent); }
+        .pf-fila-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+        .pf-fila-txt b { font-size: .88rem; font-weight: 700; color: #f1f5f9; }
+        .pf-fila-txt small { font-size: .72rem; color: #94a3b8; margin-top: 1px; line-height: 1.3; }
+        .pf-fila-flecha { font-size: .65rem; color: #475569; flex-shrink: 0; }
+        .pf-fila[data-peligro] .pf-fila-txt b { color: #fca5a5; }
+        .pf-fila[data-peligro]:hover { background: rgba(239,68,68,.08); }
+        .pf-pie { text-align: center; font-size: .7rem; color: #64748b; margin-top: .9rem; padding-bottom: .5rem; }
+        #tab-perfil > button[onclick="cerrarSesion()"] { margin-top: 1.5rem; }
+        /* Ventanas */
+        html.pf-sin-scroll, html.pf-sin-scroll body { overflow: hidden; }
+        .pf-capa { position: fixed; inset: 0; z-index: 9600; background: rgba(2,6,23,.82); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        .pf-capa[hidden] { display: none; }
+        .pf-ventana { width: 100%; max-width: 34rem; max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; border-radius: 1.25rem; background: #0f172a; border: 1px solid #334155; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); overflow: hidden; }
+        .pf-ventana > [id^="pf-borrar-paso"]:not([hidden]) { display: flex; flex-direction: column; min-height: 0; }
+        .pf-ventana-peligro { border-color: rgba(239,68,68,.45); }
+        .pf-ventana-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; border-bottom: 1px solid #1e293b; flex-shrink: 0; }
+        .pf-ventana-cabeza h2 { font-size: 1.02rem; font-weight: 900; color: #fff; display: flex; align-items: center; gap: .55rem; }
+        .pf-ventana-peligro .pf-ventana-cabeza h2 i { color: #f87171; }
+        #pf-faq .pf-ventana-cabeza h2 i { color: #38bdf8; }
+        .pf-cerrar { width: 2.1rem; height: 2.1rem; border-radius: .6rem; color: #94a3b8; background: #1e293b; flex-shrink: 0; }
+        .pf-cerrar:hover { color: #fff; background: #334155; }
+        .pf-ventana-cuerpo { padding: 1rem 1.15rem; overflow-y: auto; min-height: 0; flex: 1; }
+        .pf-ventana-pie { padding: .9rem 1.15rem; border-top: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-shrink: 0; flex-wrap: wrap; }
+        .pf-ventana-pie > p { font-size: .8rem; color: #94a3b8; }
+        .pf-pie-botones { justify-content: flex-end; }
+        .pf-btn-sec { display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.1rem; border-radius: .8rem; font-weight: 800; font-size: .85rem; color: #e2e8f0; background: #1e293b; border: 1px solid #334155; }
+        .pf-btn-sec:hover { background: #273449; }
+        .pf-btn-peligro { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem; border-radius: .8rem; font-weight: 900; font-size: .85rem; color: #fff; background: #dc2626; border: 1px solid #ef4444; }
+        .pf-btn-peligro:hover:not(:disabled) { background: #b91c1c; }
+        .pf-btn-peligro:disabled { opacity: .45; cursor: not-allowed; }
+        .pf-aviso-fuerte { font-size: .88rem; color: #fecaca; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.3); border-radius: .9rem; padding: .8rem .9rem; line-height: 1.45; }
+        .pf-aviso-fuerte b { color: #fff; }
+        .pf-saldo-perdido { margin-top: .8rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem .9rem; border-radius: .9rem; background: #1e293b; border: 1px solid #334155; font-size: .8rem; color: #cbd5e1; flex-wrap: wrap; }
+        .pf-saldo-perdido i { color: #fbbf24; margin-right: .3rem; }
+        .pf-saldo-perdido b { color: #fcd34d; font-size: 1rem; font-weight: 900; }
+        .pf-saldo-perdido small { color: #6ee7b7; font-size: .75rem; font-weight: 700; margin-left: .25rem; }
+        .pf-consejo { margin-top: .6rem; font-size: .78rem; color: #a7f3d0; }
+        .pf-consejo i { color: #fbbf24; margin-right: .3rem; }
+        .pf-consejo button, .pf-nota-legal button { color: #c4b5fd; font-weight: 800; text-decoration: underline; }
+        .pf-sub { margin: 1rem 0 .45rem; font-size: .78rem; font-weight: 800; color: #e2e8f0; }
+        .pf-lista-borrar, .pf-lista-conserva { display: flex; flex-direction: column; gap: .4rem; }
+        .pf-lista-borrar li, .pf-lista-conserva li { display: flex; gap: .55rem; font-size: .79rem; color: #cbd5e1; line-height: 1.4; }
+        .pf-lista-borrar li[hidden] { display: none; }
+        .pf-lista-borrar i { color: #f87171; margin-top: .2rem; font-size: .75rem; width: .9rem; flex-shrink: 0; }
+        .pf-lista-conserva i { color: #94a3b8; margin-top: .2rem; font-size: .75rem; width: .9rem; flex-shrink: 0; }
+        .pf-lista-conserva b { color: #fff; }
+        .pf-nota-legal { margin-top: .6rem; font-size: .74rem; color: #94a3b8; }
+        .pf-campo { display: flex; flex-direction: column; gap: .35rem; margin-top: 1rem; font-size: .8rem; color: #cbd5e1; font-weight: 700; }
+        .pf-campo b { color: #f87171; letter-spacing: .05em; }
+        .pf-campo input { width: 100%; padding: .7rem .85rem; border-radius: .75rem; background: #020617; border: 1px solid #334155; color: #fff; font-size: .95rem; font-weight: 600; }
+        .pf-campo input:focus { outline: none; border-color: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,.18); }
+        .pf-casilla { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1rem; font-size: .78rem; color: #cbd5e1; line-height: 1.4; cursor: pointer; }
+        .pf-casilla input { width: 1.05rem; height: 1.05rem; margin-top: .1rem; accent-color: #dc2626; flex-shrink: 0; }
+        .pf-error { margin-top: .9rem; font-size: .8rem; font-weight: 700; color: #fecaca; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.35); border-radius: .75rem; padding: .65rem .8rem; }
+        .pf-hecho { align-items: center; text-align: center; padding: 2rem 1.5rem; gap: .6rem; }
+        .pf-hecho-ico { width: 3.5rem; height: 3.5rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #052e16; background: #34d399; margin: 0 auto .4rem; }
+        .pf-hecho h2 { font-size: 1.2rem; font-weight: 900; color: #fff; }
+        .pf-hecho p { font-size: .88rem; color: #cbd5e1; }
+        .pf-folio { margin: .4rem 0 .8rem; font-size: .8rem !important; }
+        .pf-folio b { color: #fff; font-family: ui-monospace, monospace; font-size: .75rem; word-break: break-all; }
+        .pf-folio small { color: #94a3b8; }
+        @media (max-width: 480px) { .pf-pie-botones { flex-direction: column-reverse; align-items: stretch; } .pf-pie-botones button { justify-content: center; } }
         /* Perfil sin el cuadro de tickets */
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -3942,9 +4014,58 @@
                         </button>
                     </div>
 
+                    <section class="pf-grupo" aria-labelledby="pf-t-cobros">
+                        <p id="pf-t-cobros" class="pf-grupo-titulo">Mis cobros</p>
+                        <div class="pf-lista">
+                        <button type="button" onclick="switchTab('tab-historial', event); mostrarSubHistorial('canjes');" class="pf-fila">
+                            <span class="pf-fila-ico" style="--c:#34d399"><i class="fa-solid fa-receipt"></i></span>
+                            <span class="pf-fila-txt"><b>Mis canjes</b><small>Revisa si tus canjes están en proceso o pagados</small></span>
+                            <i class="fa-solid fa-chevron-right pf-fila-flecha"></i>
+                        </button>
+                        </div>
+                    </section>
+
+                    <section class="pf-grupo" aria-labelledby="pf-t-ayuda">
+                        <p id="pf-t-ayuda" class="pf-grupo-titulo">Ayuda</p>
+                        <div class="pf-lista">
+                        <button type="button" onclick="abrirSoporte()" class="pf-fila">
+                            <span class="pf-fila-ico" style="--c:#a78bfa"><i class="fa-solid fa-headset"></i></span>
+                            <span class="pf-fila-txt"><b>Chat de soporte</b><small>Escríbenos y te respondemos aquí mismo</small></span>
+                            <i class="fa-solid fa-chevron-right pf-fila-flecha"></i>
+                        </button>
+                        <button type="button" onclick="abrirPreguntasFrecuentes()" class="pf-fila">
+                            <span class="pf-fila-ico" style="--c:#38bdf8"><i class="fa-solid fa-circle-question"></i></span>
+                            <span class="pf-fila-txt"><b>Preguntas frecuentes</b><small>Respuestas a las dudas más comunes</small></span>
+                            <i class="fa-solid fa-chevron-right pf-fila-flecha"></i>
+                        </button>
+                        </div>
+                    </section>
+
+                    <section class="pf-grupo" aria-labelledby="pf-t-legal">
+                        <p id="pf-t-legal" class="pf-grupo-titulo">Legal</p>
+                        <div class="pf-lista">
+                        <button type="button" onclick="abrirTerminos()" class="pf-fila">
+                            <span class="pf-fila-ico" style="--c:#94a3b8"><i class="fa-solid fa-file-contract"></i></span>
+                            <span class="pf-fila-txt"><b>Términos y Condiciones</b></span>
+                            <i class="fa-solid fa-chevron-right pf-fila-flecha"></i>
+                        </button>
+                        <button type="button" onclick="abrirPrivacidad()" class="pf-fila">
+                            <span class="pf-fila-ico" style="--c:#94a3b8"><i class="fa-solid fa-shield-halved"></i></span>
+                            <span class="pf-fila-txt"><b>Aviso de Privacidad</b></span>
+                            <i class="fa-solid fa-chevron-right pf-fila-flecha"></i>
+                        </button>
+                        <button type="button" onclick="abrirEliminarCuenta()" class="pf-fila" data-peligro>
+                            <span class="pf-fila-ico" style="--c:#f87171"><i class="fa-solid fa-trash-can"></i></span>
+                            <span class="pf-fila-txt"><b>Eliminar cuenta permanentemente</b><small>Borra tu cuenta y todos tus datos</small></span>
+                            <i class="fa-solid fa-chevron-right pf-fila-flecha"></i>
+                        </button>
+                        </div>
+                    </section>
+
                     <button onclick="cerrarSesion()" class="w-full flex items-center justify-center gap-2 border border-slate-700 hover:border-rose-500/50 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 font-bold text-sm py-3 rounded-xl transition active:scale-95">
                         <i class="fa-solid fa-right-from-bracket text-xs"></i> Cerrar sesión
                     </button>
+                    <p class="pf-pie">NetGamer · Solo mayores de 18 años · © 2026</p>
 
                 </div>
 
@@ -6270,6 +6391,95 @@
                 ver();
             }
         });
+        // ----- Perfil: Preguntas frecuentes (las mismas de la portada) -----
+        function abrirPreguntasFrecuentes() {
+            const cuerpo = document.getElementById('pf-faq-cuerpo');
+            if (cuerpo && !cuerpo.children.length) {
+                document.querySelectorAll('#preguntas-frecuentes details.faq-item').forEach(d => {
+                    const c = d.cloneNode(true); c.open = false; cuerpo.appendChild(c);
+                });
+            }
+            pfAbrirCapa('pf-faq');
+        }
+        function cerrarPreguntasFrecuentes() { pfCerrarCapa('pf-faq'); }
+        function pfAbrirCapa(id) {
+            const capa = document.getElementById(id);
+            if (!capa) return;
+            capa.hidden = false;
+            document.documentElement.classList.add('pf-sin-scroll');
+            setTimeout(() => capa.querySelector('.pf-cerrar')?.focus(), 30);
+        }
+        function pfCerrarCapa(id) {
+            const capa = document.getElementById(id);
+            if (capa) capa.hidden = true;
+            if (![...document.querySelectorAll('.pf-capa')].some(c => !c.hidden)) document.documentElement.classList.remove('pf-sin-scroll');
+        }
+        document.addEventListener('keydown', ev => {
+            if (ev.key !== 'Escape') return;
+            if (!document.getElementById('pf-faq')?.hidden) cerrarPreguntasFrecuentes();
+            else if (!document.getElementById('pf-borrar')?.hidden && !_pfBorrando && document.getElementById('pf-borrar-paso2').hidden) cerrarEliminarCuenta();
+        });
+
+        // ----- Perfil: eliminar cuenta permanentemente -----
+        let _pfBorrando = false;
+        function abrirEliminarCuenta() {
+            if (!currentUser) return;
+            const nc = parseInt((document.getElementById('user-balance')?.innerText || '0').replace(/[^0-9]/g, '')) || 0;
+            document.getElementById('pf-borrar-nc').textContent = nc.toLocaleString('en-US');
+            document.getElementById('pf-borrar-eq').textContent = document.getElementById('user-balance-eq')?.textContent || '';
+            document.getElementById('pf-borrar-consejo').hidden = nc < 100000;
+            document.getElementById('pf-borrar-premium').hidden = !(typeof isPremium !== 'undefined' && isPremium);
+            ['pf-borrar-pass', 'pf-borrar-texto'].forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('pf-borrar-casilla').checked = false;
+            document.getElementById('pf-borrar-error').hidden = true;
+            document.getElementById('pf-borrar-paso1').hidden = false;
+            document.getElementById('pf-borrar-paso2').hidden = true;
+            validarEliminarCuenta();
+            pfAbrirCapa('pf-borrar');
+        }
+        function cerrarEliminarCuenta() { if (!_pfBorrando) pfCerrarCapa('pf-borrar'); }
+        function validarEliminarCuenta() {
+            const ok = document.getElementById('pf-borrar-pass').value.length >= 6
+                && document.getElementById('pf-borrar-texto').value.trim().toUpperCase() === 'ELIMINAR'
+                && document.getElementById('pf-borrar-casilla').checked;
+            document.getElementById('pf-borrar-btn').disabled = !ok || _pfBorrando;
+        }
+        async function confirmarEliminarCuenta() {
+            if (_pfBorrando) return;
+            const btn = document.getElementById('pf-borrar-btn');
+            const err = document.getElementById('pf-borrar-error');
+            _pfBorrando = true; btn.disabled = true; err.hidden = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Eliminando…';
+            let data = null, error = null;
+            try {
+                ({ data, error } = await _supabase.functions.invoke('eliminar-cuenta', {
+                    body: { password: document.getElementById('pf-borrar-pass').value, confirmacion: 'ELIMINAR' }
+                }));
+            } catch (e) { error = e; }
+            _pfBorrando = false;
+            btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Eliminar permanentemente';
+            if (!error && data && data.ok) {
+                document.getElementById('pf-borrar-folio').textContent = data.folio || '—';
+                document.getElementById('pf-borrar-paso1').hidden = true;
+                document.getElementById('pf-borrar-paso2').hidden = false;
+                try { await _supabase.auth.signOut({ scope: 'local' }); } catch (e) {}
+                return;
+            }
+            const motivos = {
+                contrasena_incorrecta: 'La contraseña no es correcta. Revísala e inténtalo de nuevo.',
+                canje_pendiente: 'Tienes un canje en proceso. Espera a que se pague o se rechace y vuelve a intentarlo, para no perder ese dinero.',
+                demasiados_intentos: 'Hiciste demasiados intentos. Espera unos minutos y vuelve a intentarlo.',
+                sin_sesion: 'Tu sesión expiró. Vuelve a iniciar sesión e inténtalo de nuevo.',
+                cuenta_protegida: 'Esta cuenta no se puede eliminar desde aquí.'
+            };
+            err.textContent = motivos[data && data.error] || 'No se pudo eliminar tu cuenta. Inténtalo de nuevo o escríbenos por el chat de soporte.';
+            err.hidden = false;
+            validarEliminarCuenta();
+        }
+        function terminarEliminarCuenta() {
+            try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+            window.location.href = window.location.origin + window.location.pathname;
+        }
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
             if (!hint) return;
@@ -7895,7 +8105,7 @@
             : '';
 
         const textoPrivacidad = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 13 de diciembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 22 de diciembre de 2026</p>
             <h3 class="font-bold text-white mb-2">1. Responsable de tus datos</h3>
             <p>El presente Aviso de Privacidad se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normatividad aplicable. El responsable del tratamiento de tus datos personales es el titular y operador de NetGamer ("NetGamer", "la Plataforma" o "nosotros"), sitio disponible en netgamermx.com, con domicilio en México. Para cualquier asunto relacionado con tus datos personales puedes contactarnos a través del chat de soporte integrado en la Plataforma${_correoLegal}.</p>
             <h3 class="font-bold text-white mb-2 mt-4">2. Datos personales que recabamos</h3>
@@ -7919,10 +8129,11 @@
             <p>NetGamer usa el almacenamiento local del navegador (localStorage y sessionStorage) para mantener tu sesión iniciada, recordar tu código de referido durante el registro y guardar preferencias como el sonido de los juegos o el menú lateral. No usamos cookies de rastreo propias. Los muros de ofertas que se muestran dentro de la Plataforma y los sitios que abras desde un anuncio pueden usar sus propias cookies conforme a sus políticas; puedes bloquearlas o borrarlas desde la configuración de tu navegador.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Seguridad y conservación</h3>
             <p>Aplicamos medidas de seguridad administrativas, técnicas y físicas razonables: conexión cifrada (HTTPS), contraseñas cifradas, reglas de acceso a nivel de base de datos y operaciones sensibles (saldo, canjes, partidas, Premium) procesadas solo en el servidor. Ningún sistema es 100% infalible; si ocurriera una vulneración que afecte de forma significativa tus derechos, te lo informaremos.</p>
-            <p>Conservamos tus datos mientras tu cuenta esté activa. Al eliminar tu cuenta, borraremos o anonimizaremos tus datos, salvo los registros de canjes, pagos y prevención de fraude que debamos conservar por obligaciones legales o para atender disputas, durante el plazo que la ley señale.</p>
+            <p>Conservamos tus datos mientras tu cuenta esté activa. Cuando eliminas tu cuenta, borramos en ese momento tu perfil, correo, contraseña, saldo de NetCoins, historiales, referidos, conversaciones de soporte y demás datos ligados a tu cuenta. Solo conservamos, sin ligarlos a ninguna cuenta y con acceso restringido: (a) el registro de los pagos ya realizados (canjes pagados y pagos de Premium: monto, fecha, método y cuenta de destino o comprobante del proveedor), durante 5 años, para cumplir obligaciones fiscales y atender aclaraciones; y (b) una huella cifrada e irreversible de tu correo y de la dirección IP de tu conexión, durante 12 meses, con el único fin de evitar que el bono de bienvenida y las recompensas por invitación se cobren de nuevo. Al terminar esos plazos se borran.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Derechos ARCO y revocación del consentimiento</h3>
             <p>Tienes derecho a Acceder a tus datos, Rectificarlos, Cancelarlos u Oponerte a su tratamiento (derechos ARCO), así como a revocar tu consentimiento y a pedir la eliminación de tu cuenta. Para ejercerlos, escríbenos por el chat de soporte desde tu cuenta${_correoLegal} indicando: tu nombre de usuario y correo, el derecho que deseas ejercer, los datos a los que se refiere tu solicitud y, en su caso, los documentos que la respalden.</p>
             <p>Te responderemos en un plazo máximo de 20 días hábiles y, si procede, la haremos efectiva dentro de los 15 días hábiles siguientes. La revocación del consentimiento o la cancelación de datos necesarios para el servicio puede implicar que no podamos seguir prestándotelo (por ejemplo, procesar canjes pendientes). Si consideras que tu solicitud no fue atendida, puedes acudir a la autoridad en materia de protección de datos personales.</p>
+            <p><strong>Eliminar tu cuenta tú mismo.</strong> Además de lo anterior, puedes eliminar tu cuenta en cualquier momento desde <strong>Perfil → Eliminar cuenta permanentemente</strong>. Te pediremos tu contraseña para confirmar que eres tú; la eliminación es inmediata, permanente y no se puede deshacer, y te daremos un folio como comprobante. Si tienes un canje en proceso, primero debe terminar para no perder ese dinero.</p>
             <h3 class="font-bold text-white mb-2 mt-4">8. Solo mayores de edad</h3>
             <p>La Plataforma está dirigida <strong>únicamente a personas de 18 años o más</strong>. No recabamos intencionalmente datos de menores de edad. Si detectamos que un menor de 18 años se registró, cancelaremos su cuenta y eliminaremos sus datos, salvo los que debamos conservar conforme a la sección 6. Si crees que un menor de edad tiene una cuenta, avísanos por el chat de soporte${_correoLegal}.</p>
             <h3 class="font-bold text-white mb-2 mt-4">9. Cambios a este aviso</h3>
@@ -7930,7 +8141,7 @@
         `;
 
         const textoTerminos = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 15 de diciembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 22 de diciembre de 2026</p>
             <h3 class="font-bold text-white mb-2">1. Aceptación</h3>
             <p>Estos Términos y Condiciones regulan el uso de NetGamer (netgamermx.com, "la Plataforma"). Al crear una cuenta o usar la Plataforma aceptas estos Términos y el Aviso de Privacidad. Si no estás de acuerdo, no te registres ni uses la Plataforma.</p>
             <p><strong>NetGamer es solo para personas mayores de edad (18 años o más).</strong> Al crear una cuenta o usar la Plataforma confirmas que tienes 18 años cumplidos. Los menores de edad no pueden registrarse, participar, comprar ni canjear, ni siquiera con la autorización o supervisión de un adulto. Podemos pedirte que confirmes tu edad. Si detectamos que una cuenta pertenece a un menor de 18 años, podremos suspenderla o cancelarla conforme a la sección 9.</p>
@@ -7991,7 +8202,7 @@
             <h3 class="font-bold text-white mb-2 mt-4">14. Cambios a la Plataforma y a estos Términos</h3>
             <p>Podemos modificar, suspender o retirar funciones de la Plataforma, así como actualizar estos Términos. Publicaremos la versión vigente con su fecha de actualización y, si el cambio es relevante, lo avisaremos dentro de la Plataforma antes de que entre en vigor. Si continúas usando la Plataforma después de esa fecha, aceptas los Términos actualizados; si no estás de acuerdo, puedes dejar de usarla y solicitar el canje de tu saldo conforme a la sección 7.</p>
             <h3 class="font-bold text-white mb-2 mt-4">15. Terminación</h3>
-            <p>Puedes solicitar la eliminación de tu cuenta en cualquier momento por el chat de soporte; antes, te recomendamos canjear tu saldo disponible. NetGamer puede suspender o cancelar cuentas que incumplan estos Términos, conforme a la sección 9.</p>
+            <p>Puedes eliminar tu cuenta en cualquier momento desde Perfil → Eliminar cuenta permanentemente (también puedes pedirlo por el chat de soporte). La eliminación es inmediata y permanente: se pierden tu saldo de NetCoins, tus giros extra, tickets, referidos e historial, y los días de Premium que te queden, sin reembolso. Antes te recomendamos canjear tu saldo disponible. No es posible eliminar la cuenta mientras tengas un canje en proceso. Lo que conservamos después de la eliminación se explica en el Aviso de Privacidad. NetGamer puede suspender o cancelar cuentas que incumplan estos Términos, conforme a la sección 9.</p>
             <h3 class="font-bold text-white mb-2 mt-4">16. Ley aplicable</h3>
             <p>Estos Términos se rigen por las leyes de los Estados Unidos Mexicanos. Antes de cualquier reclamación te invitamos a contactarnos por el chat de soporte para buscar una solución. Lo anterior no limita tu derecho de acudir a la Procuraduría Federal del Consumidor (PROFECO) o a los tribunales competentes.</p>
         `;
@@ -9665,6 +9876,82 @@ window.codInv = (function () {
 })();
 </script>
 
+<div id="pf-faq" class="pf-capa" hidden role="dialog" aria-modal="true" aria-labelledby="pf-faq-titulo">
+    <div class="pf-ventana">
+        <div class="pf-ventana-cabeza">
+            <h2 id="pf-faq-titulo"><i class="fa-solid fa-circle-question"></i> Preguntas frecuentes</h2>
+            <button type="button" class="pf-cerrar" onclick="cerrarPreguntasFrecuentes()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="pf-faq-cuerpo" class="pf-ventana-cuerpo space-y-3"></div>
+        <div class="pf-ventana-pie">
+            <p>¿No encontraste tu respuesta?</p>
+            <button type="button" class="pf-btn-sec" onclick="cerrarPreguntasFrecuentes(); abrirSoporte();"><i class="fa-solid fa-headset"></i> Escribir a soporte</button>
+        </div>
+    </div>
+</div>
+
+<div id="pf-borrar" class="pf-capa" hidden role="dialog" aria-modal="true" aria-labelledby="pf-borrar-titulo">
+    <div class="pf-ventana pf-ventana-peligro">
+        <div id="pf-borrar-paso1">
+            <div class="pf-ventana-cabeza">
+                <h2 id="pf-borrar-titulo"><i class="fa-solid fa-triangle-exclamation"></i> Eliminar cuenta permanentemente</h2>
+                <button type="button" class="pf-cerrar" onclick="cerrarEliminarCuenta()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="pf-ventana-cuerpo">
+                <p class="pf-aviso-fuerte">Esta acción <b>no se puede deshacer</b>. Tu cuenta y tus datos se borran en el momento y no podremos recuperarlos, ni siquiera si nos escribes después.</p>
+
+                <div class="pf-saldo-perdido">
+                    <span><i class="fa-solid fa-coins"></i> Perderás tu saldo</span>
+                    <b><span id="pf-borrar-nc">0</span> NC <small>≈ <span id="pf-borrar-eq">$0.00 MXN</span></small></b>
+                </div>
+                <p id="pf-borrar-consejo" class="pf-consejo" hidden><i class="fa-solid fa-lightbulb"></i> Ya llegas al mínimo para canjear. Te recomendamos <button type="button" onclick="cerrarEliminarCuenta(); switchTab('tab-canjear', event);">canjear tu saldo</button> antes de eliminar tu cuenta.</p>
+
+                <p class="pf-sub">Se eliminará para siempre:</p>
+                <ul class="pf-lista-borrar">
+                    <li><i class="fa-solid fa-xmark"></i><span>Tu perfil, nombre de usuario, correo y contraseña.</span></li>
+                    <li><i class="fa-solid fa-xmark"></i><span>Tus NetCoins y todo tu historial de ganancias.</span></li>
+                    <li><i class="fa-solid fa-xmark"></i><span>Tu historial de canjes, encuestas, ofertas y noticias leídas.</span></li>
+                    <li><i class="fa-solid fa-xmark"></i><span>Tus giros extra, tickets, partidas y premios de la ruleta y el torneo.</span></li>
+                    <li><i class="fa-solid fa-xmark"></i><span>Tu enlace y código de invitación, y tu lista de referidos.</span></li>
+                    <li><i class="fa-solid fa-xmark"></i><span>Tus conversaciones con soporte y las fotos que enviaste.</span></li>
+                    <li id="pf-borrar-premium" hidden><i class="fa-solid fa-xmark"></i><span>Tu Premium activo: los días que te queden se pierden y no tienen reembolso.</span></li>
+                </ul>
+
+                <p class="pf-sub">Lo único que conservamos, porque la ley nos lo pide:</p>
+                <ul class="pf-lista-conserva">
+                    <li><i class="fa-solid fa-scale-balanced"></i><span>El registro de los pagos que ya te hicimos o que nos hiciste (monto, fecha, método y cuenta de destino), sin ligarlo a una cuenta, por <b>5 años</b> para cumplir obligaciones fiscales y atender aclaraciones. Después se borra.</span></li>
+                    <li><i class="fa-solid fa-fingerprint"></i><span>Una huella cifrada de tu correo y de tu conexión por <b>12 meses</b>, solo para evitar que el bono de bienvenida y las invitaciones se cobren de nuevo. No guarda tu correo ni tu nombre.</span></li>
+                </ul>
+                <p class="pf-nota-legal">Más detalles en el <button type="button" onclick="abrirPrivacidad()">Aviso de Privacidad</button>.</p>
+
+                <label class="pf-campo">
+                    <span>Escribe tu contraseña</span>
+                    <input id="pf-borrar-pass" type="password" autocomplete="current-password" oninput="validarEliminarCuenta()">
+                </label>
+                <label class="pf-campo">
+                    <span>Para confirmar, escribe <b>ELIMINAR</b></span>
+                    <input id="pf-borrar-texto" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="validarEliminarCuenta()">
+                </label>
+                <label class="pf-casilla">
+                    <input id="pf-borrar-casilla" type="checkbox" onchange="validarEliminarCuenta()">
+                    <span>Entiendo que mi cuenta, mis NetCoins y todos mis datos se eliminarán permanentemente y no se pueden recuperar.</span>
+                </label>
+                <p id="pf-borrar-error" class="pf-error" hidden role="alert"></p>
+            </div>
+            <div class="pf-ventana-pie pf-pie-botones">
+                <button type="button" class="pf-btn-sec" onclick="cerrarEliminarCuenta()">Cancelar</button>
+                <button type="button" id="pf-borrar-btn" class="pf-btn-peligro" onclick="confirmarEliminarCuenta()" disabled><i class="fa-solid fa-trash-can"></i> Eliminar permanentemente</button>
+            </div>
+        </div>
+        <div id="pf-borrar-paso2" class="pf-hecho" hidden>
+            <span class="pf-hecho-ico"><i class="fa-solid fa-check"></i></span>
+            <h2>Tu cuenta fue eliminada</h2>
+            <p>Borramos tu cuenta y tus datos. Gracias por haber sido parte de NetGamer.</p>
+            <p class="pf-folio">Folio de la eliminación: <b id="pf-borrar-folio">—</b><br><small>Guárdalo por si necesitas hacer alguna aclaración.</small></p>
+            <button type="button" class="pf-btn-sec" onclick="terminarEliminarCuenta()">Entendido</button>
+        </div>
+    </div>
+</div>
 <!-- ================== COFRE DE NAVIDAD (calendario de adviento) ==================
      El premio lo sortea y lo paga Supabase (abrir_cofre_navidad). Aquí solo se muestra:
      cambiar algo en esta parte no cambia lo que se gana. -->
