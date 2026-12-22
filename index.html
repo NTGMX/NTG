@@ -633,6 +633,25 @@
             #tab-inicio.active > .ng-inicio-lado { display: flex; flex-direction: column; }
             #tab-inicio.active > .ng-inicio-lado > * { flex: 1 1 auto; }
         }
+        /* Encabezado: balance con equivalencia */
+        .ng-balance { display: flex; align-items: center; gap: .55rem; padding: .3rem .85rem .3rem .35rem; border-radius: 1rem;
+            background: linear-gradient(135deg, #1e1b4b, #0f172a 75%); border: 1px solid rgba(168,85,247,.45);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 6px 18px -10px rgba(124,58,237,.65); }
+        .ng-balance-ico { width: 2rem; height: 2rem; flex-shrink: 0; border-radius: .7rem; display: flex; align-items: center; justify-content: center;
+            background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.28); color: #fbbf24; font-size: .85rem; }
+        .ng-balance-txt { display: flex; flex-direction: column; line-height: 1.12; min-width: 0; }
+        .ng-balance-etq { font-size: .56rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #c4b5fd; }
+        .ng-balance-num { font-size: .95rem; font-weight: 900; color: #fcd34d; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .ng-balance-num small { font-size: .6rem; font-weight: 800; color: #fcd34d; opacity: .85; margin-left: .25rem; letter-spacing: .04em; }
+        .ng-balance-eq { font-size: .68rem; font-weight: 700; color: #6ee7b7; white-space: nowrap; }
+        #user-balance { display: inline-block; }
+        @media (min-width: 640px) {
+            .ng-balance { gap: .7rem; padding: .35rem 1.05rem .35rem .4rem; }
+            .ng-balance-ico { width: 2.35rem; height: 2.35rem; font-size: 1rem; }
+            .ng-balance-num { font-size: 1.08rem; }
+            .ng-balance-eq { font-size: .72rem; }
+        }
+        @media (max-width: 340px) { .ng-balance-ico { display: none; } .ng-balance { padding-left: .7rem; } }
         /* Perfil sin el cuadro de tickets */
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -2803,15 +2822,15 @@
 
             <header class="h-14 sm:h-16 bg-slate-800 border-b border-slate-700 flex items-center justify-between px-3 sm:px-6 z-10 gap-2">
                 <span class="text-xs sm:text-sm text-slate-400 truncate">Bienvenido, <strong id="user-display-name" class="text-white">...</strong></span>
-                <div class="bg-slate-950 px-3 sm:px-4 rounded-2xl border border-purple-500/50 flex flex-col items-center shadow-inner shrink-0" style="padding-top:.3rem;padding-bottom:.3rem">
-                    <span class="text-slate-300 font-bold" style="font-size:.72rem;line-height:1.1">Tu balance</span>
-                    <div class="flex items-center gap-1.5 sm:gap-2" style="line-height:1.25">
-                        <i class="fa-solid fa-coins text-amber-400 text-xs sm:text-sm"></i>
-                        <span id="user-balance" class="font-extrabold text-amber-300 text-sm sm:text-base transition-all duration-300">0</span>
-                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider hidden sm:inline">NetCoins</span>
-                        <span class="text-xs text-slate-400 font-bold uppercase tracking-wider sm:hidden">NC</span>
+                <div id="ng-balance" class="ng-balance shrink-0">
+                    <span class="ng-balance-ico" aria-hidden="true"><i class="fa-solid fa-coins"></i></span>
+                    <div class="ng-balance-txt">
+                        <span class="ng-balance-etq">Tu balance</span>
+                        <span class="ng-balance-num"><span id="user-balance" class="transition-all duration-300">0</span><small>NC</small></span>
+                        <span class="ng-balance-eq">≈ <span id="user-balance-eq">$0.00 MXN</span></span>
                     </div>
                 </div>
+                <!-- /balance -->
                 <div class="nv-luces nv-solo" aria-hidden="true"><i></i><i></i></div>
             </header>
 
@@ -6200,13 +6219,14 @@
         }
         // Saldo en Inicio: cuánto es en dinero (100,000 NC = $20 MXN; fuera de México, la tabla de PayPal en USD).
         function pintarEquivalenciaSaldo() {
-            const el = document.getElementById('ng-saldo-eq');
-            if (!el) return;
+            const destinos = ['ng-saldo-eq', 'user-balance-eq'].map(id => document.getElementById(id)).filter(Boolean);
+            if (!destinos.length) return;
             const nc = parseInt((document.getElementById('user-balance')?.innerText || '0').replace(/[^0-9]/g, '')) || 0;
             const mxn = nc / 5000;
-            el.textContent = window.MONEDA_PAYPAL === 'USD'
+            const texto = window.MONEDA_PAYPAL === 'USD'
                 ? '$' + (nc / 100000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD'
                 : '$' + mxn.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+            destinos.forEach(d => { d.textContent = texto; });
         }
         window.addEventListener('monedaPayPalDetectada', () => setTimeout(pintarEquivalenciaSaldo, 0));
         // Estado en vivo de las tarjetas de Inicio. tono: 'verde' | 'ambar' | '' ; texto vacío = se oculta.
