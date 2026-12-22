@@ -258,7 +258,7 @@
         }
         #landing-scroll-hint.visible, #ofertas-scroll-hint.visible { opacity: 1; }
         /* En celular la barra de abajo ocupa ~70px: la flecha va encima de ella. */
-        @media (max-width: 767px) {
+        @media (max-width: 1023px) {
             #ofertas-scroll-hint { bottom: calc(max(22px, env(safe-area-inset-bottom)) + 70px); }
         }
         #landing-scroll-hint span, #ofertas-scroll-hint span {
@@ -523,7 +523,7 @@
             section.hero-pro .hero-pro-texto .mx-auto { margin-left: 0; }
             section.hero-pro .hero-pro-texto .justify-center { justify-content: flex-start; }
             section.hero-pro .hero-pro-texto ul { padding-left: 0; }
-            #landing-container section.hero-pro .titulo-hero { text-align: left; font-size: clamp(3rem, 4.6vw, 4.4rem); line-height: 1.04; }
+            #landing-container section.hero-pro .titulo-hero { text-align: left; font-size: clamp(2.8rem, 4.6vw, 3.8rem); line-height: 1.04; }
             section.hero-pro .hero-pro-texto ul { justify-content: flex-start; }
             .hero-cel { display: block; position: relative; justify-self: center; width: 300px; margin-top: .5rem; }
         }
@@ -554,7 +554,7 @@
         .hero-cel-aviso > span { width: 2.1rem; height: 2.1rem; border-radius: .7rem; display: flex; align-items: center; justify-content: center; }
         .hero-cel-aviso b { display: block; font-size: .8rem; color: #fff; font-weight: 800; }
         .hero-cel-aviso small { font-size: .68rem; color: #94a3b8; font-weight: 600; }
-        .hero-cel-aviso-1 { left: -5.5rem; top: 21.5rem; animation: heroCelFlota2 5s ease-in-out infinite; }
+        .hero-cel-aviso-1 { left: -5.5rem; top: 30.5rem; animation: heroCelFlota2 5s ease-in-out infinite; }
         .hero-cel-aviso-1 > span { background: rgba(16,185,129,.18); color: #34d399; }
         .hero-cel-aviso-2 { right: -4rem; top: 4.5rem; animation: heroCelFlota2 5.5s ease-in-out infinite reverse; }
         .hero-cel-aviso-2 > span { background: rgba(56,189,248,.18); color: #38bdf8; }
@@ -584,6 +584,16 @@
         .ng-equiv-fila b { color: #6ee7b7; font-weight: 900; }
         .ng-equiv-fila em { font-style: normal; font-size: .62rem; font-weight: 900; color: #052e16; background: #34d399; padding: .12rem .4rem; border-radius: .4rem; margin-left: .45rem; vertical-align: 1px; text-transform: uppercase; }
         .ng-equiv-tit { background: #0f172a; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: #64748b; font-weight: 800; }
+        /* Portada: la barra de números siempre centrada */
+        section.hero-pro > .grid { text-align: center; }
+        /* Formas de ganar: la última fila queda centrada (5 o 6 tarjetas) */
+        .formas-ganar { display: flex !important; flex-wrap: wrap; justify-content: center; }
+        .formas-ganar > * { flex: 0 0 100%; min-width: 0; }
+        @media (min-width: 640px) { .formas-ganar > * { flex-basis: calc((100% - 1.5rem) / 2); } }
+        @media (min-width: 1024px) { .formas-ganar > * { flex-basis: calc((100% - 3rem) / 3); } }
+        /* Pantallas grandes: estas secciones no se estiran a todo lo ancho */
+        #tab-premium.active, #tab-perfil.active { max-width: 46rem; margin-left: auto; margin-right: auto; }
+        #tab-canjear.active { max-width: 60rem; margin-left: auto; margin-right: auto; }
         /* Perfil sin el cuadro de tickets */
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -622,19 +632,20 @@
             .otp-input { width: 36px; height: 48px; font-size: 1rem; }
         }
 
-        @media (max-width: 767px) {
+        @media (max-width: 1023px) {
             #sidebar { display: none !important; }
             #bottom-nav { display: flex; }
             #main-content { padding-bottom: 80px; }
             #app-container { flex-direction: column; }
         }
-
         @media (min-width: 768px) and (max-width: 1023px) {
-            #sidebar { width: 72px; min-width: 72px; }
-            #sidebar .sidebar-label { display: none; }
-            #sidebar .sidebar-logo { display: none; }
-            #sidebar nav button { justify-content: center; padding: 12px; }
-            #sidebar nav button i { margin: 0; }
+            #bottom-nav { justify-content: center; gap: 2.5rem; }
+            #bottom-nav .tab-btn-mobile { padding: .45rem 1rem; }
+            #bottom-nav .tab-btn-mobile i { font-size: 1.15rem; }
+            #bottom-nav .tab-btn-mobile span { font-size: .75rem; }
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            #support-bubble { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
         }
 
         .balance-bump { animation: bump 0.4s ease; }
@@ -2224,7 +2235,7 @@
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
                     <div>
                         <p class="seccion-etiqueta">Pagos en vivo</p>
-                        <h3 class="text-4xl font-black mb-5">Pagos reales, todos los días</h3>
+                        <h3 class="text-4xl font-black mb-5">Pagos reales y verificados</h3>
                         <p class="text-lg text-slate-400 leading-relaxed mb-8">
                             Cada canje que aprobamos aparece aquí al momento. Estos son los últimos premios que entregamos a nuestros usuarios.
                         </p>
@@ -3688,10 +3699,6 @@
                         <details>
                             <summary>¿Qué anuncios se quitan?</summary>
                             <p>Los anuncios de imagen y video que aparecen en <strong>pantalla completa</strong> mientras usas NetGamer. Con Premium activo ya no te sale ninguno, en cualquier celular o computadora donde entres con tu cuenta.</p><p>Lo que sí puedes ver son <strong>avisos de NetGamer</strong> (por ejemplo, una novedad o un evento) y el contenido propio de las páginas de encuestas, que son de otras empresas.</p>
-                        </details>
-                        <details>
-                            <summary>¿También se quitan los anuncios de PulsoMX?</summary>
-                            <p><strong>No.</strong> Premium solo quita los anuncios <strong>dentro de NetGamer</strong> (netgamermx.com). PulsoMX, la página donde lees las noticias, es un sitio aparte y ahí los anuncios se siguen mostrando aunque tengas Premium.</p>
                         </details>
                         <details>
                             <summary>¿Cuánto cuesta y cuánto dura?</summary>
