@@ -652,6 +652,7 @@
             .ng-balance-eq { font-size: .72rem; }
         }
         @media (max-width: 340px) { .ng-balance-ico { display: none; } .ng-balance { padding-left: .7rem; } }
+        @media (max-width: 380px) { #bottom-nav { padding-left: .25rem; padding-right: .25rem; } #bottom-nav .tab-btn-mobile { padding-left: .3rem; padding-right: .3rem; } }
         /* Perfil sin el cuadro de tickets */
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -3959,6 +3960,10 @@
                 <i class="fa-solid fa-coins text-base"></i>
                 <span class="text-[10px] font-semibold">Ganar</span>
             </button>
+            <button onclick="switchTab('tab-referidos', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
+                <i class="fa-solid fa-user-plus text-base"></i>
+                <span class="text-[10px] font-semibold">Referidos</span>
+            </button>
             <button onclick="switchTab('tab-canjear', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
                 <i class="fa-solid fa-gift text-base"></i>
                 <span class="text-[10px] font-semibold">Canjear</span>
@@ -6212,7 +6217,7 @@
         // Misma flechita del landing, al entrar a Ofertas. Se quita al bajar más de 150 px o a los 25 s.
         // Referidos, Premium y Torneos ya no están en el menú del celular: se marcan como parte de Perfil.
         function marcarPerfilEnMenu(tabId) {
-            if (!['tab-referidos', 'tab-premium', 'tab-juegos'].includes(tabId)) return;
+            if (!['tab-premium', 'tab-juegos'].includes(tabId)) return;
             document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
                 if ((btn.getAttribute('onclick') || '').includes('tab-perfil')) { btn.classList.add('text-purple-400'); btn.classList.remove('text-slate-400'); }
             });
