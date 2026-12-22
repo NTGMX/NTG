@@ -3,7 +3,10 @@
 <head>
     <meta name='impact-site-verification' value='2b2cde58-4dd6-42c7-b564-d08b9c5a4a22'>
     <meta charset="UTF-8">
-    <style>html.ng-revisando body{visibility:hidden!important}</style>
+    <style>html.ng-revisando body{visibility:hidden!important}
+        html.ng-torneo-pausa [data-torneo]{display:none!important}
+        html:not(.ng-torneo-pausa) [data-sin-torneo]{display:none!important}</style>
+    <script>try{if(localStorage.getItem('ng_torneo_pausa')!=='0')document.documentElement.classList.add('ng-torneo-pausa')}catch(e){document.documentElement.classList.add('ng-torneo-pausa')}</script>
     <link rel="preconnect" href="https://meiwuluwrdjszxeyoqtt.supabase.co" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -69,8 +72,8 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='ng-grad' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3ClinearGradient id='ng-moneda' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fde68a'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 5 55 18.5v27L32 59 9 45.5v-27z' fill='url(%23ng-grad)' stroke='url(%23ng-grad)' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M32 5 55 18.5 32 32 9 18.5z' fill='%23fff' opacity='.14' stroke='%23fff' stroke-opacity='.14' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M20.5 45V19h6.6l10.3 14.6V19h6.6v26h-6.6L27.1 30.4V45z' fill='%23fff'/%3E%3Ccircle cx='51' cy='13' r='9' fill='%230b0f1a'/%3E%3Ccircle cx='51' cy='13' r='6.8' fill='url(%23ng-moneda)'/%3E%3Ccircle cx='51' cy='13' r='4' fill='none' stroke='%23b45309' stroke-width='1.4'/%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    <title>NetGamer · Contesta encuestas, juega y gana dinero real</title>
-    <meta name="description" content="Gana NetCoins contestando encuestas, jugando, leyendo noticias y completando ofertas, y canjéalos por PayPal o SPEI. Registro gratis. Solo mayores de 18 años.">
+    <title>NetGamer · Contesta encuestas y gana dinero real</title>
+    <meta name="description" content="Gana NetCoins contestando encuestas, leyendo noticias y completando ofertas, y canjéalos por PayPal o SPEI. Registro gratis. Solo mayores de 18 años.">
     <meta name="theme-color" content="#020617">
     <link rel="canonical" href="https://netgamermx.com/">
 
@@ -78,14 +81,14 @@
     <meta property="og:site_name" content="NetGamer">
     <meta property="og:locale" content="es_MX">
     <meta property="og:url" content="https://netgamermx.com/">
-    <meta property="og:title" content="NetGamer · Contesta encuestas, juega y gana dinero real">
+    <meta property="og:title" content="NetGamer · Contesta encuestas y gana dinero real">
     <meta property="og:description" content="Gana NetCoins gratis y canjéalos por PayPal o SPEI. ¡Regístrate y recibe tu bono de bienvenida! Solo mayores de 18 años.">
     <meta property="og:image" content="https://netgamermx.com/og-netgamer.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="NetGamer: contesta encuestas, juega y gana dinero real">
+    <meta property="og:image:alt" content="NetGamer: contesta encuestas y gana dinero real">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NetGamer · Contesta encuestas, juega y gana dinero real">
+    <meta name="twitter:title" content="NetGamer · Contesta encuestas y gana dinero real">
     <meta name="twitter:description" content="Gana NetCoins gratis y canjéalos por PayPal o SPEI.">
     <meta name="twitter:image" content="https://netgamermx.com/og-netgamer.png">
     
@@ -442,6 +445,147 @@
         .hc-logo.otro { background: rgba(168, 85, 247, 0.1); color: rgb(192, 132, 252); font-size: 0.95rem; }
         .hc-benef { margin-top: 0.15rem; font-size: 0.78rem; line-height: 1.35; color: rgb(148, 163, 184); overflow-wrap: anywhere; }
         .hc-benef b { font-weight: 700; color: rgb(226, 232, 240); font-variant-numeric: tabular-nums; }
+        /* ---- Rediseño profesional ---- */
+        /* Inicio: saldo */
+        .ng-saldo { position: relative; overflow: hidden; border-radius: 1.25rem; padding: 1.25rem; border: 1px solid rgba(167,139,250,.28);
+            background: radial-gradient(120% 140% at 100% 0%, rgba(124,58,237,.45), transparent 55%), radial-gradient(80% 120% at 0% 100%, rgba(16,185,129,.16), transparent 60%), linear-gradient(135deg, #1e1b4b, #0f172a 70%);
+            box-shadow: 0 20px 40px -18px rgba(76,29,149,.6); }
+        @media (min-width: 640px) { .ng-saldo { padding: 1.75rem 2rem; border-radius: 1.5rem; } }
+        .ng-saldo-fila { display: flex; flex-direction: column; gap: 1.1rem; }
+        @media (min-width: 640px) { .ng-saldo-fila { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+        .ng-saldo-etq { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #c4b5fd; }
+        .ng-saldo-etq i { margin-right: .35rem; }
+        .ng-saldo-num { margin-top: .35rem; font-weight: 900; color: #fff; line-height: 1; font-size: clamp(2.1rem, 9vw, 3.1rem); letter-spacing: -.02em; overflow-wrap: anywhere; }
+        .ng-saldo-num small { font-size: .42em; font-weight: 800; color: #fcd34d; margin-left: .4rem; letter-spacing: .04em; }
+        .ng-saldo-eq { margin-top: .4rem; font-size: .9rem; font-weight: 700; color: #6ee7b7; }
+        .ng-saldo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+        @media (min-width: 640px) { .ng-saldo-btns { display: flex; flex-shrink: 0; } }
+        .ng-saldo-btns button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.1rem; border-radius: .9rem; font-weight: 800; font-size: .88rem; transition: transform .15s, background .15s, box-shadow .15s; white-space: nowrap; }
+        .ng-saldo-btns button:active { transform: scale(.97); }
+        .ng-btn-canjear { background: #fff; color: #4c1d95; box-shadow: 0 10px 20px -10px rgba(255,255,255,.5); }
+        .ng-btn-canjear:hover { background: #f5f3ff; }
+        .ng-btn-ganar { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18); }
+        .ng-btn-ganar:hover { background: rgba(255,255,255,.14); }
+        @media (max-width: 380px) { .ng-saldo-btns button { font-size: .8rem; padding: .75rem .6rem; } }
+        .ng-saldo-pie { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; justify-content: space-between; }
+        .ng-saldo-encuestas { font-size: .8rem; font-weight: 800; color: #5eead4; }
+        .ng-saldo-regla { font-size: .75rem; color: #94a3b8; font-weight: 600; }
+        .ng-saldo-regla i { color: #a78bfa; margin-right: .2rem; }
+        /* Inicio: accesos rápidos */
+        .ng-accesos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+        @media (min-width: 900px) { .ng-accesos { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
+        .ng-acceso { position: relative; display: flex; align-items: center; gap: .7rem; padding: .85rem .8rem; border-radius: 1rem; text-align: left;
+            background: #1e293b; border: 1px solid #334155; transition: border-color .15s, transform .15s, background .15s; min-width: 0; }
+        .ng-acceso:hover { border-color: var(--c); background: #233047; }
+        .ng-acceso:active { transform: scale(.98); }
+        .ng-acceso-ico { width: 2.4rem; height: 2.4rem; flex-shrink: 0; border-radius: .75rem; display: flex; align-items: center; justify-content: center; color: var(--c);
+            background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); font-size: 1rem; }
+        .ng-acceso-txt { display: flex; flex-direction: column; min-width: 0; }
+        .ng-acceso-txt b { font-size: .88rem; font-weight: 800; color: #fff; }
+        .ng-acceso-txt small { font-size: .7rem; color: #94a3b8; font-weight: 600; margin-top: 1px; line-height: 1.25; }
+        .ng-acceso-flecha { margin-left: auto; font-size: .65rem; color: #475569; }
+        @media (max-width: 400px) { .ng-acceso-flecha { display: none; } .ng-acceso { padding: .75rem .65rem; gap: .55rem; } .ng-acceso-ico { width: 2.1rem; height: 2.1rem; } }
+        /* Inicio en computadora: 2 columnas */
+        @media (min-width: 1100px) {
+            #tab-inicio.active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+            #tab-inicio.active > * { grid-column: 1 / -1; margin-top: 0 !important; }
+            #tab-inicio.active > .ruleta-card { grid-column: 1; }
+            #tab-inicio.active > .ng-inicio-lado { grid-column: 2; }
+            #ng-inicio-invita { flex-direction: column; align-items: stretch; }
+        }
+        /* Plegables (Noticias y reglas de encuestas) */
+        .ng-plegable > summary { list-style: none; cursor: pointer; }
+        .ng-plegable > summary::-webkit-details-marker { display: none; }
+        .ng-plegable-flecha { transition: transform .2s; font-size: .7rem; }
+        .ng-plegable[open] .ng-plegable-flecha { transform: rotate(180deg); }
+        details.noticias-regla > summary { display: flex; align-items: center; gap: .1rem; font-weight: 800; color: #e2e8f0; }
+        details.noticias-regla > summary .ng-plegable-flecha { margin-left: auto; color: #38bdf8; }
+        details.noticias-regla[open] > summary { margin-bottom: .5rem; }
+        /* Ofertas */
+        .ng-ofertas-cabeza h2 { font-size: 1.35rem; font-weight: 900; color: #fff; }
+        .ng-ofertas-cabeza p { font-size: .85rem; color: #94a3b8; margin-top: .2rem; }
+        @media (min-width: 640px) { .ng-ofertas-cabeza h2 { font-size: 1.6rem; } }
+        .ng-reglas { border-radius: 1rem; border: 1px solid rgba(245,158,11,.35); background: rgba(245,158,11,.07); }
+        .ng-reglas > summary { display: flex; align-items: center; gap: .75rem; padding: .75rem .9rem; }
+        .ng-reglas-ico { width: 2rem; height: 2rem; flex-shrink: 0; border-radius: .6rem; display: flex; align-items: center; justify-content: center; background: rgba(245,158,11,.18); color: #fbbf24; font-size: .85rem; }
+        .ng-reglas-txt { font-size: .78rem; line-height: 1.4; color: #fde68a; min-width: 0; }
+        .ng-reglas-txt b { color: #fff; }
+        .ng-reglas-ver { margin-left: auto; flex-shrink: 0; font-size: .72rem; font-weight: 800; color: #fbbf24; white-space: nowrap; }
+        .ng-reglas-cuerpo { padding: 0 .9rem .9rem; display: flex; flex-direction: column; gap: .75rem; }
+        .ng-reglas-cuerpo > div { border-color: rgba(245,158,11,.25) !important; }
+        @media (max-width: 420px) { .ng-reglas-ver { font-size: 0; } .ng-reglas-ver i { font-size: .75rem; } }
+        /* Portada en computadora: texto a la izquierda, celular a la derecha */
+        .hero-cel { display: none; }
+        @media (min-width: 1024px) {
+            section.hero-pro { max-width: 76rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 3.5rem; align-items: center; text-align: left; }
+            .hero-pro > .fondo-cuadricula { grid-column: 1 / -1; }
+            .hero-pro > :not(.hero-pro-texto):not(.hero-cel):not(.fondo-cuadricula) { grid-column: 1 / -1; }
+            section.hero-pro .hero-pro-texto .mx-auto { margin-left: 0; }
+            section.hero-pro .hero-pro-texto .justify-center { justify-content: flex-start; }
+            section.hero-pro .hero-pro-texto ul { padding-left: 0; }
+            #landing-container section.hero-pro .titulo-hero { text-align: left; font-size: clamp(3rem, 4.6vw, 4.4rem); line-height: 1.04; }
+            section.hero-pro .hero-pro-texto ul { justify-content: flex-start; }
+            .hero-cel { display: block; position: relative; justify-self: center; width: 300px; margin-top: .5rem; }
+        }
+        .hero-cel-marco { position: relative; border-radius: 2.6rem; padding: .7rem; background: linear-gradient(145deg, #334155, #0f172a); box-shadow: 0 0 0 1px rgba(148,163,184,.25), 0 40px 80px -20px rgba(76,29,149,.65), 0 0 120px -30px rgba(168,85,247,.55); transform: rotate(-3deg); animation: heroCelFlota 6s ease-in-out infinite; }
+        @keyframes heroCelFlota { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-10px); } }
+        @media (prefers-reduced-motion: reduce) { .hero-cel-marco { animation: none; } }
+        .hero-cel-isla { position: absolute; top: 1.15rem; left: 50%; transform: translateX(-50%); width: 5.5rem; height: 1.3rem; border-radius: 1rem; background: #020617; z-index: 2; }
+        .hero-cel-pantalla { border-radius: 2rem; overflow: hidden; background: linear-gradient(180deg, #0f0a24, #0b1020); padding: .55rem .85rem 1.1rem; min-height: 560px; }
+        .hx-barra { display: flex; justify-content: space-between; font-size: .62rem; font-weight: 700; color: #e2e8f0; padding: .2rem .5rem .9rem; }
+        .hx-barra i { font-size: .55rem; }
+        .hx-cabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: .8rem; }
+        .hx-logo { font-weight: 900; color: #a855f7; font-size: 1rem; }
+        .hx-logo .hx-net { color: #fff; }
+        .hx-saldo { font-size: .68rem; font-weight: 800; color: #fcd34d; background: #1e1b4b; border: 1px solid rgba(168,85,247,.4); padding: .25rem .55rem; border-radius: 999px; }
+        .hx-tarjeta { border-radius: 1.1rem; padding: .95rem; background: radial-gradient(120% 140% at 100% 0%, rgba(124,58,237,.55), transparent 60%), linear-gradient(135deg, #1e1b4b, #111827); border: 1px solid rgba(167,139,250,.3); }
+        .hx-etq { font-size: .55rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #c4b5fd; }
+        .hx-num { font-size: 1.65rem; font-weight: 900; color: #fff; line-height: 1.1; margin-top: .2rem; }
+        .hx-num small { font-size: .65rem; color: #fcd34d; }
+        .hx-eq { font-size: .68rem; font-weight: 700; color: #6ee7b7; margin-top: .15rem; }
+        .hx-btn { display: inline-flex; gap: .35rem; align-items: center; margin-top: .65rem; background: #fff; color: #4c1d95; font-weight: 800; font-size: .68rem; padding: .4rem .8rem; border-radius: .6rem; }
+        .hx-titulo { font-size: .72rem; font-weight: 800; color: #e9d5ff; margin: 1rem 0 .5rem; }
+        .hx-enc { display: flex; justify-content: space-between; align-items: center; background: #1e1b4b; border: 1px solid rgba(168,85,247,.3); border-radius: .85rem; padding: .6rem .75rem; margin-bottom: .45rem; }
+        .hx-enc b { display: block; color: #fbbf24; font-size: .85rem; font-weight: 900; }
+        .hx-enc small { font-size: .58rem; color: #94a3b8; }
+        .hx-enc > span { font-size: .6rem; font-weight: 800; color: #fff; background: #0f766e; padding: .35rem .6rem; border-radius: .55rem; }
+        .hx-enc > span.hx-hecha { background: #16a34a; }
+        .hero-cel-aviso { position: absolute; display: flex; align-items: center; gap: .6rem; padding: .6rem .85rem .6rem .6rem; border-radius: 1rem; background: rgba(15,23,42,.92); border: 1px solid rgba(148,163,184,.25); box-shadow: 0 20px 40px -15px rgba(0,0,0,.7); backdrop-filter: blur(6px); }
+        .hero-cel-aviso > span { width: 2.1rem; height: 2.1rem; border-radius: .7rem; display: flex; align-items: center; justify-content: center; }
+        .hero-cel-aviso b { display: block; font-size: .8rem; color: #fff; font-weight: 800; }
+        .hero-cel-aviso small { font-size: .68rem; color: #94a3b8; font-weight: 600; }
+        .hero-cel-aviso-1 { left: -5.5rem; top: 21.5rem; animation: heroCelFlota2 5s ease-in-out infinite; }
+        .hero-cel-aviso-1 > span { background: rgba(16,185,129,.18); color: #34d399; }
+        .hero-cel-aviso-2 { right: -4rem; top: 4.5rem; animation: heroCelFlota2 5.5s ease-in-out infinite reverse; }
+        .hero-cel-aviso-2 > span { background: rgba(56,189,248,.18); color: #38bdf8; }
+        @keyframes heroCelFlota2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @media (prefers-reduced-motion: reduce) { .hero-cel-aviso { animation: none !important; } }
+        /* Canjes de la portada */
+        .canjes-pro { display: grid; gap: 1.25rem; max-width: 56rem; margin: 0 auto; }
+        @media (min-width: 768px) { .canjes-pro { grid-template-columns: 1fr 1fr; } }
+        .canje-pro { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.6rem; border-radius: 1.25rem; background: linear-gradient(160deg, #111827, #0b1120); border: 1px solid #1e293b; transition: border-color .2s, transform .2s; }
+        .canje-pro:hover { border-color: #475569; transform: translateY(-3px); }
+        .canje-pro-logo { width: 4rem; height: 4rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+        .canje-pro-logo img { width: 2.1rem; height: auto; }
+        .canje-pro-txt h4 { font-size: 1.15rem; font-weight: 900; color: #fff; }
+        .canje-pro-txt p { font-size: .85rem; color: #94a3b8; margin-top: .15rem; }
+        .canje-pro-montos { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .canje-pro-montos span { font-size: .75rem; font-weight: 800; color: #e2e8f0; background: #1e293b; border: 1px solid #334155; padding: .3rem .6rem; border-radius: .55rem; }
+        .canjes-pro:has(> .spei-canje-item[style*="none"]) { grid-template-columns: minmax(0, 28rem); justify-content: center; }
+        .canje-pro-nota { font-size: .78rem; font-weight: 700; color: #6ee7b7; }
+        /* Canjear: equivalencias */
+        .ng-equiv { margin-top: 1.25rem; border-radius: 1.1rem; border: 1px solid #334155; background: #1e293b; overflow: hidden; }
+        .ng-equiv-cabeza { padding: .9rem 1rem .7rem; }
+        .ng-equiv-cabeza h3 { font-size: .95rem; font-weight: 900; color: #fff; }
+        .ng-equiv-cabeza h3 i { color: #a78bfa; margin-right: .35rem; }
+        .ng-equiv-cabeza p { font-size: .75rem; color: #94a3b8; margin-top: .1rem; }
+        .ng-equiv-fila { display: grid; grid-template-columns: 1fr 1fr; padding: .6rem 1rem; border-top: 1px solid #334155; font-size: .82rem; color: #cbd5e1; font-weight: 700; }
+        .ng-equiv-fila > span:last-child { text-align: right; }
+        .ng-equiv-fila b { color: #6ee7b7; font-weight: 900; }
+        .ng-equiv-fila em { font-style: normal; font-size: .62rem; font-weight: 900; color: #052e16; background: #34d399; padding: .12rem .4rem; border-radius: .4rem; margin-left: .45rem; vertical-align: 1px; text-transform: uppercase; }
+        .ng-equiv-tit { background: #0f172a; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: #64748b; font-weight: 800; }
+        /* Perfil sin el cuadro de tickets */
+        html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
         ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 3px; }
@@ -2006,17 +2150,18 @@
 
         <main class="relative z-10 flex-1">
 
-            <section class="relative max-w-4xl mx-auto px-6 pt-8 sm:pt-10 pb-16 text-center">
+            <section class="relative max-w-4xl mx-auto px-6 pt-8 sm:pt-10 pb-16 text-center hero-pro">
                 <div class="fondo-cuadricula" aria-hidden="true"></div>
+                <div class="hero-pro-texto">
                 <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-full mb-8">
                     <i class="fa-solid fa-gift"></i> Registro gratis + bono de bienvenida
                 </span>
                 <h2 class="titulo-hero font-black tracking-tight mb-6">
-                    Contesta encuestas, juega&nbsp;y<br>
+                    Contesta encuestas&nbsp;y<br>
                     <span class="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-400 bg-clip-text text-transparent">gana dinero real</span>
                 </h2>
                 <p class="text-xl text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10">
-                    Gana NetCoins contestando encuestas pagadas, jugando, leyendo noticias y girando la ruleta diaria. Canjéalos por PayPal<span class="spei-portada"> o SPEI</span>.
+                    Gana NetCoins contestando encuestas pagadas, leyendo noticias, completando ofertas y girando la ruleta diaria. Canjéalos por PayPal<span class="spei-portada"> o SPEI</span>.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-3 mb-8">
                     <button onclick="irARegistro()" class="btn-principal px-8 py-4 rounded-xl font-black text-lg inline-flex items-center justify-center gap-3">
@@ -2032,6 +2177,28 @@
                     <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Pagos en 24–72 h hábiles</li>
                     <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Solo mayores de 18 años</li>
                 </ul>
+                </div>
+                <div class="hero-cel" aria-hidden="true">
+                    <div class="hero-cel-marco">
+                        <div class="hero-cel-isla"></div>
+                        <div class="hero-cel-pantalla">
+                            <div class="hx-barra"><span>9:41</span><span><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>
+                            <div class="hx-cabeza"><span class="hx-logo"><span class="hx-net">Net</span>Gamer</span><span class="hx-saldo"><i class="fa-solid fa-coins"></i> 104,250</span></div>
+                            <div class="hx-tarjeta">
+                                <p class="hx-etq">Tu saldo</p>
+                                <p class="hx-num">104,250 <small>NC</small></p>
+                                <p class="hx-eq">≈ $20.85 MXN</p>
+                                <span class="hx-btn"><i class="fa-solid fa-gift"></i> Canjear</span>
+                            </div>
+                            <p class="hx-titulo">Encuestas para ti</p>
+                            <div class="hx-enc"><div><b>1,800 NC</b><small><i class="fa-regular fa-clock"></i> 6 min</small></div><span class="hx-hecha">✓ Hecha</span></div>
+                            <div class="hx-enc"><div><b>3,200 NC</b><small><i class="fa-regular fa-clock"></i> 11 min</small></div><span>Empezar</span></div>
+                            <div class="hx-enc"><div><b>2,400 NC</b><small><i class="fa-regular fa-clock"></i> 8 min</small></div><span>Empezar</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-cel-aviso hero-cel-aviso-1"><span><i class="fa-solid fa-building-columns"></i></span><div><b>Canje enviado</b><small>$20 MXN · SPEI</small></div></div>
+                    <div class="hero-cel-aviso hero-cel-aviso-2"><span><i class="fa-solid fa-newspaper"></i></span><div><b>+250 NC</b><small>Noticia leída</small></div></div>
+                </div>
 
                 <div class="mt-16 grid grid-cols-3 rounded-2xl border border-slate-800 bg-slate-900/70 backdrop-blur divide-x divide-slate-800 shadow-2xl shadow-black/40">
                     <div class="px-3 py-6">
@@ -2110,7 +2277,6 @@
                 </div>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 formas-ganar">
                     <div class="tarjeta-landing relative" style="border-color: rgba(245,158,11,.45);">
-                        <span class="absolute top-4 right-4 text-[10px] font-black tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-full">NUEVO</span>
                         <span class="icono-caja bg-amber-500/10 text-amber-400"><i class="fa-solid fa-clipboard-check"></i></span>
                         <h4 class="text-lg font-black mt-5 mb-2">Encuestas pagadas</h4>
                         <p class="text-sm text-slate-400 leading-relaxed mb-5">Da tu opinión sobre productos y temas del día a día. Encuestas desde 2 minutos y las NetCoins llegan solas a tu saldo.</p>
@@ -2128,7 +2294,7 @@
                         <p class="text-sm text-slate-400 leading-relaxed mb-5">Gira gratis una vez al día y gana giros extra con cada encuesta que completes.</p>
                         <span class="tarjeta-premio">1 giro gratis al día + giros extra</span>
                     </div>
-                    <div class="tarjeta-landing">
+                    <div class="tarjeta-landing" data-torneo>
                         <span class="icono-caja bg-purple-500/10 text-purple-400"><i class="fa-solid fa-trophy"></i></span>
                         <h4 class="text-lg font-black mt-5 mb-2">Torneo semanal</h4>
                         <p class="text-sm text-slate-400 leading-relaxed mb-5">Cada encuesta te da un ticket para jugar. Junta puntos en la semana y los 3 mejores se reparten el premio.</p>
@@ -2138,7 +2304,7 @@
                         <span class="icono-caja bg-indigo-500/10 text-indigo-400"><i class="fa-solid fa-list-check"></i></span>
                         <h4 class="text-lg font-black mt-5 mb-2">Muros de ofertas</h4>
                         <p class="text-sm text-slate-400 leading-relaxed mb-5">Prueba apps, juegos y servicios de nuestros anunciantes y gana NetCoins por cada tarea completada.</p>
-                        <span class="tarjeta-premio">Recompensas altas</span>
+                        <span class="tarjeta-premio">Ves el pago antes de empezar</span>
                     </div>
                     <div class="tarjeta-landing">
                         <span class="icono-caja bg-emerald-500/10 text-emerald-400"><i class="fa-solid fa-user-plus"></i></span>
@@ -2164,7 +2330,7 @@
                     <div class="tarjeta-landing text-center">
                         <span class="paso-numero">2</span>
                         <h4 class="text-lg font-black mt-5 mb-2">Gana NetCoins</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed">Contesta encuestas, juega, lee noticias, completa ofertas, gira la ruleta e invita a tus amigos.</p>
+                        <p class="text-sm text-slate-400 leading-relaxed">Contesta encuestas, lee noticias, completa ofertas, gira la ruleta e invita a tus amigos.</p>
                     </div>
                     <div class="tarjeta-landing text-center">
                         <span class="paso-numero">3</span>
@@ -2179,25 +2345,24 @@
                     <p class="seccion-etiqueta">Recompensas</p>
                     <h3 class="text-4xl font-black">Canjea por lo que tú quieras</h3>
                 </div>
-                <div class="carousel-container">
-                    <div class="carousel-track" id="paymentCarousel">
-                        <div class="carousel-item">
-                            <div class="group bg-white rounded-2xl p-8 text-center shadow-xl shadow-black/30 hover:bg-blue-50 transition w-full border border-slate-200">
-                                <img src="https://pngimg.com/uploads/paypal/paypal_PNG7.png" alt="PayPal" class="h-28 w-28 object-contain mx-auto mb-4 group-hover:scale-110 transition-transform" loading="lazy">
-                                <h4 class="font-bold text-slate-800">PayPal</h4>
-                                <p class="text-xs text-slate-500 mt-1">Internacional</p>
-                            </div>
+                <div class="canjes-pro">
+                    <div class="canje-pro">
+                        <div class="canje-pro-logo bg-white"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath fill='%23003087' d='M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z'/%3E%3Cpath fill='%23009cde' d='M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z'/%3E%3C/svg%3E" alt="PayPal" width="44" height="58" loading="lazy" decoding="async"></div>
+                        <div class="canje-pro-txt">
+                            <h4>PayPal</h4>
+                            <p>A tu cuenta PayPal, desde cualquier país</p>
                         </div>
-
-                        <div class="carousel-item spei-canje-item">
-                            <div class="group bg-white rounded-2xl p-8 text-center shadow-xl shadow-black/30 hover:bg-emerald-50 transition w-full border border-slate-200">
-                                <div class="h-28 w-28 mx-auto mb-4 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 text-6xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-building-columns"></i></div>
-                                <h4 class="font-bold text-slate-800">SPEI</h4>
-                                <p class="text-xs text-slate-500 mt-1">Bancos de México</p>
-                            </div>
+                        <div class="canje-pro-montos"><span class="texto-portada-usd" data-usd="$1 USD">$20 MXN</span><span class="texto-portada-usd" data-usd="$3 USD">$50 MXN</span><span class="texto-portada-usd" data-usd="$6 USD">$100 MXN</span><span class="texto-portada-usd" data-usd="$11 USD">$200 MXN</span><span class="texto-portada-usd" data-usd="$29 USD">$500 MXN</span><span class="texto-portada-usd" data-usd="$57 USD">$1,000 MXN</span></div>
+                        <p class="canje-pro-nota">Desde <span class="texto-portada-usd" data-usd="100,000 NC = $1 USD">100,000 NC = $20 MXN</span></p>
+                    </div>
+                    <div class="canje-pro spei-canje-item">
+                        <div class="canje-pro-logo" style="background:rgba(16,185,129,.12);color:#34d399"><i class="fa-solid fa-building-columns"></i></div>
+                        <div class="canje-pro-txt">
+                            <h4>Transferencia SPEI</h4>
+                            <p>A cualquier banco de México con tu CLABE</p>
                         </div>
-
-
+                        <div class="canje-pro-montos"><span>$20 MXN</span><span>$50 MXN</span><span>$100 MXN</span><span>$200 MXN</span><span>$500 MXN</span><span>$1,000 MXN</span></div>
+                        <p class="canje-pro-nota">Desde 100,000 NC = $20 MXN</p>
                     </div>
                 </div>
             </section>
@@ -2216,7 +2381,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>¿Tengo que pagar o invertir algo?</summary>
-                        <p>No. Registrarte y ganar NetCoins es gratis. Existe una membresía Premium opcional con beneficios extra (1 ticket diario para el torneo y sin anuncios en NetGamer, entre otros), pero no la necesitas para ganar ni para retirar.</p>
+                        <p>No. Registrarte y ganar NetCoins es gratis. Existe una membresía Premium opcional con beneficios extra (<span data-torneo>1 ticket diario para el torneo y </span>sin anuncios en NetGamer, entre otros), pero no la necesitas para ganar ni para retirar.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cómo gano NetCoins?</summary>
@@ -2224,7 +2389,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>¿Cómo funcionan las encuestas pagadas?</summary>
-                        <p>Entra a <b>Muros de Ofertas → Encuestas CPX</b>, elige una encuesta (cada una muestra cuántas NetCoins paga y cuántos minutos toma) y contéstala con calma y con la verdad. Al terminarla, las NetCoins se suman solas a tu saldo. Si no calificas para alguna, es normal: muchas veces recibes un pequeño bono y puedes intentar con otra. Las respuestas falsas, varias cuentas o el uso de VPN hacen que el proveedor cancele la encuesta y se descuenten las NetCoins.</p>
+                        <p>Entra a <b>Ganar → Encuestas CPX</b>, elige una encuesta (cada una muestra cuántas NetCoins paga y cuántos minutos toma) y contéstala con calma y con la verdad. Al terminarla, las NetCoins se suman solas a tu saldo. Si no calificas para alguna, es normal: muchas veces recibes un pequeño bono y puedes intentar con otra. Las respuestas falsas, varias cuentas o el uso de VPN hacen que el proveedor cancele la encuesta y se descuenten las NetCoins.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cuál es el mínimo para retirar?</summary>
@@ -2278,7 +2443,7 @@
                         <svg class="w-9 h-9"><use href="#ng-logo"/></svg>
                         <span class="font-black text-lg"><span class="text-white">Net</span><span class="text-purple-400">Gamer</span></span>
                     </div>
-                    <p class="text-sm text-slate-500 leading-relaxed">La plataforma mexicana para ganar recompensas reales jugando y leyendo noticias.</p>
+                    <p class="text-sm text-slate-500 leading-relaxed">La plataforma mexicana para ganar recompensas reales contestando encuestas, leyendo noticias y más.</p>
                 </div>
                 <div>
                     <p class="text-sm font-bold text-white mb-4">Plataforma</p>
@@ -2553,25 +2718,25 @@
                         <i class="fa-solid fa-house shrink-0"></i> <span class="sidebar-label">Inicio</span>
                     </button>
                     <button onclick="switchTab('tab-ofertas', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
-                        <i class="fa-solid fa-gamepad shrink-0"></i> <span class="sidebar-label">Muros de Ofertas</span>
+                        <i class="fa-solid fa-coins shrink-0"></i> <span class="sidebar-label">Ganar</span>
                     </button>
                     <button onclick="switchTab('tab-referidos', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
                         <i class="fa-solid fa-user-plus shrink-0"></i> <span class="sidebar-label">Referidos</span>
                     </button>
                     <button onclick="switchTab('tab-canjear', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
-                        <i class="fa-solid fa-gift shrink-0"></i> <span class="sidebar-label">Canjear Premios</span>
+                        <i class="fa-solid fa-gift shrink-0"></i> <span class="sidebar-label">Canjear</span>
                     </button>
                     <button onclick="switchTab('tab-historial', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
                         <i class="fa-solid fa-clock-rotate-left shrink-0"></i> <span class="sidebar-label">Historial</span>
                     </button>
-                    <button onclick="switchTab('tab-juegos', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
+                    <button onclick="switchTab('tab-juegos', event)" data-torneo class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
                         <i class="fa-solid fa-trophy shrink-0"></i> <span class="sidebar-label">Torneos</span>
                     </button>
                     <button id="sidebar-btn-premium" onclick="switchTab('tab-premium', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-amber-400 hover:bg-amber-500/10 transition text-left text-sm font-bold border border-amber-500/30">
                         <i class="fa-solid fa-crown shrink-0"></i> <span class="sidebar-label">Premium</span>
                     </button>
                     <button onclick="switchTab('tab-perfil', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
-                        <i class="fa-solid fa-circle-user shrink-0"></i> <span class="sidebar-label">Mi Perfil</span>
+                        <i class="fa-solid fa-circle-user shrink-0"></i> <span class="sidebar-label">Perfil</span>
                     </button>
                 </nav>
             </div>
@@ -2581,9 +2746,6 @@
                     <span>&bull;</span>
                     <button onclick="abrirTerminos()" class="hover:text-purple-400 transition">Términos</button>
                 </div>
-                <button onclick="switchTab('tab-perfil', event)" class="tab-btn w-full bg-slate-900 hover:bg-slate-700 active:bg-slate-600 text-slate-300 hover:text-white font-semibold py-2 px-3 rounded-xl transition text-xs sm:text-sm flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-circle-user shrink-0 text-purple-400"></i> <span class="sidebar-label">Mi Perfil</span>
-                </button>
             </div>
         </aside>
 
@@ -2621,49 +2783,48 @@
                             <button type="button" id="cf-tarjeta-btn" class="cf-btn" onclick="cofreNav.abrir()">Abrir mi cofre</button>
                         </div>
                     </div>
-                    <div class="nv-carta nv-fondo-pino rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl" style="background:linear-gradient(to right,#0f766e,#134e4a)">
+                    <section id="ng-saldo" class="ng-saldo nv-carta" aria-label="Tu saldo">
                         <span class="nv-capa nv-solo" aria-hidden="true"></span>
-                        <svg class="nv-adorno nv-solo" viewBox="0 0 60 90" aria-hidden="true"><use href="#nv-pino"/></svg>
-                        <h2 class="text-xl sm:text-3xl font-black mb-2">¡Consigue Dinero Real Contestando Encuestas!</h2>
-                        <p class="text-xs sm:text-sm mb-4 sm:mb-6" style="color:#ccfbf1">Da tu opinión en encuestas pagadas, acumula NetCoins y canjéalos por premios digitales o transferencias bancarias.</p>
-                        <p id="encuestas-disponibles-texto" class="hidden text-xs sm:text-sm font-bold mb-3" style="color:#ffffff"></p>
-                        <button onclick="switchTab('tab-ofertas'); cambiarMuroTab('cpx');" style="color:#134e4a"
-                            class="bg-white font-extrabold px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition duration-200 text-sm sm:text-base">
-                            <i class="fa-solid fa-clipboard-list mr-2"></i>Ir a contestar encuestas
+                        <div class="ng-saldo-fila">
+                            <div class="min-w-0">
+                                <p class="ng-saldo-etq"><i class="fa-solid fa-wallet"></i> Tu saldo</p>
+                                <p class="ng-saldo-num"><span class="balance-placeholder">0</span><small>NC</small></p>
+                                <p class="ng-saldo-eq">≈ <span id="ng-saldo-eq">$0.00 MXN</span></p>
+                            </div>
+                            <div class="ng-saldo-btns">
+                                <button type="button" onclick="switchTab('tab-canjear', event)" class="ng-btn-canjear"><i class="fa-solid fa-gift"></i> Canjear</button>
+                                <button type="button" onclick="switchTab('tab-ofertas', event); cambiarMuroTab('cpx');" class="ng-btn-ganar"><i class="fa-solid fa-clipboard-list"></i> Contestar encuestas</button>
+                            </div>
+                        </div>
+                        <div class="ng-saldo-pie">
+                            <p id="encuestas-disponibles-texto" class="hidden ng-saldo-encuestas"></p>
+                            <p class="ng-saldo-regla"><i class="fa-solid fa-circle-info"></i> <span class="texto-portada-usd" data-usd="100,000 NC = $1 USD">100,000 NC = $20 MXN</span> · Retiros por PayPal<span class="spei-portada"> o SPEI</span></p>
+                        </div>
+                    </section>
+
+                    <div class="ng-accesos">
+                        <button type="button" onclick="switchTab('tab-ofertas', event); cambiarMuroTab('cpx');" class="ng-acceso" style="--c:#2dd4bf">
+                            <span class="ng-acceso-ico"><i class="fa-solid fa-clipboard-check"></i></span>
+                            <span class="ng-acceso-txt"><b>Encuestas</b><small>Gana NC por opinar</small></span>
+                            <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
+                        </button>
+                        <button type="button" onclick="document.getElementById('seccion-noticias').scrollIntoView({ behavior: 'smooth', block: 'center' });" class="ng-acceso" style="--c:#38bdf8">
+                            <span class="ng-acceso-ico"><i class="fa-solid fa-newspaper"></i></span>
+                            <span class="ng-acceso-txt"><b>Noticias</b><small>+250 NC por noticia</small></span>
+                            <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
+                        </button>
+                        <button type="button" onclick="document.querySelector('.ruleta-card').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="ng-acceso" style="--c:#fbbf24">
+                            <span class="ng-acceso-ico"><i class="fa-solid fa-dharmachakra"></i></span>
+                            <span class="ng-acceso-txt"><b>Ruleta</b><small>1 giro gratis al día</small></span>
+                            <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
+                        </button>
+                        <button type="button" onclick="switchTab('tab-referidos', event)" class="ng-acceso" style="--c:#34d399">
+                            <span class="ng-acceso-ico"><i class="fa-solid fa-user-plus"></i></span>
+                            <span class="ng-acceso-txt"><b>Invitar</b><small>+10,000 NC por amigo</small></span>
+                            <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
                         </button>
                     </div>
-
-                    <div class="nv-carta nv-fondo-rojo bg-gradient-to-r from-purple-800 to-indigo-900 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl">
-                        <span class="nv-capa nv-solo" aria-hidden="true"></span>
-                        <svg class="nv-adorno nv-solo" viewBox="0 0 130 110" aria-hidden="true"><use href="#nv-regalos"/></svg>
-                        <h2 class="text-xl sm:text-3xl font-black mb-2">¡Consigue Dinero Real Leyendo Noticias!</h2>
-                        <p class="text-purple-200 text-xs sm:text-sm mb-4 sm:mb-6">Infórmate con las noticias más relevantes, acumula NetCoins y canjéalos por premios digitales o transferencias bancarias.</p>
-                        <button onclick="document.getElementById('seccion-noticias').scrollIntoView({ behavior: 'smooth', block: 'center' });"
-                            class="bg-white text-indigo-900 font-extrabold px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition duration-200 text-sm sm:text-base">
-                            <i class="fa-solid fa-newspaper mr-2"></i>Ir a leer noticias
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                        <div class="stat-card bg-slate-800 border border-slate-700 p-4 sm:p-6 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Tu balance actual</span>
-                                <h3 class="text-xl sm:text-2xl font-black text-amber-300 mt-1"><span class="balance-placeholder">0</span> NC</h3>
-                            </div>
-                            <div class="p-2.5 sm:p-3 bg-amber-500/10 text-amber-400 rounded-xl text-lg sm:text-xl"><i class="fa-solid fa-wallet"></i></div>
-                        </div>
-
-                        <div class="stat-card bg-slate-800 border border-slate-700 p-4 sm:p-6 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Mis Referidos</span>
-                                <h3 class="text-xl sm:text-2xl font-black text-purple-400 mt-1"><span id="total-referidos-header">0</span> amigos</h3>
-                            </div>
-                            <div class="p-2.5 sm:p-3 bg-purple-500/10 text-purple-400 rounded-xl text-lg sm:text-xl"><i class="fa-solid fa-users"></i></div>
-                        </div>
-                    </div>
-
-
-                    
+                    <span id="total-referidos-header" hidden>0</span>
 
                     <style>
                         .ruleta-card { background:
@@ -2741,7 +2902,7 @@
                         <span class="nv-capa nv-solo" aria-hidden="true"></span>
                         <div class="relative flex items-center justify-between gap-3 mb-4">
                             <div>
-                                <p class="rl-kicker">NetGamer · Diario</p>
+                                <p class="rl-kicker">Ruleta diaria</p>
                                 <h3 class="rl-titulo"><i class="fa-solid fa-dharmachakra nv-normal"></i><i class="fa-solid fa-snowflake nv-solo"></i>Ruleta <span class="nv-normal">de la Fortuna</span><span class="nv-solo">Navideña</span></h3>
                                 <p id="ruleta-subtitulo" class="text-slate-400 text-xs mt-0.5">Gira gratis una vez al día y gana NetCoins</p>
                             </div>
@@ -2802,13 +2963,14 @@
                         </div>
                     </div>
 
-                    <div id="seccion-noticias" class="bg-gradient-to-br from-slate-800 to-slate-900 border border-sky-500/30 rounded-2xl p-5 sm:p-6 shadow-lg relative overflow-hidden mt-4">
+                    <div class="ng-inicio-lado space-y-4 sm:space-y-6">
+                    <div id="seccion-noticias" class="bg-gradient-to-br from-slate-800 to-slate-900 border border-sky-500/30 rounded-2xl p-5 sm:p-6 shadow-lg relative overflow-hidden">
                         <div class="absolute -right-10 -top-10 text-sky-500/10 text-9xl"><i class="fa-regular fa-newspaper"></i></div>
                         
                         <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
                             <div class="text-center sm:text-left flex-1">
                                 <div class="inline-block bg-sky-500/20 text-sky-400 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-widest border border-sky-500/30 mb-2">
-                                    NUEVO MÉTODO
+                                    Noticias diarias
                                 </div>
                                 <h3 class="text-lg sm:text-xl font-extrabold text-white mb-1">Entérate y Gana</h3>
                                 <p class="text-slate-400 text-xs sm:text-sm">Lee las noticias más relevantes de México y el mundo en nuestro portal asociado y recibe <strong class="text-amber-400">NetCoins gratis</strong> por tu tiempo.</p>
@@ -2821,13 +2983,14 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="noticias-regla">
-                            <p><i class="fa-solid fa-circle-info"></i><strong>¿Cómo se desbloquean?</strong> Si tienes encuestas disponibles, completa <strong>una</strong> y las noticias con recompensa quedan desbloqueadas por el resto del día (hora del centro de México).</p>
+                        <details class="noticias-regla ng-plegable">
+                            <summary><i class="fa-solid fa-circle-info"></i>¿Cómo funciona?<i class="fa-solid fa-chevron-down ng-plegable-flecha"></i></summary>
+                            <p><strong>¿Cómo se desbloquean?</strong> Si tienes encuestas disponibles, completa <strong>una</strong> y las noticias con recompensa quedan desbloqueadas por el resto del día (hora del centro de México).</p>
                             <p>Solo cuentan las encuestas completadas en su totalidad; las descalificaciones no cuentan. Si no tienes encuestas disponibles, puedes leer con recompensa sin requisitos. Límite: 100 noticias al día.</p>
-                        </div>
+                        </details>
                     </div>
 
-                    <div class="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border border-emerald-500/30 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mt-4">
+                    <div id="ng-inicio-invita" class="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border border-emerald-500/30 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mt-4">
                         <div>
                             <h3 class="text-base sm:text-lg font-extrabold text-emerald-400 mb-1"><i class="fa-solid fa-user-plus mr-2"></i>¡Invita amigos y gana!</h3>
                             <p class="text-slate-300 text-xs sm:text-sm">Por cada amigo que se registre con tu enlace o código, <strong class="text-white">tú ganas 10,000 NC</strong> y <strong class="text-white">tu amigo gana 5,000 NC</strong>.</p>
@@ -2837,21 +3000,32 @@
                             Ver mi enlace y código
                         </button>
                     </div>
+                    </div>
                 </div>
 
                 <div id="tab-ofertas" class="tab-content space-y-4 sm:space-y-6">
 
                     <div id="ofertas-scroll-hint" aria-hidden="true">
-                        <span>Desliza para ver más información</span>
+                        <span>Desliza para ver más</span>
                         <div class="scroll-hint-circulo"><i class="fa-solid fa-chevron-down"></i></div>
                     </div>
 
+                    <div class="ng-ofertas-cabeza">
+                        <h2>Gana NetCoins</h2>
+                        <p>Contesta encuestas o completa ofertas. Cada una muestra cuántas NC paga antes de empezar.</p>
+                    </div>
+                    <details class="ng-reglas ng-plegable">
+                        <summary>
+                            <span class="ng-reglas-ico"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                            <span class="ng-reglas-txt"><b>Contesta con calma y con la verdad.</b> Las encuestas canceladas por el proveedor se descuentan de tu saldo.</span>
+                            <span class="ng-reglas-ver">Ver reglas <i class="fa-solid fa-chevron-down ng-plegable-flecha"></i></span>
+                        </summary>
+                        <div class="ng-reglas-cuerpo">
                     <div class="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent p-4 sm:p-5 flex items-start gap-3 sm:gap-4">
                         <div class="w-11 h-11 shrink-0 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300 text-lg"><i class="fa-solid fa-clipboard-check"></i></div>
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
                                 <h3 class="font-extrabold text-white text-sm sm:text-base">Encuestas pagadas</h3>
-                                <span class="text-[10px] font-black tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">NUEVO</span>
                             </div>
                             <p class="text-[12px] sm:text-sm text-slate-300 leading-relaxed mt-1">Gana <strong class="text-amber-300">hasta 90,000 NC</strong> por encuesta dando tu opinión. Contesta con calma y con la verdad: si no calificas para una, prueba con otra. Las NetCoins se acreditan solas al terminar.</p>
                             <p class="text-[12px] sm:text-sm leading-relaxed mt-2 flex items-start gap-2" style="color:#fde68a"><i class="fa-solid fa-triangle-exclamation" style="margin-top:.2rem;color:#fbbf24"></i><span><strong class="text-white">Ojo:</strong> si contestas al azar, muy rápido o con datos falsos, la empresa de la encuesta puede cancelarla días o semanas después y <strong class="text-white">se te descontarán esas NetCoins</strong> de tu saldo. Si pasa seguido, <strong class="text-white">podemos bloquear tu cuenta de NetGamer</strong>.</span></p>
@@ -2898,9 +3072,8 @@
                         </div>
                     </div>
 
-                    <div>
-                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Muros de ofertas disponibles</p>
-                    </div>
+                        </div>
+                    </details>
 
                     <div class="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden">
                         <div class="flex border-b border-slate-700 bg-slate-900/50 overflow-x-auto">
@@ -3061,7 +3234,7 @@
                         </details>
                         <details>
                             <summary>¿Cómo convenzo a mis amigos?</summary>
-                            <p>Cuéntales cómo se gana: encuestas, noticias, juegos y la ruleta diaria. Si ya hiciste un canje, enséñales la captura. Y si puedes, acompáñalos mientras crean su cuenta.</p>
+                            <p>Cuéntales cómo se gana: encuestas, noticias, ofertas y la ruleta diaria. Si ya hiciste un canje, enséñales la captura. Y si puedes, acompáñalos mientras crean su cuenta.</p>
                         </details>
                         <details>
                             <summary>¿Qué pasa si alguien hace trampa?</summary>
@@ -3083,12 +3256,12 @@
                             <button onclick="abrirCategoria('paypal')" class="group relative bg-slate-800 border border-slate-700 hover:border-blue-400 rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-blue-900/30 hover:-translate-y-1 active:scale-95 text-left w-full">
                                 <div class="nv-regalo w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl flex items-center justify-center group-hover:bg-blue-50 transition-all duration-300">
                                     <svg class="nv-mono nv-solo" viewBox="0 0 64 40" aria-hidden="true"><use href="#nv-mono"/></svg>
-                                    <img src="https://pngimg.com/uploads/paypal/paypal_PNG7.png" alt="PayPal" class="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-110 transition-transform" loading="lazy" decoding="async">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath fill='%23003087' d='M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z'/%3E%3Cpath fill='%23009cde' d='M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z'/%3E%3C/svg%3E" alt="PayPal" class="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-110 transition-transform" loading="lazy" decoding="async">
                                 </div>
                                 <div class="text-center">
                                     <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-blue-300 transition-colors">PayPal</h3>
                                     <p class="text-slate-400 text-xs mt-1">Saldo directo a tu cuenta</p>
-                                    <span class="inline-block mt-2 bg-blue-500/20 text-blue-400 text-xs font-bold px-3 py-1 rounded-full border border-blue-500/30">Desde 100,000 NC</span>
+                                    <span class="inline-block mt-2 bg-blue-500/20 text-blue-400 text-xs font-bold px-3 py-1 rounded-full border border-blue-500/30">Desde 100,000 NC = <span class="texto-portada-usd" data-usd="$1 USD">$20 MXN</span></span>
                                 </div>
                                 <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                                     <i class="fa-solid fa-arrow-right text-blue-400 text-sm"></i>
@@ -3103,7 +3276,7 @@
                                 <div class="text-center">
                                     <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-emerald-300 transition-colors">Transferencia SPEI</h3>
                                     <p class="text-slate-400 text-xs mt-1">A cualquier banco mexicano</p>
-                                    <span class="inline-block mt-2 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">Desde 100,000 NC</span>
+                                    <span class="inline-block mt-2 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">Desde 100,000 NC = $20 MXN</span>
                                 </div>
                                 <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                                     <i class="fa-solid fa-arrow-right text-emerald-400 text-sm"></i>
@@ -3112,9 +3285,25 @@
 
                         </div>
 
+                        <div class="ng-equiv">
+                            <div class="ng-equiv-cabeza">
+                                <h3><i class="fa-solid fa-scale-balanced"></i> Equivalencias</h3>
+                                <p>Lo que recibes por tus NetCoins</p>
+                            </div>
+                            <div class="ng-equiv-tabla" role="table" aria-label="Equivalencias de NetCoins">
+                                <div class="ng-equiv-fila ng-equiv-tit" role="row"><span role="columnheader">NetCoins</span><span role="columnheader">Recibes</span></div>
+                                <div class="ng-equiv-fila" role="row"><span role="cell">100,000 NC</span><span role="cell"><b class="texto-portada-usd" data-usd="$1 USD">$20 MXN</b><em>Mínimo</em></span></div>
+                                <div class="ng-equiv-fila" role="row"><span role="cell">250,000 NC</span><span role="cell"><b class="texto-portada-usd" data-usd="$3 USD">$50 MXN</b></span></div>
+                                <div class="ng-equiv-fila" role="row"><span role="cell">500,000 NC</span><span role="cell"><b class="texto-portada-usd" data-usd="$6 USD">$100 MXN</b></span></div>
+                                <div class="ng-equiv-fila" role="row"><span role="cell">1,000,000 NC</span><span role="cell"><b class="texto-portada-usd" data-usd="$11 USD">$200 MXN</b></span></div>
+                                <div class="ng-equiv-fila" role="row"><span role="cell">2,500,000 NC</span><span role="cell"><b class="texto-portada-usd" data-usd="$29 USD">$500 MXN</b></span></div>
+                                <div class="ng-equiv-fila" role="row"><span role="cell">5,000,000 NC</span><span role="cell"><b class="texto-portada-usd" data-usd="$57 USD">$1,000 MXN</b></span></div>
+                            </div>
+                        </div>
+
                         <div class="mt-4 bg-slate-900/60 border border-slate-700/50 rounded-2xl p-4 flex items-center gap-3">
                             <i class="fa-solid fa-circle-info text-purple-400 text-lg shrink-0"></i>
-                            <p class="text-xs text-slate-400">Los canjes son procesados manualmente por administradores en un plazo de 24–72 horas hábiles.</p>
+                            <p class="text-xs text-slate-400">Cada canje lo revisa una persona de nuestro equipo y se envía en un plazo de 24–72 horas hábiles.</p>
                         </div>
                     </div>
 
@@ -3414,7 +3603,7 @@
                         <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4">
                             <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-3">Tus beneficios activos</h3>
                             <ul class="space-y-3">
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
+                                <li class="flex items-center gap-3 text-sm text-slate-200" data-torneo>
                                     <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-ticket text-amber-400 text-xs"></i></span>
                                     <span><strong class="text-white">1 ticket gratis al día</strong> <span class="text-slate-400 text-xs">para el torneo de la Torre</span></span>
                                 </li>
@@ -3450,15 +3639,12 @@
                         </div>
 
                         <div class="relative bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-amber-500/60 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-amber-900/20 mb-4">
-                            <div class="absolute -top-3 left-1/2 -translate-x-1/2">
-                                <span class="bg-amber-500 text-black text-xs font-extrabold px-4 py-1 rounded-full uppercase tracking-wider">Más Popular</span>
-                            </div>
                             <div class="text-center mb-6 mt-2">
                                 <div class="text-5xl font-black text-white mb-1"><span data-precio-mxn="49">$49 MXN</span></div>
-                                <p class="text-slate-400 text-sm">por mes · Un unico pago</p>
+                                <p class="text-slate-400 text-sm">por mes · Un único pago, sin cobros automáticos</p>
                             </div>
                             <ul class="space-y-3 mb-6">
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
+                                <li class="flex items-center gap-3 text-sm text-slate-200" data-torneo>
                                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
                                     <span><strong class="text-white">1 ticket gratis al día</strong> <span class="text-slate-400">para el torneo de la Torre</span></span>
                                 </li>
@@ -3493,7 +3679,7 @@
                             <summary>¿Qué incluye Premium?</summary>
                             <p>Mientras tu Premium esté activo tienes:</p>
                             <ul class="pm-lista">
-                                <li><strong>1 ticket gratis al día</strong> para jugar en el torneo de la Torre.</li>
+                                <li data-torneo><strong>1 ticket gratis al día</strong> para jugar en el torneo de la Torre.</li>
                                 <li><strong>Sin anuncios en NetGamer.</strong></li>
                                 <li><strong>Distintivo 👑 Premium</strong> en tu perfil.</li>
                                 <li><strong>Soporte prioritario:</strong> tu chat nos aparece marcado como Premium para atenderlo antes.</li>
@@ -3523,13 +3709,13 @@
                             <summary>¿Cuándo se activa mi Premium?</summary>
                             <p>Se activa <strong>solo</strong>, en cuanto MercadoPago o PayPal nos confirma el pago. Con tarjeta o PayPal normalmente es en poco tiempo. Con OXXO o transferencia puede tardar más, porque depende de que se acredite tu pago. Si ya pagaste y no lo ves, recarga la página.</p>
                         </details>
-                        <details>
+                        <details data-torneo>
                             <summary>¿Cómo recibo mi ticket diario?</summary>
                             <p>Entra a la sección <strong>Torneos</strong> y se agrega solo a tus tickets, una vez por día. El día cambia a la medianoche (hora del centro de México).</p><p><strong>Importante:</strong> si un día no entras a Torneos, el ticket de ese día no se guarda para después. Los que ya recibiste <strong>no caducan</strong>.</p>
                         </details>
                         <details>
                             <summary>¿Con Premium gano más NetCoins o me pagan más rápido?</summary>
-                            <p><strong>No.</strong> Comprar Premium no da NetCoins, ni giros extra en la ruleta, ni más encuestas, y los canjes tienen el mismo plazo para todos: de 24 a 72 horas hábiles. El ticket diario te da una partida más en el torneo, pero no asegura que ganes un premio.</p><p>Premium es <strong>opcional</strong>: puedes ganar y canjear sin comprarlo.</p>
+                            <p><strong>No.</strong> Comprar Premium no da NetCoins, ni giros extra en la ruleta, ni más encuestas, y los canjes tienen el mismo plazo para todos: de 24 a 72 horas hábiles.<span data-torneo> El ticket diario te da una partida más en el torneo, pero no asegura que ganes un premio.</span></p><p>Premium es <strong>opcional</strong>: puedes ganar y canjear sin comprarlo.</p>
                         </details>
                         <details>
                             <summary>¿Puedo renovar antes de que se venza?</summary>
@@ -3537,7 +3723,7 @@
                         </details>
                         <details>
                             <summary>¿Qué pasa cuando se termina?</summary>
-                            <p>Tu cuenta vuelve a ser gratuita: regresan los anuncios y dejas de recibir el ticket diario, el distintivo y el soporte prioritario. <strong>Conservas</strong> tus NetCoins, tu historial, tus giros extra y los tickets que no usaste.</p>
+                            <p>Tu cuenta vuelve a ser gratuita: regresan los anuncios y dejas de recibir <span data-torneo>el ticket diario, </span>el distintivo y el soporte prioritario. <strong>Conservas</strong> tus NetCoins, tu historial, tus giros extra y los tickets que no usaste.</p>
                         </details>
                         <details>
                             <summary>¿Puedo pedir un reembolso?</summary>
@@ -3568,7 +3754,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2">
+                    <div id="perfil-stats" class="grid grid-cols-3 gap-2">
                         <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center">
                             <div id="perfil-stat-nc" data-cabe class="text-lg font-black whitespace-nowrap overflow-hidden text-amber-400 leading-tight">—</div>
                             <p class="text-[10px] text-slate-400 font-semibold mt-0.5">NetCoins</p>
@@ -3577,7 +3763,7 @@
                             <div id="perfil-stat-referidos" data-cabe class="text-lg font-black whitespace-nowrap overflow-hidden text-purple-400 leading-tight">—</div>
                             <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Referidos</p>
                         </div>
-                        <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center">
+                        <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center" data-torneo>
                             <div id="perfil-stat-vidas" data-cabe class="text-lg font-black whitespace-nowrap overflow-hidden text-amber-300 leading-tight">—</div>
                             <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Tickets</p>
                         </div>
@@ -3623,7 +3809,7 @@
                             <div class="flex items-center justify-between px-4 py-3 gap-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-7 h-7 rounded-lg bg-emerald-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar text-emerald-400 text-xs"></i></span>
-                                    <span class="text-xs text-slate-400">Se unio desde</span>
+                                    <span class="text-xs text-slate-400">Se unió desde</span>
                                 </div>
                                 <span id="perfil-info-fecha" class="text-xs font-bold text-white">—</span>
                             </div>
@@ -3645,17 +3831,37 @@
                     </div>
 
                     <div class="space-y-2">
+                        <button onclick="switchTab('tab-referidos', event)" class="w-full flex items-center justify-between bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-xl px-4 py-3 transition group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-plus text-emerald-400 text-sm"></i></span>
+                                <div class="text-left">
+                                    <p class="text-sm font-extrabold text-emerald-300">Invitar amigos</p>
+                                    <p class="text-[11px] text-slate-400">Tú ganas 10,000 NC por cada amigo</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-emerald-500/60 text-xs group-hover:text-emerald-400 transition"></i>
+                        </button>
+                        <button onclick="switchTab('tab-juegos', event)" data-torneo class="w-full flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl px-4 py-3 transition group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-purple-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-trophy text-purple-400 text-sm"></i></span>
+                                <div class="text-left">
+                                    <p class="text-sm font-bold text-white">Torneo semanal</p>
+                                    <p class="text-[11px] text-slate-400">Juega con tus tickets</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-600 text-xs group-hover:text-purple-400 transition"></i>
+                        </button>
                         <button id="perfil-btn-premium" onclick="switchTab('tab-premium', event)" class="tab-btn w-full flex items-center justify-between bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 hover:border-amber-500/50 rounded-xl px-4 py-3 transition active:scale-95 group">
                             <div class="flex items-center gap-3">
                                 <span class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-crown text-amber-400 text-sm"></i></span>
                                 <div class="text-left">
                                     <p class="text-sm font-extrabold text-amber-300">Obtener Premium</p>
-                                    <p class="text-[11px] text-slate-400">Sin anuncios en NetGamer · 1 ticket diario</p>
+                                    <p class="text-[11px] text-slate-400">Sin anuncios en NetGamer<span data-torneo> · 1 ticket diario</span> · Soporte prioritario</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-amber-500/60 text-xs group-hover:text-amber-400 transition"></i>
                         </button>
-                        <button id="btn-recargar-vidas-perfil" onclick="abrirRecargarVidas()" class="w-full flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-rose-500/40 rounded-xl px-4 py-3 transition active:scale-95 group">
+                        <button id="btn-recargar-vidas-perfil" data-torneo onclick="abrirRecargarVidas()" class="w-full flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-rose-500/40 rounded-xl px-4 py-3 transition active:scale-95 group">
                             <div class="flex items-center gap-3">
                                 <span class="w-8 h-8 rounded-lg bg-rose-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-ticket text-amber-400 text-sm"></i></span>
                                 <div class="text-left">
@@ -3682,12 +3888,8 @@
                 <span class="text-[10px] font-semibold">Inicio</span>
             </button>
             <button onclick="switchTab('tab-ofertas', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
-                <i class="fa-solid fa-gamepad text-base"></i>
-                <span class="text-[10px] font-semibold">Ofertas</span>
-            </button>
-            <button onclick="switchTab('tab-referidos', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
-                <i class="fa-solid fa-user-plus text-base"></i>
-                <span class="text-[10px] font-semibold">Referidos</span>
+                <i class="fa-solid fa-coins text-base"></i>
+                <span class="text-[10px] font-semibold">Ganar</span>
             </button>
             <button onclick="switchTab('tab-canjear', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
                 <i class="fa-solid fa-gift text-base"></i>
@@ -3697,15 +3899,7 @@
                 <i class="fa-solid fa-clock-rotate-left text-base"></i>
                 <span class="text-[10px] font-semibold">Historial</span>
             </button>
-            <button onclick="switchTab('tab-juegos', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
-                <i class="fa-solid fa-trophy text-base"></i>
-                <span class="text-[10px] font-semibold">Torneos</span>
-            </button>
-            <button onclick="switchTab('tab-premium', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-amber-400 transition min-w-0">
-                <i class="fa-solid fa-crown text-base"></i>
-                <span class="text-[10px] font-bold">👑</span>
-            </button>
-            <button onclick="switchTab('tab-perfil', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 hover:text-purple-400 transition min-w-0">
+            <button onclick="switchTab('tab-perfil', event)" class="tab-btn-mobile flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-400 transition min-w-0">
                 <i class="fa-solid fa-circle-user text-base"></i>
                 <span class="text-[10px] font-semibold">Perfil</span>
             </button>
@@ -3870,7 +4064,7 @@
                         <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-xl">👑</div>
                         <div class="text-left">
                             <p class="text-sm font-extrabold text-white">NetGamer Premium</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">1 ticket gratis al día + sin anuncios en NetGamer</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5"><span data-torneo>1 ticket gratis al día + </span>sin anuncios en NetGamer</p>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
@@ -4174,7 +4368,7 @@
 
         const FEED_INTERVALO_MS = 60 * 1000;
         const FEED_METODOS = {
-            paypal:   { img: 'https://pngimg.com/uploads/paypal/paypal_PNG7.png', texto: c => feedMonto(c) + ' por PayPal' },
+            paypal:   { img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath fill='%23003087' d='M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z'/%3E%3Cpath fill='%23009cde' d='M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z'/%3E%3C/svg%3E", texto: c => feedMonto(c) + ' por PayPal' },
             spei:     { img: null, texto: c => feedMonto(c) + (window.MONEDA_PAYPAL === 'USD' ? ' por transferencia bancaria' : ' por SPEI') },
         };
         let feedUltimoId = null;
@@ -4427,7 +4621,11 @@
             document.getElementById('tn-motivo').textContent = (estado && estado.torneo_motivo) || '';
             tab.classList.toggle('tn-suspendido', bloquear);
             tab.classList.toggle('tn-suspendido-admin', _torneoSuspendido && !bloquear);
+            // Mientras esté en pausa no se anuncia ni se vende nada del torneo.
+            document.documentElement.classList.toggle('ng-torneo-pausa', bloquear);
+            try { localStorage.setItem('ng_torneo_pausa', bloquear ? '1' : '0'); } catch (e) {}
         }
+        document.addEventListener('DOMContentLoaded', () => { setTimeout(() => { try { verificarTorneoSuspendido(); } catch (e) {} }, 0); });
         async function verificarTorneoSuspendido() {
             try {
                 const { data, error } = await _supabase.from('estado_sitio').select('*').eq('id', 1).single();
@@ -5911,6 +6109,7 @@
             const monedasFormateadas = Number(monedas).toLocaleString('en-US');
             document.getElementById("user-balance").innerText = monedasFormateadas;
             document.querySelectorAll(".balance-placeholder").forEach(el => el.innerText = monedasFormateadas);
+            pintarEquivalenciaSaldo();
             
             if (typeof window.actualizarBotonesCanjes === 'function') {
                 window.actualizarBotonesCanjes();
@@ -5937,11 +6136,30 @@
                     btn.classList.remove('text-slate-400');
                 }
             });
+            marcarPerfilEnMenu(tabId);
             window.scrollTo({ top: 0, behavior: 'smooth' });
             mostrarHintScrollOfertas(tabId === 'tab-ofertas');
         }
 
         // Misma flechita del landing, al entrar a Ofertas. Se quita al bajar más de 150 px o a los 25 s.
+        // Referidos, Premium y Torneos ya no están en el menú del celular: se marcan como parte de Perfil.
+        function marcarPerfilEnMenu(tabId) {
+            if (!['tab-referidos', 'tab-premium', 'tab-juegos'].includes(tabId)) return;
+            document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+                if ((btn.getAttribute('onclick') || '').includes('tab-perfil')) { btn.classList.add('text-purple-400'); btn.classList.remove('text-slate-400'); }
+            });
+        }
+        // Saldo en Inicio: cuánto es en dinero (100,000 NC = $20 MXN; fuera de México, la tabla de PayPal en USD).
+        function pintarEquivalenciaSaldo() {
+            const el = document.getElementById('ng-saldo-eq');
+            if (!el) return;
+            const nc = parseInt((document.getElementById('user-balance')?.innerText || '0').replace(/[^0-9]/g, '')) || 0;
+            const mxn = nc / 5000;
+            el.textContent = window.MONEDA_PAYPAL === 'USD'
+                ? '$' + (nc / 100000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD'
+                : '$' + mxn.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+        }
+        window.addEventListener('monedaPayPalDetectada', () => setTimeout(pintarEquivalenciaSaldo, 0));
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
             if (!hint) return;
@@ -7291,7 +7509,7 @@
         }
 
         const LOGOS_CANJE = {
-            paypal: 'https://pngimg.com/uploads/paypal/paypal_PNG7.png',
+            paypal: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath fill='%23003087' d='M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z'/%3E%3Cpath fill='%23009cde' d='M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z'/%3E%3C/svg%3E",
             spei: 'data:image/png;base64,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',
             freefire: 'https://1.bp.blogspot.com/-TdUX5b7Caq8/XOwOun9Bq8I/AAAAAAAABvE/SoQnWkyMhHQDAcPmLAUmR7uF4HnsVSMsQCLcBGAs/s1600/DIAMANTES.png'
         };
@@ -8900,7 +9118,7 @@
                                 items: [{
                                     name: 'Premium Mensual',
                                     category: 'DIGITAL_GOODS',
-                                    description: '1 ticket diario, sin anuncios en NetGamer y badge Premium',
+                                    description: document.documentElement.classList.contains('ng-torneo-pausa') ? 'Sin anuncios en NetGamer, badge Premium y soporte prioritario' : '1 ticket diario, sin anuncios en NetGamer y badge Premium',
                                     unit_amount: {
                                         currency_code: 'USD',
                                         value: '2.50',
