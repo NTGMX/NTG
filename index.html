@@ -485,6 +485,26 @@
         .ng-acceso-txt small { font-size: .7rem; color: #94a3b8; font-weight: 600; margin-top: 1px; line-height: 1.25; }
         .ng-acceso-flecha { margin-left: auto; font-size: .65rem; color: #475569; }
         @media (max-width: 400px) { .ng-acceso-flecha { display: none; } .ng-acceso { padding: .75rem .65rem; gap: .55rem; } .ng-acceso-ico { width: 2.1rem; height: 2.1rem; } }
+        /* Accesos: título, cara de botón y estado en vivo */
+        .ng-accesos-titulo { font-size: .95rem; font-weight: 900; color: #fff; margin: 0 0 .65rem .15rem; }
+        @media (min-width: 640px) { .ng-accesos-titulo { font-size: 1.05rem; margin-bottom: .8rem; } }
+        .ng-acceso { cursor: pointer; flex-direction: column; align-items: flex-start; gap: .6rem; padding: .9rem; padding-right: 2.4rem; background: linear-gradient(160deg, #22304a, #1a2436); box-shadow: 0 6px 16px -10px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05); }
+        .ng-acceso:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--c) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.06); }
+        .ng-acceso:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+        .ng-acceso .ng-acceso-flecha { display: flex !important; align-items: center; justify-content: center; position: absolute; top: .8rem; right: .8rem; width: 1.5rem; height: 1.5rem; border-radius: 999px;
+            font-size: .6rem; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); transition: transform .15s; }
+        .ng-acceso:hover .ng-acceso-flecha { transform: translateX(2px); }
+        .ng-acceso-estado { align-self: flex-start; margin-top: .35rem; font-style: normal; font-size: .64rem; font-weight: 800; line-height: 1; padding: .28rem .45rem; border-radius: 999px; white-space: nowrap;
+            color: #94a3b8; background: rgba(148,163,184,.12); border: 1px solid rgba(148,163,184,.2); }
+        .ng-acceso-estado[hidden] { display: none; }
+        .ng-acceso-estado::before { content: ''; display: inline-block; width: .4rem; height: .4rem; border-radius: 999px; background: currentColor; margin-right: .3rem; vertical-align: .02rem; }
+        .ng-acceso-estado.verde { color: #6ee7b7; background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.3); }
+        .ng-acceso-estado.verde::before { box-shadow: 0 0 0 0 rgba(110,231,183,.6); animation: ngPulso 1.8s infinite; }
+        .ng-acceso-estado.ambar { color: #fcd34d; background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.3); }
+        @keyframes ngPulso { 70% { box-shadow: 0 0 0 5px rgba(110,231,183,0); } 100% { box-shadow: 0 0 0 0 rgba(110,231,183,0); } }
+        @media (prefers-reduced-motion: reduce) { .ng-acceso-estado.verde::before { animation: none; } }
+        .ng-acceso-txt small { font-size: .74rem; color: #cbd5e1; }
+        @media (max-width: 400px) { .ng-acceso { padding: .8rem; padding-right: 2.1rem; } .ng-acceso .ng-acceso-flecha { width: 1.3rem; height: 1.3rem; top: .7rem; right: .7rem; } .ng-acceso-estado { font-size: .6rem; padding: .25rem .4rem; } }
         /* Inicio en computadora: 2 columnas */
         @media (min-width: 1100px) {
             #tab-inicio.active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
@@ -2813,28 +2833,31 @@
                         </div>
                     </section>
 
+                    <section class="ng-accesos-caja" aria-labelledby="ng-accesos-titulo">
+                    <h3 id="ng-accesos-titulo" class="ng-accesos-titulo">¿Cómo quieres ganar hoy?</h3>
                     <div class="ng-accesos">
                         <button type="button" onclick="switchTab('tab-ofertas', event); cambiarMuroTab('cpx');" class="ng-acceso" style="--c:#2dd4bf">
                             <span class="ng-acceso-ico"><i class="fa-solid fa-clipboard-check"></i></span>
-                            <span class="ng-acceso-txt"><b>Encuestas</b><small>Gana NC por opinar</small></span>
+                            <span class="ng-acceso-txt"><b>Encuestas</b><small>Gana hasta 90,000 NC</small><em class="ng-acceso-estado" data-acceso="encuestas" hidden></em></span>
                             <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
                         </button>
                         <button type="button" onclick="document.getElementById('seccion-noticias').scrollIntoView({ behavior: 'smooth', block: 'center' });" class="ng-acceso" style="--c:#38bdf8">
                             <span class="ng-acceso-ico"><i class="fa-solid fa-newspaper"></i></span>
-                            <span class="ng-acceso-txt"><b>Noticias</b><small>+250 NC por noticia</small></span>
+                            <span class="ng-acceso-txt"><b>Noticias</b><small>+250 NC por noticia</small><em class="ng-acceso-estado" data-acceso="noticias" hidden></em></span>
                             <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
                         </button>
                         <button type="button" onclick="document.querySelector('.ruleta-card').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="ng-acceso" style="--c:#fbbf24">
                             <span class="ng-acceso-ico"><i class="fa-solid fa-dharmachakra"></i></span>
-                            <span class="ng-acceso-txt"><b>Ruleta</b><small>1 giro gratis al día</small></span>
+                            <span class="ng-acceso-txt"><b>Ruleta</b><small>Gira gratis cada día</small><em class="ng-acceso-estado" data-acceso="ruleta" hidden></em></span>
                             <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
                         </button>
                         <button type="button" onclick="switchTab('tab-referidos', event)" class="ng-acceso" style="--c:#34d399">
                             <span class="ng-acceso-ico"><i class="fa-solid fa-user-plus"></i></span>
-                            <span class="ng-acceso-txt"><b>Invitar</b><small>+10,000 NC por amigo</small></span>
+                            <span class="ng-acceso-txt"><b>Invitar</b><small>+10,000 NC por amigo</small><em class="ng-acceso-estado" data-acceso="invitar" hidden></em></span>
                             <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
                         </button>
                     </div>
+                    </section>
                     <span id="total-referidos-header" hidden>0</span>
 
                     <style>
@@ -6167,6 +6190,42 @@
                 : '$' + mxn.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
         }
         window.addEventListener('monedaPayPalDetectada', () => setTimeout(pintarEquivalenciaSaldo, 0));
+        // Estado en vivo de las tarjetas de Inicio. tono: 'verde' | 'ambar' | '' ; texto vacío = se oculta.
+        function ngAccesoEstado(clave, texto, tono) {
+            const el = document.querySelector('.ng-acceso-estado[data-acceso="' + clave + '"]');
+            if (!el) return;
+            el.hidden = !texto;
+            el.textContent = texto || '';
+            el.className = 'ng-acceso-estado' + (tono ? ' ' + tono : '');
+        }
+        let _ngRuletaReloj = null;
+        function pintarAccesoRuleta(girosRestantes, girosExtra) {
+            clearInterval(_ngRuletaReloj);
+            if (girosRestantes > 0) return ngAccesoEstado('ruleta', '¡Giro listo!', 'verde');
+            if (girosExtra > 0) return ngAccesoEstado('ruleta', girosExtra === 1 ? '1 giro extra' : girosExtra.toLocaleString('es-MX') + ' giros extra', 'verde');
+            const pinta = () => {
+                const min = Math.ceil(msHastaMedianocheCDMX() / 60000);
+                const h = Math.floor(min / 60), m = min % 60;
+                ngAccesoEstado('ruleta', ('Vuelve en ' + (h ? h + ' h ' : '') + (h && !m ? '' : m + ' min')).trim(), '');
+            };
+            pinta();
+            _ngRuletaReloj = setInterval(pinta, 30000);
+        }
+        // Noticias bloqueadas (candado) y amigos invitados: se leen de lo que ya pinta la página.
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnNt = document.querySelector('#seccion-noticias [data-nt]');
+            if (btnNt) {
+                const ver = () => ngAccesoEstado('noticias', btnNt.classList.contains('nt-on') ? 'Completa 1 encuesta' : '', 'ambar');
+                new MutationObserver(ver).observe(btnNt, { attributes: true, attributeFilter: ['class'] });
+                ver();
+            }
+            const ref = document.getElementById('total-referidos-header');
+            if (ref) {
+                const ver = () => { const n = parseInt((ref.textContent || '0').replace(/[^0-9]/g, '')) || 0; ngAccesoEstado('invitar', n ? 'Llevas ' + n.toLocaleString('es-MX') + (n === 1 ? ' amigo' : ' amigos') : '', 'verde'); };
+                new MutationObserver(ver).observe(ref, { childList: true, characterData: true, subtree: true });
+                ver();
+            }
+        });
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
             if (!hint) return;
@@ -6926,6 +6985,7 @@
         let _encuestasIntervalo = null;
         function pintarEncuestasDisponibles(total) {
             if (window.ntCandado) ntCandado.encuestas(total);
+            ngAccesoEstado('encuestas', total === null ? '' : total === 0 ? 'Sin encuestas ahora' : total === 1 ? '1 disponible' : total + ' disponibles', total ? 'verde' : '');
             const texto = document.getElementById('encuestas-disponibles-texto');
             if (texto) {
                 texto.textContent = total === null ? ''
@@ -7264,6 +7324,7 @@
                 btn.innerText = limiteGiros > 1 ? `🎰 ¡Girar Gratis! (${girosRestantes}/${limiteGiros})` : '🎰 ¡Girar Gratis!';
                 btn.className = 'rl-btn-girar text-sm sm:text-base';
             }
+            pintarAccesoRuleta(girosRestantes, girosExtra);
         }
 
         // ---------- Hora de reinicio diario (medianoche del centro de México) ----------
