@@ -725,6 +725,13 @@
         .pf-folio b { color: #fff; font-family: ui-monospace, monospace; font-size: .75rem; word-break: break-all; }
         .pf-folio small { color: #94a3b8; }
         @media (max-width: 480px) { .pf-pie-botones { flex-direction: column-reverse; align-items: stretch; } .pf-pie-botones button { justify-content: center; } }
+        /* Botones flotantes: cada uno solo en su sección */
+        html:not([data-tab="tab-referidos"]) #cod-burbuja { display: none !important; }
+        html:not([data-tab="tab-perfil"]) #support-bubble { display: none !important; }
+        /* Ya no van uno encima del otro: el de código ocupa el mismo lugar que el de soporte */
+        html body #cod-burbuja { bottom: 8rem; }
+        @media (min-width: 640px) { html body #cod-burbuja { right: 1.5rem; bottom: 2rem; } }
+        @media (min-width: 640px) and (max-width: 1023px) { html body #cod-burbuja { bottom: calc(88px + env(safe-area-inset-bottom)); } }
         /* Perfil sin el cuadro de tickets */
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -6313,6 +6320,7 @@
         function switchTab(tabId, e) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
+            document.documentElement.dataset.tab = tabId;
             if (window.ngAct) ngAct.seccion(tabId);
             if (tabId === 'tab-historial' && !historialCargado.ganancias) cargarHistorialGanancias();
             if (tabId === 'tab-perfil') cargarTabPerfil();
