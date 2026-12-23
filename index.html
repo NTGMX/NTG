@@ -2905,7 +2905,7 @@
                 <div id="ng-balance" class="ng-balance shrink-0">
                     <span class="ng-balance-ico" aria-hidden="true"><i class="fa-solid fa-coins"></i></span>
                     <div class="ng-balance-txt">
-                        <span class="ng-balance-etq">Tu balance</span>
+                        <span class="ng-balance-etq">Tu saldo</span>
                         <span class="ng-balance-num"><span id="user-balance" class="transition-all duration-300">0</span><small>NC</small></span>
                         <span class="ng-balance-eq">≈ <span id="user-balance-eq">$0.00 MXN</span></span>
                     </div>
@@ -5970,7 +5970,7 @@
             card.innerHTML = `
                 <div class="text-7xl mb-4">🎉</div>
                 <h2 class="text-2xl font-black text-white mb-2">¡NetCoins Acreditadas!</h2>
-                <p class="text-slate-400 text-sm mb-4">Se han añadido <strong class="text-amber-400">${ncAcreditadas} NetCoins</strong> a tu balance.</p>
+                <p class="text-slate-400 text-sm mb-4">Se han añadido <strong class="text-amber-400">${ncAcreditadas} NetCoins</strong> a tu saldo.</p>
                 <div class="text-5xl font-black text-amber-400 mb-6">+${ncAcreditadas} NC</div>
                 <button onclick="cerrarModalBonus()" class="w-full bg-purple-600 hover:bg-purple-700 font-bold py-3 rounded-2xl transition active:scale-95">
                     ¡Empezar a ganar! 🚀
@@ -7923,7 +7923,7 @@
                     + '<p class="dc-monto">' + escapeHtml(monto || metodo) + '</p>' + (monto ? '<p class="dc-metodo">' + escapeHtml(metodo) + '</p>' : '')
                     + '<span class="dc-estado">' + E[estado].texto + '</span></div>'
                     + (estado === 'Rechazado' ? '<div class="dc-motivo">' + (c.motivo_rechazo ? '<b>Motivo del rechazo</b><span>' + escapeHtml(c.motivo_rechazo) + '</span>' : '')
-                        + '<span>Tus ' + nc(c.netcoins_deducidos) + ' se devolvieron a tu balance.</span></div>' : '')
+                        + '<span>Tus ' + nc(c.netcoins_deducidos) + ' se devolvieron a tu saldo.</span></div>' : '')
                     + '<div class="dc-bloque"><h3>Seguimiento</h3><ol>' + pasos + '</ol></div>'
                     + '<div class="dc-bloque"><h3>Información del canje</h3><dl class="dc-datos">'
                     + datos.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + escapeHtml(v) + '</dd></div>').join('')
