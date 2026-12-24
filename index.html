@@ -733,14 +733,27 @@
         @media (min-width: 640px) { html body #cod-burbuja { right: 1.5rem; bottom: 2rem; } }
         @media (min-width: 640px) and (max-width: 1023px) { html body #cod-burbuja { bottom: calc(88px + env(safe-area-inset-bottom)); } }
         /* Historial de Canjes: total cobrado */
-        .hcr { background: #0f2a24; border: 1px solid #065f46; border-radius: 1rem; padding: 1.1rem 1.1rem 0.9rem; margin-bottom: 1rem; }
+        .hcr { background: #0f2a24; border: 1px solid #065f46; border-radius: 1rem; margin-bottom: 1rem; overflow: hidden; }
+        .hcr-boton { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 1.1rem; border-radius: 1rem; }
+        .hcr-boton:hover { background: rgba(16,185,129,.06); }
+        .hcr-boton:focus-visible { outline: 2px solid #34d399; outline-offset: -2px; }
+        .hcr-fila { display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; }
+        .hcr-ver { flex-shrink: 0; display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem; font-weight: 800; color: #6ee7b7; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); padding: .35rem .7rem; border-radius: 999px; margin-bottom: .35rem; }
+        .hcr-ver i { font-size: .7rem; transition: transform .25s ease; }
+        .hcr.abierto .hcr-ver i { transform: rotate(180deg); }
+        .hcr-mas { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+        .hcr.abierto .hcr-mas { grid-template-rows: 1fr; }
+        .hcr-mas-in { min-height: 0; overflow: hidden; padding: 0 1.1rem; }
+        .hcr-mas-in > :first-child { margin-top: 0; }
+        .hcr.abierto .hcr-mas-in { padding-bottom: .9rem; }
+        @media (prefers-reduced-motion: reduce) { .hcr-mas, .hcr-ver i { transition: none; } }
         .hcr[hidden] { display: none; }
-        .hcr-cab { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+        .hcr-cab { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
         .hcr-etq { font-size: .78rem; font-weight: 800; color: #6ee7b7; display: inline-flex; align-items: center; gap: .4rem; }
         .hcr-cuantos { font-size: .72rem; font-weight: 700; color: #a7f3d0; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); padding: .15rem .6rem; border-radius: 999px; }
-        .hcr-total { font-size: 2.1rem; line-height: 1.1; font-weight: 900; color: #fff; letter-spacing: -.02em; margin: .45rem 0 .1rem; font-variant-numeric: tabular-nums; }
+        .hcr-total { display: block; font-size: 2.1rem; line-height: 1.1; font-weight: 900; color: #fff; letter-spacing: -.02em; margin: .45rem 0 0; font-variant-numeric: tabular-nums; min-width: 0; }
         .hcr-total small { font-size: 1rem; font-weight: 800; color: #6ee7b7; margin-left: .25rem; }
-        .hcr-extra { font-size: .8rem; color: #a7f3d0; }
+        .hcr-extra { font-size: .8rem; color: #a7f3d0; margin: 0 0 .1rem; }
         .hcr-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem; }
         .hcr-dato { background: rgba(2, 44, 34, .65); border: 1px solid rgba(16,185,129,.15); border-radius: .7rem; padding: .55rem .7rem; min-width: 0; }
         .hcr-dato p { margin: 0; }
@@ -765,7 +778,9 @@
         .hcr-metodo b { color: #fff; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
         .hcr-nota { font-size: .68rem; color: #64748b; margin: .45rem 0 0; }
         @media (min-width: 640px) {
-            .hcr { padding: 1.3rem 1.4rem 1rem; }
+            .hcr-boton { padding: 1.3rem 1.4rem; }
+            .hcr-mas-in { padding: 0 1.4rem; }
+            .hcr.abierto .hcr-mas-in { padding-bottom: 1rem; }
             .hcr-total { font-size: 2.5rem; }
         }
         /* Perfil sin el cuadro de tickets */
@@ -6555,7 +6570,10 @@
             const valor = c => {
                 const p = String(c.tipo_premio || '');
                 const usd = p.match(/\$\s*([\d.,]+)\s*USD/i);
-                const mxn = Number(c.monto_mxn) || (() => { const m = p.match(/\$\s*([\d,]+)\s*MXN/i); return m ? parseInt(m[1].replace(/,/g, ''), 10) : 0; })();
+                // Manda el nombre del premio ("$50 MXN"): es lo que se entregó. Algunos canjes viejos
+                // tienen monto_mxn mal guardado; ese dato solo se usa si el nombre no trae el monto.
+                const enNombre = p.match(/\$\s*([\d,]+)\s*MXN/i);
+                const mxn = enNombre ? parseInt(enNombre[1].replace(/,/g, ''), 10) : (Number(c.monto_mxn) || 0);
                 if (enUsd) {
                     if (usd) return parseFloat(usd[1].replace(/,/g, ''));
                     const t = (window.PAYPAL_CONVERSIONES || {})[String(mxn)];
@@ -6586,7 +6604,11 @@
             let camino = 0, caminoDiam = 0;
             pendientes.forEach(c => { if (metodo(c.tipo_premio) === 'diamantes') caminoDiam += diamantes(c.tipo_premio); else camino += valor(c); });
 
-            const fechaDe = c => new Date(c.resuelto_en || c.created_at);
+            // Fecha de entrega; si quedó guardada antes de la solicitud (datos viejos), se usa la de solicitud.
+            const fechaDe = c => {
+                const pedido = new Date(c.created_at), entrega = c.resuelto_en ? new Date(c.resuelto_en) : null;
+                return entrega && entrega >= pedido ? entrega : pedido;
+            };
             const ultimo = entregados.slice().sort((a, b) => fechaDe(b) - fechaDe(a))[0];
             const fu = fechaDe(ultimo);
             const dias = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(fu).setHours(0, 0, 0, 0)) / 86400000);
@@ -6612,10 +6634,15 @@
                 ' <span class="n">· ' + grupos[k].n + (grupos[k].n === 1 ? ' canje' : ' canjes') + '</span></span><b>' +
                 escapeHtml(k === 'diamantes' ? grupos[k].v.toLocaleString('es-MX') + ' diamantes' : dinero(grupos[k].v)) + '</b></p>').join('');
 
+            const abierto = caja.classList.contains('abierto');
             caja.innerHTML =
-                '<div class="hcr-cab"><span class="hcr-etq"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Total que has cobrado</span>' +
-                '<span class="hcr-cuantos">' + entregados.length + (entregados.length === 1 ? ' canje entregado' : ' canjes entregados') + '</span></div>' +
-                '<p class="hcr-total">' + totalHtml + '</p>' +
+                '<button type="button" class="hcr-boton" id="hcr-boton" aria-expanded="' + abierto + '" aria-controls="hcr-mas" onclick="alternarResumenCanjes()">' +
+                    '<span class="hcr-cab"><span class="hcr-etq"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Total que has cobrado</span>' +
+                    '<span class="hcr-cuantos">' + entregados.length + (entregados.length === 1 ? ' canje entregado' : ' canjes entregados') + '</span></span>' +
+                    '<span class="hcr-fila"><span class="hcr-total">' + totalHtml + '</span>' +
+                    '<span class="hcr-ver"><span class="hcr-ver-txt">' + (abierto ? 'Ocultar detalle' : 'Ver detalle') + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></span>' +
+                '</button>' +
+                '<div class="hcr-mas" id="hcr-mas" role="region" aria-labelledby="hcr-boton"' + (abierto ? '' : ' inert') + '><div class="hcr-mas-in">' +
                 (extra ? '<p class="hcr-extra">' + escapeHtml(extra) + '</p>' : '') +
                 '<div class="hcr-datos">' +
                     '<div class="hcr-dato"><p class="t">NC canjeadas</p><p class="v">' + nc.toLocaleString('es-MX') + '</p><p class="s">en canjes entregados</p></div>' +
@@ -6625,8 +6652,21 @@
                         '<p class="s">Entregado el ' + escapeHtml(fechaLarga) + ' · ' + hace + '</p></div></div>' +
                 '</div>' +
                 '<div class="hcr-metodos">' + filas + '</div>' +
-                '<p class="hcr-nota">Solo cuentan los canjes entregados. Los rechazados no suman porque sus NC regresaron a tu saldo.</p>';
+                '<p class="hcr-nota">Solo cuentan los canjes entregados. Los rechazados no suman porque sus NC regresaron a tu saldo.</p>' +
+                '</div></div>';
             caja.hidden = false;
+        }
+        // Abre o cierra el detalle del total cobrado.
+        function alternarResumenCanjes() {
+            const caja = document.getElementById('hcr-resumen');
+            const boton = document.getElementById('hcr-boton');
+            const mas = document.getElementById('hcr-mas');
+            if (!caja || !boton || !mas) return;
+            const abrir = !caja.classList.contains('abierto');
+            caja.classList.toggle('abierto', abrir);
+            boton.setAttribute('aria-expanded', String(abrir));
+            mas.inert = !abrir;
+            boton.querySelector('.hcr-ver-txt').textContent = abrir ? 'Ocultar detalle' : 'Ver detalle';
         }
         window.addEventListener('monedaPayPalDetectada', dibujarResumenCanjes);
 
