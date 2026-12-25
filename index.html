@@ -814,22 +814,14 @@ html.sx-bloqueo,html.sx-bloqueo body{overflow:hidden!important;overscroll-behavi
 #santa-ev h2,#santa-ev p{margin:0;padding:0}
 #santa-ev .sx-cielo{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 65% 14%,rgba(255,236,190,.16),transparent 70%),linear-gradient(180deg,rgba(2,5,18,.9) 0%,rgba(8,10,34,.8) 55%,rgba(14,8,32,.78) 100%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 #santa-ev .sx-escena{position:absolute;left:0;top:0;transform-origin:0 0}
-#santa-ev .sx-intro{position:absolute;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 24px;border-radius:26px;background:linear-gradient(180deg,rgba(35,30,88,.92),rgba(15,23,42,.94));border:1px solid rgba(167,139,250,.35);box-shadow:0 30px 80px rgba(0,0,0,.55);transition:opacity .45s ease,transform .45s ease;z-index:40}
-#santa-ev .sx-intro .sx-chip{margin-top:0}
-#santa-ev .sx-intro.sx-fuera{opacity:0;transform:scale(.94);pointer-events:none}
 #santa-ev .sx-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#1c1003;border:0;font:800 16px/1.2 inherit;font-family:inherit;padding:13px 34px;border-radius:14px;cursor:pointer;box-shadow:0 8px 24px rgba(245,158,11,.35);transition:transform .15s}
 #santa-ev .sx-btn:active{transform:scale(.97)}
 #santa-ev .sx-btn:focus-visible,#santa-ev .sx-regalo:focus-visible{outline:3px solid #fde68a;outline-offset:4px;border-radius:14px}
-#santa-ev .sx-intro .sx-btn{background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;font-size:18px;padding:15px 36px;box-shadow:0 12px 36px rgba(220,38,38,.45);animation:sx-late 1.6s ease-in-out infinite}
-@keyframes sx-late{50%{transform:scale(1.05)}}
-#santa-ev .sx-vol{font-size:12.5px;color:#94a3b8}
 #santa-ev .sx-regalo{outline:none}
 #santa-ev.cel .sx-tit{font-size:21px}
 #santa-ev.cel .sx-sub{font-size:13px;padding:0 18px}
 #santa-ev.cel .sx-tarjeta .sx-chip{margin-top:30px}
-#santa-ev.cel .sx-intro{padding:26px 18px}
-#santa-ev.cel .sx-intro .sx-btn{font-size:16px;padding:14px 28px}
-@media (prefers-reduced-motion:reduce){#santa-ev .sx-nube,#santa-ev .sx-regalo.sx-listo .sx-caja,#santa-ev .sx-intro .sx-btn{animation:none}}
+@media (prefers-reduced-motion:reduce){#santa-ev .sx-nube,#santa-ev .sx-regalo.sx-listo .sx-caja{animation:none}}
 
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -7005,13 +6997,6 @@ function construir() {
       <div class="sx-nube" style="left:52%;top:46%;width:52%;height:10%;animation-duration:55s;animation-direction:reverse"></div>
       <div class="sx-luna" style="left:${V.W * lx}px;top:${V.H * ly}px;width:${lr}px;height:${lr}px"></div>
       <canvas id="sx-lienzo"></canvas>
-      <div class="sx-intro" id="sx-intro" style="left:${tj.x}px;top:${tj.y + (vista === 'pc' ? 40 : 60)}px;width:${tj.w}px">
-        <div class="sx-chip">🎄 EVENTO DE NAVIDAD · SOLO HOY</div>
-        <h2 class="sx-tit">¡Santa viene en camino a NetGamer!</h2>
-        <p class="sx-sub">Trae un regalo especial para ti. Puedes abrirlo una sola vez, hoy hasta las 11:59 p.m.</p>
-        <button type="button" class="sx-btn" id="sx-empezar">🎁 Ver mi sorpresa</button>
-        <p class="sx-vol">🔊 Sube el volumen para vivirlo completo</p>
-      </div>
       <div class="sx-tarjeta" id="sx-tarjeta" style="left:${tj.x}px;top:${tj.y}px;width:${tj.w}px;height:${tj.h}px">
         <div class="sx-chip" id="sx-chip">🎄 EVENTO DE NAVIDAD</div>
         <h2 class="sx-tit" id="sx-tit">¡Santa pasó por NetGamer!</h2>
@@ -7039,22 +7024,31 @@ function construir() {
     cont.appendChild(el);
     return { el, x, y, vuelo: null };
   });
-  $('sx-empezar').onclick = empezar;
   $('sx-genial').onclick = cerrar;
   prepararLienzo();
   requestAnimationFrame(() => raiz.classList.add('sx-activo'));
-  setTimeout(() => { try { $('sx-empezar').focus({ preventScroll: true }); } catch (e) {} }, 400);
   fase = 'intro'; raf = requestAnimationFrame(cuadro);
+  setTimeout(empezar, 500);
 }
 
 function empezar() {
-  if (fase !== 'intro') return;
+  if (fase !== 'intro' || !raiz) return;
   audio();
-  $('sx-intro').classList.add('sx-fuera');
   fase = 'vuelo'; lanzados = 0; armT = -1; jojoListo = false;
   iniciarMusica();
   setTimeout(() => vientoPaso(V.dur + .3), 700);
   t0 = performance.now() + 700;
+  if (!suena()) esperarToque();
+}
+function esperarToque() {
+  const tipos = ['pointerdown', 'touchstart', 'keydown'];
+  const activar = () => {
+    tipos.forEach(t => removeEventListener(t, activar, true));
+    const c = audio(); if (!c) return;
+    c.resume().then(() => { if (raiz && !A.mus && fase !== 'revelado') iniciarMusica(); }).catch(() => {});
+  };
+  tipos.forEach(t => addEventListener(t, activar, true));
+  setTimeout(() => { const c = A.ctx; if (c && c.state !== 'running') c.resume().then(() => { if (raiz && !A.mus && fase !== 'revelado' && suena()) { tipos.forEach(t => removeEventListener(t, activar, true)); iniciarMusica(); } }).catch(() => {}); }, 300);
 }
 
 function lanzar(i, p) {
