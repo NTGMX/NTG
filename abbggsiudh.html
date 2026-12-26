@@ -146,10 +146,10 @@
             </div>
             <div class="hidden 2xl:flex items-center gap-1 ml-4 bg-slate-800 rounded-xl p-1">
                 <button id="modulo-btn-soporte" onclick="cambiarModulo('soporte')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white transition">
-                    <i class="fa-solid fa-headset mr-1.5"></i>Soporte
+                    <i class="fa-solid fa-headset mr-1.5"></i>Soporte <span id="badge-soporte" class="hidden ml-1 bg-rose-500 text-white rounded-full px-1.5 text-[10px]"></span>
                 </button>
                 <button id="modulo-btn-canjes" onclick="cambiarModulo('canjes')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
-                    <i class="fa-solid fa-gift mr-1.5"></i>Canjes
+                    <i class="fa-solid fa-gift mr-1.5"></i>Canjes <span id="badge-canjes" class="hidden ml-1 bg-sky-400 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
                 </button>
                 <button id="modulo-btn-estadisticas" onclick="cambiarModulo('estadisticas')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
                     <i class="fa-solid fa-chart-line mr-1.5"></i>Estadísticas
@@ -201,10 +201,10 @@
     </style>
     <div id="menu-modulos-movil" class="2xl:hidden flex items-center gap-1.5 px-3 py-2 bg-slate-900 border-b border-slate-700/50 overflow-x-auto flex-shrink-0">
         <button id="modulo-btn-soporte-mobile" onclick="cambiarModulo('soporte')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-purple-600 text-white transition">
-            <i class="fa-solid fa-headset mr-1.5"></i>Soporte
+            <i class="fa-solid fa-headset mr-1.5"></i>Soporte <span id="badge-soporte-mobile" class="hidden ml-1 bg-rose-500 text-white rounded-full px-1.5 text-[10px]"></span>
         </button>
         <button id="modulo-btn-canjes-mobile" onclick="cambiarModulo('canjes')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
-            <i class="fa-solid fa-gift mr-1.5"></i>Canjes
+            <i class="fa-solid fa-gift mr-1.5"></i>Canjes <span id="badge-canjes-mobile" class="hidden ml-1 bg-sky-400 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
         </button>
         <button id="modulo-btn-estadisticas-mobile" onclick="cambiarModulo('estadisticas')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
             <i class="fa-solid fa-chart-line mr-1.5"></i>Estadísticas
@@ -1233,6 +1233,8 @@ async function entrarAlPanel(user) {
     cargarRevisionTorre();
     actualizarBadgeOpiniones();
     suscribirOpinionesRealtime();
+    actualizarBadgeCanjes();
+    suscribirCanjesRealtime();
 }
 
 function suscribirAnunciosRealtime() {
@@ -1300,6 +1302,7 @@ function renderTicketsList() {
     document.getElementById('tickets-count').textContent = lista.length;
 
     const sinLeer = todosLosTickets.filter(t => t.unread_admin > 0).length;
+    pintarBadgeModulo('soporte', sinLeer);
     const badge = document.getElementById('unread-badge');
     if (sinLeer > 0) {
         badge.classList.remove('hidden');
@@ -2077,6 +2080,31 @@ async function eliminarOpinion(id) {
     pintarStatsOpiniones();
     pintarOpiniones();
     mostrarToast('Opinión eliminada', 'success');
+}
+
+function pintarBadgeModulo(modulo, n) {
+    document.querySelectorAll(`#badge-${modulo}, #badge-${modulo}-mobile`).forEach(b => {
+        b.textContent = n > 99 ? '99+' : n;
+        b.classList.toggle('hidden', !n);
+    });
+}
+
+async function actualizarBadgeCanjes() {
+    const { count, error } = await _supabase.from('retiros_pendientes').select('id', { count: 'exact', head: true }).eq('estatus', 'Pendiente');
+    if (!error) pintarBadgeModulo('canjes', count || 0);
+}
+
+function suscribirCanjesRealtime() {
+    _supabase
+        .channel('admin-canjes-contador')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'retiros_pendientes' }, async () => {
+            mostrarToast('🎁 Nuevo canje pendiente', 'info');
+            if (moduloActivo === 'canjes') await cargarCanjes();
+            else await actualizarBadgeCanjes();
+        })
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'retiros_pendientes' }, () => actualizarBadgeCanjes())
+        .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'retiros_pendientes' }, () => actualizarBadgeCanjes())
+        .subscribe();
 }
 
 function pintarBadgeOpiniones(n) {
@@ -2920,6 +2948,7 @@ function renderListaCanjes() {
 
 function actualizarStatsCanjes() {
     const pendientes = todosLosCanjes.filter(c => c.estatus === 'Pendiente').length;
+    pintarBadgeModulo('canjes', pendientes);
     const procesados = todosLosCanjes.filter(c => c.estatus === 'Procesado').length;
     const rechazados = todosLosCanjes.filter(c => c.estatus === 'Rechazado').length;
     const total = todosLosCanjes.length;
