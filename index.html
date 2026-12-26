@@ -859,6 +859,18 @@
         .ng-faq-pie { display: flex; align-items: center; gap: .5rem; margin: .4rem 0 0; padding-top: .9rem; border-top: 1px solid #334155; font-size: .82rem; color: #94a3b8; }
         .ng-faq-pie i { color: #6ee7b7; }
         @media (min-width: 768px) { .ng-faq { padding: 1.5rem; } }
+        .cpx-tj-vacio { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .55rem; padding: 1.6rem 1rem; border-radius: 1rem; background: #0f172a; border: 1px dashed #334155; }
+        .cpx-tj-vacio > b { font-size: 1.05rem; font-weight: 900; color: #fff; }
+        .cpx-tj-vacio > p { font-size: .86rem; line-height: 1.55; color: #94a3b8; max-width: 30rem; margin: 0; }
+        .cpx-vacio-ico { width: 3rem; height: 3rem; border-radius: 1rem; display: grid; place-items: center; font-size: 1.3rem; color: #2dd4bf; background: rgba(45,212,191,.12); border: 1px solid rgba(45,212,191,.35); }
+        .cpx-vacio-perfil { display: flex; gap: .6rem; align-items: flex-start; text-align: left; max-width: 30rem; margin-top: .3rem; padding: .7rem .8rem; border-radius: .8rem; background: rgba(124,58,237,.12); border: 1px solid rgba(167,139,250,.35); font-size: .84rem; line-height: 1.5; color: #cbd5e1; }
+        .cpx-vacio-perfil i { color: #c4b5fd; margin-top: .2rem; }
+        .cpx-vacio-perfil b { color: #fff; }
+        .cpx-vacio-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .4rem; }
+        .cpx-vacio-btn { display: inline-flex; align-items: center; gap: .45rem; border: 0; border-radius: .8rem; padding: .7rem 1rem; font-size: .86rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #14b8a6, #0d9488); cursor: pointer; box-shadow: 0 8px 20px rgba(20,184,166,.25); }
+        .cpx-vacio-btn:active { transform: scale(.97); }
+        .cpx-vacio-sec { background: #1e293b; border: 1px solid #334155; box-shadow: none; color: #e2e8f0; }
+        .cpx-vacio-link { margin-top: .2rem; background: none; border: 0; color: #c4b5fd; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -3335,7 +3347,7 @@
                                 Monlix
                             </button>
                         </div>
-                        <div id="muro-cpx" class="muro-panel">
+                        <div id="muro-cpx" class="muro-panel cpx-modo-tarjetas">
                             <div id="cpx-tarjetas">
                                 <div class="cpx-tj-cabeza">
                                     <div>
@@ -6837,6 +6849,44 @@
             setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
         }
 
+        function pintarSinEncuestasCpx(lista, fallo) {
+            lista.innerHTML = fallo
+                ? '<div class="cpx-tj-vacio"><span class="cpx-vacio-ico"><i class="fa-solid fa-wifi"></i></span>'
+                    + '<b>No pudimos cargar las encuestas</b>'
+                    + '<p>Revisa tu conexión a internet e intenta de nuevo.</p>'
+                    + '<div class="cpx-vacio-botones"><button type="button" class="cpx-vacio-btn" onclick="cargarTarjetasCpx(true)"><i class="fa-solid fa-rotate-right"></i> Intentar de nuevo</button></div></div>'
+                : '<div class="cpx-tj-vacio"><span class="cpx-vacio-ico"><i class="fa-solid fa-clipboard-list"></i></span>'
+                    + '<b>Por ahora no hay encuestas para ti</b>'
+                    + '<p>Las encuestas cambian a cada rato. Vuelve a revisar en un rato: llegan nuevas a distintas horas del día.</p>'
+                    + '<div class="cpx-vacio-perfil"><i class="fa-solid fa-user-pen"></i><span><b>¿Eres nuevo?</b> Completa tu perfil de encuestas: son unas preguntas rápidas que ayudan a que te lleguen encuestas.</span></div>'
+                    + '<div class="cpx-vacio-botones">'
+                    + '<button type="button" class="cpx-vacio-btn" onclick="abrirPerfilCpx()"><i class="fa-solid fa-user-pen"></i> Completar mi perfil de encuestas</button>'
+                    + '<button type="button" class="cpx-vacio-btn cpx-vacio-sec" onclick="cargarTarjetasCpx(true)"><i class="fa-solid fa-rotate-right"></i> Buscar de nuevo</button>'
+                    + '</div>'
+                    + '<button type="button" class="cpx-vacio-link" onclick="abrirFaqGanar(\'faq-sin-encuestas\')"><i class="fa-solid fa-circle-question"></i> ¿Por qué no me salen encuestas?</button></div>';
+        }
+        function abrirPerfilCpx() {
+            const v = window.open('about:blank', '_blank');
+            if (v) paginaVerificando(v);
+            const cerrar = () => { if (v && !v.closed) v.close(); };
+            hayVpnAhora().then(async hayVpn => {
+                if (hayVpn) { cerrar(); return; }
+                let url = '';
+                try {
+                    const { data } = await _supabase.functions.invoke('cpx-url', { body: {} });
+                    url = data && typeof data.url === 'string' ? data.url : '';
+                } catch (e) {}
+                if (!url.startsWith('https://offers.cpx-research.com/')) {
+                    cerrar();
+                    mostrarNotificacion('No pudimos abrir tus encuestas. Intenta de nuevo en un momento.', 'error');
+                    return;
+                }
+                if (v && !v.closed) { try { v.opener = null; } catch (e) {} v.location.replace(url); }
+                else window.open(url, '_blank', 'noopener');
+                _cpxTjAbierta = true;
+            });
+        }
+
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
             if (!hint) return;
@@ -7616,7 +7666,7 @@
         function abrirEncuestasCpx() {
             const muro = document.getElementById('muro-cpx');
             if (!muro) return;
-            if (muro.dataset.modo === 'muro') { cargarMuroCpx(); return; }
+            delete muro.dataset.modo;
             cargarTarjetasCpx(false);
         }
         function crearTarjetaCpx(e) {
@@ -7669,8 +7719,8 @@
                 _cpxTarjetas = encuestas;
                 _cpxTjHora = Date.now();
                 if (!encuestas.length) {
-                    muro.classList.remove('cpx-con-tarjetas', 'cpx-modo-tarjetas');
-                    cargarMuroCpx();
+                    muro.classList.remove('cpx-con-tarjetas');
+                    pintarSinEncuestasCpx(lista, false);
                     return;
                 }
                 muro.classList.add('cpx-con-tarjetas');
@@ -7678,8 +7728,8 @@
                 encuestas.forEach(e => lista.appendChild(crearTarjetaCpx(e)));
             } catch (err) {
                 console.error('CPX tarjetas:', err);
-                muro.classList.remove('cpx-modo-tarjetas');
-                cargarMuroCpx();
+                _cpxTarjetas = null;
+                pintarSinEncuestasCpx(lista, true);
             } finally {
                 _cpxTjCargando = false;
             }
@@ -7752,7 +7802,7 @@
                 const panel = document.querySelector('.muro-panel:not(.hidden)');
                 if (!panel || !panel.offsetParent) return;
                 const muro = panel.id.replace('muro-', '');
-                if (muro === 'cpx') { if (panel.dataset.modo === 'muro' || !panel.classList.contains('cpx-modo-tarjetas')) cargarMuroCpx(); }
+                if (muro === 'cpx') cargarTarjetasCpx(true);
                 else inicializarIframeMuro(muro);
             });
         }
