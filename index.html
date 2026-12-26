@@ -747,6 +747,81 @@
             .hcr.abierto .hcr-mas-in { padding-bottom: 1rem; }
             .hcr-total { font-size: 2.5rem; }
         }
+        .r15-heroe { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: center; }
+        .r15-heroe-txt { text-align: center; }
+        .r15-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .68rem; font-weight: 800; letter-spacing: .16em; color: #c4b5fd; background: rgba(124,58,237,.16); border: 1px solid rgba(167,139,250,.38); padding: .32rem .7rem; border-radius: 999px; }
+        .ref-heroe .r15-heroe h2 { margin-top: .7rem; }
+        .r15-oro { background: linear-gradient(135deg, #fde68a, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .r15-sub { margin-top: .6rem !important; font-size: .92rem; line-height: 1.55; color: #cbd5e1; }
+        .r15-sub strong { color: #fff; }
+        .r15-insignias { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-top: .85rem; }
+        .r15-insignias span { display: inline-flex; align-items: center; gap: .35rem; font-size: .76rem; font-weight: 700; color: #e2e8f0; background: rgba(15,23,42,.6); border: 1px solid #334155; padding: .38rem .65rem; border-radius: .6rem; }
+        .r15-insignias i { color: #4ade80; }
+        .r15-aro { position: relative; width: 9.5rem; height: 9.5rem; margin: 0 auto; }
+        .r15-aro svg { width: 100%; height: 100%; }
+        .r15-aro > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .r15-aro b { font-size: 2.3rem; font-weight: 900; color: #fff; line-height: 1; }
+        .r15-aro span { font-size: .7rem; font-weight: 700; color: #c4b5fd; margin-top: .25rem; line-height: 1.3; }
+        .r15-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+        .r15-titulo small { font-size: .75rem; color: #64748b; }
+        .r15-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .85rem; }
+        .r15-stat { background: #0f172a; border: 1px solid #334155; border-radius: 1rem; padding: .8rem .85rem; min-width: 0; }
+        .r15-stat > span { display: flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 700; color: #94a3b8; }
+        .r15-stat > span i { color: #a78bfa; }
+        .r15-stat > b { display: block; font-size: 1.35rem; font-weight: 900; color: #fff; margin-top: .3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .r15-stat > b small { font-size: .6em; color: #fcd34d; }
+        .r15-stat > em { display: block; font-style: normal; font-size: .74rem; font-weight: 700; color: #6ee7b7; margin-top: .1rem; }
+        .r15-bonos-ant { margin-top: .75rem !important; font-size: .8rem; color: #94a3b8; line-height: 1.45; }
+        .r15-bonos-ant strong { color: #e2e8f0; }
+        .r15-actividad, .r15-invitados { display: flex; flex-direction: column; gap: .55rem; margin-top: .85rem; }
+        .r15-evento { display: flex; align-items: center; gap: .7rem; background: #0f172a; border: 1px solid #334155; border-radius: .9rem; padding: .7rem .8rem; }
+        .r15-av { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; font-size: .85rem; flex-shrink: 0; }
+        .r15-ev-txt { flex: 1; min-width: 0; }
+        .r15-ev-txt p { font-size: .84rem; color: #e2e8f0; line-height: 1.35; overflow-wrap: anywhere; }
+        .r15-ev-txt b { color: #fff; }
+        .r15-ev-txt small, .r15-ev-nc small { font-size: .7rem; color: #64748b; }
+        .r15-ev-nc { text-align: right; flex-shrink: 0; }
+        .r15-ev-nc b { display: block; color: #4ade80; font-weight: 900; font-size: .9rem; white-space: nowrap; }
+        .r15-rev .r15-ev-nc b { color: #f87171; }
+        .r15-amigo { background: #0f172a; border: 1px solid #334155; border-radius: .9rem; padding: .75rem; }
+        .r15-amigo-arriba { display: flex; align-items: center; gap: .65rem; }
+        .r15-amigo-nom { flex: 1; min-width: 0; }
+        .r15-amigo-nom b { display: block; color: #fff; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .r15-amigo-nom small { font-size: .72rem; color: #64748b; }
+        .r15-estado { font-size: .7rem; font-weight: 800; padding: .25rem .55rem; border-radius: 999px; white-space: nowrap; }
+        .r15-act { background: rgba(34,197,94,.13); color: #4ade80; }
+        .r15-ina { background: rgba(148,163,184,.13); color: #94a3b8; }
+        .r15-esp { background: rgba(245,158,11,.13); color: #fbbf24; }
+        .r15-amigo-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: .6rem; }
+        .r15-amigo-datos div { background: #1e293b; border-radius: .6rem; padding: .45rem .3rem; text-align: center; min-width: 0; }
+        .r15-amigo-datos span { display: block; font-size: .66rem; font-weight: 700; color: #64748b; }
+        .r15-amigo-datos b { font-size: .82rem; color: #e2e8f0; }
+        .r15-amigo-datos b.r15-com { color: #fcd34d; }
+        .r15-calc label { display: flex; justify-content: space-between; gap: .5rem; font-size: .82rem; color: #cbd5e1; font-weight: 600; margin: .85rem 0 .45rem; }
+        .r15-calc label b { color: #fcd34d; white-space: nowrap; }
+        .r15-calc input[type=range] { width: 100%; accent-color: #8b5cf6; }
+        .r15-reparto { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: .75rem; }
+        .r15-lado { border-radius: .9rem; padding: .7rem; border: 1px solid; min-width: 0; }
+        .r15-suyo { background: rgba(59,130,246,.08); border-color: rgba(96,165,250,.3); }
+        .r15-tu { background: rgba(245,158,11,.08); border-color: rgba(251,191,36,.35); }
+        .r15-lado span { font-size: .72rem; font-weight: 700; color: #94a3b8; }
+        .r15-lado b { display: block; font-size: 1.15rem; font-weight: 900; margin-top: .2rem; white-space: nowrap; }
+        .r15-suyo b { color: #93c5fd; }
+        .r15-tu b { color: #fcd34d; }
+        .r15-lado em { display: block; font-style: normal; font-size: .68rem; color: #64748b; margin-top: .1rem; }
+        .r15-nota { font-size: .74rem; color: #64748b; margin-top: .6rem !important; line-height: 1.45; }
+        .r15-estimado { margin-top: .9rem; padding-top: .3rem; border-top: 1px solid #334155; }
+        .r15-res { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .85rem; background: linear-gradient(135deg, rgba(124,58,237,.2), rgba(79,70,229,.1)); border: 1px solid rgba(167,139,250,.38); border-radius: .9rem; padding: .75rem .85rem; }
+        .r15-res span { font-size: .78rem; color: #c4b5fd; font-weight: 700; }
+        .r15-res b { display: block; font-size: 1.2rem; color: #fff; font-weight: 900; text-align: right; white-space: nowrap; }
+        .r15-res em { display: block; font-style: normal; text-align: right; font-size: .72rem; color: #6ee7b7; font-weight: 700; }
+        @media (min-width: 768px) {
+            .r15-heroe { grid-template-columns: 1fr 11rem; gap: 1.5rem; }
+            .r15-heroe-txt { text-align: left; }
+            .r15-insignias { justify-content: flex-start; }
+            .ref-heroe .r15-heroe h2 { text-align: left; }
+            .r15-stats { grid-template-columns: repeat(4, 1fr); }
+        }
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -2208,7 +2283,7 @@
                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Lee noticias y gana más NetCoins
                 </p>
                 <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Invita con tu enlace o código: tú ganas 25,000 NC y tu amigo 5,000 NC
+                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Invita amigos y gana el 15% de todo lo que ganen en encuestas
                 </p>
                 <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
                     <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Canjea por PayPal o SPEI
@@ -2431,8 +2506,8 @@
                     <div class="tarjeta-landing">
                         <span class="icono-caja bg-emerald-500/10 text-emerald-400"><i class="fa-solid fa-user-plus"></i></span>
                         <h4 class="text-lg font-black mt-5 mb-2">Invita amigos</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Comparte tu enlace o tu código: tú ganas 25,000 NC y tu amigo 5,000 NC cuando se registra.</p>
-                        <span class="tarjeta-premio">+25,000 NC por amigo</span>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">Comparte tu enlace o tu código y gana el 15% de todo lo que tus amigos ganen en encuestas. Ellos reciben 5,000 NC extra al registrarse.</p>
+                        <span class="tarjeta-premio">15% de lo que ganen</span>
                     </div>
                 </div>
             </section>
@@ -2635,14 +2710,14 @@
                     </button>
                 </form>
                 <p class="text-center text-xs text-slate-400 mt-2">
-                    ¿No tienes cuenta? <button type="button" onclick="toggleAuthViews(false)" class="text-amber-400 hover:underline font-semibold">¡Regístrate y recibe 20,000 NC gratis!</button>
+                    ¿No tienes cuenta? <button type="button" onclick="toggleAuthViews(false)" class="text-amber-400 hover:underline font-semibold">¡Regístrate y recibe 10,000 NC gratis!</button>
                 </p>
             </div>
 
             <div id="register-view" class="hidden">
                 <div class="bg-gradient-to-r from-amber-500/20 to-yellow-500/10 border border-amber-500/40 rounded-2xl px-3 py-2 mb-3 text-center">
                     <p class="text-amber-400 font-extrabold text-xs sm:text-sm">🎁 ¡Regístrate y recibe</p>
-                    <p class="text-2xl sm:text-3xl font-black text-amber-300">20,000 NC</p>
+                    <p class="text-2xl sm:text-3xl font-black text-amber-300">10,000 NC</p>
                     <p class="text-amber-400/70 text-xs mt-0">de regalo al verificar</p>
                 </div>
                 <h2 class="text-base sm:text-lg font-bold mb-2.5 text-center">Crear Cuenta</h2>
@@ -2943,7 +3018,7 @@
                         </button>
                         <button type="button" onclick="switchTab('tab-referidos', event)" class="ng-acceso" style="--c:#34d399">
                             <span class="ng-acceso-ico"><i class="fa-solid fa-user-plus"></i></span>
-                            <span class="ng-acceso-txt"><b>Invitar</b><small>+25,000 NC por amigo</small><em class="ng-acceso-estado" data-acceso="invitar" hidden></em></span>
+                            <span class="ng-acceso-txt"><b>Invitar</b><small>15% de lo que ganen</small><em class="ng-acceso-estado" data-acceso="invitar" hidden></em></span>
                             <i class="fa-solid fa-chevron-right ng-acceso-flecha"></i>
                         </button>
                     </div>
@@ -3117,7 +3192,7 @@
                     <div id="ng-inicio-invita" class="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border border-emerald-500/30 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mt-4">
                         <div>
                             <h3 class="text-base sm:text-lg font-extrabold text-emerald-400 mb-1"><i class="fa-solid fa-user-plus mr-2"></i>¡Invita amigos y gana!</h3>
-                            <p class="text-slate-300 text-xs sm:text-sm">Por cada amigo que se registre con tu enlace o código, <strong class="text-white">tú ganas 25,000 NC</strong> y <strong class="text-white">tu amigo gana 5,000 NC</strong>.</p>
+                            <p class="text-slate-300 text-xs sm:text-sm">Gana el <strong class="text-white">15% de todo lo que ganen tus amigos</strong> en encuestas. Ellos reciben <strong class="text-white">5,000 NC extra</strong> al registrarse con tu enlace o código.</p>
                         </div>
                         <button onclick="switchTab('tab-referidos', event)"
                             class="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition w-full sm:w-auto text-center">
@@ -3259,20 +3334,23 @@
 
                     <div class="ref-heroe">
                         <span class="nv-capa nv-solo" aria-hidden="true"></span>
-                        <h2>Invita a un amigo y los dos ganan</h2>
-                        <div class="ref-premios">
-                            <div class="ref-premio ref-premio-tu">
-                                <p class="ref-quien"><i class="fa-solid fa-user"></i> Tú ganas</p>
-                                <p class="ref-monto">25,000 <span>NC</span></p>
-                                <p class="ref-por">por cada amigo que use tu enlace o código</p>
+                        <div class="r15-heroe">
+                            <div class="r15-heroe-txt">
+                                <span class="r15-chip"><i class="fa-solid fa-users"></i> PROGRAMA DE REFERIDOS</span>
+                                <h2>Gana el <span class="r15-oro">15%</span> de todo lo que ganen tus amigos</h2>
+                                <p class="r15-sub">Cada vez que un amigo que invitaste completa una encuesta u oferta, tú recibes un 15% extra. <strong>Tu amigo recibe el 100% de lo suyo:</strong> tu comisión la pone NetGamer, a él no se le descuenta nada.</p>
+                                <div class="r15-insignias">
+                                    <span><i class="fa-solid fa-check"></i> Sin límite de amigos</span>
+                                    <span><i class="fa-solid fa-check"></i> En cada encuesta, siempre</span>
+                                    <span><i class="fa-solid fa-check"></i> Se acredita al instante</span>
+                                </div>
                             </div>
-                            <div class="ref-premio ref-premio-amigo">
-                                <p class="ref-quien"><i class="fa-solid fa-user-plus"></i> Tu amigo gana</p>
-                                <p class="ref-monto">5,000 <span>NC</span></p>
-                                <p class="ref-por">por registrarse con tu enlace o código</p>
+                            <div class="r15-aro" aria-hidden="true">
+                                <svg viewBox="0 0 120 120"><defs><linearGradient id="r15-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#r15-grad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="277.7" transform="rotate(-90 60 60)"/></svg>
+                                <div><b>15%</b><span>de cada encuesta<br>de tus amigos</span></div>
                             </div>
                         </div>
-                        <p class="ref-nota"><i class="fa-solid fa-circle-plus"></i><span>Tu amigo también recibe su bono de bienvenida de 20,000 NC. Puedes invitar a todos los amigos que quieras, siempre que tengan 18 años o más.</span></p>
+                        <p class="ref-nota"><i class="fa-solid fa-gift"></i><span>Tu amigo recibe <strong>5,000 NC extra</strong> por registrarse con tu enlace o código, además de su bono de bienvenida de 10,000 NC. Solo para mayores de 18 años.</span></p>
                     </div>
 
                     <div class="ref-caja ref-caja-enlace">
@@ -3294,7 +3372,7 @@
                     <div id="ref-caja-codigo" class="ref-caja" hidden>
                         <h3>Este es tu código</h3>
                         <p class="ref-ayuda">Para amigos que crearon su cuenta sin tu enlace. Tienen <strong>3 días</strong> desde que se registran para escribirlo en el botón de regalo <i class="fa-solid fa-gift" style="color:#6ee7b7"></i> que aparece en su pantalla.</p>
-                        <p class="ref-igual"><i class="fa-solid fa-equals"></i><span>Ganan lo mismo que con el enlace: <strong>tú 25,000 NC</strong> y <strong>tu amigo 5,000 NC</strong>.</span></p>
+                        <p class="ref-igual"><i class="fa-solid fa-equals"></i><span>Funciona igual que el enlace: <strong>tu amigo recibe 5,000 NC</strong> y <strong>tú ganas el 15%</strong> de cada encuesta que complete.</span></p>
                         <div class="ref-codigo-fila">
                             <p id="ref-mi-codigo" class="ref-codigo"></p>
                             <button type="button" id="ref-copiar-codigo" onclick="codInv.copiar()" class="ref-btn ref-btn-copiar"><i class="fa-solid fa-copy"></i> <span>Copiar código</span></button>
@@ -3302,13 +3380,27 @@
                     </div>
 
                     <div class="ref-caja">
-                        <h3>Tus invitaciones</h3>
-                        <div class="ref-totales">
-                            <div><p id="stat-total-referidos" class="ref-total">0</p><p class="ref-total-texto">amigos registrados</p></div>
-                            <div><p class="ref-total ref-total-nc"><span id="stat-nc-referidos">0</span> NC</p><p class="ref-total-texto">ganadas por invitar</p></div>
+                        <div class="r15-titulo"><h3>Tus resultados</h3><small>Se actualiza al momento</small></div>
+                        <div class="r15-stats">
+                            <div class="r15-stat"><span><i class="fa-solid fa-users"></i> Amigos invitados</span><b id="stat-total-referidos">0</b></div>
+                            <div class="r15-stat"><span><i class="fa-solid fa-bolt"></i> Activos (30 días)</span><b id="r15-activos">0</b><em>contestaron encuestas</em></div>
+                            <div class="r15-stat"><span><i class="fa-solid fa-coins"></i> Ganado por comisiones</span><b><span id="stat-nc-referidos">0</span> <small>NC</small></b><em id="r15-ganado-mxn">≈ $0.00 MXN</em></div>
+                            <div class="r15-stat"><span><i class="fa-solid fa-calendar-day"></i> Este mes</span><b><span id="r15-mes">0</span> <small>NC</small></b><em id="r15-mes-mxn">≈ $0.00 MXN</em></div>
                         </div>
-                        <div id="lista-referidos" class="ref-amigos">
-                            <p class="ref-vacio">Cuando un amigo use tu enlace o tu código, aparecerá aquí.</p>
+                        <p id="r15-bonos-ant" class="r15-bonos-ant" hidden></p>
+                    </div>
+
+                    <div class="ref-caja">
+                        <div class="r15-titulo"><h3>Actividad de tus amigos</h3><small>En vivo</small></div>
+                        <div id="r15-actividad" class="r15-actividad">
+                            <p class="ref-vacio">Aquí verás cada encuesta que completen tus amigos y lo que ganaste por ella.</p>
+                        </div>
+                    </div>
+
+                    <div class="ref-caja">
+                        <div class="r15-titulo"><h3>Tus invitados</h3><small id="r15-cuantos"></small></div>
+                        <div id="lista-referidos" class="r15-invitados">
+                            <p class="ref-vacio">Cuando un amigo use tu enlace o tu código, aparecerá aquí con lo que te ha generado.</p>
                         </div>
                     </div>
 
@@ -3316,46 +3408,69 @@
                         <div class="ref-caja">
                             <h3>Cómo funciona</h3>
                             <ol class="ref-pasos">
-                                <li><span class="ref-num">1</span><div><p class="ref-t">Manda tu enlace o tu código a un amigo</p><p class="ref-d">Con los dos ganan lo mismo. El enlace es lo más fácil: solo lo abre y se registra.</p></div></li>
-                                <li><span class="ref-num">2</span><div><p class="ref-t">Tu amigo crea su cuenta</p><p class="ref-d"><strong>Con enlace:</strong> lo abre y verifica su correo en esa misma página, sin cerrarla.<br><strong>Con código:</strong> crea su cuenta, toca el botón de regalo y lo escribe.</p></div></li>
-                                <li><span class="ref-num">3</span><div><p class="ref-t">Las NetCoins llegan solas</p><p class="ref-d">Con enlace o con código, tú recibes 25,000 NC y tu amigo 5,000 NC.</p></div></li>
+                                <li><span class="ref-num">1</span><div><p class="ref-t">Comparte tu enlace o tu código</p><p class="ref-d">Mándalo por WhatsApp o redes. Tu amigo se registra con tu enlace, o escribe tu código en sus primeros 3 días.</p></div></li>
+                                <li><span class="ref-num">2</span><div><p class="ref-t">Tu amigo contesta encuestas</p><p class="ref-d">Cada encuesta u oferta que complete le paga a él completa, igual que a cualquier usuario. No pierde nada por usar tu código.</p></div></li>
+                                <li><span class="ref-num">3</span><div><p class="ref-t">Tú recibes el 15% extra</p><p class="ref-d">En cuanto a tu amigo se le acreditan sus NC, a ti te llega el 15% automáticamente. Lo ves en tu saldo y en tu historial.</p></div></li>
                             </ol>
                         </div>
 
-                        <div class="ref-caja">
-                            <h3>Para que tu invitación cuente</h3>
-                            <ul class="ref-lista">
-                                <li class="si"><i class="fa-solid fa-check"></i><span>Con tu enlace, tu amigo debe ser <strong>nuevo</strong> en NetGamer.</span></li>
-                                <li class="si"><i class="fa-solid fa-check"></i><span>Con tu código, debe escribirlo en los <strong>3 días</strong> siguientes a crear su cuenta.</span></li>
-                                <li class="si"><i class="fa-solid fa-check"></i><span>Debe registrarse desde <strong>su propio celular o computadora</strong> y con <strong>su propio internet</strong>.</span></li>
-                                <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta si usa <strong>tu mismo Wi‑Fi</strong>.</span></li>
-                                <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta si usa <strong>VPN</strong>.</span></li>
-                                <li class="no"><i class="fa-solid fa-xmark"></i><span>No cuenta invitarte a ti mismo ni crear cuentas falsas.</span></li>
-                            </ul>
+                        <div class="ref-caja r15-calc">
+                            <h3>Calcula tu ganancia</h3>
+                            <label for="r15-r-enc">Tu amigo completa una encuesta de <b id="r15-c-enc">90,000 NC</b></label>
+                            <input type="range" id="r15-r-enc" min="1000" max="100000" step="1000" value="90000">
+                            <div class="r15-reparto">
+                                <div class="r15-lado r15-suyo"><span><i class="fa-solid fa-user"></i> Tu amigo recibe</span><b id="r15-c-amigo">90,000 NC</b><em id="r15-c-amigo-mxn">≈ $18.00 MXN · el 100%</em></div>
+                                <div class="r15-lado r15-tu"><span><i class="fa-solid fa-gift"></i> Tú recibes</span><b id="r15-c-tu">+13,500 NC</b><em id="r15-c-tu-mxn">≈ $2.70 MXN · el 15% extra</em></div>
+                            </div>
+                            <p class="r15-nota">Tu comisión es adicional: no sale de lo que gana tu amigo.</p>
+                            <div class="r15-estimado">
+                                <label for="r15-r-am">Amigos que contestan encuestas <b id="r15-c-am">5 amigos</b></label>
+                                <input type="range" id="r15-r-am" min="1" max="50" step="1" value="5">
+                                <label for="r15-r-mes">Cada uno gana al mes <b id="r15-c-mes">150,000 NC</b></label>
+                                <input type="range" id="r15-r-mes" min="10000" max="500000" step="10000" value="150000">
+                                <div class="r15-res"><span>Tú podrías ganar al mes</span><div><b id="r15-c-total">112,500 NC</b><em id="r15-c-total-mxn">≈ $22.50 MXN</em></div></div>
+                                <p class="r15-nota">Es solo un ejemplo: lo que ganes depende de las encuestas que de verdad completen tus amigos.</p>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="ref-caja">
+                        <h3>Para que tu comisión cuente</h3>
+                        <ul class="ref-lista">
+                            <li class="si"><i class="fa-solid fa-check"></i><span>El 15% se calcula sobre lo que tu amigo gana en <strong>encuestas y ofertas</strong>. No cuentan bonos, ruleta, regalos ni referidos.</span></li>
+                            <li class="si"><i class="fa-solid fa-check"></i><span>Recibes tu comisión mientras <strong>tu cuenta y la de tu amigo estén activas</strong>.</span></li>
+                            <li class="si"><i class="fa-solid fa-check"></i><span>Tu amigo debe registrarse desde <strong>su propio celular o computadora</strong> y con <strong>su propio internet</strong>.</span></li>
+                            <li class="no"><i class="fa-solid fa-xmark"></i><span>Si una encuesta de tu amigo es <strong>rechazada o revertida</strong>, se descuenta la comisión de esa encuesta.</span></li>
+                            <li class="no"><i class="fa-solid fa-xmark"></i><span>No hay comisión si usan <strong>el mismo Wi‑Fi</strong>, <strong>VPN</strong> o cuentas duplicadas.</span></li>
+                            <li class="no"><i class="fa-solid fa-xmark"></i><span>Invitarte a ti mismo o crear cuentas falsas suspende <strong>todas las cuentas involucradas</strong>.</span></li>
+                        </ul>
                     </div>
 
                     <div class="ref-caja ref-dudas">
                         <h3>Dudas comunes</h3>
                         <details>
-                            <summary>Mi amigo ya se registró y no me llegaron las NC</summary>
-                            <p>Revisa que haya usado tu enlace o tu código, con su propio internet y sin VPN, en los 3 días siguientes a registrarse. Cada conexión a internet cuenta una sola vez. Si todo está bien y no llegaron, escríbenos por el chat de soporte.</p>
+                            <summary>¿Mi amigo gana menos si usa mi código?</summary>
+                            <p>No. Tu amigo recibe exactamente lo mismo que cualquier usuario, más 5,000 NC extra por registrarse con tu invitación. Tu 15% lo paga NetGamer aparte: no se le quita nada a él.</p>
                         </details>
                         <details>
-                            <summary>¿Qué conviene más, el enlace o el código?</summary>
-                            <p>Con los dos ganan lo mismo: tú 25,000 NC y tu amigo 5,000 NC. Por cada amigo cuenta solo uno de los dos, no se suman. Usa el enlace si puede abrirlo, y el código si ya se registró sin él o se lo vas a decir en persona o en un video.</p>
+                            <summary>¿Cuándo recibo mi comisión?</summary>
+                            <p>Al instante: en cuanto a tu amigo se le acreditan las NC de una encuesta u oferta, a ti te llega tu 15% y te sale un aviso. También queda en tu historial como "Comisión 15% por encuesta de tu referido".</p>
                         </details>
                         <details>
-                            <summary>¿Cuántos amigos puedo invitar?</summary>
-                            <p>Todos los que quieras. Recibes 25,000 NC por cada registro válido.</p>
+                            <summary>¿Hay un límite de amigos o de ganancias?</summary>
+                            <p>No. Puedes invitar a todos los amigos que quieras, siempre que tengan 18 años o más. Entre más amigos activos tengas, más ganas.</p>
+                        </details>
+                        <details>
+                            <summary>¿Qué pasa con los amigos que ya había invitado antes?</summary>
+                            <p>También cuentan. Desde hoy, cada encuesta que completen tus invitados anteriores ya te genera tu 15%. Las NC que ya recibiste por sus registros siguen siendo tuyas.</p>
+                        </details>
+                        <details>
+                            <summary>¿Y si una encuesta de mi amigo se cancela?</summary>
+                            <p>Si la empresa de encuestas rechaza o revierte una encuesta, a tu amigo se le descuentan esas NC y a ti la comisión que te tocó por ella. Así el sistema es justo para todos.</p>
                         </details>
                         <details>
                             <summary>¿Cómo convenzo a mis amigos?</summary>
                             <p>Cuéntales cómo se gana: encuestas, noticias, ofertas y la ruleta diaria. Si ya hiciste un canje, enséñales la captura. Y si puedes, acompáñalos mientras crean su cuenta.</p>
-                        </details>
-                        <details>
-                            <summary>¿Qué pasa si alguien hace trampa?</summary>
-                            <p>Crear cuentas falsas o usar datos de otras personas suspende para siempre todas las cuentas involucradas, y se pierden sus NetCoins.</p>
                         </details>
                     </div>
                 </div>
@@ -3949,7 +4064,7 @@
                                 <span class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-plus text-emerald-400 text-sm"></i></span>
                                 <div class="text-left">
                                     <p class="text-sm font-extrabold text-emerald-300">Invitar amigos</p>
-                                    <p class="text-[11px] text-slate-400">Tú ganas 25,000 NC por cada amigo</p>
+                                    <p class="text-[11px] text-slate-400">Gana el 15% de lo que ganen tus amigos</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-emerald-500/60 text-xs group-hover:text-emerald-400 transition"></i>
@@ -4689,7 +4804,7 @@
         const SUPABASE_URL = "https://meiwuluwrdjszxeyoqtt.supabase.co";
         const SUPABASE_KEY = "sb_publishable_gZgGIamNJqf8ir8vvt1OTw_bJ-rosi4";
         const NC_POR_REFERIDO = 25000;
-        const NC_BONUS_BIENVENIDA = 20000;
+        const NC_BONUS_BIENVENIDA = 10000;
         const BASE_URL = "https://netgamermx.com";
 
         const bitlabsAppToken = "8b10d67e-42fe-448a-809f-2bdb45d7b79a";
@@ -5921,36 +6036,107 @@
             document.getElementById("referral-link-input").value = `${BASE_URL}?ref=${user.id}`;
         }
 
-        let _ncReferidosPagados = null, _referidosContados = 0;
-        function pintarNcReferidos(totalRef) {
-            const el = document.getElementById("stat-nc-referidos");
-            if (!el) return;
-            const total = _ncReferidosPagados === null
-                ? totalRef * NC_POR_REFERIDO
-                : _ncReferidosPagados + Math.max(0, totalRef - _referidosContados) * NC_POR_REFERIDO;
-            el.innerText = total.toLocaleString('es-MX');
+        function pintarNcReferidos() {}
+
+        let _r15Canal = null, _r15Usuario = null, _r15Recarga = null;
+        const _r15Fmt = n => Math.round(Number(n) || 0).toLocaleString('en-US');
+        const _r15Mxn = n => '≈ $' + ((Number(n) || 0) / 5000).toFixed(2) + ' MXN';
+        const _r15Esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const _r15Colores = ['#7c3aed', '#2563eb', '#059669', '#db2777', '#d97706', '#0891b2', '#dc2626', '#4f46e5'];
+        function _r15Hace(f) {
+            const s = Math.max(0, (Date.now() - new Date(f).getTime()) / 1000);
+            if (s < 60) return 'justo ahora';
+            if (s < 3600) return 'hace ' + Math.floor(s / 60) + ' min';
+            if (s < 86400) return 'hace ' + Math.floor(s / 3600) + ' h';
+            if (s < 172800) return 'ayer';
+            return new Date(f).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+        }
+        function _r15Inicial(a) { const l = String(a || '').replace(/[^a-z0-9]/gi, '').charAt(0); return l ? l.toUpperCase() : '?'; }
+
+        function r15Pintar(d) {
+            const $ = id => document.getElementById(id);
+            if (!$('stat-nc-referidos')) return;
+            d = d || {};
+            const invitados = Array.isArray(d.invitados) ? d.invitados : [];
+            const recientes = Array.isArray(d.recientes) ? d.recientes : [];
+            const total = Math.max(Number(d.total) || 0, invitados.length);
+            $('stat-total-referidos').innerText = total;
+            const th = $('total-referidos-header'); if (th) th.innerText = total;
+            $('r15-activos').innerText = Number(d.activos) || 0;
+            $('stat-nc-referidos').innerText = _r15Fmt(d.ganado);
+            $('r15-ganado-mxn').innerText = _r15Mxn(d.ganado);
+            $('r15-mes').innerText = _r15Fmt(d.mes);
+            $('r15-mes-mxn').innerText = _r15Mxn(d.mes);
+            const ant = $('r15-bonos-ant');
+            if (Number(d.bonos_anteriores) > 0) { ant.hidden = false; ant.innerHTML = '<i class="fa-solid fa-circle-info"></i> Además recibiste <strong>' + _r15Fmt(d.bonos_anteriores) + ' NC</strong> por registros de amigos con el sistema anterior.'; }
+            else ant.hidden = true;
+
+            const act = $('r15-actividad');
+            act.innerHTML = recientes.length ? recientes.map((r, i) => {
+                const rev = Number(r.comision) < 0;
+                const que = rev ? 'tuvo una encuesta revertida de' : (r.red === 'adgem' ? 'completó una oferta de' : 'completó una encuesta de');
+                return '<div class="r15-evento' + (rev ? ' r15-rev' : '') + '"><span class="r15-av" style="background:' + _r15Colores[i % 8] + '">' + _r15Esc(_r15Inicial(r.alias)) + '</span>'
+                    + '<div class="r15-ev-txt"><p><b>' + _r15Esc(r.alias) + '</b> ' + que + ' <b>' + _r15Fmt(Math.abs(r.nc_base)) + ' NC</b></p><small>' + _r15Hace(r.creado_en) + '</small></div>'
+                    + '<div class="r15-ev-nc"><b>' + (rev ? '−' : '+') + _r15Fmt(Math.abs(r.comision)) + ' NC</b><small>' + (rev ? 'comisión descontada' : 'para ti (15%)') + '</small></div></div>';
+            }).join('') : '<p class="ref-vacio">Aquí verás cada encuesta que completen tus amigos y lo que ganaste por ella.</p>';
+
+            $('r15-cuantos').innerText = invitados.length ? invitados.length + (invitados.length === 1 ? ' amigo' : ' amigos') : '';
+            const lista = $('lista-referidos');
+            lista.innerHTML = invitados.length ? invitados.map((a, i) => {
+                const enc = Math.max(0, Number(a.encuestas) || 0);
+                const activo = a.ultima && (Date.now() - new Date(a.ultima).getTime()) < 30 * 864e5;
+                const estado = a.suspendido ? ['r15-ina', 'Suspendido'] : activo ? ['r15-act', 'Activo'] : enc > 0 ? ['r15-ina', 'Inactivo'] : ['r15-esp', 'Sin encuestas aún'];
+                return '<div class="r15-amigo"><div class="r15-amigo-arriba"><span class="r15-av" style="background:' + _r15Colores[i % 8] + '">' + _r15Esc(_r15Inicial(a.alias)) + '</span>'
+                    + '<div class="r15-amigo-nom"><b>' + _r15Esc(a.alias) + '</b><small>Se unió el ' + new Date(a.unido).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) + '</small></div>'
+                    + '<span class="r15-estado ' + estado[0] + '">' + estado[1] + '</span></div>'
+                    + '<div class="r15-amigo-datos"><div><span>Encuestas</span><b>' + enc + '</b></div><div><span>Él ganó</span><b>' + _r15Fmt(Math.max(0, a.gano)) + '</b></div><div><span>Tu 15%</span><b class="r15-com">+' + _r15Fmt(Math.max(0, a.comision)) + '</b></div></div></div>';
+            }).join('') : '<p class="ref-vacio">Cuando un amigo use tu enlace o tu código, aparecerá aquí con lo que te ha generado.</p>';
         }
 
         async function cargarDatosReferidos(user) {
-            const { data, error } = await _supabase.from('referidos').select('referido_id, created_at, nc_otorgados').eq('referidor_id', user.id).order('created_at', { ascending: false });
-            if (!error && data) {
-                _ncReferidosPagados = data.reduce((s, r) => s + (Number(r.nc_otorgados) || NC_POR_REFERIDO), 0);
-                _referidosContados = data.length;
-                pintarNcReferidos(Math.max(data.length, Number(document.getElementById("stat-total-referidos")?.innerText) || 0));
+            if (!user) return;
+            if (_r15Canal && _r15Usuario !== user.id) { try { _supabase.removeChannel(_r15Canal); } catch (e) {} _r15Canal = null; }
+            _r15Usuario = user.id;
+            let datos = null;
+            try {
+                const { data, error } = await _supabase.rpc('mis_referidos_resumen');
+                if (!error) datos = data;
+            } catch (e) {}
+            if (datos) r15Pintar(datos);
+            else if (document.getElementById('r15-actividad') && !document.getElementById('r15-actividad').dataset.ok) r15Pintar({});
+            if (datos && document.getElementById('r15-actividad')) document.getElementById('r15-actividad').dataset.ok = '1';
+            if (!_r15Canal) {
+                _r15Canal = _supabase.channel('comisiones-referidos-' + user.id)
+                    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comisiones_referidos', filter: 'referidor_id=eq.' + user.id }, payload => {
+                        const c = payload.new || {};
+                        if (Number(c.comision) > 0) mostrarNotificacion('👥 ¡Ganaste ' + _r15Fmt(c.comision) + ' NC! Tu referido completó una encuesta de ' + _r15Fmt(c.nc_base) + ' NC.', 'success');
+                        if (typeof historialCargado !== 'undefined' && historialCargado) historialCargado.ganancias = false;
+                        clearTimeout(_r15Recarga);
+                        _r15Recarga = setTimeout(() => { if (currentUser && currentUser.id === user.id) cargarDatosReferidos(user); }, 900);
+                    })
+                    .subscribe();
             }
-            const lista = document.getElementById("lista-referidos");
-            if (error || !data || data.length === 0) {
-                lista.innerHTML = '<p class="ref-vacio">Cuando un amigo use tu enlace o tu código, aparecerá aquí.</p>';
-                return;
-            }
-            lista.innerHTML = data.map((ref, i) => `
-                <div class="ref-amigo">
-                    <span class="ref-amigo-num">${data.length - i}</span>
-                    <div><b>Amigo registrado</b><small>${new Date(ref.created_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}</small></div>
-                    <strong>+${(Number(ref.nc_otorgados) || NC_POR_REFERIDO).toLocaleString('es-MX')} NC</strong>
-                </div>
-            `).join('');
         }
+
+        function r15Calcular() {
+            const $ = id => document.getElementById(id);
+            if (!$('r15-r-enc')) return;
+            const enc = +$('r15-r-enc').value, tu = Math.floor(enc * 0.15);
+            $('r15-c-enc').innerText = _r15Fmt(enc) + ' NC';
+            $('r15-c-amigo').innerText = _r15Fmt(enc) + ' NC';
+            $('r15-c-amigo-mxn').innerText = _r15Mxn(enc) + ' · el 100%';
+            $('r15-c-tu').innerText = '+' + _r15Fmt(tu) + ' NC';
+            $('r15-c-tu-mxn').innerText = _r15Mxn(tu) + ' · el 15% extra';
+            const am = +$('r15-r-am').value, mes = +$('r15-r-mes').value, tot = Math.floor(am * mes * 0.15);
+            $('r15-c-am').innerText = am + (am === 1 ? ' amigo' : ' amigos');
+            $('r15-c-mes').innerText = _r15Fmt(mes) + ' NC';
+            $('r15-c-total').innerText = _r15Fmt(tot) + ' NC';
+            $('r15-c-total-mxn').innerText = _r15Mxn(tot);
+        }
+        (function () {
+            const iniciar = () => { ['r15-r-enc', 'r15-r-am', 'r15-r-mes'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', r15Calcular); }); r15Calcular(); };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+        })();
 
         function copiarEnlace() {
             const input = document.getElementById("referral-link-input");
@@ -5983,10 +6169,10 @@
         }
         function textoInvitacion() {
             return '🎮 Te invito a NetGamer: gana NetCoins contestando encuestas, girando la ruleta diaria y leyendo noticias, y cámbialas por PayPal o transferencia bancaria. Solo para mayores de 18 años.\n\n'
-                + '🎁 Regístrate con mi enlace y recibe tu bono de bienvenida de 20,000 NC + 5,000 NC extra por mi invitación. ¡Es gratis!';
+                + '🎁 Regístrate con mi enlace y recibe tu bono de bienvenida de 10,000 NC + 5,000 NC extra por mi invitación. ¡Es gratis!';
         }
         function textoInvitacionCorto() {
-            return '🎮 Gana NetCoins con encuestas, la ruleta diaria y noticias, y cámbialas por PayPal. Regístrate gratis con mi enlace y recibe 20,000 NC de bienvenida + 5,000 NC extra 🎁';
+            return '🎮 Gana NetCoins con encuestas, la ruleta diaria y noticias, y cámbialas por PayPal. Regístrate gratis con mi enlace y recibe 10,000 NC de bienvenida + 5,000 NC extra 🎁';
         }
 
         function compartirWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(obtenerMensajeCompartir())}`, '_blank', 'noopener'); }
@@ -8129,7 +8315,7 @@
         `;
 
         const textoTerminos = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 23 de diciembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 26 de diciembre de 2026</p>
             <h3 class="font-bold text-white mb-2">1. Aceptación</h3>
             <p>Estos Términos y Condiciones regulan el uso de NetGamer (netgamermx.com, "la Plataforma"). Al crear una cuenta o usar la Plataforma aceptas estos Términos y el Aviso de Privacidad. Si no estás de acuerdo, no te registres ni uses la Plataforma.</p>
             <p><strong>NetGamer es solo para personas mayores de edad (18 años o más).</strong> Al crear una cuenta o usar la Plataforma confirmas que tienes 18 años cumplidos. Los menores de edad no pueden registrarse, participar, comprar ni canjear, ni siquiera con la autorización o supervisión de un adulto. Podemos pedirte que confirmes tu edad. Si detectamos que una cuenta pertenece a un menor de 18 años, podremos suspenderla o cancelarla conforme a la sección 9.</p>
@@ -8148,7 +8334,8 @@
             <h3 class="font-bold text-white mb-2 mt-4">4. Tu cuenta</h3>
             <p>Para registrarte debes tener 18 años o más, dar un correo válido, un nombre de usuario y una contraseña, y verificar tu correo con un código de un solo uso. Cada persona puede tener <strong>una sola cuenta</strong>. Eres responsable de la información que proporcionas, de cuidar tus credenciales y de la actividad realizada desde tu cuenta. Tu nombre de usuario no debe ser ofensivo, suplantar a otra persona ni infringir derechos de terceros.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Bono de bienvenida y referidos</h3>
-            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>20,000 NetCoins</strong>, una sola vez por persona. Al invitar amigos con tu enlace, tú puedes recibir <strong>25,000 NetCoins</strong> por cada persona invitada, y la persona invitada puede recibir <strong>5,000 NetCoins</strong>, cuando su registro se valide. Si una persona creó su cuenta sin un enlace de invitación, puede escribir una sola vez el código de invitación de alguien que se registró antes que ella, dentro de los 3 días siguientes a crear su cuenta, con los mismos montos: <strong>25,000 NetCoins</strong> para quien invita y <strong>5,000 NetCoins</strong> para la persona invitada. El enlace y el código no se acumulan: por cada persona invitada se paga una sola vez.</p>
+            <p>Al registrarte y verificar tu cuenta por primera vez puedes reclamar un bono de bienvenida de <strong>10,000 NetCoins</strong>, una sola vez por persona. La persona que se registra con el enlace de invitación de otro usuario puede recibir <strong>5,000 NetCoins</strong> adicionales cuando su registro se valide. Si una persona creó su cuenta sin un enlace de invitación, puede escribir una sola vez el código de invitación de alguien que se registró antes que ella, dentro de los 3 días siguientes a crear su cuenta, con el mismo monto de <strong>5,000 NetCoins</strong>. El enlace y el código no se acumulan: por cada persona invitada se paga una sola vez.</p>
+            <p><strong>Comisión por referidos.</strong> Quien invita recibe una comisión equivalente al <strong>15%</strong> de las NetCoins que la persona invitada obtenga por encuestas y ofertas completadas en los muros de NetGamer, mientras ambas cuentas estén activas. La comisión la paga NetGamer y no se descuenta de lo que gana la persona invitada. No generan comisión los bonos, la ruleta, los regalos, los eventos ni otras comisiones. Si una encuesta u oferta es rechazada o revertida por la empresa que la ofrece, se descuenta la comisión correspondiente. No se paga comisión cuando ambas cuentas comparten conexión a internet, se usan VPN o cuentas duplicadas, ni a cuentas suspendidas. NetGamer puede modificar el porcentaje o terminar el programa avisando con anticipación en la página; las comisiones ya acreditadas no se retiran salvo por reversos o fraude.</p>
             <p>Para evitar abusos, NetGamer verifica la dirección IP de cada cuenta: <strong>solo se otorga un bono de bienvenida y un bono de referido por dirección IP</strong>. Los montos de los bonos pueden cambiar; el monto aplicable es el vigente al momento de reclamarlo.</p>
             <p><strong>Una cuenta por conexión:</strong> si creas una cuenta nueva desde una dirección IP que ya pertenece a otra cuenta que recibió el bono de bienvenida, la cuenta nueva <strong>quedará bloqueada automáticamente</strong> y no podrá usarse ni generar NetCoins, ya que los proveedores de encuestas y ofertas pueden cancelar los pagos cuando detectan varias cuentas en la misma conexión. Debes usar tu cuenta original. Si compartes internet con otras personas (familia, escuela o trabajo) y nunca habías creado una cuenta, escríbenos a soporte con el correo de la cuenta bloqueada para revisar tu caso.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Tickets, Torneo semanal, Premium y compras</h3>
