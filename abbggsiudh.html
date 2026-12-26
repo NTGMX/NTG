@@ -21,6 +21,10 @@
         .ticket-item.active { background: #1e293b; border-left: 3px solid #a855f7; }
         .msg-user { background: #7c3aed55; border: 1px solid #7c3aed44; border-radius: 16px 16px 4px 16px; }
         .msg-admin { background: #1e293b; border: 1px solid #334155; border-radius: 16px 16px 16px 4px; }
+        .msg-estado { display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1; margin-right: 4px; color: #64748b; min-height: 13px; }
+        .msg-estado i { font-size: 11px; }
+        .msg-estado.visto { color: #38bdf8; }
+        .msg-estado span { font-weight: 600; }
         #login-screen { display: flex; }
         #app-screen { display: none; }
         #mfa-screen { display: none; }
@@ -1254,13 +1258,15 @@ async function cerrarSesionAdmin() {
 
 
 async function cargarTickets() {
-    const { data: tickets, error } = await _supabase
+    const consulta = columnas => _supabase
         .from('support_tickets')
         .select(`
-            id, status, created_at, updated_at, user_id, unread_admin,
+            id, status, created_at, updated_at, user_id, unread_admin${columnas},
             perfiles ( email, is_premium, premium_hasta )
         `)
         .order('updated_at', { ascending: false });
+    let { data: tickets, error } = await consulta(', user_read_at');
+    if (error) ({ data: tickets, error } = await consulta(''));
 
     const loadingEl = document.getElementById('tickets-loading');
     if (loadingEl) loadingEl.style.display = 'none';
@@ -1268,6 +1274,7 @@ async function cargarTickets() {
     if (error || !tickets) return;
     todosLosTickets = tickets;
     renderTicketsList();
+    actualizarVistos();
 }
 
 function renderTicketsList() {
@@ -1420,6 +1427,13 @@ async function abrirTicket(ticketId) {
                 scrollChatAbajo();
             }
         })
+        .on('postgres_changes', {
+            event: 'UPDATE', schema: 'public', table: 'support_tickets',
+            filter: `id=eq.${ticketId}`
+        }, payload => {
+            const t = todosLosTickets.find(x => x.id === ticketId);
+            if (t && payload.new && 'user_read_at' in payload.new) { t.user_read_at = payload.new.user_read_at; actualizarVistos(); }
+        })
         .subscribe();
 
     // En el celular no se abre el teclado solo: primero se lee la conversación.
@@ -1486,6 +1500,7 @@ function renderMensajeAdmin(msg) {
                 <div class="msg-admin px-4 py-2.5 ${tieneImagenes ? 'rounded-tr-sm' : ''}">
                     <p class="text-sm text-slate-200 leading-relaxed break-words whitespace-pre-line overflow-hidden">${escapeHtml(msg.message)}</p>
                 </div>` : ''}
+                <p class="msg-estado enviado" data-creado="${escapeHtml(msg.created_at || '')}"><i class="fa-solid fa-check"></i></p>
             </div>`;
     } else {
         div.innerHTML = `
@@ -1503,6 +1518,32 @@ function renderMensajeAdmin(msg) {
     }
 
     container.appendChild(div);
+    if (esAdmin) actualizarVistos();
+}
+
+function horaVisto(ms) {
+    const d = new Date(ms), hoy = new Date(), ayer = new Date(Date.now() - 864e5);
+    const hora = d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    if (d.toDateString() === hoy.toDateString()) return `hoy ${hora}`;
+    if (d.toDateString() === ayer.toDateString()) return `ayer ${hora}`;
+    return `${d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' })} ${hora}`;
+}
+
+function actualizarVistos() {
+    const cont = document.getElementById('chat-messages');
+    if (!cont || !ticketActivoId) return;
+    const t = todosLosTickets.find(x => x.id === ticketActivoId);
+    const leido = t && t.user_read_at ? new Date(t.user_read_at).getTime() : 0;
+    const estados = [...cont.querySelectorAll('.msg-estado')];
+    estados.forEach((el, i) => {
+        const creado = new Date(el.dataset.creado).getTime();
+        const visto = leido > 0 && creado <= leido;
+        const ultimo = i === estados.length - 1;
+        el.className = 'msg-estado ' + (visto ? 'visto' : 'enviado');
+        el.innerHTML = (visto ? '<i class="fa-solid fa-check-double"></i>' : '<i class="fa-solid fa-check"></i>')
+            + (ultimo ? `<span>${visto ? 'Visto ' + horaVisto(leido) : 'Enviado'}</span>` : '');
+        el.title = visto ? 'Visto ' + horaVisto(leido) : 'Enviado, aún sin leer';
+    });
 }
 
 async function enviarRespuestaAdmin() {
