@@ -832,6 +832,33 @@
             .r15-stat-grande { grid-column: auto; }
             .r15-ejemplo { justify-content: flex-start; }
         }
+        .ng-faq-atajo { display: inline-flex; align-items: center; gap: .45rem; margin-top: .65rem; font-size: .82rem; font-weight: 800; color: #c4b5fd; background: rgba(124,58,237,.14); border: 1px solid rgba(167,139,250,.38); padding: .5rem .8rem; border-radius: .75rem; cursor: pointer; transition: background .2s; }
+        .ng-faq-atajo:hover { background: rgba(124,58,237,.24); }
+        .ng-faq { border-radius: 1.25rem; padding: 1.15rem 1.1rem; background: #1e293b; border: 1px solid #334155; }
+        .ng-faq-cabeza { display: flex; align-items: center; gap: .75rem; margin-bottom: .9rem; }
+        .ng-faq-ico { width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: .8rem; display: grid; place-items: center; background: rgba(124,58,237,.18); border: 1px solid rgba(167,139,250,.35); color: #c4b5fd; font-size: 1.1rem; }
+        .ng-faq-cabeza h3 { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 0; }
+        .ng-faq-cabeza p { font-size: .8rem; color: #94a3b8; margin: .1rem 0 0; }
+        .ng-faq-item { border-top: 1px solid #334155; }
+        .ng-faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .95rem .2rem; font-size: .93rem; font-weight: 800; color: #f1f5f9; line-height: 1.35; }
+        .ng-faq-item summary::-webkit-details-marker { display: none; }
+        .ng-faq-item summary i { color: #a78bfa; font-size: .8rem; flex-shrink: 0; transition: transform .25s; }
+        .ng-faq-item[open] summary i { transform: rotate(180deg); }
+        .ng-faq-item[open] summary { color: #c4b5fd; }
+        .ng-faq-item summary:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; border-radius: .5rem; }
+        #faq-sin-encuestas summary { color: #fde68a; }
+        #faq-sin-encuestas[open] summary { color: #fcd34d; }
+        .ng-faq-resp { padding: 0 .2rem 1rem; font-size: .88rem; line-height: 1.6; color: #cbd5e1; }
+        .ng-faq-resp p { margin: 0 0 .6rem; }
+        .ng-faq-resp p:last-child { margin-bottom: 0; }
+        .ng-faq-resp b { color: #fff; }
+        .ng-faq-sub { font-weight: 800; color: #fff; margin-top: .2rem !important; }
+        .ng-faq-resp ul { list-style: none; margin: 0 0 .7rem; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+        .ng-faq-resp li { display: flex; gap: .6rem; align-items: flex-start; background: #0f172a; border: 1px solid #334155; border-radius: .75rem; padding: .6rem .7rem; }
+        .ng-faq-resp li i { color: #a78bfa; margin-top: .2rem; width: 1rem; text-align: center; flex-shrink: 0; }
+        .ng-faq-pie { display: flex; align-items: center; gap: .5rem; margin: .4rem 0 0; padding-top: .9rem; border-top: 1px solid #334155; font-size: .82rem; color: #94a3b8; }
+        .ng-faq-pie i { color: #6ee7b7; }
+        @media (min-width: 768px) { .ng-faq { padding: 1.5rem; } }
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -3222,6 +3249,7 @@
                     <div class="ng-ofertas-cabeza">
                         <h2>Gana NetCoins</h2>
                         <p>Contesta encuestas o completa ofertas. Cada una muestra cuántas NC paga antes de empezar.</p>
+                        <button type="button" class="ng-faq-atajo" onclick="abrirFaqGanar('faq-sin-encuestas')"><i class="fa-solid fa-circle-question"></i> ¿No te salen encuestas? Mira por qué</button>
                     </div>
                     <details class="ng-reglas ng-plegable">
                         <summary>
@@ -3338,6 +3366,86 @@
                             <iframe id="iframe-monlix" src="about:blank" style="width:100%; height:690px; border:none;" frameborder="0" scrolling="yes"></iframe>
                         </div>
                     </div>
+                
+                    <section class="ng-faq" id="ganar-faq" aria-labelledby="ganar-faq-titulo">
+                        <div class="ng-faq-cabeza">
+                            <span class="ng-faq-ico"><i class="fa-solid fa-circle-question"></i></span>
+                            <div>
+                                <h3 id="ganar-faq-titulo">Preguntas frecuentes</h3>
+                                <p>Toca una pregunta para ver la respuesta.</p>
+                            </div>
+                        </div>
+                        <details class="ng-faq-item" id="faq-sin-encuestas">
+                            <summary><span>¿Por qué no me salen encuestas?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p>Es lo más normal y casi siempre se arregla solo. Las encuestas las ponen empresas que buscan personas con un perfil específico (edad, país, intereses). Si en este momento ninguna busca a alguien como tú, no te aparece ninguna.</p>
+                                <p class="ng-faq-sub">Para que te salgan más:</p>
+                                <ul>
+                                    <li><i class="fa-solid fa-clock"></i><span><b>Entra varias veces al día.</b> Llegan encuestas nuevas a distintas horas.</span></li>
+                                    <li><i class="fa-solid fa-user-pen"></i><span><b>Contesta las preguntas de tu perfil</b> que te hace CPX la primera vez. Entre más completo esté, más encuestas te pueden mostrar.</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i><span><b>Contesta siempre con la verdad</b> y con los mismos datos (edad, país, etc.).</span></li>
+                                    <li><i class="fa-solid fa-shield-halved"></i><span><b>No uses VPN ni proxy.</b> Con VPN no se muestran encuestas.</span></li>
+                                    <li><i class="fa-solid fa-gift"></i><span><b>Mientras tanto, revisa las ofertas de AdGem</b> en la pestaña de al lado.</span></li>
+                                </ul>
+                                <p>Si hoy no tienes encuestas, tu giro gratis de la ruleta sigue ahí, y puedes leer las noticias sin ningún requisito.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Por qué me sale "no calificaste"?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p>Al principio la encuesta te hace unas preguntas para ver si eres el perfil que busca. Si no lo eres, te saca. <b>No es un error ni un castigo</b>: le pasa a todos y es muy común.</p>
+                                <p>En algunas encuestas recibes unas NC de consolación aunque no califiques. Lo mejor es probar con otra.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Cuánto tardan en llegar mis NetCoins?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p><b>Encuestas de CPX:</b> llegan casi al instante cuando terminas la encuesta.</p>
+                                <p><b>Ofertas de AdGem:</b> pueden tardar desde unos minutos hasta 24 horas, según el anunciante.</p>
+                                <p>Las ves en tu saldo y en tu <b>Historial</b>.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>Terminé una encuesta y no me llegaron mis NetCoins</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <ul>
+                                    <li><i class="fa-solid fa-hourglass-half"></i><span>Espera unos minutos y revisa tu <b>Historial</b>.</span></li>
+                                    <li><i class="fa-solid fa-flag-checkered"></i><span>Revisa que hayas llegado <b>hasta el final</b>, a la pantalla que dice que terminaste.</span></li>
+                                    <li><i class="fa-solid fa-headset"></i><span>Si no llegaron, repórtalo desde la ayuda del propio muro (CPX o AdGem), o escríbenos al <b>chat de soporte</b> de NetGamer con el nombre de la encuesta y la hora en que la hiciste.</span></li>
+                                </ul></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Por qué me quitaron NetCoins de una encuesta?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p>Porque la empresa de la encuesta la <b>canceló</b> después de revisarla. Casi siempre pasa cuando se contesta muy rápido, al azar o con datos que no coinciden. Cuando la cancelan, esas NC se descuentan de tu saldo.</p>
+                                <p>Para que no te pase: contesta con calma y con la verdad.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Por qué las primeras preguntas salen en inglés?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p>Las primeras preguntas vienen del sistema de la empresa y a veces salen en inglés. Después la encuesta sigue en español.</p>
+                                <p>Si no entiendes alguna, usa la opción <b>Traducir</b> de tu navegador.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Puedo usar VPN o proxy?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p><b>No.</b> Con VPN, proxy o Tor no se muestran encuestas y no se acreditan NetCoins. Usa tu internet normal, ya sea Wi‑Fi o datos.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Qué diferencia hay entre encuestas y ofertas?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p><b>Encuestas (CPX):</b> das tu opinión contestando preguntas. Te pagan al terminar.</p>
+                                <p><b>Ofertas (AdGem):</b> son tareas de anunciantes, como instalar una app o llegar a cierto nivel en un juego. Cada oferta te dice qué tienes que hacer y cuánto paga.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Gano algo extra por cada encuesta?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p>Sí. Cada encuesta que completas te da <b>+1 giro extra</b> en la ruleta, y además desbloquea las noticias del día para que ganes más NC leyendo.</p></div>
+                        </details>
+                        <details class="ng-faq-item">
+                            <summary><span>¿Puedo contestar encuestas desde el celular?</span><i class="fa-solid fa-chevron-down"></i></summary>
+                            <div class="ng-faq-resp">
+                                <p>Sí. Si no ves el botón para continuar, <b>desliza hacia abajo dentro de la encuesta</b> o usa el botón <b>Pantalla completa</b>.</p></div>
+                        </details>
+                        <p class="ng-faq-pie"><i class="fa-solid fa-comments"></i> ¿Tienes otra duda? Escríbenos desde el chat de soporte en tu Perfil.</p>
+                    </section>
                 </div>
 
                 <div id="tab-referidos" class="tab-content ref-seccion">
@@ -6721,6 +6829,13 @@
             boton.querySelector('.hcr-ver-txt').textContent = abrir ? 'Ocultar detalle' : 'Ver detalle';
         }
         window.addEventListener('monedaPayPalDetectada', dibujarResumenCanjes);
+
+        function abrirFaqGanar(id) {
+            const item = document.getElementById(id);
+            if (!item) return;
+            item.open = true;
+            setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+        }
 
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
