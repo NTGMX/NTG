@@ -1650,6 +1650,7 @@
         .cpx-tj:active { transform: scale(.98); }
         .cpx-tj-nc { display: flex; align-items: baseline; gap: 5px; color: #fbbf24; font-size: 22px; font-weight: 900; line-height: 1; }
         .cpx-tj-nc small { color: #fcd34d; font-size: 12px; font-weight: 800; }
+        .cpx-tj-eq { margin-top: -3px; color: #34d399; font-size: 12px; font-weight: 800; line-height: 1.2; }
         .cpx-tj-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; color: #94a3b8; font-size: 12px; font-weight: 700; }
         .cpx-tj-etiqueta { display: block; margin-bottom: 2px; color: #64748b; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
         .cpx-tj-estrellas { color: #facc15; font-size: 10px; letter-spacing: 1px; white-space: nowrap; }
@@ -7700,9 +7701,23 @@
             recompensa.className = 'cpx-tj-etiqueta';
             recompensa.style.marginBottom = '-4px';
             recompensa.textContent = 'Recompensa';
-            a.append(recompensa, nc, info, btn);
+            const eq = document.createElement('div');
+            eq.className = 'cpx-tj-eq';
+            eq.dataset.nc = String(Number(e.nc) || 0);
+            eq.textContent = textoEquivalenteCpx(e.nc);
+            a.append(recompensa, nc, eq, info, btn);
             return a;
         }
+        function textoEquivalenteCpx(nc) {
+            const n = Number(nc) || 0;
+            const opc = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+            return window.MONEDA_PAYPAL === 'USD'
+                ? 'Equivale a $' + (n / 100000).toLocaleString('en-US', opc) + ' USD'
+                : 'Equivale a $' + (n / 5000).toLocaleString('es-MX', opc) + ' MXN';
+        }
+        window.addEventListener('monedaPayPalDetectada', () => {
+            document.querySelectorAll('.cpx-tj-eq').forEach(el => { el.textContent = textoEquivalenteCpx(el.dataset.nc); });
+        });
         async function cargarTarjetasCpx(forzar) {
             const muro = document.getElementById('muro-cpx');
             const lista = document.getElementById('cpx-tj-lista');
