@@ -988,7 +988,7 @@
         .nga-logo svg { width: 34px; height: 34px; display: block; }
         .nga-aviso-txt { flex: 1; min-width: 0; }
         .nga-aviso-txt b { display: block; font-size: 14px; font-weight: 900; color: #fff; line-height: 1.25; }
-        .nga-aviso-txt span { display: block; font-size: 12px; color: #cbd5e1; line-height: 1.4; margin-top: 2px; }
+        .nga-aviso-txt > span { display: block; font-size: 12px; color: #cbd5e1; line-height: 1.4; margin-top: 2px; }
         .nga-aviso-acc { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
         .nga-btn { border: 0; border-radius: 11px; padding: 9px 15px; font-size: 13px; font-weight: 900; color: #fff; background: linear-gradient(135deg,#8b5cf6,#6d28d9); box-shadow: 0 8px 18px -8px rgba(139,92,246,.95); white-space: nowrap; cursor: pointer; font-family: inherit; transition: filter .15s, transform .15s; }
         .nga-btn:hover { filter: brightness(1.1); }
@@ -1024,6 +1024,8 @@
             .nga-hoja { max-width: none; max-height: 92vh; border-radius: 26px 26px 0 0; border-bottom: 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); animation: ngaHoja .35s cubic-bezier(.2,1,.4,1); }
             @keyframes ngaHoja { from { transform: translateY(100%); } to { transform: none; } }
             .nga-agarre { display: block; }
+            .nga-capa.nga-centro { align-items: center; padding: 18px; }
+            .nga-capa.nga-centro .nga-hoja { max-height: calc(100vh - 36px); border-radius: 24px; border-bottom: 1px solid rgba(251,191,36,.4); padding: 28px 20px 20px; animation: ngaZoom .4s cubic-bezier(.2,1.4,.4,1); }
         }
         .nga-perfil { margin-top: 1.25rem; }
         .nga-perfil[hidden] { display: none; }
@@ -1035,6 +1037,22 @@
         .nga-ventajas span { font-size: .72rem; font-weight: 700; color: #e2e8f0; background: rgba(15,23,42,.6); border: 1px solid #334155; padding: .45rem .55rem; border-radius: .65rem; }
         .nga-tarjeta .nga-btn { width: 100%; margin-top: .85rem; padding: .8rem; font-size: .88rem; }
         .nga-tarjeta.nga-lista { background: linear-gradient(135deg,#052e2b,#0f172a 75%); border-color: rgba(52,211,153,.45); }
+        .nga-oro { white-space: nowrap; background: linear-gradient(135deg,#fde68a,#f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nga-eq { color: #6ee7b7; font-weight: 800; white-space: nowrap; }
+        .nga-premio-chip { margin-top: .85rem; display: flex; align-items: center; gap: .55rem; padding: .6rem .75rem; border-radius: .8rem; background: rgba(245,158,11,.09); border: 1px solid rgba(251,191,36,.38); font-size: .8rem; color: #fde68a; line-height: 1.35; }
+        .nga-premio-chip b { color: #fbbf24; font-weight: 900; white-space: nowrap; }
+        .nga-premio-chip i { font-style: normal; font-size: 1.05rem; }
+        .nga-nota.nga-nota-premio { color: #fde68a; }
+        .nga-nota.nga-nota-premio b { color: #fbbf24; }
+        .nga-capa.nga-centro { align-items: center; padding: 20px; }
+        .nga-capa.nga-centro .nga-hoja { max-width: 400px; text-align: center; overflow: hidden; padding: 30px 22px 20px; border-radius: 24px; border: 1px solid rgba(251,191,36,.4); background: linear-gradient(180deg,#1f1a3d 0%,#0f172a 62%); animation: ngaZoom .4s cubic-bezier(.2,1.4,.4,1); }
+        .nga-brillo { position: absolute; left: -20%; right: -20%; top: -140px; height: 300px; background: radial-gradient(closest-side,rgba(245,158,11,.38),transparent); pointer-events: none; }
+        .nga-premio-hoja > *:not(.nga-brillo) { position: relative; }
+        .nga-regalo { width: 84px; height: 84px; margin: 0 auto; border-radius: 26px; background: linear-gradient(135deg,#fbbf24,#d97706); display: grid; place-items: center; font-size: 40px; box-shadow: 0 16px 34px -12px rgba(245,158,11,.9); animation: ngaPop .55s cubic-bezier(.2,1.6,.4,1); }
+        @keyframes ngaPop { from { transform: scale(.3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        .nga-premio-hoja h2 { margin: 18px 0 0; font-size: 22px; font-weight: 900; color: #fff; line-height: 1.25; }
+        .nga-mas { margin-top: 10px; font-size: 38px; font-weight: 900; line-height: 1.1; color: #fbbf24; letter-spacing: -.01em; }
+        .nga-eq-txt { margin: 8px 0 0; font-size: 14px; color: #cbd5e1; line-height: 1.55; }
         .nga-check { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: linear-gradient(135deg,#10b981,#047857); display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 900; }
 
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -7308,7 +7326,7 @@
 
         (() => {
             const DIAS = 7;
-            const LLAVE = 'ng-app-aviso-hasta';
+            const LLAVE = 'ng-app-aviso-hasta-v2';
             const ua = navigator.userAgent || '';
             const esIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
             const esIOS = esIPad || /iPhone|iPod/i.test(ua);
@@ -7319,7 +7337,14 @@
             const SIM_COMPARTIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
             const SIM_AGREGAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
             let pendiente = window.__ngInstalar || null;
-            let aviso = null, capa = null, vigia = null, cerradoVisita = false, esperando = false, focoPrevio = null, ganchoListo = false;
+            let aviso = null, capa = null, vigia = null, cerradoVisita = false, esperando = false, focoPrevio = null, ganchoListo = false, alCerrar = null;
+            let premio = { disponible: false, premio: 5000, recibido: false, uid: null }, pidiendo = null, reclamando = false;
+            const fmt = n => Number(n).toLocaleString('es-MX');
+            const equiv = n => window.MONEDA_PAYPAL === 'USD' ? '$' + (n / 100000).toFixed(2) + ' USD' : '$' + (n / 5000).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+            const eqHTML = n => '<span class="nga-eq" data-n="' + Number(n) + '">' + equiv(n) + '</span>';
+            const uidActual = () => { try { return currentUser ? currentUser.id : null; } catch (e) { return null; } };
+            const plataforma = () => esIPad ? 'ipad' : /iPhone|iPod/i.test(ua) ? 'iphone' : /Android/i.test(ua) ? 'android' : /CrOS/i.test(ua) ? 'chromeos' : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : 'otro';
+            const conPremio = () => premio.disponible && premio.premio > 0 && premio.uid === uidActual();
 
             const enApp = () => ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches) || navigator.standalone === true;
             const puedeIOS = () => esIOS && !enApp() && !dentroDeOtraApp;
@@ -7344,9 +7369,56 @@
                 return false;
             }
 
-            function revisar() {
+            async function cargarPremio() {
+                const uid = uidActual();
+                if (!uid || typeof _supabase === 'undefined' || premio.uid === uid) return;
+                if (pidiendo) return pidiendo;
+                pidiendo = (async () => {
+                    try {
+                        const { data, error } = await _supabase.rpc('app_ng_estado');
+                        if (!error && data && uidActual() === uid) premio = { disponible: !!data.disponible, premio: Number(data.premio) > 0 ? Number(data.premio) : 5000, recibido: data.motivo === 'ya_reclamado', uid };
+                    } catch (e) {}
+                    pidiendo = null;
+                })();
+                return pidiendo;
+            }
+
+            async function reclamar() {
+                if (reclamando || !enApp() || !sesionActiva() || !conPremio()) return;
+                reclamando = true;
+                try {
+                    const { data, error } = await _supabase.rpc('app_ng_reclamar', { p_plataforma: plataforma() });
+                    if (error || !data) return;
+                    if (data.ok) {
+                        premio = Object.assign({}, premio, { disponible: false, recibido: true, premio: Number(data.premio) > 0 ? Number(data.premio) : premio.premio });
+                        if (Number.isFinite(Number(data.saldo)) && typeof actualizarTextosInterfaz === 'function') actualizarTextosInterfaz(Number(data.saldo));
+                        pintarPerfil();
+                        esperarCelebracion(0);
+                    } else {
+                        premio = Object.assign({}, premio, { disponible: false, recibido: data.error === 'ya_reclamado' || premio.recibido });
+                        pintarPerfil();
+                    }
+                } catch (e) {} finally { reclamando = false; }
+            }
+            function esperarCelebracion(n) {
+                if (capa) { if (n < 150) setTimeout(() => esperarCelebracion(n + 1), 2000); return; }
+                if (document.hidden || otraVentana()) { if (n < 150) setTimeout(() => esperarCelebracion(n + 1), 2000); return; }
+                celebrar();
+            }
+            function celebrar() {
+                abrirCapa('nga-capa nga-centro', '<div class="nga-hoja nga-premio-hoja" role="dialog" aria-modal="true" aria-labelledby="nga-tit">'
+                    + '<div class="nga-brillo"></div><div class="nga-regalo">🎁</div>'
+                    + '<h2 id="nga-tit">¡Gracias por instalar la app!</h2>'
+                    + '<div class="nga-mas">+' + fmt(premio.premio) + ' NC</div>'
+                    + '<p class="nga-eq-txt">Equivale a ' + eqHTML(premio.premio) + '. Ya están en tu saldo.</p>'
+                    + '<button type="button" class="nga-ok" data-nga="ok">¡Genial!</button></div>', cerrarCapa);
+            }
+
+            async function revisar() {
                 ganchoListo = true;
+                if (sesionActiva()) await cargarPremio();
                 pintarPerfil();
+                if (enApp()) { reclamar(); return; }
                 if (aviso || capa || cerradoVisita || esperando || !puede() || pospuesto() || !sesionActiva()) return;
                 esperando = true;
                 esperar(0);
@@ -7364,7 +7436,9 @@
                 aviso.setAttribute('role', 'region');
                 aviso.setAttribute('aria-label', 'Instalar la app de NetGamer');
                 aviso.innerHTML = '<span class="nga-logo">' + LOGO() + '</span>'
-                    + '<div class="nga-aviso-txt"><b>Instala la app de NetGamer</b><span>' + (esCel ? 'Entra con un toque desde tu pantalla de inicio. Gratis y sin descargar nada pesado.' : 'Ábrela desde tu escritorio con un clic, en su propia ventana.') + '</span></div>'
+                    + (conPremio()
+                        ? '<div class="nga-aviso-txt"><b>Instala la app y gana <span class="nga-oro">' + fmt(premio.premio) + ' NC</span></b><span>Equivale a ' + eqHTML(premio.premio) + '. ' + (esCel ? 'Entra con un toque desde tu pantalla de inicio.' : 'Ábrela desde tu escritorio con un clic.') + '</span></div>'
+                        : '<div class="nga-aviso-txt"><b>Instala la app de NetGamer</b><span>' + (esCel ? 'Entra con un toque desde tu pantalla de inicio. Gratis y sin descargar nada pesado.' : 'Ábrela desde tu escritorio con un clic, en su propia ventana.') + '</span></div>')
                     + '<div class="nga-aviso-acc"><button type="button" class="nga-btn" data-nga="instalar">Instalar</button><button type="button" class="nga-ahora" data-nga="ahora">Ahora no</button></div>';
                 aviso.querySelector('[data-nga="instalar"]').onclick = instalar;
                 aviso.querySelector('[data-nga="ahora"]').onclick = ahoraNo;
@@ -7409,12 +7483,21 @@
                 if (esIPad) return 'Toca el botón <b>Compartir</b> arriba a la derecha';
                 return 'Toca el botón <b>Compartir</b> en la barra de Safari. Si no lo ves, toca <b>•••</b> y luego <b>Compartir</b>';
             }
-            function abrirGuia() {
+            function abrirCapa(clase, html, cierre) {
                 cerrarGuia();
                 focoPrevio = document.activeElement;
+                alCerrar = cierre;
                 capa = document.createElement('div');
-                capa.className = 'nga-capa';
-                capa.innerHTML = '<div class="nga-hoja" role="dialog" aria-modal="true" aria-labelledby="nga-tit">'
+                capa.className = clase;
+                capa.innerHTML = html;
+                document.body.appendChild(capa);
+                document.documentElement.classList.add('nga-bloqueo');
+                capa.addEventListener('click', e => { if (e.target === capa || e.target.closest('[data-nga="cerrar"],[data-nga="ok"]')) alCerrar(); });
+                document.addEventListener('keydown', teclaGuia);
+                setTimeout(() => { const b = capa && capa.querySelector('[data-nga="ok"]'); if (b) b.focus({ preventScroll: true }); }, 60);
+            }
+            function abrirGuia() {
+                abrirCapa('nga-capa', '<div class="nga-hoja" role="dialog" aria-modal="true" aria-labelledby="nga-tit">'
                     + '<div class="nga-agarre"></div><button type="button" class="nga-cerrar" data-nga="cerrar" aria-label="Cerrar">✕</button>'
                     + '<div class="nga-cab"><span class="nga-logo">' + LOGO() + '</span><div><h2 id="nga-tit">Instala NetGamer en tu ' + (esIPad ? 'iPad' : 'iPhone') + '</h2><p>Solo son 3 pasos y tarda 10 segundos</p></div></div>'
                     + '<ol class="nga-pasos">'
@@ -7422,17 +7505,14 @@
                     + '<li class="nga-paso"><span class="nga-num">2</span><span class="nga-paso-txt">Baja un poco y elige <b>Agregar a inicio</b>.</span><span class="nga-sim">' + SIM_AGREGAR + '</span></li>'
                     + '<li class="nga-paso"><span class="nga-num">3</span><span class="nga-paso-txt">Toca <b>Agregar</b> arriba a la derecha.</span><span class="nga-sim">Agregar</span></li>'
                     + '</ol>'
-                    + '<p class="nga-nota"><span>💡</span><span>La primera vez que abras la app te pedirá iniciar sesión. Solo es una vez.</span></p>'
-                    + '<button type="button" class="nga-ok" data-nga="ok">Entendido, vamos</button></div>';
-                document.body.appendChild(capa);
-                document.documentElement.classList.add('nga-bloqueo');
-                capa.addEventListener('click', e => { if (e.target === capa || e.target.closest('[data-nga="cerrar"],[data-nga="ok"]')) terminarGuia(); });
-                document.addEventListener('keydown', teclaGuia);
-                setTimeout(() => { const b = capa && capa.querySelector('[data-nga="ok"]'); if (b) b.focus({ preventScroll: true }); }, 60);
+                    + (conPremio()
+                        ? '<p class="nga-nota nga-nota-premio"><span>🎁</span><span>Después abre NetGamer desde tu pantalla de inicio e inicia sesión (solo la primera vez). Al entrar recibes tus <b>' + fmt(premio.premio) + ' NC</b> al instante.</span></p>'
+                        : '<p class="nga-nota"><span>💡</span><span>La primera vez que abras la app te pedirá iniciar sesión. Solo es una vez.</span></p>')
+                    + '<button type="button" class="nga-ok" data-nga="ok">Entendido, vamos</button></div>', terminarGuia);
             }
             function teclaGuia(e) {
                 if (!capa) return;
-                if (e.key === 'Escape') { e.preventDefault(); terminarGuia(); return; }
+                if (e.key === 'Escape') { e.preventDefault(); if (alCerrar) alCerrar(); return; }
                 if (e.key !== 'Tab') return;
                 const f = [...capa.querySelectorAll('button')];
                 if (!f.length) return;
@@ -7446,26 +7526,31 @@
                 capa = null;
                 document.documentElement.classList.remove('nga-bloqueo');
             }
-            function terminarGuia() {
+            function cerrarCapa() {
                 cerrarGuia();
-                posponer();
-                cerradoVisita = true;
+                alCerrar = null;
                 if (focoPrevio && document.contains(focoPrevio) && focoPrevio.focus) focoPrevio.focus({ preventScroll: true });
                 focoPrevio = null;
+            }
+            function terminarGuia() {
+                posponer();
+                cerradoVisita = true;
+                cerrarCapa();
             }
 
             function pintarPerfil() {
                 const el = document.getElementById('nga-perfil');
                 if (!el) return;
                 if (enApp()) {
-                    el.innerHTML = '<div class="nga-tarjeta nga-lista"><div class="nga-tarjeta-fila"><span class="nga-check">✓</span><div><h3>Ya tienes la app de NetGamer</h3><p>Estás usando NetGamer como app. Se actualiza sola cada vez que hay novedades.</p></div></div></div>';
+                    el.innerHTML = '<div class="nga-tarjeta nga-lista"><div class="nga-tarjeta-fila"><span class="nga-check">✓</span><div><h3>Ya tienes la app de NetGamer</h3><p>' + (premio.recibido && premio.uid === uidActual() ? 'Ya recibiste tus ' + fmt(premio.premio) + ' NC por instalarla. Se actualiza sola cada vez que hay novedades.' : 'Estás usando NetGamer como app. Se actualiza sola cada vez que hay novedades.') + '</p></div></div></div>';
                     el.hidden = false;
                     return;
                 }
                 if (!puede()) { el.hidden = true; el.innerHTML = ''; return; }
                 el.innerHTML = '<div class="nga-tarjeta"><div class="nga-tarjeta-fila"><span class="nga-logo">' + LOGO() + '</span><div><h3>📲 App de NetGamer</h3><p>' + (esCel ? 'Instálala en tu ' + (esIPad ? 'iPad' : 'celular') + ' y entra con un solo toque.' : 'Instálala en tu computadora y ábrela con un clic.') + '</p></div></div>'
+                    + (conPremio() ? '<div class="nga-premio-chip"><i>🎁</i><span>Instálala y gana <b>' + fmt(premio.premio) + ' NC</b>, equivale a ' + eqHTML(premio.premio) + '. Se acreditan al abrir la app.</span></div>' : '')
                     + '<div class="nga-ventajas"><span>⚡ Abre más rápido</span><span>🔄 Se actualiza sola</span><span>🪶 Ocupa muy poco</span><span>🆓 Gratis</span></div>'
-                    + '<button type="button" class="nga-btn" data-nga="perfil">Instalar app</button></div>';
+                    + '<button type="button" class="nga-btn" data-nga="perfil">' + (conPremio() ? 'Instalar y ganar ' + fmt(premio.premio) + ' NC' : 'Instalar app') + '</button></div>';
                 el.querySelector('[data-nga="perfil"]').onclick = instalar;
                 el.hidden = false;
             }
@@ -7482,12 +7567,14 @@
                 pendiente = null; window.__ngInstalar = null;
                 quitarAviso(); cerrarGuia();
                 try { localStorage.removeItem(LLAVE); } catch (e) {}
-                avisar(esCel ? '¡Listo! NetGamer quedó instalada. Ábrela desde tu pantalla de inicio.' : '¡Listo! NetGamer quedó instalada. Ábrela desde tu escritorio o el menú Inicio.', 'success');
+                const donde = esCel ? 'desde tu pantalla de inicio' : 'desde tu escritorio o el menú Inicio';
+                avisar(conPremio() ? '¡Listo! Abre NetGamer ' + donde + ' para recibir tus ' + fmt(premio.premio) + ' NC.' : '¡Listo! NetGamer quedó instalada. Ábrela ' + donde + '.', 'success');
                 pintarPerfil();
             });
             if (document.readyState === 'complete') setTimeout(registrarServicio, 1500);
             else window.addEventListener('load', () => setTimeout(registrarServicio, 1500), { once: true });
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarPerfil, { once: true }); else pintarPerfil();
+            window.addEventListener('monedaPayPalDetectada', () => document.querySelectorAll('.nga-eq').forEach(e => { e.textContent = equiv(Number(e.dataset.n)); }));
             window.appNG = { revisar, instalar };
         })();
 
