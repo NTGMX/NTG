@@ -6064,7 +6064,7 @@
                 inicializarIframeMuro('cpx');
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
-                setTimeout(() => { if (window.appNG) appNG.revisar(); }, 9000);
+                setTimeout(() => { if (window.appNG) appNG.revisar(); }, 5000);
                 setTimeout(() => { if (window.encuestaNG) encuestaNG.revisar(); }, 3200);
                 verificarBadgeSoporte(currentUser.id);
             } else {
@@ -7414,7 +7414,7 @@
                     + '<button type="button" class="nga-ok" data-nga="ok">¡Genial!</button></div>', cerrarCapa);
             }
 
-            const ESPERA_NUEVO = 111000;
+            const ESPERA_NUEVO = 115000;
             let relojNuevo = null, inicioNuevo = 0;
             function esperaPrimeraVisita() {
                 let u = null;
