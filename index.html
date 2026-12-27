@@ -871,6 +871,106 @@
         .cpx-vacio-btn:active { transform: scale(.97); }
         .cpx-vacio-sec { background: #1e293b; border: 1px solid #334155; box-shadow: none; color: #e2e8f0; }
         .cpx-vacio-link { margin-top: .2rem; background: none; border: 0; color: #c4b5fd; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+        html.eng-bloqueo, html.eng-bloqueo body { overflow: hidden !important; }
+        .eng-capa { position: fixed; inset: 0; z-index: 9450; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(2,6,23,.76); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: engAparece .25s ease; font-family: inherit; }
+        @keyframes engAparece { from { opacity: 0; } to { opacity: 1; } }
+        .eng-capa *, .eng-capa *::before, .eng-capa *::after { box-sizing: border-box; }
+        .eng-capa button { font-family: inherit; cursor: pointer; }
+        .eng-inv { position: relative; overflow-x: hidden; overflow-y: auto; width: 100%; max-width: 440px; max-height: calc(100vh - 40px); background: linear-gradient(180deg,#1a1440 0%,#0f172a 58%); border: 1px solid rgba(167,139,250,.42); border-radius: 24px; padding: 28px 24px 18px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.65); animation: engSube .38s cubic-bezier(.2,1.2,.4,1); }
+        @keyframes engSube { from { transform: translateY(26px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+        .eng-brillo { position: absolute; left: -20%; right: -20%; top: -130px; height: 280px; background: radial-gradient(closest-side,rgba(139,92,246,.5),transparent); pointer-events: none; }
+        .eng-inv > *:not(.eng-brillo) { position: relative; }
+        .eng-agarre { display: none; width: 44px; height: 5px; border-radius: 9px; background: #334155; margin: -8px auto 14px; }
+        .eng-ico { width: 72px; height: 72px; margin: 0 auto; border-radius: 22px; background: linear-gradient(135deg,#a855f7,#4f46e5); display: grid; place-items: center; font-size: 34px; box-shadow: 0 14px 30px -10px rgba(168,85,247,.9); }
+        .eng-chip { display: inline-flex; margin-top: 16px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: #c4b5fd; background: rgba(124,58,237,.16); border: 1px solid rgba(167,139,250,.35); padding: 4px 11px; border-radius: 999px; }
+        .eng-inv h2 { font-size: 24px; font-weight: 900; color: #fff; line-height: 1.25; margin: 12px 0 0; letter-spacing: -.01em; }
+        .eng-inv h2 span { white-space: nowrap; background: linear-gradient(135deg,#fde68a,#f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .eng-txt { font-size: 14px; color: #cbd5e1; line-height: 1.55; margin: 8px 0 0; }
+        .eng-datos { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 18px; }
+        .eng-dato { background: rgba(15,23,42,.72); border: 1px solid #273449; border-radius: 14px; padding: 12px 6px; }
+        .eng-dato i { display: block; font-style: normal; font-size: 19px; }
+        .eng-dato strong { display: block; font-size: 14.5px; font-weight: 900; color: #fff; margin-top: 5px; white-space: nowrap; }
+        .eng-dato small { display: block; font-size: 11px; color: #94a3b8; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+        .eng-dato.eng-premio { border-color: rgba(251,191,36,.35); background: rgba(245,158,11,.07); }
+        .eng-dato.eng-premio strong { color: #fbbf24; }
+        .eng-dato.eng-premio small { color: #34d399; font-weight: 800; }
+        .eng-si { width: 100%; margin-top: 20px; border: 0; border-radius: 14px; padding: 15px; font-size: 15.5px; font-weight: 900; color: #fff; background: linear-gradient(135deg,#8b5cf6,#6d28d9); box-shadow: 0 12px 26px -10px rgba(139,92,246,.95); }
+        .eng-si:hover { filter: brightness(1.1); }
+        .eng-no { width: 100%; margin-top: 8px; border: 0; background: none; color: #94a3b8; font-size: 14px; font-weight: 700; padding: 11px; border-radius: 12px; }
+        .eng-no:hover { color: #e2e8f0; background: rgba(148,163,184,.08); }
+        .eng-letra { font-size: 11.5px; color: #64748b; margin: 8px 0 0; line-height: 1.5; }
+        .eng-modal { width: 100%; max-width: 640px; max-height: min(760px, calc(100vh - 40px)); display: flex; flex-direction: column; background: #0f172a; border: 1px solid #334155; border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden; animation: engSube .3s ease; color: #e2e8f0; }
+        .eng-cab { padding: 16px 20px 14px; border-bottom: 1px solid #1e293b; background: linear-gradient(180deg,#151c33,#0f172a); }
+        .eng-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .eng-fila b { font-size: 14.5px; color: #fff; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+        .eng-fila b i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg,#a855f7,#4f46e5); display: grid; place-items: center; font-size: 13px; }
+        .eng-cerrar { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 16px; line-height: 1; }
+        .eng-prog { margin-top: 12px; height: 7px; border-radius: 99px; background: #1e293b; overflow: hidden; }
+        .eng-prog div { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#8b5cf6,#a78bfa); transition: width .35s ease; }
+        .eng-sub { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #94a3b8; }
+        .eng-sub span:first-child { color: #c4b5fd; }
+        .eng-cuerpo { flex: 1; overflow-y: auto; padding: 24px 22px; -webkit-overflow-scrolling: touch; }
+        .eng-preg { font-size: 19px; font-weight: 900; color: #fff; line-height: 1.35; margin: 0; }
+        .eng-req { color: #f472b6; margin-left: 3px; }
+        .eng-ayuda { font-size: 13px; color: #94a3b8; margin-top: 6px; line-height: 1.5; }
+        .eng-opciones { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+        .eng-op { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 13px 14px; border-radius: 13px; background: #111827; border: 1.5px solid #273449; color: #e2e8f0; font-size: 14px; font-weight: 600; transition: border-color .15s, background .15s; }
+        .eng-op:hover { border-color: #475569; }
+        .eng-op .eng-mk { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #475569; display: grid; place-items: center; font-size: 10px; color: transparent; }
+        .eng-op.eng-on { border-color: #8b5cf6; background: rgba(124,58,237,.14); color: #fff; }
+        .eng-op.eng-on .eng-mk { border-color: #8b5cf6; background: #8b5cf6; color: #fff; }
+        .eng-estrellas { display: flex; gap: 10px; margin-top: 22px; justify-content: center; }
+        .eng-estrella { background: none; border: 0; font-size: 44px; line-height: 1; color: #334155; transition: transform .12s, color .12s; padding: 0; }
+        .eng-estrella.eng-on { color: #fbbf24; }
+        .eng-estrella:hover { transform: scale(1.12); }
+        .eng-est-txt { text-align: center; margin-top: 12px; font-size: 14px; font-weight: 800; color: #fcd34d; min-height: 20px; }
+        .eng-nps { display: grid; grid-template-columns: repeat(11,1fr); gap: 6px; margin-top: 22px; }
+        .eng-nps button { padding: 13px 0; border-radius: 11px; background: #111827; border: 1.5px solid #273449; color: #e2e8f0; font-size: 15px; font-weight: 800; }
+        .eng-nps button.eng-on { background: #7c3aed; border-color: #8b5cf6; color: #fff; }
+        .eng-nps-ley { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11.5px; color: #64748b; font-weight: 700; }
+        .eng-area { width: 100%; min-height: 130px; margin-top: 16px; padding: 13px 14px; border-radius: 13px; background: #0b1222; border: 1.5px solid #334155; color: #fff; font-size: 15px; line-height: 1.5; resize: vertical; outline: none; font-family: inherit; }
+        .eng-area:focus { border-color: #8b5cf6; }
+        .eng-cont { text-align: right; font-size: 11.5px; color: #64748b; font-weight: 700; margin-top: 6px; }
+        .eng-error { margin-top: 14px; padding: 11px 13px; border-radius: 12px; background: rgba(244,63,94,.1); border: 1px solid rgba(251,113,133,.4); color: #fecdd3; font-size: 13px; font-weight: 700; line-height: 1.45; }
+        .eng-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-top: 1px solid #1e293b; background: #0b1222; }
+        .eng-atras { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; font-weight: 800; font-size: 13.5px; padding: 12px 18px; border-radius: 12px; }
+        .eng-sig { border: 0; border-radius: 12px; padding: 12px 22px; font-size: 14px; font-weight: 900; color: #fff; background: linear-gradient(135deg,#8b5cf6,#6d28d9); }
+        .eng-sig:disabled { background: #273449; color: #64748b; cursor: not-allowed; }
+        .eng-sig.eng-verde { background: linear-gradient(135deg,#10b981,#047857); }
+        .eng-sig.eng-verde:disabled { background: #273449; color: #64748b; }
+        .eng-intro { text-align: center; }
+        .eng-intro .eng-gran { width: 76px; height: 76px; margin: 0 auto; border-radius: 22px; background: linear-gradient(135deg,#a855f7,#4f46e5); display: grid; place-items: center; font-size: 36px; box-shadow: 0 14px 30px -10px rgba(168,85,247,.85); }
+        .eng-intro h3 { font-size: 22px; font-weight: 900; color: #fff; margin: 16px 0 0; }
+        .eng-intro p { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 8px auto 0; max-width: 470px; }
+        .eng-puntos { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px; }
+        .eng-punto { background: #111827; border: 1px solid #1f2a44; border-radius: 14px; padding: 13px; text-align: left; }
+        .eng-punto b { display: block; font-size: 13px; color: #fff; font-weight: 800; }
+        .eng-punto span { display: block; font-size: 12px; color: #94a3b8; margin-top: 3px; line-height: 1.45; }
+        .eng-aviso { margin-top: 16px; display: flex; gap: 10px; text-align: left; font-size: 12.5px; color: #fde68a; line-height: 1.5; background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.3); border-radius: 12px; padding: 11px 13px; }
+        .eng-fin { text-align: center; padding: 18px 0; }
+        .eng-fin .eng-check { width: 86px; height: 86px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle,#10b981,#047857); display: grid; place-items: center; font-size: 42px; color: #fff; animation: engPop .5s cubic-bezier(.2,1.6,.4,1); }
+        @keyframes engPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .eng-fin h3 { font-size: 23px; font-weight: 900; color: #fff; margin: 18px 0 0; }
+        .eng-fin .eng-mas { display: inline-block; margin-top: 12px; font-size: 30px; font-weight: 900; color: #fbbf24; }
+        .eng-fin p { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 10px auto 0; max-width: 430px; }
+        @media (max-width: 640px) {
+            .eng-capa.eng-hoja { align-items: flex-end; padding: 0; }
+            .eng-capa.eng-hoja .eng-inv { max-width: none; max-height: 92vh; border-radius: 26px 26px 0 0; border-bottom: 0; padding: 24px 18px calc(22px + env(safe-area-inset-bottom)); animation: engHoja .38s cubic-bezier(.2,1,.4,1); }
+            @keyframes engHoja { from { transform: translateY(100%); } to { transform: none; } }
+            .eng-agarre { display: block; }
+            .eng-inv h2 { font-size: 21px; }
+            .eng-txt { font-size: 13.5px; }
+            .eng-capa.eng-pantalla { padding: 0; align-items: stretch; }
+            .eng-modal { max-width: none; max-height: none; height: 100%; border-radius: 0; border: 0; }
+            .eng-cuerpo { padding: 20px 16px; }
+            .eng-preg { font-size: 17px; }
+            .eng-estrella { font-size: 38px; }
+            .eng-nps { grid-template-columns: repeat(6,1fr); }
+            .eng-puntos { grid-template-columns: 1fr; }
+            .eng-pie { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+        }
+
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -5878,6 +5978,7 @@
                 inicializarIframeMuro('cpx');
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
+                setTimeout(() => { if (window.encuestaNG) encuestaNG.revisar(); }, 3200);
                 verificarBadgeSoporte(currentUser.id);
             } else {
                 document.getElementById("landing-container").classList.remove("hidden");
@@ -6887,6 +6988,253 @@
                 _cpxTjAbierta = true;
             });
         }
+
+
+        (() => {
+            const SECS = ['Tu experiencia', 'Lo que podemos mejorar', 'Tus ideas'];
+            const P = [
+                { id: 'satisfaccion', sec: 0, tipo: 'estrellas', t: 'En general, ¿qué tan satisfecho estás con NetGamer?', et: ['Muy insatisfecho', 'Insatisfecho', 'Normal', 'Satisfecho', 'Muy satisfecho'], req: 1 },
+                { id: 'nps', sec: 0, tipo: 'nps', t: 'Del 0 al 10, ¿qué tan probable es que le recomiendes NetGamer a un amigo?', ay: '0 = nada probable · 10 = muy probable', req: 1 },
+                { id: 'cobro', sec: 0, tipo: 'unica', solo: 'cobros', t: '¿Cómo fue tu experiencia al cobrar tus NetCoins?', ay: 'Te lo preguntamos porque ya has cobrado en NetGamer.', op: ['Muy buena, me llegó rápido', 'Buena', 'Regular, tardó más de lo que esperaba', 'Mala', 'Tuve un problema con mi cobro'], req: 1 },
+                { id: 'cobroDet', sec: 0, tipo: 'texto', solo: 'cobros', si: ['cobro', [2, 3, 4]], t: 'Cuéntanos qué pasó con tu cobro: cuánto tardó, qué método usaste o qué problema tuviste.', ay: 'Con esto podemos revisar tu caso y evitar que le pase a otros usuarios.', req: 1 },
+                { id: 'soporte', sec: 0, tipo: 'unica', solo: 'soporte', t: 'Cuando le escribiste a soporte, ¿cómo te atendieron?', ay: 'Te lo preguntamos porque ya le has escrito a soporte.', op: ['Resolvieron mi duda rápido', 'La resolvieron, pero tardaron', 'No resolvieron mi duda', 'Sigo esperando respuesta'], req: 1 },
+                { id: 'soporteDet', sec: 0, tipo: 'texto', solo: 'soporte', si: ['soporte', [2, 3]], t: '¿Qué necesitabas resolver y qué faltó en la respuesta de soporte?', ay: 'Lo revisamos para mejorar la atención.', req: 1 },
+                { id: 'molesta', sec: 1, tipo: 'texto', t: '¿Qué es lo que menos te gusta de NetGamer?', ay: 'Escríbelo con tus palabras. Puede ser cualquier cosa que no te guste o te moleste.', req: 1 },
+                { id: 'control', sec: 1, tipo: 'unica', t: 'Pregunta de control: para confirmar que estás leyendo con atención, elige la opción «Casi nunca».', op: ['Siempre', 'Casi siempre', 'A veces', 'Casi nunca', 'Nunca'], req: 1 },
+                { id: 'mejorar', sec: 1, tipo: 'texto', t: '¿Qué tendríamos que cambiar o mejorar para que uses NetGamer más seguido?', ay: 'Piensa en lo que te haría entrar más veces o recomendarnos.', req: 1 },
+                { id: 'quiere', sec: 2, tipo: 'texto', t: '¿Qué te gustaría encontrar en NetGamer que hoy no existe?', ay: 'Puede ser una función, una sección, un tipo de premio o cualquier idea. Descríbela con tus palabras.', req: 1 },
+                { id: 'extra', sec: 2, tipo: 'texto', t: '¿Hay algo más que quieras compartir con el equipo de NetGamer?', ay: 'Opcional. Puedes dejarlo vacío.', req: 0 }
+            ];
+            let usr = { cobros: false, soporte: false }, r = {}, paso = -1, inicio = 0, premio = 10000;
+            let capa = null, abierto = false, revisando = false, cerradoVisita = false, enviando = false, terminado = false, errorTxt = '';
+            const $ = id => document.getElementById(id);
+            const fmt = n => Number(n).toLocaleString('es-MX');
+            const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const equiv = n => window.MONEDA_PAYPAL === 'USD' ? '$' + (n / 100000).toFixed(2) + ' USD' : '$' + (n / 5000).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+            const aplica = q => (!q.solo || usr[q.solo]) && (!q.si || q.si[1].includes(r[q.si[0]]));
+            const lista = () => P.filter(aplica);
+            const llave = () => currentUser ? 'ng-encuesta-' + currentUser.id : null;
+            function guardar() { try { if (llave()) localStorage.setItem(llave(), JSON.stringify({ r, t: Date.now() })); } catch (e) {} }
+            function recuperar() { try { const d = JSON.parse(localStorage.getItem(llave()) || 'null'); if (d && d.r && typeof d.r === 'object' && Date.now() - d.t < 30 * 864e5) r = d.r; } catch (e) {} }
+            function olvidar() { try { if (llave()) localStorage.removeItem(llave()); } catch (e) {} }
+
+            function otraVentana() {
+                const area = innerWidth * innerHeight;
+                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#premium-aviso-vence';
+                for (const el of document.querySelectorAll(sel)) {
+                    if (capa && capa.contains(el)) continue;
+                    const cs = getComputedStyle(el);
+                    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+                    const b = el.getBoundingClientRect();
+                    const w = Math.max(0, Math.min(b.right, innerWidth) - Math.max(b.left, 0));
+                    const hh = Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0));
+                    if (w * hh >= area * 0.35) return true;
+                }
+                return false;
+            }
+
+            async function revisar() {
+                if (abierto || revisando || cerradoVisita || terminado || !currentUser) return;
+                const app = $('app-container');
+                if (!app || app.classList.contains('hidden')) return;
+                revisando = true;
+                try {
+                    const { data, error } = await _supabase.rpc('encuesta_ng_estado');
+                    if (error || !data || !data.mostrar) { if (data && data.motivo === 'ya_contestada') olvidar(); return; }
+                    usr = { cobros: !!data.cobros, soporte: !!data.soporte };
+                    premio = Number(data.premio) > 0 ? Number(data.premio) : 10000;
+                    esperar(0);
+                } catch (e) {} finally { revisando = false; }
+            }
+            function esperar(n) {
+                if (abierto || cerradoVisita || terminado || !currentUser) return;
+                if (document.hidden || otraVentana()) { if (n < 90) setTimeout(() => esperar(n + 1), 4000); return; }
+                invitar();
+            }
+
+            function crearCapa(clase) {
+                quitarCapa();
+                capa = document.createElement('div');
+                capa.className = 'eng-capa ' + clase;
+                document.body.appendChild(capa);
+                document.documentElement.classList.add('eng-bloqueo');
+                abierto = true;
+                return capa;
+            }
+            function quitarCapa() {
+                if (capa) capa.remove();
+                capa = null;
+                abierto = false;
+                document.documentElement.classList.remove('eng-bloqueo');
+            }
+
+            function invitar() {
+                recuperar();
+                const n = P.filter(q => (!q.solo || usr[q.solo]) && !q.si).length;
+                const c = crearCapa('eng-hoja');
+                c.innerHTML = '<div class="eng-inv" role="dialog" aria-modal="true" aria-labelledby="eng-inv-tit">'
+                    + '<div class="eng-brillo"></div><div class="eng-agarre"></div><div class="eng-ico">💬</div>'
+                    + '<span class="eng-chip">⭐ ENCUESTA DE NETGAMER</span>'
+                    + '<h2 id="eng-inv-tit">Danos tu opinión y gana <span>' + fmt(premio) + ' NC</span></h2>'
+                    + '<p class="eng-txt">Queremos saber qué te gusta, qué no y qué te gustaría ver en NetGamer. Tu opinión nos ayuda a mejorar la página para ti.</p>'
+                    + '<div class="eng-datos"><div class="eng-dato"><i>⏱</i><strong>2 a 3 min</strong><small>Duración</small></div>'
+                    + '<div class="eng-dato"><i>📋</i><strong>' + n + ' preguntas</strong><small>Cortas y fáciles</small></div>'
+                    + '<div class="eng-dato eng-premio"><i>🪙</i><strong>' + fmt(premio) + ' NC</strong><small class="eng-eq">Equivale a ' + equiv(premio) + '</small></div></div>'
+                    + '<button type="button" class="eng-si" id="eng-si">Dar mi opinión</button>'
+                    + '<button type="button" class="eng-no" id="eng-no">Ahorita no</button>'
+                    + '<p class="eng-letra">Solo se contesta una vez por cuenta. Las NC se acreditan al instante al terminar, aunque tus respuestas sean críticas.</p></div>';
+                $('eng-si').onclick = abrirEncuesta;
+                $('eng-no').onclick = () => { cerradoVisita = true; quitarCapa(); };
+                setTimeout(() => { const b = $('eng-si'); if (b) b.focus({ preventScroll: true }); }, 60);
+            }
+
+            function abrirEncuesta() {
+                const c = crearCapa('eng-pantalla');
+                c.innerHTML = '<div class="eng-modal" role="dialog" aria-modal="true" aria-label="Encuesta de NetGamer">'
+                    + '<div class="eng-cab"><div class="eng-fila"><b><i>N</i>Encuesta de NetGamer</b><button type="button" class="eng-cerrar" id="eng-cerrar" aria-label="Cerrar">✕</button></div>'
+                    + '<div class="eng-prog"><div id="eng-barra" style="width:0%"></div></div>'
+                    + '<div class="eng-sub"><span id="eng-sec">Antes de empezar</span><span id="eng-num"></span></div></div>'
+                    + '<div class="eng-cuerpo" id="eng-cuerpo"></div>'
+                    + '<div class="eng-pie"><button type="button" class="eng-atras" id="eng-atras">← Atrás</button><button type="button" class="eng-sig" id="eng-sig">Siguiente →</button></div></div>';
+                paso = -1; inicio = Date.now(); errorTxt = '';
+                $('eng-cerrar').onclick = cerrarEncuesta;
+                $('eng-atras').onclick = () => { if (enviando) return; errorTxt = ''; if (paso > -1) { paso--; pintar(); } };
+                $('eng-sig').onclick = siguiente;
+                pintar();
+            }
+            function cerrarEncuesta() {
+                if (enviando) return;
+                if (terminado) { quitarCapa(); return; }
+                cerradoVisita = true;
+                guardar();
+                quitarCapa();
+                if (paso >= 0 && typeof mostrarNotificacion === 'function') mostrarNotificacion('Tus respuestas se guardaron. Te lo recordaremos la próxima vez que entres.', 'info');
+            }
+
+            function valido(q) {
+                const v = r[q.id];
+                if (q.tipo === 'texto') return !q.req || !!String(v || '').trim();
+                if (!q.req) return true;
+                return Number.isInteger(v);
+            }
+
+            function pintar() {
+                const c = $('eng-cuerpo'), sig = $('eng-sig'), atr = $('eng-atras'), L = lista();
+                if (!c) return;
+                if (terminado) {
+                    $('eng-barra').style.width = '100%'; $('eng-sec').textContent = '¡Listo!'; $('eng-num').textContent = '';
+                    c.innerHTML = '<div class="eng-fin"><div class="eng-check">✓</div><h3>¡Gracias por ayudarnos!</h3><div class="eng-mas">+' + fmt(premio) + ' NC</div><p>Ya están en tu saldo. Vamos a leer tus respuestas con calma para mejorar NetGamer.</p></div>';
+                    atr.style.visibility = 'hidden'; sig.disabled = false; sig.className = 'eng-sig'; sig.textContent = 'Cerrar';
+                    return;
+                }
+                if (paso === -1) {
+                    $('eng-barra').style.width = '0%'; $('eng-sec').textContent = 'Antes de empezar'; $('eng-num').textContent = '';
+                    c.innerHTML = '<div class="eng-intro"><div class="eng-gran">📝</div><h3>Tu opinión vale ' + fmt(premio) + ' NC</h3><p>Esta encuesta es de NetGamer, no de otra empresa. La leemos nosotros para saber qué mejorar y qué agregar.</p>'
+                        + '<div class="eng-puntos"><div class="eng-punto"><b>⏱ 2 a 3 minutos</b><span>' + L.length + ' preguntas cortas. Solo te preguntamos lo que aplica para ti.</span></div>'
+                        + '<div class="eng-punto"><b>🪙 ' + fmt(premio) + ' NC</b><span>Se acreditan al instante al enviar.</span></div>'
+                        + '<div class="eng-punto"><b>🔒 Una vez</b><span>Solo se puede contestar una vez por cuenta.</span></div></div>'
+                        + '<div class="eng-aviso"><span>💬</span><span><b style="color:#fff">Sé honesto y contesta con atención.</b> No tienes que decir cosas buenas para recibir tus NC: las críticas son las que más nos ayudan. Lee cada pregunta con atención. El equipo de NetGamer verá tus respuestas junto con tu usuario.</span></div></div>';
+                    atr.style.visibility = 'hidden'; sig.disabled = false; sig.className = 'eng-sig'; sig.textContent = 'Empezar →';
+                    c.scrollTop = 0;
+                    return;
+                }
+                if (paso >= L.length) paso = L.length - 1;
+                const q = L[paso], v = r[q.id];
+                $('eng-barra').style.width = (paso / L.length * 100) + '%';
+                $('eng-sec').textContent = 'Sección ' + (q.sec + 1) + ' de 3 · ' + SECS[q.sec];
+                $('eng-num').textContent = 'Pregunta ' + (paso + 1) + ' de ' + L.length;
+                let hh = '<p class="eng-preg">' + q.t + (q.req ? '<span class="eng-req">*</span>' : '') + '</p>' + (q.ay ? '<div class="eng-ayuda">' + q.ay + '</div>' : '');
+                if (q.tipo === 'estrellas') {
+                    hh += '<div class="eng-estrellas">' + [1, 2, 3, 4, 5].map(n => '<button type="button" class="eng-estrella' + (v >= n ? ' eng-on' : '') + '" data-n="' + n + '" aria-label="' + n + ' de 5">★</button>').join('') + '</div><div class="eng-est-txt">' + (v ? q.et[v - 1] : '') + '</div>';
+                } else if (q.tipo === 'nps') {
+                    hh += '<div class="eng-nps">' + Array.from({ length: 11 }, (_, n) => '<button type="button" class="' + (v === n ? 'eng-on' : '') + '" data-n="' + n + '">' + n + '</button>').join('') + '</div><div class="eng-nps-ley"><span>Nada probable</span><span>Muy probable</span></div>';
+                } else if (q.tipo === 'unica') {
+                    hh += '<div class="eng-opciones">' + q.op.map((o, i) => '<button type="button" class="eng-op' + (v === i ? ' eng-on' : '') + '" data-n="' + i + '"><span class="eng-mk">●</span>' + o + '</button>').join('') + '</div>';
+                } else {
+                    hh += '<textarea class="eng-area" id="eng-area" maxlength="600" placeholder="Escribe tu respuesta…">' + esc(v || '') + '</textarea><div class="eng-cont" id="eng-cont"></div>';
+                }
+                if (errorTxt) hh += '<div class="eng-error">' + esc(errorTxt) + '</div>';
+                c.innerHTML = hh; c.scrollTop = 0;
+                atr.style.visibility = 'visible';
+                const ult = paso === L.length - 1;
+                sig.className = 'eng-sig' + (ult ? ' eng-verde' : '');
+                sig.textContent = ult ? 'Enviar y recibir ' + fmt(premio) + ' NC' : 'Siguiente →';
+                sig.disabled = !valido(q);
+                if (q.tipo === 'texto') {
+                    const a = $('eng-area'), k = $('eng-cont');
+                    const act = () => { r[q.id] = a.value; k.textContent = a.value.length + ' / 600'; $('eng-sig').disabled = !valido(q); guardar(); };
+                    a.oninput = act; act();
+                } else {
+                    c.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { r[q.id] = Number(b.dataset.n); errorTxt = ''; guardar(); pintar(); });
+                }
+            }
+
+            function siguiente() {
+                if (enviando) return;
+                if (terminado) { quitarCapa(); return; }
+                const L = lista();
+                if (paso === -1) { paso = 0; errorTxt = ''; pintar(); return; }
+                const q = L[paso];
+                if (!q || !valido(q)) return;
+                errorTxt = '';
+                if (paso < L.length - 1) { paso++; pintar(); return; }
+                enviar();
+            }
+
+            function dispositivo() {
+                const ua = navigator.userAgent || '';
+                const tipo = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? 'Celular' : 'PC';
+                const so = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iPhone' : /Windows/i.test(ua) ? 'Windows' : /Mac OS/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : '';
+                return so ? tipo + ' · ' + so : tipo;
+            }
+
+            async function enviar() {
+                const L = lista(), datos = {};
+                for (const q of L) {
+                    const v = r[q.id];
+                    if (q.tipo === 'texto') { const t = String(v || '').trim(); if (t) datos[q.id] = t.slice(0, 600); }
+                    else if (Number.isInteger(v)) datos[q.id] = v;
+                }
+                const sig = $('eng-sig');
+                enviando = true; sig.disabled = true; sig.textContent = 'Enviando…';
+                try {
+                    const { data, error } = await _supabase.rpc('encuesta_ng_enviar', { p_respuestas: datos, p_segundos: Math.round((Date.now() - inicio) / 1000), p_dispositivo: dispositivo() });
+                    enviando = false;
+                    if (error) throw error;
+                    if (data && data.ok) {
+                        terminado = true; olvidar();
+                        if (Number.isFinite(Number(data.premio))) premio = Number(data.premio);
+                        if (Number.isFinite(Number(data.saldo)) && typeof actualizarTextosInterfaz === 'function') actualizarTextosInterfaz(Number(data.saldo));
+                        pintar();
+                        return;
+                    }
+                    const e = data && data.error;
+                    if (e === 'falta') {
+                        const i = lista().findIndex(q => q.id === data.campo);
+                        if (i >= 0) paso = i;
+                        errorTxt = 'Falta contestar esta pregunta.';
+                    } else if (e === 'ya_contestada') {
+                        terminado = true; olvidar(); quitarCapa();
+                        if (typeof mostrarNotificacion === 'function') mostrarNotificacion('Ya habías contestado esta encuesta. ¡Gracias!', 'info');
+                        return;
+                    } else if (e === 'no_elegible') {
+                        cerradoVisita = true; quitarCapa();
+                        if (typeof mostrarNotificacion === 'function') mostrarNotificacion('Tu cuenta no puede contestar esta encuesta por ahora.', 'error');
+                        return;
+                    } else {
+                        errorTxt = 'No se pudo enviar. Intenta otra vez en un momento.';
+                    }
+                    pintar();
+                } catch (e) {
+                    enviando = false;
+                    errorTxt = 'No se pudo enviar. Revisa tu conexión e intenta otra vez.';
+                    pintar();
+                }
+            }
+
+            window.addEventListener('monedaPayPalDetectada', () => { if (!capa) return; capa.querySelectorAll('.eng-eq').forEach(el => el.textContent = 'Equivale a ' + equiv(premio)); });
+            window.encuestaNG = { revisar };
+        })();
 
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
