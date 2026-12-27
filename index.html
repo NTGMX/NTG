@@ -870,6 +870,19 @@
         .cpx-vacio-btn { display: inline-flex; align-items: center; gap: .45rem; border: 0; border-radius: .8rem; padding: .7rem 1rem; font-size: .86rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #14b8a6, #0d9488); cursor: pointer; box-shadow: 0 8px 20px rgba(20,184,166,.25); }
         .cpx-vacio-btn:active { transform: scale(.97); }
         .cpx-vacio-sec { background: #1e293b; border: 1px solid #334155; box-shadow: none; color: #e2e8f0; }
+        .cpx-vacio-tr { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 8px 20px rgba(139,92,246,.28); }
+        .cpx-vacio-tr[hidden] { display: none; }
+        .tr-caja { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .7rem; padding: 1.8rem 1.1rem 1.6rem; }
+        .tr-ico { width: 3.4rem; height: 3.4rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #c4b5fd; background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.35); }
+        .tr-caja h3 { margin: 0; color: #fff; font-size: 1.15rem; font-weight: 900; }
+        .tr-caja > p { margin: 0; max-width: 30rem; color: #94a3b8; font-size: .88rem; line-height: 1.55; }
+        .tr-estado { padding: .45rem .85rem; border-radius: 999px; background: #0f172a; border: 1px solid #334155; color: #cbd5e1 !important; font-size: .8rem !important; font-weight: 800; }
+        .tr-estado.on { color: #6ee7b7 !important; border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.1); }
+        .tr-btn { display: inline-flex; align-items: center; gap: .5rem; margin-top: .2rem; padding: .85rem 1.4rem; border: 0; border-radius: .9rem; font-size: .95rem; font-weight: 900; color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 10px 24px rgba(139,92,246,.3); cursor: pointer; }
+        .tr-btn:active { transform: scale(.97); }
+        .tr-puntos { list-style: none; margin: .3rem 0 0; padding: .85rem 1rem; display: grid; gap: .45rem; width: 100%; max-width: 30rem; text-align: left; border-radius: .9rem; background: #0f172a; border: 1px solid #1e293b; }
+        .tr-puntos li { display: flex; gap: .55rem; color: #94a3b8; font-size: .8rem; line-height: 1.45; }
+        .tr-puntos i { margin-top: .15rem; color: #a78bfa; font-size: .75rem; }
         .cpx-vacio-link { margin-top: .2rem; background: none; border: 0; color: #c4b5fd; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -3332,6 +3345,11 @@
                                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shrink-0"></span>
                                 Encuestas CPX
                             </button>
+                            <button id="tab-muro-theorem" onclick="cambiarMuroTab('theorem')"
+                                class="hidden muro-tab-btn flex items-center gap-2 px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-slate-400 hover:text-white transition">
+                                <span class="w-2 h-2 rounded-full animate-pulse shrink-0" style="background:#a78bfa"></span>
+                                Más encuestas
+                            </button>
                             <button id="tab-muro-adgem" onclick="cambiarMuroTab('adgem')"
                                 class="muro-tab-btn flex items-center gap-2 px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-slate-400 hover:text-white transition">
                                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shrink-0"></span>
@@ -3368,6 +3386,20 @@
                             <button type="button" class="cpx-salir-completa" onclick="pantallaCompletaCpx(false)"><i class="fa-solid fa-xmark mr-2"></i>Salir de pantalla completa</button>
                             <p id="cpx-estado" class="hidden text-center text-sm text-slate-400 py-10"></p>
                             <iframe id="iframe-cpx" src="about:blank" title="Encuestas CPX Research" style="width:100%; height:2000px; border:none;" frameborder="0"></iframe>
+                        </div>
+                        <div id="muro-theorem" class="muro-panel hidden">
+                            <div class="tr-caja">
+                                <span class="tr-ico"><i class="fa-solid fa-square-poll-vertical"></i></span>
+                                <h3>Más encuestas para ti</h3>
+                                <p>Otro muro con encuestas diferentes a las de CPX. Si allá no te sale nada, aquí puede que sí.</p>
+                                <p id="tr-estado" class="tr-estado" hidden></p>
+                                <button type="button" class="tr-btn" onclick="abrirTheoremReach()"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver encuestas</button>
+                                <ul class="tr-puntos">
+                                    <li><i class="fa-solid fa-circle-check"></i><span>Se abre en una pestaña nueva. Las NetCoins se suman solas al terminar cada encuesta.</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i><span>La primera vez te hace unas preguntas rápidas de perfil. Contéstalas para que te lleguen más encuestas.</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i><span>Algunas preguntas pueden salir en inglés; usa la opción <b>Traducir</b> de tu navegador si lo necesitas.</span></li>
+                                </ul>
+                            </div>
                         </div>
                         <div id="muro-adgem" class="muro-panel hidden">
                             <iframe id="iframe-adgem" src="about:blank" title="Ofertas AdGem" style="width:100%; height:690px; border:none;" frameborder="0" scrolling="yes"></iframe>
@@ -6861,6 +6893,7 @@
                     + '<p>Las encuestas cambian a cada rato. Vuelve a revisar en un rato: llegan nuevas a distintas horas del día.</p>'
                     + '<div class="cpx-vacio-perfil"><i class="fa-solid fa-user-pen"></i><span><b>¿Eres nuevo?</b> Completa tu perfil de encuestas: son unas preguntas rápidas que ayudan a que te lleguen encuestas.</span></div>'
                     + '<div class="cpx-vacio-botones">'
+                    + '<button type="button" class="cpx-vacio-btn cpx-vacio-tr"' + (window._trListo ? '' : ' hidden') + ' onclick="cambiarMuroTab(\'theorem\')"><i class="fa-solid fa-square-poll-vertical"></i> Ver más encuestas</button>'
                     + '<button type="button" class="cpx-vacio-btn" onclick="abrirPerfilCpx()"><i class="fa-solid fa-user-pen"></i> Completar mi perfil de encuestas</button>'
                     + '<button type="button" class="cpx-vacio-btn cpx-vacio-sec" onclick="cargarTarjetasCpx(true)"><i class="fa-solid fa-rotate-right"></i> Buscar de nuevo</button>'
                     + '</div>'
@@ -6887,6 +6920,70 @@
                 _cpxTjAbierta = true;
             });
         }
+
+        window._trListo = false;
+        window._trRevisado = 0;
+        async function revisarTheorem(forzar) {
+            if (!currentUser) return;
+            if (!forzar && Date.now() - window._trRevisado < 5 * 60 * 1000) return;
+            window._trRevisado = Date.now();
+            let datos = null;
+            try {
+                const { data } = await _supabase.functions.invoke('theoremreach-url', { body: { accion: 'estado' } });
+                datos = data && !data.error ? data : null;
+                window._trListo = !!datos;
+            } catch (e) {}
+            const tab = document.getElementById('tab-muro-theorem');
+            if (tab) tab.classList.toggle('hidden', !window._trListo);
+            document.querySelectorAll('.cpx-vacio-tr').forEach(b => { b.hidden = !window._trListo; });
+            pintarEstadoTheorem(datos);
+        }
+        function pintarEstadoTheorem(d) {
+            const el = document.getElementById('tr-estado');
+            if (!el) return;
+            let texto = '';
+            let hay = false;
+            if (d) {
+                if (typeof d.total === 'number') {
+                    hay = d.total > 0;
+                    texto = d.total === 0 ? '' : d.total === 1 ? '● Tienes 1 encuesta disponible' : '● Tienes ' + d.total + ' encuestas disponibles';
+                } else if (d.hay === true) {
+                    hay = true;
+                    texto = '● Tienes encuestas disponibles';
+                }
+                if (!hay && d.perfilado === false) texto = 'Empieza con tus preguntas de perfil para que te lleguen encuestas.';
+                else if (!hay && (d.hay === false || d.total === 0)) texto = 'Ahorita no hay encuestas aquí. Vuelve a revisar más tarde.';
+            }
+            el.textContent = texto;
+            el.hidden = !texto;
+            el.classList.toggle('on', hay);
+        }
+        function abrirTheoremReach() {
+            const v = window.open('about:blank', '_blank');
+            if (v) paginaVerificando(v);
+            const cerrar = () => { if (v && !v.closed) v.close(); };
+            hayVpnAhora().then(async hayVpn => {
+                if (hayVpn) { cerrar(); return; }
+                let url = '';
+                try {
+                    const { data } = await _supabase.functions.invoke('theoremreach-url', { body: {} });
+                    url = data && typeof data.url === 'string' ? data.url : '';
+                } catch (e) {}
+                if (!url.startsWith('https://theoremreach.com/respondent_entry/')) {
+                    cerrar();
+                    mostrarNotificacion('No pudimos abrir las encuestas. Intenta de nuevo en un momento.', 'error');
+                    return;
+                }
+                if (v && !v.closed) { try { v.opener = null; } catch (e) {} v.location.replace(url); }
+                else window.open(url, '_blank', 'noopener');
+                window._trAbierta = true;
+            });
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden || !window._trAbierta) return;
+            window._trAbierta = false;
+            revisarTheorem(true);
+        });
 
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
@@ -7603,7 +7700,8 @@
                 adgem:   { id: 'iframe-adgem',    url: `https://adunits.adgem.com/wall?appid=34016&playerid=${encodeURIComponent(currentUser.id)}` },
                 bitlabs: { id: 'iframe-bitlabs',  url: `https://web.bitlabs.ai?token=${bitlabsAppToken}&uid=${currentUser.id.toLowerCase()}` }
             };
-            if (muro === 'cpx') { abrirEncuestasCpx(); return; }
+            if (muro === 'cpx') { abrirEncuestasCpx(); revisarTheorem(false); return; }
+            if (muro === 'theorem') { revisarTheorem(true); return; }
             const cfg = iframes[muro];
             if (!cfg) return;
             const iframe = document.getElementById(cfg.id);
