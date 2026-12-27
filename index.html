@@ -7414,11 +7414,33 @@
                     + '<button type="button" class="nga-ok" data-nga="ok">¡Genial!</button></div>', cerrarCapa);
             }
 
+            const ESPERA_NUEVO = 111000;
+            let relojNuevo = null, inicioNuevo = 0;
+            function esperaPrimeraVisita() {
+                let u = null;
+                try { u = currentUser; } catch (e) { return false; }
+                if (!u || !u.id || !u.created_at) return false;
+                const creado = Date.parse(u.created_at);
+                if (!Number.isFinite(creado) || Date.now() - creado > 864e5) return false;
+                const k = 'ng-app-primera-' + u.id;
+                let inicio = 0;
+                try {
+                    inicio = Number(localStorage.getItem(k) || 0);
+                    if (!inicio) { inicio = Date.now(); localStorage.setItem(k, String(inicio)); }
+                } catch (e) { inicio = inicioNuevo || (inicioNuevo = Date.now()); }
+                const falta = inicio + ESPERA_NUEVO - Date.now();
+                if (falta <= 0) return false;
+                if (!relojNuevo) relojNuevo = setTimeout(() => { relojNuevo = null; revisar(); }, falta + 250);
+                return true;
+            }
+
             async function revisar() {
                 ganchoListo = true;
                 if (sesionActiva()) await cargarPremio();
                 pintarPerfil();
                 if (enApp()) { reclamar(); return; }
+                if (aviso || capa || cerradoVisita || !puede() || pospuesto() || !sesionActiva()) return;
+                if (esperaPrimeraVisita()) return;
                 if (aviso || capa || cerradoVisita || esperando || !puede() || pospuesto() || !sesionActiva()) return;
                 esperando = true;
                 esperar(0);
