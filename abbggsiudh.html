@@ -172,6 +172,9 @@
                 <button id="modulo-btn-opiniones" onclick="cambiarModulo('opiniones')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
                     <i class="fa-solid fa-comment-dots mr-1.5"></i>Opiniones <span id="badge-opiniones" class="hidden ml-1 bg-emerald-500 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
                 </button>
+                <button id="modulo-btn-encuestas" onclick="cambiarModulo('encuestas')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-clipboard-question mr-1.5"></i>Encuestas <span id="badge-encuestas" class="hidden ml-1 bg-violet-400 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
+                </button>
                 <button id="modulo-btn-correos" onclick="cambiarModulo('correos')" class="modulo-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
                     <i class="fa-solid fa-envelope mr-1.5"></i>Correos
                 </button>
@@ -226,6 +229,9 @@
         </button>
         <button id="modulo-btn-opiniones-mobile" onclick="cambiarModulo('opiniones')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
             <i class="fa-solid fa-comment-dots mr-1.5"></i>Opiniones <span id="badge-opiniones-mobile" class="hidden ml-1 bg-emerald-500 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
+        </button>
+        <button id="modulo-btn-encuestas-mobile" onclick="cambiarModulo('encuestas')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
+            <i class="fa-solid fa-clipboard-question mr-1.5"></i>Encuestas <span id="badge-encuestas-mobile" class="hidden ml-1 bg-violet-400 text-slate-950 rounded-full px-1.5 text-[10px]"></span>
         </button>
         <button id="modulo-btn-correos-mobile" onclick="cambiarModulo('correos')" class="modulo-btn flex-1 text-xs font-bold py-2 rounded-lg bg-slate-800 text-slate-400 transition">
             <i class="fa-solid fa-envelope mr-1.5"></i>Correos
@@ -830,6 +836,49 @@
         </div>
     </div>
 
+    <style>
+        .encng-barra { display: grid; grid-template-columns: minmax(0,1fr) 46px; gap: 4px 10px; align-items: center; margin-bottom: 9px; font-size: 12.5px; color: #cbd5e1; }
+        .encng-barra span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .encng-barra b { text-align: right; color: #fff; font-weight: 800; font-size: 12px; }
+        .encng-pista { grid-column: 1 / -1; height: 7px; border-radius: 99px; background: #0f172a; overflow: hidden; }
+        .encng-pista div { height: 100%; border-radius: 99px; background: #a78bfa; }
+        .encng-idea { display: flex; flex-direction: column; gap: 3px; padding: 9px 0; border-bottom: 1px dashed #334155; font-size: 12.5px; }
+        .encng-idea:last-child { border-bottom: 0; }
+        .encng-idea b { color: #c4b5fd; font-size: 11.5px; font-weight: 800; }
+        .encng-idea span { color: #e2e8f0; line-height: 1.45; font-style: italic; overflow-wrap: anywhere; }
+        .encng-meta { font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; color: #cbd5e1; white-space: nowrap; }
+        .encng-pro { color: #34d399; border-color: rgba(52,211,153,.35); }
+        .encng-pas { color: #fbbf24; border-color: rgba(251,191,36,.35); }
+        .encng-det { color: #fb7185; border-color: rgba(251,113,133,.35); }
+        .encng-rap { color: #fb923c; border-color: rgba(251,146,60,.4); }
+        .encng-item { display: grid; grid-template-columns: minmax(0,320px) 1fr; gap: 6px 16px; padding: 10px 0; border-bottom: 1px dashed #334155; }
+        .encng-item:last-child { border-bottom: 0; }
+        .encng-cita { background: #0f172a; border-left: 3px solid #8b5cf6; border-radius: 8px; padding: 10px 12px; font-weight: 500; color: #e2e8f0; font-style: italic; overflow-wrap: anywhere; }
+        .encng-flecha { transition: transform .2s; }
+        .encng-abierta .encng-flecha { transform: rotate(180deg); }
+        @media (max-width: 640px) { .encng-item { grid-template-columns: 1fr; } }
+    </style>
+    <div id="modulo-encuestas" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-5xl mx-auto w-full space-y-5">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+                <div>
+                    <h2 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-clipboard-question text-violet-400"></i> Encuesta de NetGamer</h2>
+                    <p class="text-sm text-slate-400 mt-1">Aquí llegan los usuarios que contestaron la encuesta, con todas sus respuestas. Cada usuario que la contesta recibe 10,000 NC una sola vez.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="cargarEncuestasNG()" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"><i class="fa-solid fa-rotate-right mr-1"></i>Actualizar</button>
+                    <button onclick="descargarEncuestasNG()" class="text-xs font-bold px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition"><i class="fa-solid fa-file-arrow-down mr-1"></i>Descargar Excel</button>
+                </div>
+            </div>
+            <div id="encng-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+            <div id="encng-resumen" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div id="encng-filtros" class="flex gap-2 flex-wrap items-center"></div>
+            <div id="encng-lista" class="space-y-3">
+                <p class="text-center text-slate-500 py-8">Cargando...</p>
+            </div>
+        </div>
+    </div>
+
     <!-- ── Correos automáticos ── -->
     <div id="modulo-correos" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
         <div class="max-w-4xl mx-auto w-full space-y-5">
@@ -1233,6 +1282,8 @@ async function entrarAlPanel(user) {
     cargarRevisionTorre();
     actualizarBadgeOpiniones();
     suscribirOpinionesRealtime();
+    actualizarBadgeEncuestasNG();
+    setInterval(() => { if (moduloActivo !== 'encuestas') actualizarBadgeEncuestasNG(); }, 120000);
     actualizarBadgeCanjes();
     suscribirCanjesRealtime();
 }
@@ -1901,6 +1952,7 @@ function cambiarModulo(modulo) {
     const esOpiniones = modulo === 'opiniones';
     const esCorreos = modulo === 'correos';
     const esEstadisticas = modulo === 'estadisticas';
+    const esEncuestas = modulo === 'encuestas';
 
     document.getElementById('main-body').classList.toggle('hidden', !esSoporte);
     document.getElementById('modulo-canjes').classList.toggle('hidden', !esCanjes);
@@ -1920,14 +1972,16 @@ function cambiarModulo(modulo) {
     document.getElementById('modulo-correos').classList.toggle('hidden', !esCorreos);
     document.getElementById('modulo-correos').classList.toggle('flex', esCorreos);
     document.getElementById('modulo-estadisticas').classList.toggle('hidden', !esEstadisticas);
+    document.getElementById('modulo-encuestas').classList.toggle('hidden', !esEncuestas);
+    document.getElementById('modulo-encuestas').classList.toggle('flex', esEncuestas);
 
-    ['modulo-btn-soporte', 'modulo-btn-canjes', 'modulo-btn-anuncios', 'modulo-btn-banners', 'modulo-btn-sitio', 'modulo-btn-usuarios', 'modulo-btn-soporte-mobile', 'modulo-btn-canjes-mobile', 'modulo-btn-anuncios-mobile', 'modulo-btn-banners-mobile','modulo-btn-sitio-mobile', 'modulo-btn-usuarios-mobile', 'modulo-btn-juegos', 'modulo-btn-juegos-mobile', 'modulo-btn-opiniones', 'modulo-btn-opiniones-mobile', 'modulo-btn-correos', 'modulo-btn-correos-mobile', 'modulo-btn-estadisticas', 'modulo-btn-estadisticas-mobile'].forEach(id => {
+    ['modulo-btn-soporte', 'modulo-btn-canjes', 'modulo-btn-anuncios', 'modulo-btn-banners', 'modulo-btn-sitio', 'modulo-btn-usuarios', 'modulo-btn-soporte-mobile', 'modulo-btn-canjes-mobile', 'modulo-btn-anuncios-mobile', 'modulo-btn-banners-mobile','modulo-btn-sitio-mobile', 'modulo-btn-usuarios-mobile', 'modulo-btn-juegos', 'modulo-btn-juegos-mobile', 'modulo-btn-opiniones', 'modulo-btn-opiniones-mobile', 'modulo-btn-correos', 'modulo-btn-correos-mobile', 'modulo-btn-estadisticas', 'modulo-btn-estadisticas-mobile', 'modulo-btn-encuestas', 'modulo-btn-encuestas-mobile'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         const esEsteBtn = id.includes(modulo);
         el.classList.toggle('bg-purple-600', esEsteBtn);
         el.classList.toggle('text-white', esEsteBtn);
-        el.classList.toggle('bg-slate-800', !esEsteBtn && (id.includes('mobile') || id.includes('canjes') || id.includes('anuncios') || id.includes('banners') || id.includes('sitio') || id.includes('usuarios') || id.includes('juegos') || id.includes('opiniones') || id.includes('correos') || id.includes('estadisticas')));
+        el.classList.toggle('bg-slate-800', !esEsteBtn && (id.includes('mobile') || id.includes('canjes') || id.includes('anuncios') || id.includes('banners') || id.includes('sitio') || id.includes('usuarios') || id.includes('juegos') || id.includes('opiniones') || id.includes('correos') || id.includes('estadisticas') || id.includes('encuestas')));
         el.classList.toggle('text-slate-400', !esEsteBtn);
     });
 
@@ -1944,6 +1998,7 @@ function cambiarModulo(modulo) {
     if (modulo === 'juegos') { cargarEstadoTorneo(); cargarRevisionTorre(); cargarRegalosTickets(); }
     if (modulo === 'opiniones') cargarOpiniones();
     if (modulo === 'correos') cargarCorreos();
+    if (modulo === 'encuestas') cargarEncuestasNG();
 }
 
 // ---------- Opiniones de usuarios (después de un canje entregado) ----------
@@ -2105,6 +2160,207 @@ function suscribirCanjesRealtime() {
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'retiros_pendientes' }, () => actualizarBadgeCanjes())
         .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'retiros_pendientes' }, () => actualizarBadgeCanjes())
         .subscribe();
+}
+
+const ENCNG_SECS = ['Tu experiencia', 'Lo que podemos mejorar', 'Tus ideas'];
+const ENCNG_P = [
+    { id: 'satisfaccion', sec: 0, tipo: 'estrellas', t: 'En general, ¿qué tan satisfecho estás con NetGamer?', et: ['Muy insatisfecho', 'Insatisfecho', 'Normal', 'Satisfecho', 'Muy satisfecho'] },
+    { id: 'nps', sec: 0, tipo: 'nps', t: 'Del 0 al 10, ¿qué tan probable es que le recomiendes NetGamer a un amigo?' },
+    { id: 'cobro', sec: 0, tipo: 'unica', solo: 'cobros', t: '¿Cómo fue tu experiencia al cobrar tus NetCoins?', op: ['Muy buena, me llegó rápido', 'Buena', 'Regular, tardó más de lo que esperaba', 'Mala', 'Tuve un problema con mi cobro'] },
+    { id: 'cobroDet', sec: 0, tipo: 'texto', si: 'cobro', t: 'Cuéntanos qué pasó con tu cobro: cuánto tardó, qué método usaste o qué problema tuviste.' },
+    { id: 'soporte', sec: 0, tipo: 'unica', solo: 'soporte', t: 'Cuando le escribiste a soporte, ¿cómo te atendieron?', op: ['Resolvieron mi duda rápido', 'La resolvieron, pero tardaron', 'No resolvieron mi duda', 'Sigo esperando respuesta'] },
+    { id: 'soporteDet', sec: 0, tipo: 'texto', si: 'soporte', t: '¿Qué necesitabas resolver y qué faltó en la respuesta de soporte?' },
+    { id: 'molesta', sec: 1, tipo: 'texto', t: '¿Qué es lo que menos te gusta de NetGamer?' },
+    { id: 'control', sec: 1, tipo: 'control', t: 'Pregunta de control: elegir la opción «Casi nunca».', op: ['Siempre', 'Casi siempre', 'A veces', 'Casi nunca', 'Nunca'] },
+    { id: 'mejorar', sec: 1, tipo: 'texto', t: '¿Qué tendríamos que cambiar o mejorar para que uses NetGamer más seguido?' },
+    { id: 'quiere', sec: 2, tipo: 'texto', t: '¿Qué te gustaría encontrar en NetGamer que hoy no existe?' },
+    { id: 'extra', sec: 2, tipo: 'texto', t: '¿Hay algo más que quieras compartir con el equipo de NetGamer?' }
+];
+const ENCNG_COLORES = ['#7c3aed', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#6366f1', '#14b8a6', '#ef4444', '#8b5cf6'];
+let encNG = [];
+let filtroEncNG = 'todas';
+let buscaEncNG = '';
+const encNGAbiertas = new Set();
+
+function encNGNum(n) { return Number(n || 0).toLocaleString('es-MX'); }
+function encNGFecha(f) { if (!f) return '—'; const d = new Date(f); return isNaN(d) ? '—' : d.toLocaleString('es-MX', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function encNGDia(f) { if (!f) return '—'; const d = new Date(f); return isNaN(d) ? '—' : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function encNGTiempo(s) { s = Number(s) || 0; return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
+function encNGEstrellas(n) { n = Math.max(0, Math.min(5, Number(n) || 0)); return '★'.repeat(n) + '<span style="color:#475569">' + '★'.repeat(5 - n) + '</span>'; }
+function encNGNps(n) { n = Number(n); return n >= 9 ? ['encng-pro', 'Promotor'] : n >= 7 ? ['encng-pas', 'Pasivo'] : ['encng-det', 'Detractor']; }
+
+async function cargarEncuestasNG() {
+    const lista = document.getElementById('encng-lista');
+    const { data, error } = await _supabase.rpc('encuesta_ng_admin_lista');
+    if (error || !Array.isArray(data)) {
+        lista.innerHTML = '<p class="text-center text-red-400 py-8">No se pudieron cargar las respuestas. Intenta de nuevo.</p>';
+        return;
+    }
+    encNG = data;
+    pintarEncuestasNG();
+    pintarBadgeEncuestasNG(data.filter(x => !x.leida).length);
+}
+
+function pintarBadgeEncuestasNG(n) {
+    document.querySelectorAll('[id^="badge-encuestas"]').forEach(b => { b.textContent = n > 99 ? '99+' : n; b.classList.toggle('hidden', !n); });
+}
+async function actualizarBadgeEncuestasNG() {
+    const { data, error } = await _supabase.rpc('encuesta_ng_admin_sin_leer');
+    if (!error && Number.isFinite(Number(data))) pintarBadgeEncuestasNG(Number(data));
+}
+
+function pintarEncuestasNG() {
+    const V = encNG, n = V.length;
+    const prom = n ? V.reduce((a, r) => a + (Number(r.respuestas && r.respuestas.satisfaccion) || 0), 0) / n : 0;
+    const pro = V.filter(r => Number(r.respuestas && r.respuestas.nps) >= 9).length;
+    const det = V.filter(r => Number(r.respuestas && r.respuestas.nps) <= 6).length;
+    const nps = n ? Math.round((pro - det) / n * 100) : 0;
+    const nc = V.reduce((a, r) => a + (Number(r.premio) || 0), 0);
+    const kpi = (t, v, s) => '<div class="bg-slate-800 border border-slate-700 rounded-2xl p-4"><p class="text-[11px] text-slate-400 font-semibold">' + t + '</p><p class="text-2xl font-black text-white mt-1">' + v + '</p><p class="text-[11px] text-slate-500 mt-0.5">' + s + '</p></div>';
+    document.getElementById('encng-kpis').innerHTML =
+        kpi('Respuestas', encNGNum(n), 'usuarios contestaron')
+        + kpi('Satisfacción promedio', n ? prom.toFixed(1) + ' <span class="text-base text-amber-400">★</span>' : '—', 'de 5 estrellas')
+        + kpi('Recomendación (NPS)', n ? (nps > 0 ? '+' : '') + nps : '—', pro + ' promotores · ' + det + ' detractores')
+        + kpi('NC entregadas', encNGNum(nc), '≈ $' + (nc / 5000).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN')
+        + kpi('Fallaron el control', '<span class="text-orange-400">' + V.filter(r => !r.control_ok).length + '</span>', 'posible respuesta al azar')
+        + kpi('Sin leer', '<span class="text-violet-400">' + V.filter(r => !r.leida).length + '</span>', 'respuestas nuevas');
+
+    const citas = clave => {
+        const c = V.filter(r => r.respuestas && r.respuestas[clave]).slice(0, 4);
+        return c.length ? c.map(r => '<div class="encng-idea"><b>' + escapeHtml(r.usuario || 'usuario') + '</b><span>“' + escapeHtml(r.respuestas[clave]) + '”</span></div>').join('') : '<p class="text-xs text-slate-500">Todavía no hay respuestas.</p>';
+    };
+    const barras = (q, lista) => {
+        const t = lista.length;
+        if (!t) return '<p class="text-xs text-slate-500">Todavía nadie ha contestado esta pregunta.</p>';
+        return q.op.map((o, i) => { const c = lista.filter(r => Number(r.respuestas[q.id]) === i).length, p = Math.round(c / t * 100); return '<div class="encng-barra"><span title="' + escapeHtml(o) + '">' + escapeHtml(o) + '</span><b>' + p + '%</b><div class="encng-pista"><div style="width:' + p + '%"></div></div></div>'; }).join('');
+    };
+    const caja = (titulo, nota, cuerpo) => '<div class="bg-slate-800 border border-slate-700 rounded-2xl p-4"><div class="flex items-center gap-2 mb-3"><h4 class="text-sm font-black text-white">' + titulo + '</h4><span class="ml-auto text-[11px] text-slate-500">' + nota + '</span></div>' + cuerpo + '</div>';
+    const qC = ENCNG_P.find(q => q.id === 'cobro'), qS = ENCNG_P.find(q => q.id === 'soporte');
+    const conCobro = V.filter(r => r.respuestas && Number.isInteger(r.respuestas.cobro));
+    const conSoporte = V.filter(r => r.respuestas && Number.isInteger(r.respuestas.soporte));
+    document.getElementById('encng-resumen').innerHTML =
+        caja('😕 Lo que menos les gusta', 'más recientes', citas('molesta'))
+        + caja('💡 Ideas más recientes', 'más recientes', citas('quiere'))
+        + caja('💸 Experiencia al cobrar', 'solo ' + conCobro.length + ' que ya cobraron', barras(qC, conCobro))
+        + caja('🎧 Atención de soporte', 'solo ' + conSoporte.length + ' que usaron soporte', barras(qS, conSoporte));
+
+    const F = [['todas', 'Todas'], ['sinleer', 'Sin leer'], ['insat', 'Insatisfechos (1–2 ★)'], ['det', 'Detractores (0–6)'], ['rapidas', 'Muy rápidas (menos de 1 min)'], ['control', 'Fallaron el control']];
+    document.getElementById('encng-filtros').innerHTML = F.map(([k, t]) => '<button onclick="filtrarEncuestasNG(\'' + k + '\')" class="text-xs font-bold px-3 py-1.5 rounded-lg transition ' + (filtroEncNG === k ? 'bg-purple-600 text-white' : 'bg-slate-700 text-slate-300') + '">' + t + '</button>').join('')
+        + '<input id="encng-buscar" type="search" placeholder="Buscar usuario o correo…" class="flex-1 min-w-[180px] bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-purple-500" value="' + escapeHtml(buscaEncNG) + '">';
+    const b = document.getElementById('encng-buscar');
+    b.oninput = () => { buscaEncNG = b.value; pintarListaEncuestasNG(); };
+    pintarListaEncuestasNG();
+}
+
+function filtrarEncuestasNG(f) { filtroEncNG = f; pintarEncuestasNG(); }
+
+function encNGRespuesta(q, r) {
+    const R = r.respuestas || {}, v = R[q.id];
+    if (q.solo === 'cobros' && !(Number(r.cobros) > 0) && v === undefined) return '<span class="text-slate-500 italic">No se le preguntó: todavía no había cobrado</span>';
+    if (q.solo === 'soporte' && !(Number(r.tickets) > 0) && v === undefined) return '<span class="text-slate-500 italic">No se le preguntó: nunca le había escrito a soporte</span>';
+    if (v === undefined || v === null || v === '') return '<span class="text-slate-500 italic">Sin respuesta</span>';
+    if (q.tipo === 'estrellas') return '<span class="text-amber-400 tracking-widest">' + encNGEstrellas(v) + '</span> ' + escapeHtml(q.et[Number(v) - 1] || '');
+    if (q.tipo === 'nps') { const [c, l] = encNGNps(v); return '<span class="encng-meta ' + c + '">' + Number(v) + ' / 10 · ' + l + '</span>'; }
+    if (q.tipo === 'control') return escapeHtml(q.op[Number(v)] || '') + ' ' + (Number(v) === 3 ? '<span class="text-emerald-400 font-extrabold">✓ Correcta</span>' : '<span class="text-rose-400 font-extrabold">✕ Incorrecta (debía elegir «Casi nunca»). Recibió sus NC igual</span>');
+    if (q.tipo === 'unica') return escapeHtml(q.op[Number(v)] || '');
+    return '<div class="encng-cita">“' + escapeHtml(v) + '”</div>';
+}
+
+function pintarListaEncuestasNG() {
+    const cont = document.getElementById('encng-lista');
+    let L = encNG.slice();
+    const R = r => r.respuestas || {};
+    if (filtroEncNG === 'sinleer') L = L.filter(r => !r.leida);
+    if (filtroEncNG === 'insat') L = L.filter(r => Number(R(r).satisfaccion) <= 2);
+    if (filtroEncNG === 'det') L = L.filter(r => Number(R(r).nps) <= 6);
+    if (filtroEncNG === 'rapidas') L = L.filter(r => Number(r.segundos) < 60);
+    if (filtroEncNG === 'control') L = L.filter(r => !r.control_ok);
+    const q = buscaEncNG.trim().toLowerCase();
+    if (q) L = L.filter(r => ((r.usuario || '') + ' ' + (r.email || '')).toLowerCase().includes(q));
+    if (!encNG.length) { cont.innerHTML = '<p class="text-center text-slate-500 py-8">Todavía nadie ha contestado la encuesta.</p>'; return; }
+    if (!L.length) { cont.innerHTML = '<p class="text-center text-slate-500 py-8">No hay respuestas con este filtro.</p>'; return; }
+    cont.innerHTML = L.map(r => {
+        const i = encNG.indexOf(r), abierta = encNGAbiertas.has(r.user_id), [c, l] = encNGNps(R(r).nps);
+        const nombre = escapeHtml(r.usuario || 'usuario');
+        let cuerpo = '';
+        if (abierta) {
+            cuerpo = '<div class="border-t border-slate-700 p-4 bg-slate-900/40">'
+                + '<div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-400 mb-4">'
+                + '<span>Correo: <b class="text-slate-200">' + escapeHtml(r.email || '—') + '</b></span>'
+                + '<span>País: <b class="text-slate-200">' + escapeHtml(r.pais || '—') + '</b></span>'
+                + '<span>Dispositivo: <b class="text-slate-200">' + escapeHtml(r.dispositivo || '—') + '</b></span>'
+                + '<span>Registrado: <b class="text-slate-200">' + encNGDia(r.registrado) + '</b></span>'
+                + '<span>Último acceso: <b class="text-slate-200">' + encNGFecha(r.ultimo_acceso) + '</b></span>'
+                + '<span>Encuestas completadas: <b class="text-slate-200">' + encNGNum(r.encuestas) + '</b></span>'
+                + '<span>Cobros hechos: <b class="text-slate-200">' + encNGNum(r.cobros) + '</b></span>'
+                + '<span>Tickets de soporte: <b class="text-slate-200">' + encNGNum(r.tickets) + '</b></span>'
+                + '<span>Tardó: <b class="text-slate-200">' + encNGTiempo(r.segundos) + '</b></span>'
+                + '<span>NC por la encuesta: <b class="text-emerald-400">+' + encNGNum(r.premio) + '</b></span></div>';
+            ENCNG_SECS.forEach((s, si) => {
+                const preg = ENCNG_P.filter(p => p.sec === si && (!p.si || R(r)[p.id] !== undefined));
+                cuerpo += '<p class="text-[10.5px] font-black tracking-[.14em] text-violet-400 uppercase mt-4 mb-2">' + (si + 1) + '. ' + s + '</p>'
+                    + preg.map(p => '<div class="encng-item"><div class="text-xs text-slate-400 leading-relaxed">' + p.t + '</div><div class="text-sm text-white font-semibold leading-relaxed">' + encNGRespuesta(p, r) + '</div></div>').join('');
+            });
+            cuerpo += '<div class="flex gap-2 justify-end flex-wrap mt-4">'
+                + '<button onclick="verUsuarioEncuestaNG(' + i + ')" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 transition"><i class="fa-solid fa-user mr-1"></i>Ver usuario</button>'
+                + '<button onclick="marcarEncuestaNG(' + i + ')" class="text-xs font-bold px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition">' + (r.leida ? 'Marcar como no leída' : '<i class="fa-solid fa-check mr-1"></i>Marcar como leída') + '</button></div></div>';
+        }
+        return '<div class="bg-slate-800 border rounded-2xl overflow-hidden ' + (abierta ? 'encng-abierta ' : '') + (!r.control_ok ? 'border-orange-400/50' : r.leida ? 'border-slate-700' : 'border-violet-400/60') + '">'
+            + '<div onclick="abrirEncuestaNG(' + i + ')" class="flex items-center gap-3 p-4 cursor-pointer flex-wrap">'
+            + '<div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-white shrink-0" style="background:' + ENCNG_COLORES[i % ENCNG_COLORES.length] + '">' + escapeHtml((r.usuario || 'u').charAt(0).toUpperCase()) + '</div>'
+            + '<div class="min-w-0 flex-1"><p class="text-sm font-extrabold text-white flex items-center gap-2 flex-wrap">' + nombre
+            + (!r.control_ok ? ' <span class="text-[9.5px] font-black tracking-wide bg-orange-400 text-orange-950 rounded px-1.5">⚠ FALLÓ EL CONTROL</span>' : '')
+            + (!r.leida ? ' <span class="text-[9.5px] font-black tracking-wide bg-violet-400 text-violet-950 rounded px-1.5">NUEVA</span>' : '')
+            + '</p><p class="text-xs text-slate-400 truncate">' + encNGFecha(r.creado_en) + ' · ' + escapeHtml(r.dispositivo || '—') + '</p></div>'
+            + '<div class="flex items-center gap-2 flex-wrap">'
+            + '<span class="encng-meta text-amber-400">' + encNGEstrellas(R(r).satisfaccion) + '</span>'
+            + '<span class="encng-meta ' + c + '">NPS ' + Number(R(r).nps) + ' · ' + l + '</span>'
+            + (Number(r.segundos) < 60 ? '<span class="encng-meta encng-rap">⚠ ' + encNGTiempo(r.segundos) + '</span>' : '<span class="encng-meta">⏱ ' + encNGTiempo(r.segundos) + '</span>')
+            + '<i class="fa-solid fa-chevron-down text-slate-500 text-xs encng-flecha"></i></div></div>'
+            + cuerpo + '</div>';
+    }).join('');
+}
+
+function abrirEncuestaNG(i) {
+    const r = encNG[i];
+    if (!r) return;
+    if (encNGAbiertas.has(r.user_id)) encNGAbiertas.delete(r.user_id); else encNGAbiertas.add(r.user_id);
+    pintarListaEncuestasNG();
+}
+
+async function marcarEncuestaNG(i) {
+    const r = encNG[i];
+    if (!r) return;
+    const nuevo = !r.leida;
+    const { data, error } = await _supabase.rpc('encuesta_ng_admin_leida', { p_uid: r.user_id, p_leida: nuevo });
+    if (error || !data || data.error) { mostrarToast('No se pudo actualizar. Intenta de nuevo.', 'error'); return; }
+    r.leida = nuevo;
+    pintarEncuestasNG();
+    pintarBadgeEncuestasNG(encNG.filter(x => !x.leida).length);
+}
+
+function verUsuarioEncuestaNG(i) {
+    const r = encNG[i];
+    if (r && typeof abrirModalHistorialUsuario === 'function') abrirModalHistorialUsuario(r.user_id, r.email);
+}
+
+function descargarEncuestasNG() {
+    if (!encNG.length) { mostrarToast('Todavía no hay respuestas para descargar.', 'info'); return; }
+    const cab = ['Usuario', 'Correo', 'Fecha', 'Dispositivo', 'País', 'Registrado', 'Encuestas completadas', 'Cobros hechos', 'Tickets de soporte', 'Tardó (segundos)', 'Pregunta de control', 'Leída'].concat(ENCNG_P.map(q => q.t));
+    const plano = (q, r) => {
+        const v = (r.respuestas || {})[q.id];
+        if (v === undefined || v === null) return '';
+        if (q.tipo === 'unica' || q.tipo === 'control') return q.op[Number(v)] || '';
+        return String(v);
+    };
+    const celda = c => { let t = String(c == null ? '' : c); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+    const filas = [cab].concat(encNG.map(r => [r.usuario, r.email, encNGFecha(r.creado_en), r.dispositivo, r.pais, encNGDia(r.registrado), r.encuestas, r.cobros, r.tickets, r.segundos, r.control_ok ? 'Correcta' : 'Incorrecta', r.leida ? 'Sí' : 'No'].concat(ENCNG_P.map(q => plano(q, r)))));
+    const csv = '\ufeff' + filas.map(f => f.map(celda).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'encuesta-netgamer-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 function pintarBadgeOpiniones(n) {
