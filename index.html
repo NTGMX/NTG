@@ -8854,7 +8854,7 @@
         function inicializarIframeMuro(muro) {
             if (!currentUser) return;
             const iframes = {
-                adgem:   { id: 'iframe-adgem',    url: `https://adunits.adgem.com/wall?appid=34016&playerid=${encodeURIComponent(currentUser.id)}` },
+                adgem:   { id: 'iframe-adgem',    url: `https://adunits.adgem.com/wall?appid=34344&playerid=${encodeURIComponent(currentUser.id)}` },
                 bitlabs: { id: 'iframe-bitlabs',  url: `https://web.bitlabs.ai?token=${bitlabsAppToken}&uid=${currentUser.id.toLowerCase()}` }
             };
             if (muro === 'cpx') { abrirEncuestasCpx(); return; }
