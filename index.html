@@ -1116,6 +1116,132 @@
         .ngp-hoja button[disabled] { opacity: .6; cursor: wait; }
         @media (prefers-reduced-motion: reduce) { .ngp-capa .ngp-campana.ngp-grande { animation: none; } }
 
+
+        #canje-catalogo, #canje-detalle { display: none !important; }
+        .cs-barra { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 0; margin: 0; font-family: inherit; color: #e2e8f0; cursor: default; -webkit-tap-highlight-color: transparent; }
+        .cs-barra[hidden], .cs-cobro[hidden] { display: none !important; }
+        .cs-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; font-size: 12px; font-weight: 800; }
+        .cs-tit { display: flex; align-items: center; gap: 7px; color: #c4b5fd; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; min-width: 0; }
+        .cs-falta { color: #cbd5e1; font-weight: 700; white-space: nowrap; }
+        .cs-falta b { color: #fbbf24; font-weight: 900; }
+        .cs-pista { display: block; position: relative; height: 46px; border-radius: 999px; background: linear-gradient(180deg,#0b1222,#111b30); border: 1px solid #2c3a58; box-shadow: inset 0 2px 6px rgba(0,0,0,.55), 0 8px 22px -12px rgba(0,0,0,.8); overflow: hidden; transition: transform .15s, filter .15s; }
+        .cs-relleno { position: absolute; left: 0; top: 0; bottom: 0; min-width: 46px; border-radius: 999px; background: linear-gradient(90deg,#6d28d9,#8b5cf6 55%,#a78bfa); box-shadow: 0 0 18px rgba(139,92,246,.55), inset 0 1px 0 rgba(255,255,255,.25); display: flex; align-items: center; justify-content: flex-end; padding-right: 14px; overflow: hidden; transition: width .9s cubic-bezier(.2,.9,.3,1); }
+        .cs-relleno::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg,rgba(255,255,255,.22),transparent 55%); pointer-events: none; }
+        .cs-saldo { position: relative; z-index: 1; font-size: 14.5px; font-weight: 900; color: #fff; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+        .cs-saldo.cs-fuera { position: absolute; left: calc(var(--p) + 12px); top: 50%; transform: translateY(-50%); color: #e9d5ff; }
+        .cs-meta { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; color: #94a3b8; white-space: nowrap; }
+        .cs-meta i { font-size: 12px; color: #fbbf24; }
+        .cs-barra.cs-lista { cursor: pointer; }
+        .cs-barra.cs-lista .cs-pista { border-color: rgba(52,211,153,.6); box-shadow: 0 0 0 3px rgba(16,185,129,.16), 0 12px 26px -10px rgba(16,185,129,.7); }
+        .cs-barra.cs-lista .cs-relleno { width: 100% !important; background: linear-gradient(90deg,#059669,#10b981 55%,#34d399); box-shadow: none; justify-content: space-between; padding: 0 16px 0 18px; }
+        .cs-barra.cs-lista .cs-relleno::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -45%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); animation: csBrillo 2.6s ease-in-out infinite; }
+        @keyframes csBrillo { 0% { left: -45%; } 60%, 100% { left: 110%; } }
+        .cs-listo { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.3); white-space: nowrap; }
+        .cs-flecha { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 11px; animation: csEmpuje 1.4s ease-in-out infinite; }
+        @keyframes csEmpuje { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+        .cs-barra.cs-lista .cs-tit { color: #6ee7b7; }
+        .cs-barra.cs-lista:hover .cs-pista { filter: brightness(1.06); }
+        .cs-barra.cs-lista:active .cs-pista { transform: scale(.985); }
+        .cs-barra:focus-visible { outline: none; }
+        .cs-barra.cs-lista:focus-visible .cs-pista { outline: 2px solid #6ee7b7; outline-offset: 3px; }
+        @media (max-width: 359px) { .cs-listo { font-size: 13px; gap: 6px; } .cs-barra.cs-lista .cs-saldo { font-size: 13px; } .cs-tit { font-size: 10px; letter-spacing: .05em; } }
+        .cs-cobro { background: radial-gradient(ellipse 90% 60% at 50% 0%,rgba(124,58,237,.22),transparent 70%), linear-gradient(180deg,#141d33,#0f172a); border: 1px solid #273449; border-radius: 24px; padding: 22px 18px 20px; text-align: center; color: #e2e8f0; }
+        .cs-cobro h2 { margin: 0; font-size: 22px; font-weight: 900; color: #fff; }
+        .cs-sub { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+        .cs-sub b { color: #e2e8f0; }
+        .cs-circulo { position: relative; width: 236px; height: 236px; margin: 22px auto 0; }
+        .cs-circulo svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .cs-aro { transition: stroke-dashoffset 1s cubic-bezier(.2,.9,.3,1); filter: drop-shadow(0 0 6px rgba(52,211,153,.6)); }
+        .cs-agua { transition: transform 1s cubic-bezier(.2,.9,.3,1), opacity .3s; }
+        .cs-ola { animation: csOla 3.2s linear infinite; }
+        .cs-ola2 { animation: csOla 5s linear infinite reverse; }
+        @keyframes csOla { from { transform: translateX(0); } to { transform: translateX(-46px); } }
+        .cs-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+        .cs-centro small { font-size: 10.5px; font-weight: 900; letter-spacing: .14em; color: #cbd5e1; text-transform: uppercase; }
+        .cs-centro strong { font-size: 40px; line-height: 1.05; font-weight: 900; color: #fff; margin-top: 4px; text-shadow: 0 2px 10px rgba(0,0,0,.55); white-space: nowrap; }
+        .cs-centro strong span { font-size: 22px; }
+        .cs-centro.cs-largo strong { font-size: 30px; }
+        .cs-centro.cs-largo strong span { font-size: 18px; }
+        .cs-mon { font-size: 14px; font-weight: 900; color: #e2e8f0; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+        .cs-nc { margin-top: 6px; font-size: 11.5px; font-weight: 800; color: #fde68a; background: rgba(2,6,23,.55); padding: 3px 9px; border-radius: 999px; }
+        .cs-estado { margin: 16px auto 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; background: #111827; border: 1px solid #273449; color: #cbd5e1; }
+        .cs-estado b { color: #fbbf24; }
+        .cs-estado i { color: #a78bfa; }
+        .cs-estado.cs-ok { background: rgba(16,185,129,.12); border-color: rgba(52,211,153,.45); color: #6ee7b7; }
+        .cs-estado.cs-ok i { color: #6ee7b7; }
+        .cs-cobrar { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 340px; margin: 18px auto 0; padding: 16px; border: 0; border-radius: 16px; font-family: inherit; font-size: 17px; font-weight: 900; color: #fff; background: linear-gradient(135deg,#7c3aed,#6d28d9); box-shadow: 0 14px 28px -12px rgba(124,58,237,.9), inset 0 1px 0 rgba(255,255,255,.2); cursor: pointer; transition: filter .15s, transform .15s; }
+        .cs-cobrar.cs-verde { background: linear-gradient(135deg,#10b981,#059669); box-shadow: 0 14px 28px -12px rgba(16,185,129,.9), inset 0 1px 0 rgba(255,255,255,.25); }
+        .cs-cobrar:hover { filter: brightness(1.08); }
+        .cs-cobrar:active { transform: scale(.98); }
+        .cs-cobrar:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+        .cs-datos { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 18px; }
+        .cs-datos div { background: #0b1222; border: 1px solid #1f2a44; border-radius: 14px; padding: 10px 6px; }
+        .cs-datos i { color: #a78bfa; font-size: 15px; }
+        .cs-datos b { display: block; margin-top: 5px; font-size: 12.5px; color: #fff; font-weight: 900; }
+        .cs-datos span { display: block; font-size: 10.5px; color: #94a3b8; font-weight: 700; margin-top: 1px; }
+        html.cs-bloqueo, html.cs-bloqueo body { overflow: hidden !important; }
+        .cs-capa { position: fixed; inset: 0; z-index: 9500; background: rgba(2,6,23,.78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px; font-family: inherit; animation: csAparece .2s ease; }
+        @keyframes csAparece { from { opacity: 0; } to { opacity: 1; } }
+        .cs-capa *, .cs-capa *::before, .cs-capa *::after { box-sizing: border-box; }
+        .cs-hoja { position: relative; width: 100%; max-width: 480px; max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain; background: #0f172a; border: 1px solid #2c3a58; border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.65); color: #e2e8f0; animation: csZoom .28s cubic-bezier(.2,1.1,.4,1); }
+        @keyframes csZoom { from { transform: translateY(16px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+        .cs-hoja-cab { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: rgba(15,23,42,.97); border-bottom: 1px solid #1f2a44; }
+        .cs-hoja-cab > div { flex: 1; min-width: 0; }
+        .cs-hoja-cab h3 { margin: 0; font-size: 18px; font-weight: 900; color: #fff; }
+        .cs-hoja-cab p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; font-weight: 600; }
+        .cs-ico { width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; display: grid; place-items: center; font-size: 15px; cursor: pointer; font-family: inherit; }
+        .cs-ico:hover { color: #fff; background: #273449; }
+        .cs-ico:focus-visible, .cs-metodo:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+        .cs-cuerpo { padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); }
+        .cs-tu-saldo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg,rgba(124,58,237,.2),rgba(15,23,42,.6)); border: 1px solid rgba(139,92,246,.4); }
+        .cs-tu-saldo > span { font-size: 11px; font-weight: 900; letter-spacing: .1em; color: #c4b5fd; text-transform: uppercase; }
+        .cs-tu-saldo b { display: block; font-size: 20px; font-weight: 900; color: #fff; text-align: right; }
+        .cs-tu-saldo em { display: block; font-style: normal; font-size: 11.5px; color: #fde68a; font-weight: 800; text-align: right; }
+        .cs-etq { margin: 20px 2px 10px; font-size: 11px; font-weight: 900; letter-spacing: .12em; color: #64748b; text-transform: uppercase; }
+        .cs-metodo { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border-radius: 18px; background: #111827; border: 1.5px solid #243049; font-family: inherit; color: inherit; text-align: left; cursor: pointer; margin-bottom: 10px; transition: border-color .15s, background .15s, transform .15s; }
+        .cs-metodo:hover { border-color: #475569; }
+        .cs-metodo:active { transform: scale(.99); }
+        .cs-metodo.cs-sel { border-color: #8b5cf6; background: #151a33; }
+        .cs-logo { width: 54px; height: 54px; flex-shrink: 0; border-radius: 14px; background: #fff; display: grid; place-items: center; }
+        .cs-logo img { width: 36px; height: 36px; object-fit: contain; }
+        .cs-metodo-tx { flex: 1; min-width: 0; }
+        .cs-metodo-tx b { display: block; font-size: 16px; font-weight: 900; color: #fff; }
+        .cs-metodo-tx > span { display: block; font-size: 12.5px; color: #94a3b8; margin-top: 2px; }
+        .cs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+        .cs-chips i { font-style: normal; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; }
+        .cs-metodo > .fa-chevron-right { color: #64748b; }
+        .cs-aviso { display: flex; gap: 10px; align-items: flex-start; margin: -2px 0 12px; padding: 12px 14px; border-radius: 14px; background: rgba(245,158,11,.1); border: 1px solid rgba(251,191,36,.45); color: #fde68a; font-size: 13.5px; line-height: 1.45; animation: csSacude .45s; }
+        .cs-aviso i { color: #fbbf24; margin-top: 2px; }
+        .cs-aviso b { color: #fff; }
+        @keyframes csSacude { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+        .cs-nota { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #0b1222; border: 1px solid #1f2a44; font-size: 12.5px; color: #94a3b8; line-height: 1.45; }
+        .cs-nota i { color: #a78bfa; margin-top: 2px; }
+        .cs-paso2-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .cs-paso2-logo .cs-logo { width: 46px; height: 46px; border-radius: 12px; }
+        .cs-paso2-logo .cs-logo img { width: 30px; height: 30px; }
+        .cs-paso2-logo b { display: block; font-size: 15px; color: #fff; font-weight: 900; }
+        .cs-paso2-logo span { font-size: 12px; color: #94a3b8; }
+        .cs-monto label { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; text-transform: uppercase; margin-bottom: 4px; }
+        .cs-campo { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #0b1222; border: 1.5px solid rgba(52,211,153,.45); color: #fff; }
+        .cs-campo > .fa-lock { color: #6ee7b7; }
+        .cs-capa .cs-campo input, .cs-capa .cs-campo input[readonly] { flex: 1; min-width: 0; background: transparent !important; border: 0 !important; outline: 0; box-shadow: none !important; color: #fff !important; -webkit-text-fill-color: #fff; opacity: 1 !important; padding: 0 !important; font-size: 20px !important; font-weight: 900; font-family: inherit; cursor: not-allowed; }
+        .cs-campo > span { font-size: 12px; font-weight: 800; color: #fde68a; white-space: nowrap; }
+        .cs-monto p { margin: 6px 0 0; font-size: 11.5px; color: #64748b; font-weight: 600; }
+        .cs-proceso { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; padding: 12px; border-radius: 12px; background: rgba(120,53,15,.2); border: 1px solid rgba(245,158,11,.3); font-size: 12px; color: #fcd34d; line-height: 1.45; }
+        .cs-proceso i { color: #fbbf24; margin-top: 2px; }
+        .cs-proceso strong { color: #fde68a; }
+        .cs-hoja #form-solicitud-retiro { margin-top: 16px; }
+        .cs-cargando { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 28px 0; color: #94a3b8; font-size: 13px; font-weight: 700; }
+        @media (max-width: 640px) {
+            .cs-capa { padding: 0; align-items: stretch; }
+            .cs-hoja { max-width: none; max-height: none; height: 100%; border-radius: 0; border: 0; animation: csSube .3s cubic-bezier(.2,1,.4,1); }
+            @keyframes csSube { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cs-ola, .cs-ola2, .cs-flecha, .cs-barra.cs-lista .cs-relleno::before, .cs-aviso, .cs-hoja, .cs-capa { animation: none !important; }
+            .cs-relleno, .cs-aro, .cs-agua { transition: none !important; }
+        }
+
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -3275,6 +3401,7 @@
                             <button type="button" id="cf-tarjeta-btn" class="cf-btn" onclick="cofreNav.abrir()">Abrir mi cofre</button>
                         </div>
                     </div>
+                    <button type="button" id="cs-barra" class="cs-barra" hidden></button>
                     <section id="ng-saldo" class="ng-saldo nv-carta" aria-label="Tu saldo">
                         <span class="nv-capa nv-solo" aria-hidden="true"></span>
                         <div class="ng-saldo-fila">
@@ -3855,6 +3982,7 @@
 
                 <div id="tab-canjear" class="tab-content space-y-4 sm:space-y-6">
 
+                    <section id="cs-cobro" class="cs-cobro" aria-labelledby="cs-cobro-tit" hidden></section>
                     <div id="canje-catalogo">
                         <div class="border-b border-slate-700 pb-3 sm:pb-4 mb-4 sm:mb-6">
                             <h2 class="text-xl sm:text-2xl font-extrabold">Centro de Canjes</h2>
@@ -6128,6 +6256,7 @@
                 inicializarIframeMuro('cpx');
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
+                setTimeout(() => { if (window.canjeNG) canjeNG.iniciar(); }, 0);
                 setTimeout(() => { if (window.appNG) appNG.accesos(); }, 0);
                 setTimeout(() => { if (window.appNG) appNG.revisar(); }, 5000);
                 setTimeout(() => { if (window.pushNG) pushNG.revisar(); }, 0);
@@ -7001,8 +7130,8 @@
             const valor = c => {
                 const p = String(c.tipo_premio || '');
                 const usd = p.match(/\$\s*([\d.,]+)\s*USD/i);
-                const enNombre = p.match(/\$\s*([\d,]+)\s*MXN/i);
-                const mxn = enNombre ? parseInt(enNombre[1].replace(/,/g, ''), 10) : (Number(c.monto_mxn) || 0);
+                const enNombre = p.match(/\$\s*([\d,]+(?:\.\d+)?)\s*MXN/i);
+                const mxn = enNombre ? parseFloat(enNombre[1].replace(/,/g, '')) : (Number(c.monto_mxn) || 0);
                 if (enUsd) {
                     if (usd) return parseFloat(usd[1].replace(/,/g, ''));
                     const t = (window.PAYPAL_CONVERSIONES || {})[String(mxn)];
@@ -8140,6 +8269,348 @@
             setInterval(() => { if (!document.hidden && Date.now() - ultimaRevision >= CADA) revisar(false); }, 60000);
             setTimeout(() => revisar(false), 4000);
             window.ngActualizar = { revisar, estado: () => ({ firma, pendiente }) };
+        })();
+
+
+        (() => {
+            const MIN = 100000;
+            const R = 104, RI = 92, C = 2 * Math.PI * R;
+            let estado = null, pidiendo = null, capa = null, paso = 0, metodo = null, aviso = null, focoPrevio = null, enviando = false, montoVisto = null, ultimo = '';
+            const $ = id => document.getElementById(id);
+            const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const uid = () => { try { return currentUser ? currentUser.id : null; } catch (e) { return null; } };
+            const enSesion = () => { if (!uid()) return false; const app = $('app-container'); return !!app && !app.classList.contains('hidden'); };
+            const saldo = () => parseInt(($('user-balance')?.innerText || '0').replace(/[^0-9]/g, ''), 10) || 0;
+            const moneda = () => (estado && estado.uid === uid() && estado.moneda) || (window.MONEDA_PAYPAL === 'USD' ? 'USD' : 'MXN');
+            const metodos = () => (estado && estado.uid === uid() && Array.isArray(estado.metodos)) ? estado.metodos : (moneda() === 'USD' ? ['paypal'] : ['paypal', 'spei']);
+            const calc = (n, m) => { const c = m === 'USD' ? 1000 : 50; const cent = Math.floor(Math.max(0, n) / c); return { nc: cent * c, monto: cent / 100 }; };
+            const dinero = (v, m) => '$' + Number(v).toLocaleString(m === 'USD' ? 'en-US' : 'es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + m;
+            const meta = m => m === 'USD' ? '$1 USD' : '$20 MXN';
+            const falta = (n, m) => dinero(Math.ceil((MIN - n) / (m === 'USD' ? 1000 : 50)) / 100, m);
+            const fmtNC = n => Number(n).toLocaleString('en-US');
+            const NOMBRES = { paypal: 'PayPal', spei: 'Transferencia SPEI' };
+            const DESC = { paypal: 'Saldo directo a tu cuenta PayPal', spei: 'A cualquier banco mexicano' };
+            const logo = t => { try { return LOGOS_CANJE[t] || ''; } catch (e) { return ''; } };
+            const avisar = (m, t) => { if (typeof mostrarNotificacion === 'function') mostrarNotificacion(m, t || 'info'); };
+
+            async function refrescar() {
+                const u = uid();
+                if (!u || typeof _supabase === 'undefined') return estado;
+                if (pidiendo) return pidiendo;
+                pidiendo = (async () => {
+                    try {
+                        const { data, error } = await _supabase.rpc('canje_estado', { p_moneda: window.MONEDA_PAYPAL === 'USD' ? 'USD' : 'MXN' });
+                        if (!error && data && data.ok && uid() === u) estado = Object.assign({}, data, { uid: u });
+                    } catch (e) {}
+                    pidiendo = null;
+                    return estado;
+                })();
+                return pidiendo;
+            }
+
+            function pintarBarra(n, m) {
+                const b = $('cs-barra');
+                if (!b) return;
+                if (!enSesion()) { b.hidden = true; return; }
+                const p = Math.min(100, n / MIN * 100), lista = n >= MIN;
+                const fuera = !lista && p < 34;
+                const txt = dinero(calc(n, m).monto, m);
+                b.className = 'cs-barra' + (lista ? ' cs-lista' : '');
+                b.tabIndex = lista ? 0 : -1;
+                b.setAttribute('aria-disabled', lista ? 'false' : 'true');
+                b.setAttribute('aria-label', lista ? 'Ya puedes canjear. Tu saldo es ' + txt + '. Ir a Canjear' : 'Tu saldo es ' + txt + ' de ' + meta(m) + ' mínimos para cobrar');
+                b.innerHTML = '<span class="cs-cab"><span class="cs-tit"><i class="fa-solid ' + (lista ? 'fa-circle-check' : 'fa-flag-checkered') + '" aria-hidden="true"></i>' + (lista ? 'Mínimo de retiro alcanzado' : 'Tu progreso para cobrar') + '</span>'
+                    + (lista ? '<span class="cs-falta">Toca para cobrar</span>' : '<span class="cs-falta">Faltan <b>' + falta(n, m) + '</b></span>') + '</span>'
+                    + '<span class="cs-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.floor(p) + '" style="--p:' + p + '%"><span class="cs-relleno" style="width:' + p + '%">'
+                    + (lista ? '<span class="cs-listo">¡Ya puedes canjear! <span class="cs-flecha" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></span><span class="cs-saldo">' + txt + '</span>' : (fuera ? '' : '<span class="cs-saldo">' + txt + '</span>'))
+                    + '</span>' + (fuera ? '<span class="cs-saldo cs-fuera">' + txt + '</span>' : '') + (lista ? '' : '<span class="cs-meta"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>' + meta(m) + '</span>') + '</span>';
+                const ti = $('tab-inicio');
+                if (ti && ti.firstElementChild !== b) ti.prepend(b);
+                b.hidden = false;
+            }
+
+            function armarCobro() {
+                const s = $('cs-cobro');
+                if (!s || s.dataset.listo) return s;
+                const ola = 'M -40 0 q 23 -9 46 0 t 46 0 t 46 0 t 46 0 t 46 0 t 46 0 t 46 0 V 260 H -40 Z';
+                s.innerHTML = '<h2 id="cs-cobro-tit">Centro de Canjes</h2><p class="cs-sub">Convierte tu saldo en dinero real. Mínimo para cobrar: <b data-cs="meta"></b></p>'
+                    + '<div class="cs-circulo"><svg viewBox="0 0 236 236" aria-hidden="true" focusable="false"><defs>'
+                    + '<linearGradient id="csAgua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient>'
+                    + '<linearGradient id="csAro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient>'
+                    + '<clipPath id="csClip"><circle cx="118" cy="118" r="' + RI + '"/></clipPath></defs>'
+                    + '<circle cx="118" cy="118" r="' + R + '" fill="none" stroke="#1e293b" stroke-width="12"/>'
+                    + '<circle cx="118" cy="118" r="' + RI + '" fill="#0b1222"/>'
+                    + '<g clip-path="url(#csClip)"><g class="cs-agua" data-cs="agua"><path class="cs-ola2" d="' + ola + '" fill="#10b981" opacity=".35" transform="translate(-23 5)"/><path class="cs-ola" d="' + ola + '" fill="url(#csAgua)" opacity=".95"/></g></g>'
+                    + '<circle cx="118" cy="118" r="' + RI + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>'
+                    + '<circle class="cs-aro" data-cs="aro" cx="118" cy="118" r="' + R + '" fill="none" stroke="url(#csAro)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" transform="rotate(-90 118 118)"/>'
+                    + '</svg><div class="cs-centro" data-cs="centro" role="status" aria-live="polite"><small>Tu saldo</small><strong data-cs="monto"></strong><span class="cs-mon" data-cs="mon"></span><span class="cs-nc" data-cs="nc"></span></div></div>'
+                    + '<div class="cs-estado" data-cs="estado"></div>'
+                    + '<button type="button" class="cs-cobrar" data-cs="cobrar"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>Cobrar</button>'
+                    + '<div class="cs-datos"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><b>100,000 NC</b><span data-cs="eq"></span></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><b>Todo tu saldo</b><span>se cobra completo</span></div><div><i class="fa-solid fa-clock" aria-hidden="true"></i><b>24–72 h</b><span>hábiles</span></div></div>';
+                s.querySelector('[data-cs="cobrar"]').onclick = abrir;
+                s.dataset.listo = '1';
+                return s;
+            }
+
+            function pintarCobro(n, m) {
+                const s = armarCobro();
+                if (!s) return;
+                if (!enSesion()) { s.hidden = true; return; }
+                const p = Math.min(1, n / MIN), lista = n >= MIN;
+                const c = calc(n, m);
+                const partes = c.monto.toFixed(2).split('.');
+                const ent = '$' + Number(partes[0]).toLocaleString(m === 'USD' ? 'en-US' : 'es-MX');
+                const q = k => s.querySelector('[data-cs="' + k + '"]');
+                q('meta').textContent = meta(m);
+                q('eq').textContent = '= ' + meta(m);
+                q('aro').setAttribute('stroke-dashoffset', String(C * (1 - p)));
+                const agua = q('agua');
+                agua.style.transform = 'translateY(' + (118 + RI - 2 * RI * p) + 'px)';
+                agua.style.opacity = p > 0 ? '1' : '0';
+                q('monto').innerHTML = esc(ent) + '<span>.' + partes[1] + '</span>';
+                q('centro').classList.toggle('cs-largo', ent.length > 6);
+                q('mon').textContent = m;
+                q('nc').textContent = fmtNC(n) + ' NC';
+                const e = q('estado');
+                e.className = 'cs-estado' + (lista ? ' cs-ok' : '');
+                e.innerHTML = lista ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>¡Ya alcanzaste el mínimo para cobrar!' : '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>' + Math.floor(p * 100) + '% del mínimo · Faltan <b>' + falta(n, m) + '</b>';
+                q('cobrar').classList.toggle('cs-verde', lista);
+                s.hidden = false;
+            }
+
+            function pintar() {
+                const n = saldo(), m = moneda();
+                const clave = (enSesion() ? uid() : '') + '|' + n + '|' + m;
+                if (clave !== ultimo) {
+                    ultimo = clave;
+                    pintarBarra(n, m);
+                    pintarCobro(n, m);
+                }
+                if (capa && paso === 1) pintarPaso1();
+            }
+
+            function irACanjear() {
+                if (!$('cs-barra')?.classList.contains('cs-lista')) return;
+                if (typeof switchTab === 'function') switchTab('tab-canjear');
+            }
+
+            function moverFormulario(destino) {
+                const f = $('form-solicitud-retiro');
+                if (!f) return null;
+                if (destino) destino.appendChild(f);
+                else { const casa = $('container-formulario-retiro'); if (casa && f.parentNode !== casa) casa.appendChild(f); }
+                return f;
+            }
+
+            function abrir() {
+                if (!enSesion()) return;
+                if (capa) cerrar();
+                focoPrevio = document.activeElement;
+                metodo = null; aviso = null; paso = 1;
+                capa = document.createElement('div');
+                capa.className = 'cs-capa';
+                capa.innerHTML = '<div class="cs-hoja" role="dialog" aria-modal="true" aria-labelledby="cs-hoja-tit"></div>';
+                capa.addEventListener('mousedown', e => { if (e.target === capa) cerrar(); });
+                document.body.appendChild(capa);
+                document.documentElement.classList.add('cs-bloqueo');
+                document.addEventListener('keydown', tecla, true);
+                pintarPaso1();
+                enfocar();
+                refrescar().then(() => { if (capa && paso === 1) pintarPaso1(); pintar(); });
+            }
+
+            function enfocar() { setTimeout(() => { const b = capa && capa.querySelector('.cs-metodo, .cs-ico'); if (b) b.focus({ preventScroll: true }); }, 40); }
+
+            function cabecera(titulo, sub, atras) {
+                return '<div class="cs-hoja-cab">' + (atras ? '<button type="button" class="cs-ico" data-cs="atras" aria-label="Regresar a métodos de retiro"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>' : '')
+                    + '<div><h3 id="cs-hoja-tit">' + titulo + '</h3><p>' + sub + '</p></div>'
+                    + '<button type="button" class="cs-ico" data-cs="cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>';
+            }
+
+            function pintarPaso1() {
+                const hoja = capa && capa.querySelector('.cs-hoja');
+                if (!hoja) return;
+                const n = saldo(), m = moneda();
+                const lista = metodos();
+                const boton = t => '<button type="button" class="cs-metodo' + (aviso === t ? ' cs-sel' : '') + '" data-metodo="' + t + '"><span class="cs-logo"><img src="' + logo(t) + '" alt=""></span><span class="cs-metodo-tx"><b>' + NOMBRES[t] + '</b><span>' + DESC[t] + '</span><span class="cs-chips"><i>Mínimo ' + meta(m) + '</i><i>24–72 h hábiles</i></span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>'
+                    + (aviso === t ? '<div class="cs-aviso" role="alert"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Necesitas <b>' + falta(n, m) + '</b> más para canjear por ' + NOMBRES[t] + '.</span></div>' : '');
+                const enfocado = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.metodo : null;
+                hoja.innerHTML = cabecera('Métodos de retiro', 'Elige cómo quieres recibir tu dinero', false)
+                    + '<div class="cs-cuerpo"><div class="cs-tu-saldo"><span>Tu saldo</span><div><b>' + dinero(calc(n, m).monto, m) + '</b><em>' + fmtNC(n) + ' NC</em></div></div>'
+                    + '<p class="cs-etq">' + (m === 'MXN' ? 'Disponibles en México' : 'Disponible en tu país') + '</p>'
+                    + lista.filter(t => NOMBRES[t]).map(boton).join('')
+                    + '<div class="cs-nota"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Cada canje lo revisa una persona de nuestro equipo y se envía en un plazo de 24–72 horas hábiles.</span></div></div>';
+                hoja.querySelector('[data-cs="cerrar"]').onclick = cerrar;
+                hoja.querySelectorAll('[data-metodo]').forEach(b => { b.onclick = () => elegir(b.dataset.metodo); });
+                if (enfocado) { const b = hoja.querySelector('[data-metodo="' + enfocado + '"]'); if (b) b.focus({ preventScroll: true }); }
+            }
+
+            async function elegir(t) {
+                if (!capa || !NOMBRES[t] || !metodos().includes(t)) return;
+                if (saldo() < MIN) { aviso = null; pintarPaso1(); aviso = t; pintarPaso1(); return; }
+                metodo = t; aviso = null; paso = 2;
+                const hoja = capa.querySelector('.cs-hoja');
+                hoja.innerHTML = cabecera('Retirar con ' + (t === 'spei' ? 'SPEI' : 'PayPal'), 'Completa tus datos para enviar tu canje', true)
+                    + '<div class="cs-cuerpo"><div class="cs-cargando"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>Calculando tu saldo…</div></div>';
+                hoja.querySelector('[data-cs="cerrar"]').onclick = cerrar;
+                hoja.querySelector('[data-cs="atras"]').onclick = atras;
+                estado = null;
+                await refrescar();
+                if (!capa || paso !== 2 || metodo !== t) return;
+                if (!estado) { avisar('No pudimos consultar tu saldo. Revisa tu conexión e intenta de nuevo.', 'error'); atras(); return; }
+                if (estado.suspendida) { avisar('Tu cuenta está suspendida y no puede solicitar canjes.', 'error'); cerrar(); return; }
+                if (!estado.metodos.includes(t)) { atras(); return; }
+                if (!estado.puede) { paso = 1; aviso = t; pintarPaso1(); return; }
+                pintarPaso2();
+            }
+
+            function pintarPaso2() {
+                const hoja = capa && capa.querySelector('.cs-hoja');
+                if (!hoja || !estado) return;
+                const t = metodo, m = estado.moneda;
+                montoVisto = Number(estado.monto);
+                hoja.innerHTML = cabecera('Retirar con ' + (t === 'spei' ? 'SPEI' : 'PayPal'), 'Completa tus datos para enviar tu canje', true)
+                    + '<div class="cs-cuerpo"><div class="cs-paso2-logo"><span class="cs-logo"><img src="' + logo(t) + '" alt=""></span><div><b>' + NOMBRES[t] + '</b><span>' + DESC[t] + '</span></div></div>'
+                    + '<div class="cs-monto"><label for="cs-cantidad">Cantidad a retirar</label><div class="cs-campo"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="cs-cantidad" type="text" readonly tabindex="-1" aria-readonly="true" value="' + esc(dinero(montoVisto, m)) + '"><span>' + fmtNC(estado.nc_cobrar) + ' NC</span></div><p>Se retira tu saldo completo. Esta cantidad no se puede modificar.</p></div>'
+                    + '<div class="cs-proceso"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Procesamiento en <strong>24–72 horas hábiles</strong> tras la verificación de tu solicitud.</span></div>'
+                    + '<div data-cs="form"></div></div>';
+                hoja.querySelector('[data-cs="cerrar"]').onclick = cerrar;
+                hoja.querySelector('[data-cs="atras"]').onclick = atras;
+                try { canjeActivo = t; } catch (e) {}
+                try { if (typeof cuentasGuardadas !== 'undefined') cuentasGuardadas.cargar(); } catch (e) {}
+                try { seleccionarMonto(MIN, 20, NOMBRES[t], t); } catch (e) {}
+                const f = moverFormulario(hoja.querySelector('[data-cs="form"]'));
+                const tr = document.getElementById('tipo-recompensa-txt');
+                if (tr) tr.innerText = NOMBRES[t] + ' — ' + dinero(montoVisto, m);
+                const btn = f && f.querySelector('button[type="submit"]');
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i>Enviar Solicitud de Canje'; }
+                setTimeout(() => { const i = capa && capa.querySelector('#retiro-destino'); if (i && !i.value && window.matchMedia('(min-width: 641px)').matches) i.focus({ preventScroll: true }); else enfocar(); }, 60);
+            }
+
+            function atras() {
+                if (!capa) return;
+                const f = moverFormulario(null);
+                if (f) f.reset();
+                paso = 1; metodo = null; aviso = null;
+                pintarPaso1();
+                enfocar();
+            }
+
+            function cerrar() {
+                if (!capa) return;
+                const f = moverFormulario(null);
+                if (f && !enviando) f.reset();
+                document.removeEventListener('keydown', tecla, true);
+                capa.remove();
+                capa = null; paso = 0; metodo = null; aviso = null;
+                document.documentElement.classList.remove('cs-bloqueo');
+                if (focoPrevio && document.contains(focoPrevio) && focoPrevio.focus) focoPrevio.focus({ preventScroll: true });
+                focoPrevio = null;
+            }
+
+            function tecla(e) {
+                if (!capa) return;
+                if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (paso === 2 && !enviando) atras(); else if (!enviando) cerrar(); return; }
+                if (e.key !== 'Tab') return;
+                const f = [...capa.querySelectorAll('button:not([disabled]), input:not([readonly]):not([type="hidden"]), [tabindex="0"]')].filter(x => x.offsetParent !== null);
+                if (!f.length) return;
+                const i = f.indexOf(document.activeElement);
+                if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+                else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+            }
+
+            const MENSAJES = {
+                campos_incompletos: 'Por favor completa todos los campos.',
+                cuenta_suspendida: 'Tu cuenta está suspendida y no puede solicitar canjes.',
+                metodo_invalido: 'Ese método de retiro no está disponible.',
+                metodo_no_disponible: 'Ese método de retiro no está disponible en tu país.',
+            };
+
+            async function enviar() {
+                if (enviando || !capa || paso !== 2 || !metodo || !estado) return;
+                const val = id => ($(id)?.value || '').trim();
+                const destino = val('retiro-destino'), banco = val('retiro-banco'), beneficiario = val('retiro-beneficiario');
+                if (metodo === 'paypal' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(destino)) { avisar('Escribe un correo de PayPal válido.', 'error'); $('retiro-destino')?.focus(); return; }
+                if (metodo === 'spei') {
+                    if (banco.length < 2 || beneficiario.length < 3) { avisar('Completa el banco y el nombre del beneficiario.', 'error'); return; }
+                    if (!/^(\d{16}|\d{18})$/.test(destino.replace(/[\s-]/g, ''))) { avisar('La CLABE debe tener 18 dígitos (o 16 si es número de tarjeta).', 'error'); $('retiro-destino')?.focus(); return; }
+                }
+                const btn = document.querySelector('#form-solicitud-retiro button[type="submit"]');
+                const restaurar = () => { if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i>Enviar Solicitud de Canje'; } };
+                enviando = true;
+                if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Enviando…'; }
+                let data = null, error = null;
+                try {
+                    const r = await _supabase.functions.invoke('procesar-retiro', { body: { modo: 'saldo', metodo, moneda: window.MONEDA_PAYPAL === 'USD' ? 'USD' : 'MXN', banco, beneficiario, destino, montoVisto } });
+                    data = r.data; error = r.error;
+                } catch (e) { error = e; }
+                enviando = false;
+                if (!capa) return;
+                if (error || !data || data.error || !data.ok) {
+                    restaurar();
+                    const cod = data && data.error;
+                    if (cod === 'monto_cambio' && data.monto != null) {
+                        estado = Object.assign({}, estado, { monto: data.monto, moneda: data.moneda || estado.moneda, nc_cobrar: data.nc_cobrar || estado.nc_cobrar });
+                        montoVisto = Number(data.monto);
+                        const i = $('cs-cantidad');
+                        if (i) i.value = dinero(montoVisto, estado.moneda);
+                        const s = capa.querySelector('.cs-campo > span');
+                        if (s && data.nc_cobrar) s.textContent = fmtNC(data.nc_cobrar) + ' NC';
+                        avisar('Tu saldo cambió. Revisa la nueva cantidad a retirar y vuelve a enviar.', 'info');
+                        return;
+                    }
+                    if (cod === 'saldo_insuficiente') {
+                        const f = moverFormulario(null); if (f) f.reset();
+                        estado = null; await refrescar();
+                        if (!capa) return;
+                        paso = 1; aviso = metodo; metodo = null; pintarPaso1();
+                        return;
+                    }
+                    if (cod === 'destino_invalido') { avisar(metodo === 'spei' ? 'Revisa tu CLABE: debe tener 18 dígitos (o 16 si es número de tarjeta).' : 'Revisa tu correo de PayPal.', 'error'); return; }
+                    if (cod === 'metodo_no_disponible') { estado = null; await refrescar(); atras(); }
+                    avisar(MENSAJES[cod] || 'No se pudo enviar tu canje. Intenta de nuevo en un momento.', 'error');
+                    return;
+                }
+                const texto = dinero(data.monto, data.moneda);
+                if (Number.isFinite(Number(data.ncRestantes)) && typeof actualizarTextosInterfaz === 'function') actualizarTextosInterfaz(Number(data.ncRestantes));
+                const f = moverFormulario(null); if (f) f.reset();
+                cerrar();
+                restaurar();
+                if (typeof mostrarToastSesion === 'function') mostrarToastSesion('success', '¡Solicitud enviada!', 'Tu canje de ' + texto + ' está en revisión. En 24–72 hrs hábiles recibirás tu dinero.');
+                else avisar('¡Solicitud enviada! Tu canje de ' + texto + ' está en revisión.', 'success');
+                try { if (typeof cuentasGuardadas !== 'undefined') cuentasGuardadas.actualizar(); } catch (e) {}
+                try { historialCargado.canjes = false; } catch (e) {}
+                estado = null; refrescar().then(pintar);
+            }
+
+            document.addEventListener('submit', e => {
+                if (!e.target || e.target.id !== 'form-solicitud-retiro') return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                enviar();
+            }, true);
+
+            function iniciar() {
+                estado = null; ultimo = '';
+                pintar();
+                refrescar().then(() => { ultimo = ''; pintar(); });
+            }
+
+            function enlazar() {
+                const b = $('cs-barra');
+                if (b) b.addEventListener('click', irACanjear);
+                const saldoEl = $('user-balance');
+                if (saldoEl && 'MutationObserver' in window) new MutationObserver(() => pintar()).observe(saldoEl, { childList: true, characterData: true, subtree: true });
+                const app = $('app-container');
+                if (app && 'MutationObserver' in window) new MutationObserver(() => { ultimo = ''; pintar(); if (!enSesion() && capa) cerrar(); }).observe(app, { attributes: true, attributeFilter: ['class'] });
+                pintar();
+            }
+
+            window.actualizarBotonesCanjes = pintar;
+            window.abrirCategoria = () => { if (typeof switchTab === 'function') switchTab('tab-canjear'); abrir(); };
+            window.addEventListener('monedaPayPalDetectada', () => { estado = null; ultimo = ''; pintar(); if (enSesion()) refrescar().then(() => { ultimo = ''; pintar(); }); });
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enlazar, { once: true }); else enlazar();
+            window.canjeNG = { iniciar, abrir, cerrar, pintar, refrescar };
         })();
 
         function mostrarHintScrollOfertas(mostrar) {
