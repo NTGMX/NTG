@@ -1053,6 +1053,25 @@
         .nga-premio-hoja h2 { margin: 18px 0 0; font-size: 22px; font-weight: 900; color: #fff; line-height: 1.25; }
         .nga-mas { margin-top: 10px; font-size: 38px; font-weight: 900; line-height: 1.1; color: #fbbf24; letter-spacing: -.01em; }
         .nga-eq-txt { margin: 8px 0 0; font-size: 14px; color: #cbd5e1; line-height: 1.55; }
+        .nga-arriba { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; padding: 5px 12px 5px 5px; border-radius: 999px; border: 1px solid #8b5cf6; background: linear-gradient(135deg,#7c3aed,#6d28d9); color: #fff; box-shadow: 0 0 0 3px rgba(124,58,237,.18), 0 6px 16px -4px rgba(124,58,237,.6); white-space: nowrap; text-align: left; line-height: 1.1; cursor: pointer; font-family: inherit; transition: filter .15s, transform .15s; }
+        .nga-arriba[hidden], .nga-inicio[hidden] { display: none; }
+        .nga-arriba:hover { filter: brightness(1.1); }
+        .nga-arriba:active { transform: scale(.97); }
+        .nga-arriba:focus-visible, .nga-inicio .nga-btn:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+        .nga-arriba .nga-logo { width: 28px; height: 28px; border-radius: 8px; box-shadow: none; }
+        .nga-arriba .nga-logo svg { width: 22px; height: 22px; }
+        .nga-arriba b { display: block; font-size: 12.5px; font-weight: 800; }
+        .nga-arriba em { display: block; font-style: normal; font-size: 11px; font-weight: 900; color: #fcd34d; }
+        @media (max-width: 374px) { .nga-arriba { gap: 6px; padding: 4px 10px 4px 4px; } .nga-arriba b { font-size: 11.5px; } .nga-arriba em { font-size: 10.5px; } }
+        .nga-inicio { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: linear-gradient(135deg,rgba(124,58,237,.24),rgba(30,41,59,.92) 62%); border: 1px solid rgba(139,92,246,.55); box-shadow: 0 10px 26px rgba(0,0,0,.28); color: #e2e8f0; }
+        .nga-inicio .nga-logo { width: 50px; height: 50px; }
+        .nga-inicio .nga-logo svg { width: 38px; height: 38px; }
+        .nga-inicio-txt { flex: 1; min-width: 0; }
+        .nga-inicio-txt b { display: block; color: #fff; font-size: 15px; font-weight: 800; line-height: 1.25; }
+        .nga-inicio-txt small { display: block; color: #cbd5e1; font-size: 12px; margin-top: 4px; font-weight: 600; line-height: 1.4; }
+        .nga-inicio .nga-btn { flex-shrink: 0; display: flex; align-items: center; gap: 7px; padding: 10px 15px; font-size: 14px; border-radius: 12px; }
+        .nga-cinta { position: absolute; top: -10px; right: 14px; padding: 3px 9px; border-radius: 999px; background: #f59e0b; color: #1c1917; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; box-shadow: 0 4px 10px rgba(245,158,11,.4); }
+        @media (max-width: 359px) { .nga-inicio { gap: 10px; padding: 13px 12px; } .nga-inicio .nga-logo { width: 42px; height: 42px; } .nga-inicio .nga-btn { padding: 9px 12px; font-size: 13px; } }
         .nga-check { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: linear-gradient(135deg,#10b981,#047857); display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 900; }
 
 
@@ -3226,6 +3245,7 @@
 
             <header class="h-14 sm:h-16 bg-slate-800 border-b border-slate-700 flex items-center justify-between px-3 sm:px-6 z-10 gap-2">
                 <span class="text-xs sm:text-sm text-slate-400 truncate">Bienvenido, <strong id="user-display-name" class="text-white">...</strong></span>
+                <button type="button" id="nga-arriba" class="nga-arriba" aria-label="Instalar la app de NetGamer" hidden></button>
                 <div id="ng-balance" class="ng-balance shrink-0">
                     <span class="ng-balance-ico" aria-hidden="true"><i class="fa-solid fa-coins"></i></span>
                     <div class="ng-balance-txt">
@@ -6108,6 +6128,7 @@
                 inicializarIframeMuro('cpx');
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
+                setTimeout(() => { if (window.appNG) appNG.accesos(); }, 0);
                 setTimeout(() => { if (window.appNG) appNG.revisar(); }, 5000);
                 setTimeout(() => { if (window.pushNG) pushNG.revisar(); }, 0);
                 setTimeout(() => { if (window.encuestaNG) encuestaNG.revisar(); }, 3200);
@@ -7606,7 +7627,52 @@
                 cerrarCapa();
             }
 
+            function pintarAccesos() {
+                const arriba = document.getElementById('nga-arriba');
+                let ini = document.getElementById('nga-inicio');
+                const uid = uidActual();
+                const ver = !!uid && premio.uid === uid && !premio.recibido && puede();
+                if (!ini && ver) {
+                    const saldo = document.getElementById('ng-saldo');
+                    if (saldo) {
+                        ini = document.createElement('section');
+                        ini.id = 'nga-inicio';
+                        ini.className = 'nga-inicio';
+                        ini.setAttribute('aria-label', 'Instalar la app de NetGamer');
+                        saldo.after(ini);
+                    }
+                }
+                const conP = conPremio();
+                if (arriba) {
+                    arriba.hidden = !ver;
+                    if (ver) {
+                        arriba.innerHTML = '<span class="nga-logo">' + LOGO() + '</span><span><b>Instalar app</b>' + (conP ? '<em>🎁 +' + fmt(premio.premio) + ' NC</em>' : '') + '</span>';
+                        arriba.onclick = instalar;
+                    } else arriba.innerHTML = '';
+                }
+                if (ini) {
+                    ini.hidden = !ver;
+                    if (ver) {
+                        ini.innerHTML = (conP ? '<span class="nga-cinta">🎁 REGALO</span>' : '')
+                            + '<span class="nga-logo">' + LOGO() + '</span>'
+                            + '<div class="nga-inicio-txt">'
+                            + (conP
+                                ? '<b>Instala la app y gana <span class="nga-oro">' + fmt(premio.premio) + ' NC</span></b><small>Equivale a ' + eqHTML(premio.premio) + '. Te llegan al abrir la app por primera vez.</small>'
+                                : '<b>Descarga la app de NetGamer</b><small>' + (esCel ? 'Gratis · entras con un toque · se actualiza sola' : 'Gratis · ábrela con un clic · se actualiza sola') + '</small>')
+                            + '</div><button type="button" class="nga-btn" data-nga="inicio"><i class="fa-solid fa-download" aria-hidden="true"></i>Instalar</button>';
+                        ini.querySelector('[data-nga="inicio"]').onclick = instalar;
+                    } else ini.innerHTML = '';
+                }
+            }
+            async function accesos() {
+                const uid = uidActual();
+                if (!uid || enApp()) { pintarAccesos(); return; }
+                if (premio.uid !== uid) { pintarAccesos(); await cargarPremio(); }
+                pintarAccesos();
+            }
+
             function pintarPerfil() {
+                pintarAccesos();
                 const el = document.getElementById('nga-perfil');
                 if (!el) return;
                 if (enApp()) {
@@ -7643,7 +7709,7 @@
             else window.addEventListener('load', () => setTimeout(registrarServicio, 1500), { once: true });
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarPerfil, { once: true }); else pintarPerfil();
             window.addEventListener('monedaPayPalDetectada', () => document.querySelectorAll('.nga-eq').forEach(e => { e.textContent = equiv(Number(e.dataset.n)); }));
-            window.appNG = { revisar, instalar, enApp, puedeIOS, ocupado: () => !!aviso || !!capa || esperando || !!relojNuevo || reclamando || !!pidiendo, yaMostro: () => mostrado };
+            window.appNG = { revisar, instalar, enApp, puedeIOS, accesos, ocupado: () => !!aviso || !!capa || esperando || !!relojNuevo || reclamando || !!pidiendo, yaMostro: () => mostrado };
         })();
 
 
