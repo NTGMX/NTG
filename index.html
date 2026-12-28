@@ -6109,7 +6109,7 @@
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
                 setTimeout(() => { if (window.appNG) appNG.revisar(); }, 5000);
-                setTimeout(() => { if (window.pushNG) pushNG.revisar(); }, 1000);
+                setTimeout(() => { if (window.pushNG) pushNG.revisar(); }, 0);
                 setTimeout(() => { if (window.encuestaNG) encuestaNG.revisar(); }, 3200);
                 verificarBadgeSoporte(currentUser.id);
             } else {
@@ -7650,7 +7650,7 @@
         (() => {
             const DIAS = 7;
             const ESPERA = 30000;
-            const ESPERA_APP = 4000;
+            const ESPERA_APP = 0;
             const L_POSP = 'ng-push-pedir-hasta';
             const L_APAGADO = 'ng-push-apagado';
             const L_LLAVE = 'ng-push-llave';
@@ -7926,7 +7926,7 @@
                 const e = await estado();
                 if (e !== 'apagadas' && e !== 'bloqueadas') { esperandoVentana = false; return; }
                 if (ventana || ventanaVisita) { esperandoVentana = false; return; }
-                if (trabajando || document.hidden || otraVentana() || (window.appNG && appNG.ocupado && appNG.ocupado())) { if (n < 150) setTimeout(() => revisarVentana(n + 1), 2000); else esperandoVentana = false; return; }
+                if (trabajando || document.hidden || otraVentana() || (window.appNG && appNG.ocupado && appNG.ocupado())) { if (n < 600) setTimeout(() => revisarVentana(n + 1), 500); else esperandoVentana = false; return; }
                 esperandoVentana = false;
                 mostrarVentana(e);
             }
