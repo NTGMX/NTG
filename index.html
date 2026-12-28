@@ -12858,7 +12858,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 : /Mac OS/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : 'Otro';
             const nav = /SamsungBrowser/i.test(ua) ? 'Samsung' : /Edg\//i.test(ua) ? 'Edge' : /OPR\//i.test(ua) ? 'Opera'
                 : /Firefox|FxiOS/i.test(ua) ? 'Firefox' : /Chrome|CriOS/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : 'Otro';
-            return tipo + ' · ' + so + ' · ' + nav;
+            const app = ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches) || navigator.standalone === true;
+            return tipo + ' · ' + so + ' · ' + nav + (app ? ' · App' : '');
         }
         function origen() {
             const p = new URLSearchParams(location.search);
