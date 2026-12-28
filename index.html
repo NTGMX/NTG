@@ -1082,6 +1082,20 @@
         .ngp-ok svg, .ngp-no svg { width: 24px; height: 24px; display: block; }
         .ngp-pasos { margin: .75rem 0 0; padding: .65rem .75rem; border-radius: .75rem; background: rgba(15,23,42,.6); border: 1px solid #334155; font-size: .75rem; color: #e2e8f0; line-height: 1.5; }
         .ngp-pasos b { color: #fff; }
+        .ngp-hoja { text-align: center; }
+        .ngp-grande { width: 84px; height: 84px; margin: 0 auto; border-radius: 26px; }
+        .ngp-grande svg { width: 44px; height: 44px; }
+        .ngp-capa .ngp-campana.ngp-grande { animation: ngpTimbre 1.4s ease .45s 2; transform-origin: 50% 12%; }
+        .ngp-hoja h2 { margin: 18px 0 0; font-size: 21px; font-weight: 900; color: #fff; line-height: 1.25; }
+        .ngp-txt { margin: 8px 0 0; font-size: 14px; color: #cbd5e1; line-height: 1.55; }
+        .ngp-hoja .ngp-temas { justify-content: center; margin-top: 14px; }
+        .ngp-hoja .ngp-pasos { text-align: left; font-size: 13px; margin-top: 14px; }
+        .ngp-hoja .nga-ok { background: linear-gradient(135deg,#f59e0b,#d97706); color: #1c1917; box-shadow: 0 12px 26px -10px rgba(245,158,11,.95); }
+        .ngp-luego { width: 100%; margin-top: 8px; border: 0; background: none; color: #94a3b8; font-size: 13.5px; font-weight: 800; padding: 10px; border-radius: 12px; cursor: pointer; font-family: inherit; }
+        .ngp-luego:hover { color: #e2e8f0; }
+        .ngp-luego:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+        .ngp-hoja button[disabled] { opacity: .6; cursor: wait; }
+        @media (prefers-reduced-motion: reduce) { .ngp-capa .ngp-campana.ngp-grande { animation: none; } }
 
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
@@ -6095,7 +6109,7 @@
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
                 setTimeout(() => { if (window.appNG) appNG.revisar(); }, 5000);
-                setTimeout(() => { if (window.pushNG) pushNG.revisar(); }, 6000);
+                setTimeout(() => { if (window.pushNG) pushNG.revisar(); }, 1000);
                 setTimeout(() => { if (window.encuestaNG) encuestaNG.revisar(); }, 3200);
                 verificarBadgeSoporte(currentUser.id);
             } else {
@@ -7635,7 +7649,8 @@
 
         (() => {
             const DIAS = 7;
-            const ESPERA = 25000;
+            const ESPERA = 30000;
+            const ESPERA_APP = 4000;
             const L_POSP = 'ng-push-pedir-hasta';
             const L_APAGADO = 'ng-push-apagado';
             const L_LLAVE = 'ng-push-llave';
@@ -7649,6 +7664,7 @@
             const CAMPANA = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6l-1.6 2.7a.9.9 0 0 0 .8 1.4h13.6a.9.9 0 0 0 .8-1.4L18 12.6V9a6 6 0 0 0-6-6z" fill="#fff"/><path d="M9.6 18.6a2.4 2.4 0 0 0 4.8 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
             const PALOMITA = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
             const TACHADA = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6l-1.6 2.7a.9.9 0 0 0 .8 1.4h13.6a.9.9 0 0 0 .8-1.4L18 12.6V9a6 6 0 0 0-6-6z" fill="#fff" opacity=".9"/><path d="M4 4l16 16" stroke="#7f1d1d" stroke-width="4.2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+            let ventana = null, ventanaVisita = false, esperandoVentana = false, ocultoDesde = 0, focoAntes = null;
             let llave = null, configurado = null, aviso = null, vigia = null, cerradoVisita = false, trabajando = false, esperando = false, relojPedir = null, irPendiente = null, ultimoEstado = '';
 
             const uidActual = () => { try { return currentUser ? currentUser.id : null; } catch (e) { return null; } };
@@ -7669,7 +7685,7 @@
                 const area = innerWidth * innerHeight;
                 const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#ng-vpn,#premium-aviso-vence,.eng-capa,.nga-capa';
                 for (const el of document.querySelectorAll(sel)) {
-                    if (aviso && aviso.contains(el)) continue;
+                    if ((aviso && aviso.contains(el)) || (ventana && ventana.contains(el))) continue;
                     const cs = getComputedStyle(el);
                     if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
                     const b = el.getBoundingClientRect();
@@ -7801,6 +7817,7 @@
                 } finally {
                     trabajando = false;
                     ultimoEstado = '';
+                    cerrarVentana();
                     pintar();
                 }
             }
@@ -7826,7 +7843,7 @@
                 }
             }
 
-            const puedePedir = () => soporta() && !dentroDeOtraApp && Notification.permission === 'default' && !leer(L_APAGADO) && !pospuesto() && !cerradoVisita && sesionActiva() && configurado === true;
+            const puedePedir = () => soporta() && !enApp() && !dentroDeOtraApp && Notification.permission === 'default' && !leer(L_APAGADO) && !pospuesto() && !cerradoVisita && sesionActiva() && configurado === true;
             function esperarPedir(n) {
                 if (aviso || !puedePedir() || (window.appNG && appNG.yaMostro && appNG.yaMostro())) { esperando = false; return; }
                 if (document.hidden || otraVentana() || (window.appNG && appNG.ocupado && appNG.ocupado())) { if (n < 120) setTimeout(() => esperarPedir(n + 1), 4000); else esperando = false; return; }
@@ -7858,6 +7875,67 @@
                 avisar('Listo. Puedes activarlas cuando quieras desde tu Perfil.', 'info');
             }
 
+            function teclaVentana(e) {
+                if (!ventana) return;
+                if (e.key === 'Escape') { e.preventDefault(); cerrarVentana(); return; }
+                if (e.key !== 'Tab') return;
+                const f = [...ventana.querySelectorAll('button:not([disabled])')];
+                if (!f.length) return;
+                const i = f.indexOf(document.activeElement);
+                if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+                else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+            }
+            function cerrarVentana() {
+                if (!ventana) return;
+                document.removeEventListener('keydown', teclaVentana, true);
+                ventana.remove();
+                ventana = null;
+                if (!document.querySelector('.nga-capa')) document.documentElement.classList.remove('nga-bloqueo');
+                if (focoAntes && document.contains(focoAntes) && focoAntes.focus) focoAntes.focus({ preventScroll: true });
+                focoAntes = null;
+            }
+            function mostrarVentana(e) {
+                ventanaVisita = true;
+                focoAntes = document.activeElement;
+                const bloqueadas = e === 'bloqueadas';
+                ventana = document.createElement('div');
+                ventana.className = 'nga-capa nga-centro ngp-capa';
+                ventana.innerHTML = '<div class="nga-hoja ngp-hoja" role="dialog" aria-modal="true" aria-labelledby="ngp-tit" aria-describedby="ngp-desc">'
+                    + '<div class="nga-brillo"></div>'
+                    + (bloqueadas
+                        ? '<span class="ngp-no ngp-grande">' + TACHADA + '</span><h2 id="ngp-tit">Tus notificaciones están bloqueadas</h2>'
+                            + '<p id="ngp-desc" class="ngp-txt">Así no te enteras cuando hay encuestas nuevas, premios y novedades. Actívalas en menos de un minuto:</p>'
+                            + '<p class="ngp-pasos">' + pasosDesbloquear() + '</p>'
+                            + '<button type="button" class="nga-ok" data-ngp="cerrar">Entendido</button>'
+                        : '<span class="ngp-campana ngp-grande">' + CAMPANA + '</span><h2 id="ngp-tit">Activa las notificaciones</h2>'
+                            + '<p id="ngp-desc" class="ngp-txt">Entérate al momento cuando haya encuestas nuevas, premios y novedades en NetGamer, sin tener que entrar a revisar.</p>'
+                            + '<div class="ngp-temas"><span>📋 Encuestas nuevas</span><span>🎁 Premios y bonos</span><span>✅ Tus canjes</span><span>📣 Novedades</span></div>'
+                            + '<button type="button" class="nga-ok" data-ngp="activar">Activar notificaciones</button>'
+                            + '<button type="button" class="ngp-luego" data-ngp="cerrar">Ahora no</button>')
+                    + '</div>';
+                ventana.addEventListener('click', ev => { if (ev.target === ventana || (ev.target.closest && ev.target.closest('[data-ngp="cerrar"]'))) cerrarVentana(); });
+                const b = ventana.querySelector('[data-ngp="activar"]');
+                if (b) b.onclick = activar;
+                document.body.appendChild(ventana);
+                document.documentElement.classList.add('nga-bloqueo');
+                document.addEventListener('keydown', teclaVentana, true);
+                setTimeout(() => { const f = ventana && ventana.querySelector('button'); if (f) f.focus({ preventScroll: true }); }, 60);
+            }
+            async function revisarVentana(n) {
+                if (ventana || ventanaVisita || !enApp() || !sesionActiva() || !soporta()) { esperandoVentana = false; return; }
+                const e = await estado();
+                if (e !== 'apagadas' && e !== 'bloqueadas') { esperandoVentana = false; return; }
+                if (ventana || ventanaVisita) { esperandoVentana = false; return; }
+                if (trabajando || document.hidden || otraVentana() || (window.appNG && appNG.ocupado && appNG.ocupado())) { if (n < 150) setTimeout(() => revisarVentana(n + 1), 2000); else esperandoVentana = false; return; }
+                esperandoVentana = false;
+                mostrarVentana(e);
+            }
+            function programarVentana(ms) {
+                if (esperandoVentana || ventana || ventanaVisita) return;
+                esperandoVentana = true;
+                setTimeout(() => revisarVentana(0), ms);
+            }
+
             function irA(destino) {
                 const tab = IR[destino];
                 if (!tab || !document.getElementById(tab)) return;
@@ -7877,10 +7955,12 @@
             }
 
             async function revisar() {
+                const t0 = Date.now();
                 if (irPendiente) irA(irPendiente);
                 if (!sesionActiva()) return;
                 await sincronizar();
                 await pintar();
+                if (enApp()) { programarVentana(Math.max(0, ESPERA_APP - (Date.now() - t0))); return; }
                 if (relojPedir || esperando || cerradoVisita) return;
                 relojPedir = setTimeout(() => {
                     relojPedir = null;
@@ -7896,8 +7976,21 @@
                 if (!d || d.tipo !== 'ng-push-abrir' || typeof d.u !== 'string') return;
                 try { const u = new URL(d.u, location.origin); if (u.origin === location.origin) irA(u.searchParams.get('ir') || 'inicio'); } catch (er) {}
             });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { ocultoDesde = Date.now(); return; }
+                const largo = !!ocultoDesde && Date.now() - ocultoDesde >= 300000;
+                ocultoDesde = 0;
+                if (!enApp() || !sesionActiva()) return;
+                (async () => {
+                    await sincronizar();
+                    ultimoEstado = '';
+                    await pintar();
+                    if (ventana && (await estado()) === 'activas') cerrarVentana();
+                    if (largo) { ventanaVisita = false; programarVentana(1500); }
+                })();
+            });
             document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[onclick*="tab-perfil"]')) setTimeout(pintar, 50); }, true);
-            window.pushNG = { revisar, activar, desactivar, pintar, estado };
+            window.pushNG = { revisar, activar, desactivar, pintar, estado, cerrarVentana };
         })();
 
         function mostrarHintScrollOfertas(mostrar) {
@@ -12890,97 +12983,4 @@ document.addEventListener('DOMContentLoaded', () => {
                 pista = _torreAudio.createBuffer(1, datos.length, FS);
                 pista.getChannelData(0).set(datos);
                 if (quiere) sonar();
-            }).catch(function () { generando = null;  });
-            return generando;
-        }
-
-        function sonar() {
-            if (fuente || !pista || !_torreAudio || document.hidden) return;
-            var t = _torreAudio.currentTime;
-            fuente = _torreAudio.createBufferSource();
-            volumen = _torreAudio.createGain();
-            fuente.buffer = pista; fuente.loop = true;
-            volumen.gain.setValueAtTime(0.0001, t);
-            volumen.gain.linearRampToValueAtTime(VOLUMEN, t + 0.5);
-            fuente.connect(volumen); volumen.connect(_torreAudio.destination);
-            fuente.start(t, punto);
-            inicio = t - punto;
-        }
-
-        function callar() {
-            if (!fuente) return;
-            var t = _torreAudio.currentTime;
-            punto = Math.max(0, t - inicio) % pista.duration;
-            volumen.gain.cancelScheduledValues(t);
-            volumen.gain.setValueAtTime(volumen.gain.value, t);
-            volumen.gain.linearRampToValueAtTime(0, t + 0.25);
-            fuente.stop(t + 0.3);
-            fuente = volumen = null;
-        }
-
-        function abrirAudio() {
-            _torreAudio = _torreAudio || new (window.AudioContext || window.webkitAudioContext)();
-            if (_torreAudio.state === 'suspended') _torreAudio.resume();
-        }
-
-        document.addEventListener('visibilitychange', function () { if (document.hidden) { quiere = false; callar(); } });
-
-        return {
-            precalentar: function () {
-                if (!_torreSonido) return;
-                try { calcular().catch(function () {}); } catch (e) {}
-            },
-            preparar: function () {
-                punto = 0;
-                if (!_torreSonido) return;
-                try { abrirAudio(); generar(); } catch (e) {}
-            },
-            debe: function (jugando) {
-                var si = jugando && _torreSonido && !document.hidden;
-                if (si === quiere) return;
-                quiere = si;
-                try {
-                    if (!si) return callar();
-                    abrirAudio();
-                    if (pista) sonar(); else generar();
-                } catch (e) {}
-            }
-        };
-    })();
-</script>
-<script>
-    (function () {
-        if (!window.NV_ON) return;
-        var raiz = document.documentElement;
-
-        var torre = document.getElementById('modal-torre'), cpx = document.getElementById('muro-cpx');
-        function revisarTapada() {
-            raiz.classList.toggle('nv-tapada', !!(torre && !torre.classList.contains('hidden')) || !!(cpx && cpx.classList.contains('cpx-completa')));
-        }
-        if (window.MutationObserver) {
-            var ob = new MutationObserver(revisarTapada);
-            [torre, cpx].forEach(function (el) { if (el) ob.observe(el, { attributes: true, attributeFilter: ['class'] }); });
-        }
-
-        function medir(listo) {
-            var prev = 0, dts = [];
-            requestAnimationFrame(function paso(t) {
-                if (document.hidden) return;
-                if (prev) dts.push(t - prev);
-                prev = t;
-                if (dts.length < 60) return requestAnimationFrame(paso);
-                dts.sort(function (a, b) { return a - b; });
-                listo(dts[30]);
-            });
-        }
-        setTimeout(function () {
-            medir(function (ms) {
-                if (ms < 25) return;
-                raiz.classList.add('nv-ligero');
-                setTimeout(function () { medir(function (ms2) { if (ms2 > 40) raiz.classList.add('nv-sin-nieve'); }); }, 1500);
-            });
-        }, 6000);
-    })();
-</script>
-</body>
-</html>
+       
