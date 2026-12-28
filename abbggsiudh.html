@@ -3928,7 +3928,7 @@ function renderActividad() {
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-sm font-bold text-white">${fechaStr} · ${horaStr}</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-mobile-screen mr-1"></i>${escapeHtml(s.dispositivo || 'Dispositivo desconocido')} · <i class="fa-solid fa-signs-post mx-1"></i>${escapeHtml(s.origen || 'Directo')}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">${/·\s*App$/.test(s.dispositivo || '') ? '<span class="inline-flex items-center gap-1 text-[10px] font-black px-1.5 py-0.5 mr-1.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 align-middle" title="Entró desde la app instalada"><i class="fa-solid fa-mobile-screen-button"></i>App</span>' : ''}<i class="fa-solid fa-mobile-screen mr-1"></i>${escapeHtml((s.dispositivo || 'Dispositivo desconocido').replace(/\s*·\s*App$/, ''))} · <i class="fa-solid fa-signs-post mx-1"></i>${escapeHtml(s.origen || 'Directo')}</p>
                     </div>
                     <div class="shrink-0 text-right">
                         <p class="text-sm font-extrabold text-blue-300" title="Tiempo con la página abierta (sin contar cuando salió a otra app)">${actDuracion(dur)}</p>
@@ -5185,86 +5185,3 @@ function esCanjes(d, a, b, t, u) {
         ${esTarjeta('Dinero pagado en canjes', `En ${ES.moneda === 'MXN' ? 'pesos' : 'dólares'}, ${g.texto}`, esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: 'Pagado', color: 'var(--es-out)', valores: g.map(x => esJunta(x.suma('canjes_mxn'), 0)) }], esDM, { dinero: true, titulo: 'Dinero pagado en canjes', extra: i => `<div>${esN(g[i].suma('canjes_n'))} canjes</div>` }))}
         ${esTarjeta('Por método', '', d.canjes_metodo.length ? esTabla(['Método', 'Pagados', ES.moneda, 'Rechazados'], d.canjes_metodo.map(m => `<tr><td>${escapeHtml(m.metodo)}</td><td>${esN(m.n)}</td><td>${esD(esJunta(m.mxn, 0))}</td><td>${esN(m.rechazados)}</td></tr>`)) : esVacio('No hubo canjes en este periodo.'))}`;
 }
-
-function esNetcoins(d, a, b) {
-    const h = d.hoy, g = esGrupos(), tot = d.nc_actividad.reduce((s, x) => s + Math.max(0, Number(x.nc)), 0);
-    return `<div class="es-rejilla">
-            ${esDato('NetCoins entregadas', esN(a.nc_emitidas), `Valen ${esDM(esDeuda(d, a.nc_emitidas))} si se canjearan`, b && esDelta(a.nc_emitidas, b.nc_emitidas, 0))}
-            ${esDato('NetCoins canjeadas', esN(a.canjes_nc), esPct(a.canjes_nc, a.nc_emitidas) + ' de las entregadas')}
-            ${esDato('En manos de usuarios hoy', esN(h.nc_circulando), `Valen ${esDM(esDeuda(d, h.nc_circulando))}, pero la mayoría aún no junta el mínimo`)}
-            ${esDato('Se pueden canjear ya', esDM(esDeuda(d, h.nc_canjeable)), `${esN(h.canjeadores)} ${h.canjeadores === 1 ? 'usuario tiene' : 'usuarios tienen'} ${esN(d.nc_minimo)} NC o más`)}
-        </div>
-        <p class="es-sub">Equivalencia usada: ${esN(d.nc_por_mxn)} NC = $1 MXN, la del canje de $20.</p>
-        ${esTarjeta('NetCoins entregadas', g.texto.charAt(0).toUpperCase() + g.texto.slice(1), esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: 'NC', color: 'var(--es-in)', valores: g.map(x => x.suma('nc')) }], v => esN(v), { entero: true, titulo: 'NetCoins entregadas' }))}
-        ${esTarjeta('En qué se reparten', 'Cuántas NetCoins dio cada actividad en este periodo', esBarras(d.nc_actividad.map(x => ({ nombre: x.nombre, valor: Number(x.nc), texto: esN(x.nc) + ' NC', nota: `${esPct(Number(x.nc), tot)} · ${esN(x.usuarios)} ${x.usuarios === 1 ? 'usuario' : 'usuarios'} · vale ${esDM(esDeuda(d, x.nc))}` })), 'var(--es-in)'))}`;
-}
-
-function esActividad(d) {
-    const x = d.actividad, h = d.hoy, g = esGrupos(), gente = n => `${esN(n)} ${n === 1 ? 'persona' : 'personas'}`;
-    const correos = { bienvenida: 'Bienvenida', canje_entregado: 'Canje entregado', canje_disponible: 'Ya puedes canjear', canje_recibido: 'Canje recibido', te_extranamos: 'Te extrañamos', novedad: 'Novedades' };
-    return `<div class="es-rejilla">
-            ${esDato('Partidas en la Torre', esN(x.partidas.n), `${gente(x.partidas.usuarios)} · récord de ${esN(x.partidas.record)} pisos`)}
-            ${esDato('Noticias leídas', esN(x.noticias.n), gente(x.noticias.usuarios))}
-            ${esDato('Giros de ruleta', esN(x.ruleta.n), gente(x.ruleta.usuarios))}
-            ${esDato('Cofres de Navidad', esN(x.cofres.n), gente(x.cofres.usuarios))}
-            ${esDato('Opiniones', h.opiniones.n ? '★ ' + esN(h.opiniones.promedio, 1) : '—', `${esN(h.opiniones.n)} en total`)}
-            ${esDato('Chats de soporte', esN(h.soporte.n), `${esN(h.soporte.sin_leer)} sin leer hoy`)}
-        </div>
-        <div class="es-dos">
-            ${esTarjeta('Partidas en la Torre', g.texto.charAt(0).toUpperCase() + g.texto.slice(1), esGrafica(g.map(y => y.corto), g.map(y => y.largo), [{ nombre: 'Partidas', color: 'var(--es-in)', valores: g.map(y => y.suma('partidas')) }], v => esN(v), { entero: true, titulo: 'Partidas en la Torre' }))}
-            ${esTarjeta('Noticias leídas', g.texto.charAt(0).toUpperCase() + g.texto.slice(1), esGrafica(g.map(y => y.corto), g.map(y => y.largo), [{ nombre: 'Noticias', color: 'var(--es-in)', valores: g.map(y => y.suma('noticias')) }], v => esN(v), { entero: true, titulo: 'Noticias leídas' }))}
-        </div>
-        ${esTarjeta('Torneos terminados', '', x.torneos.length ? esTabla(['Semana', 'Partidas', 'Premio', 'Repartido'], x.torneos.map(s => `<tr><td>Del ${esFecha(s.semana)}</td><td>${esN(s.partidas)}</td><td>${esN(s.bote)} NC</td><td>${esN(s.pagado)} NC</td></tr>`)) : esVacio('Todavía no termina ningún torneo en este periodo.'))}
-        <div class="es-dos">
-            ${esTarjeta('Correos enviados', '', esBarras(x.correos.map(c => ({ nombre: correos[c.nombre] || c.nombre, valor: c.n, texto: esN(c.n) })), 'var(--es-in)', 'No se enviaron correos en este periodo.'))}
-            ${esTarjeta('Anuncios personalizados', 'Desde que se crearon', h.anuncios.length ? esTabla(['Anuncio', 'Vistas', 'Clics', '% de clics'], h.anuncios.map(n => `<tr><td class="larga">${escapeHtml(n.nombre)}${n.activo ? '' : ' (apagado)'}</td><td>${esN(n.impresiones)}</td><td>${esN(n.clics)}</td><td>${esPct(n.clics, n.impresiones)}</td></tr>`)) : esVacio('No hay anuncios.'))}
-        </div>`;
-}
-
-// ---------- Ingresos y gastos anotados a mano ----------
-function esCategorias() {
-    const t = document.getElementById('es-m-tipo');
-    if (t) document.getElementById('es-m-cat').innerHTML = ES_CATEGORIAS[t.value].map(c => `<option>${c}</option>`).join('');
-}
-async function esGuardar(e) {
-    e.preventDefault();
-    const v = id => document.getElementById(id).value, btn = document.getElementById('es-m-btn'), monto = Number(v('es-m-monto')), fecha = v('es-m-fecha');
-    if (!(monto >= 0.01) || !v('es-m-concepto').trim() || !fecha) return mostrarToast('Escribe el monto, la fecha y de qué fue.', 'error');
-    btn.disabled = true;
-    const { data, error } = await _supabase.rpc('negocio_movimiento_guardar', { p_tipo: v('es-m-tipo'), p_categoria: v('es-m-cat'), p_concepto: v('es-m-concepto').trim(), p_monto: monto, p_moneda: v('es-m-moneda'), p_fecha: fecha });
-    btn.disabled = false;
-    if (error || !data || data.error) return mostrarToast(data && data.error === 'sin_permiso' ? 'Tu sesión no tiene permiso de admin. Vuelve a entrar.' : data && data.error ? 'Revisa los datos e intenta otra vez.' : 'No se pudo guardar. Revisa tu conexión.', 'error');
-    const fuera = fecha < ES.d.desde || fecha > ES.d.hasta;
-    mostrarToast(fuera ? 'Guardado. No lo ves aquí porque su fecha está fuera del periodo elegido.' : 'Guardado', 'success');
-    cargarEstadisticas();
-}
-async function esBorrar(id) {
-    const m = ES.d.manuales.find(x => Number(x.id) === id);
-    if (!m || !await confirmarPanel(`¿Borrar "${m.concepto}" por ${esD(Number(m.monto))} ${m.moneda}? No se puede deshacer.`, 'Borrar')) return;
-    const { data, error } = await _supabase.rpc('negocio_movimiento_borrar', { p_id: id });
-    if (error || !data || data.error) return mostrarToast('No se pudo borrar. Intenta otra vez.', 'error');
-    mostrarToast('Borrado', 'success');
-    cargarEstadisticas();
-}
-
-// Archivo CSV (se abre en Excel) con todos los movimientos de dinero del periodo.
-function esDescargar() {
-    const d = ES.d;
-    if (!d || !d.libro.length) return mostrarToast('No hay movimientos para descargar en este periodo.', 'info');
-    // Un texto que empieza con = + - @ se ejecutaría como fórmula en Excel: se le antepone un apóstrofo.
-    const celda = t => { let s = String(t == null ? '' : t); if (typeof t === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const filas = [['Fecha', 'Tipo', 'Movimiento', 'Usuario', 'Monto', 'Moneda', 'Monto en MXN', 'Tipo de cambio usado']];
-    d.libro.forEach(m => {
-        const monto = (m.tipo === 'ingreso' ? 1 : -1) * Number(m.monto), mxn = m.moneda === 'MXN' ? monto : ES.tc ? monto * ES.tc : null;
-        filas.push([new Date(m.fecha).toLocaleString('sv-SE', { timeZone: 'America/Mexico_City' }), m.tipo === 'ingreso' ? 'Entra' : 'Sale', m.detalle, m.usuario, monto, m.moneda, mxn == null ? '' : Math.round(mxn * 100) / 100, m.moneda === 'USD' && ES.tc ? ES.tc : '']);
-    });
-    const url = URL.createObjectURL(new Blob(['﻿' + filas.map(f => f.map(celda).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url; a.download = `netgamer-movimientos-${d.desde}-a-${d.hasta}.csv`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-}
-</script>
-
-</body>
-</html>
