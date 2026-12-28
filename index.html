@@ -4141,7 +4141,7 @@
                             <h2 class="text-lg font-extrabold text-white">Historial de Canjes</h2>
                             <span class="text-xs text-slate-500">Últimas 50 solicitudes</span>
                         </div>
-                        <section id="hcr-resumen" class="hcr" aria-label="Total que has cobrado" hidden></section>
+                        <section id="hcr-resumen" class="hcr" aria-label="Total que has canjeado" hidden></section>
                         <div id="lista-historial-canjes" class="space-y-2">
                             <div class="flex items-center justify-center py-10">
                                 <i class="fa-solid fa-spinner fa-spin text-purple-400 text-2xl"></i>
@@ -4612,7 +4612,7 @@
                     <section id="ngp-perfil" class="ngp-perfil" aria-label="Notificaciones de NetGamer" hidden></section>
 
                     <section class="pf-grupo" aria-labelledby="pf-t-cobros">
-                        <p id="pf-t-cobros" class="pf-grupo-titulo">Mis cobros</p>
+                        <p id="pf-t-cobros" class="pf-grupo-titulo">Canjes</p>
                         <div class="pf-lista">
                         <button type="button" onclick="switchTab('tab-historial', event); mostrarSubHistorial('canjes');" class="pf-fila">
                             <span class="pf-fila-ico" style="--c:#34d399"><i class="fa-solid fa-receipt"></i></span>
@@ -7194,7 +7194,7 @@
             const abierto = caja.classList.contains('abierto');
             caja.innerHTML =
                 '<button type="button" class="hcr-boton" id="hcr-boton" aria-expanded="' + abierto + '" aria-controls="hcr-mas" onclick="alternarResumenCanjes()">' +
-                    '<span class="hcr-cab"><span class="hcr-etq"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Total que has cobrado</span>' +
+                    '<span class="hcr-cab"><span class="hcr-etq"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Total que has canjeado</span>' +
                     '<span class="hcr-cuantos">' + entregados.length + (entregados.length === 1 ? ' canje entregado' : ' canjes entregados') + '</span></span>' +
                     '<span class="hcr-fila"><span class="hcr-total">' + totalHtml + '</span>' +
                     '<span class="hcr-ver"><span class="hcr-ver-txt">' + (abierto ? 'Ocultar detalle' : 'Ver detalle') + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></span>' +
@@ -7205,7 +7205,7 @@
                     '<div class="hcr-dato"><p class="t">NC canjeadas</p><p class="v">' + nc.toLocaleString('es-MX') + '</p><p class="s">en canjes entregados</p></div>' +
                     '<div class="hcr-dato"><p class="t">En camino</p><p class="v ' + (pendientes.length ? 'ambar' : 'gris') + '">' + escapeHtml(caminoTxt) + '</p><p class="s">' + caminoSub + '</p></div>' +
                     '<div class="hcr-ultimo"><div class="hcr-ultimo-ico"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></div>' +
-                        '<div class="hcr-ultimo-txt"><p class="t">Último cobro</p><p class="v">' + escapeHtml(cobro(ultimo)) + '</p>' +
+                        '<div class="hcr-ultimo-txt"><p class="t">Último canje</p><p class="v">' + escapeHtml(cobro(ultimo)) + '</p>' +
                         '<p class="s">Entregado el ' + escapeHtml(fechaLarga) + ' · ' + hace + '</p></div></div>' +
                 '</div>' +
                 '<div class="hcr-metodos">' + filas + '</div>' +
@@ -7277,8 +7277,8 @@
             const P = [
                 { id: 'satisfaccion', sec: 0, tipo: 'estrellas', t: 'En general, ¿qué tan satisfecho estás con NetGamer?', et: ['Muy insatisfecho', 'Insatisfecho', 'Normal', 'Satisfecho', 'Muy satisfecho'], req: 1 },
                 { id: 'nps', sec: 0, tipo: 'nps', t: 'Del 0 al 10, ¿qué tan probable es que le recomiendes NetGamer a un amigo?', ay: '0 = nada probable · 10 = muy probable', req: 1 },
-                { id: 'cobro', sec: 0, tipo: 'unica', solo: 'cobros', t: '¿Cómo fue tu experiencia al cobrar tus NetCoins?', ay: 'Te lo preguntamos porque ya has cobrado en NetGamer.', op: ['Muy buena, me llegó rápido', 'Buena', 'Regular, tardó más de lo que esperaba', 'Mala', 'Tuve un problema con mi cobro'], req: 1 },
-                { id: 'cobroDet', sec: 0, tipo: 'texto', solo: 'cobros', si: ['cobro', [2, 3, 4]], t: 'Cuéntanos qué pasó con tu cobro: cuánto tardó, qué método usaste o qué problema tuviste.', ay: 'Con esto podemos revisar tu caso y evitar que le pase a otros usuarios.', req: 1 },
+                { id: 'cobro', sec: 0, tipo: 'unica', solo: 'cobros', t: '¿Cómo fue tu experiencia al canjear tus NetCoins?', ay: 'Te lo preguntamos porque ya has canjeado en NetGamer.', op: ['Muy buena, me llegó rápido', 'Buena', 'Regular, tardó más de lo que esperaba', 'Mala', 'Tuve un problema con mi canje'], req: 1 },
+                { id: 'cobroDet', sec: 0, tipo: 'texto', solo: 'cobros', si: ['cobro', [2, 3, 4]], t: 'Cuéntanos qué pasó con tu canje: cuánto tardó, qué método usaste o qué problema tuviste.', ay: 'Con esto podemos revisar tu caso y evitar que le pase a otros usuarios.', req: 1 },
                 { id: 'soporte', sec: 0, tipo: 'unica', solo: 'soporte', t: 'Cuando le escribiste a soporte, ¿cómo te atendieron?', ay: 'Te lo preguntamos porque ya le has escrito a soporte.', op: ['Resolvieron mi duda rápido', 'La resolvieron, pero tardaron', 'No resolvieron mi duda', 'Sigo esperando respuesta'], req: 1 },
                 { id: 'soporteDet', sec: 0, tipo: 'texto', solo: 'soporte', si: ['soporte', [2, 3]], t: '¿Qué necesitabas resolver y qué faltó en la respuesta de soporte?', ay: 'Lo revisamos para mejorar la atención.', req: 1 },
                 { id: 'molesta', sec: 1, tipo: 'texto', t: '¿Qué es lo que menos te gusta de NetGamer?', ay: 'Escríbelo con tus palabras. Puede ser cualquier cosa que no te guste o te moleste.', req: 1 },
@@ -8318,9 +8318,9 @@
                 b.className = 'cs-barra' + (lista ? ' cs-lista' : '');
                 b.tabIndex = lista ? 0 : -1;
                 b.setAttribute('aria-disabled', lista ? 'false' : 'true');
-                b.setAttribute('aria-label', lista ? 'Ya puedes canjear. Tu saldo es ' + txt + '. Ir a Canjear' : 'Tu saldo es ' + txt + ' de ' + meta(m) + ' mínimos para cobrar');
-                b.innerHTML = '<span class="cs-cab"><span class="cs-tit"><i class="fa-solid ' + (lista ? 'fa-circle-check' : 'fa-flag-checkered') + '" aria-hidden="true"></i>' + (lista ? 'Mínimo de retiro alcanzado' : 'Tu progreso para cobrar') + '</span>'
-                    + (lista ? '<span class="cs-falta">Toca para cobrar</span>' : '<span class="cs-falta">Faltan <b>' + falta(n, m) + '</b></span>') + '</span>'
+                b.setAttribute('aria-label', lista ? 'Ya puedes canjear. Tu saldo es ' + txt + '. Ir a Canjear' : 'Tu saldo es ' + txt + ' de ' + meta(m) + ' mínimos para canjear');
+                b.innerHTML = '<span class="cs-cab"><span class="cs-tit"><i class="fa-solid ' + (lista ? 'fa-circle-check' : 'fa-flag-checkered') + '" aria-hidden="true"></i>' + (lista ? 'Mínimo de retiro alcanzado' : 'Tu progreso para canjear') + '</span>'
+                    + (lista ? '<span class="cs-falta">Toca para canjear</span>' : '<span class="cs-falta">Faltan <b>' + falta(n, m) + '</b></span>') + '</span>'
                     + '<span class="cs-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.floor(p) + '" style="--p:' + p + '%"><span class="cs-relleno" style="width:' + p + '%">'
                     + (lista ? '<span class="cs-listo">¡Ya puedes canjear! <span class="cs-flecha" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></span><span class="cs-saldo">' + txt + '</span>' : (fuera ? '' : '<span class="cs-saldo">' + txt + '</span>'))
                     + '</span>' + (fuera ? '<span class="cs-saldo cs-fuera">' + txt + '</span>' : '') + (lista ? '' : '<span class="cs-meta"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>' + meta(m) + '</span>') + '</span>';
@@ -8333,7 +8333,7 @@
                 const s = $('cs-cobro');
                 if (!s || s.dataset.listo) return s;
                 const ola = 'M -40 0 q 23 -9 46 0 t 46 0 t 46 0 t 46 0 t 46 0 t 46 0 t 46 0 V 260 H -40 Z';
-                s.innerHTML = '<h2 id="cs-cobro-tit">Centro de Canjes</h2><p class="cs-sub">Convierte tu saldo en dinero real. Mínimo para cobrar: <b data-cs="meta"></b></p>'
+                s.innerHTML = '<h2 id="cs-cobro-tit">Centro de Canjes</h2><p class="cs-sub">Convierte tu saldo en dinero real. Mínimo para canjear: <b data-cs="meta"></b></p>'
                     + '<div class="cs-circulo"><svg viewBox="0 0 236 236" aria-hidden="true" focusable="false"><defs>'
                     + '<linearGradient id="csAgua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient>'
                     + '<linearGradient id="csAro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient>'
@@ -8345,8 +8345,8 @@
                     + '<circle class="cs-aro" data-cs="aro" cx="118" cy="118" r="' + R + '" fill="none" stroke="url(#csAro)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" transform="rotate(-90 118 118)"/>'
                     + '</svg><div class="cs-centro" data-cs="centro" role="status" aria-live="polite"><small>Tu saldo</small><strong data-cs="monto"></strong><span class="cs-mon" data-cs="mon"></span><span class="cs-nc" data-cs="nc"></span></div></div>'
                     + '<div class="cs-estado" data-cs="estado"></div>'
-                    + '<button type="button" class="cs-cobrar" data-cs="cobrar"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>Cobrar</button>'
-                    + '<div class="cs-datos"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><b>100,000 NC</b><span data-cs="eq"></span></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><b>Todo tu saldo</b><span>se cobra completo</span></div><div><i class="fa-solid fa-clock" aria-hidden="true"></i><b>24–72 h</b><span>hábiles</span></div></div>';
+                    + '<button type="button" class="cs-cobrar" data-cs="cobrar"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>Canjear</button>'
+                    + '<div class="cs-datos"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><b>100,000 NC</b><span data-cs="eq"></span></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><b>Todo tu saldo</b><span>se canjea completo</span></div><div><i class="fa-solid fa-clock" aria-hidden="true"></i><b>24–72 h</b><span>hábiles</span></div></div>';
                 s.querySelector('[data-cs="cobrar"]').onclick = abrir;
                 s.dataset.listo = '1';
                 return s;
@@ -8373,7 +8373,7 @@
                 q('nc').textContent = fmtNC(n) + ' NC';
                 const e = q('estado');
                 e.className = 'cs-estado' + (lista ? ' cs-ok' : '');
-                e.innerHTML = lista ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>¡Ya alcanzaste el mínimo para cobrar!' : '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>' + Math.floor(p * 100) + '% del mínimo · Faltan <b>' + falta(n, m) + '</b>';
+                e.innerHTML = lista ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>¡Ya alcanzaste el mínimo para canjear!' : '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>' + Math.floor(p * 100) + '% del mínimo · Faltan <b>' + falta(n, m) + '</b>';
                 q('cobrar').classList.toggle('cs-verde', lista);
                 s.hidden = false;
             }
