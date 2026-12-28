@@ -1055,6 +1055,34 @@
         .nga-eq-txt { margin: 8px 0 0; font-size: 14px; color: #cbd5e1; line-height: 1.55; }
         .nga-check { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: linear-gradient(135deg,#10b981,#047857); display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 900; }
 
+
+        .ngp-campana { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: linear-gradient(135deg,#fbbf24,#d97706); display: grid; place-items: center; box-shadow: 0 8px 18px -6px rgba(245,158,11,.85); }
+        .ngp-campana svg { width: 26px; height: 26px; display: block; }
+        .ngp-aviso .ngp-campana { animation: ngpTimbre 1.4s ease .5s 2; transform-origin: 50% 12%; }
+        @keyframes ngpTimbre { 0%, 60%, 100% { transform: none; } 10%, 30% { transform: rotate(-12deg); } 20%, 40% { transform: rotate(12deg); } 50% { transform: rotate(-5deg); } }
+        @media (prefers-reduced-motion: reduce) { .ngp-aviso .ngp-campana { animation: none; } }
+        .ngp-perfil { margin-top: 1rem; }
+        .ngp-perfil[hidden] { display: none; }
+        .ngp-tarjeta { padding: 1rem; border-radius: 1rem; background: linear-gradient(135deg,#1c1917,#111827 75%); border: 1px solid rgba(251,191,36,.38); }
+        .ngp-tarjeta.ngp-activas { background: linear-gradient(135deg,#052e2b,#0f172a 75%); border-color: rgba(52,211,153,.45); }
+        .ngp-tarjeta.ngp-bloqueadas { background: linear-gradient(135deg,#2a1215,#111827 75%); border-color: rgba(248,113,113,.4); }
+        .ngp-fila { display: flex; align-items: center; gap: .8rem; }
+        .ngp-tarjeta h3 { margin: 0; font-size: .95rem; font-weight: 900; color: #fff; }
+        .ngp-tarjeta p { margin: .15rem 0 0; font-size: .75rem; color: #cbd5e1; line-height: 1.45; }
+        .ngp-temas { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+        .ngp-temas span { font-size: .7rem; font-weight: 700; color: #e2e8f0; background: rgba(15,23,42,.6); border: 1px solid #334155; padding: .35rem .55rem; border-radius: 999px; }
+        .ngp-tarjeta .nga-btn { width: 100%; margin-top: .85rem; padding: .8rem; font-size: .88rem; }
+        .ngp-tarjeta .nga-btn.ngp-amarillo { background: linear-gradient(135deg,#f59e0b,#d97706); box-shadow: 0 8px 18px -8px rgba(245,158,11,.95); color: #1c1917; }
+        .ngp-tarjeta .ngp-sec { width: 100%; margin-top: .8rem; border: 1px solid #334155; background: rgba(15,23,42,.6); color: #cbd5e1; border-radius: 11px; padding: .65rem; font-size: .8rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+        .ngp-tarjeta .ngp-sec:hover { color: #fff; border-color: #475569; }
+        .ngp-tarjeta .ngp-sec:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+        .ngp-tarjeta button[disabled] { opacity: .6; cursor: wait; }
+        .ngp-ok { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: linear-gradient(135deg,#10b981,#047857); display: grid; place-items: center; }
+        .ngp-no { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; background: linear-gradient(135deg,#ef4444,#991b1b); display: grid; place-items: center; }
+        .ngp-ok svg, .ngp-no svg { width: 24px; height: 24px; display: block; }
+        .ngp-pasos { margin: .75rem 0 0; padding: .65rem .75rem; border-radius: .75rem; background: rgba(15,23,42,.6); border: 1px solid #334155; font-size: .75rem; color: #e2e8f0; line-height: 1.5; }
+        .ngp-pasos b { color: #fff; }
+
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -4419,6 +4447,8 @@
 
                     <section id="nga-perfil" class="nga-perfil" aria-label="App de NetGamer" hidden></section>
 
+                    <section id="ngp-perfil" class="ngp-perfil" aria-label="Notificaciones de NetGamer" hidden></section>
+
                     <section class="pf-grupo" aria-labelledby="pf-t-cobros">
                         <p id="pf-t-cobros" class="pf-grupo-titulo">Mis cobros</p>
                         <div class="pf-lista">
@@ -6065,6 +6095,7 @@
                 iniciarEncuestasDisponibles();
                 setTimeout(revisarCanjesEntregados, 1800);
                 setTimeout(() => { if (window.appNG) appNG.revisar(); }, 5000);
+                setTimeout(() => { if (window.pushNG) pushNG.revisar(); }, 6000);
                 setTimeout(() => { if (window.encuestaNG) encuestaNG.revisar(); }, 3200);
                 verificarBadgeSoporte(currentUser.id);
             } else {
@@ -7337,7 +7368,7 @@
             const SIM_COMPARTIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
             const SIM_AGREGAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
             let pendiente = window.__ngInstalar || null;
-            let aviso = null, capa = null, vigia = null, cerradoVisita = false, esperando = false, focoPrevio = null, ganchoListo = false, alCerrar = null;
+            let aviso = null, capa = null, vigia = null, cerradoVisita = false, esperando = false, focoPrevio = null, ganchoListo = false, alCerrar = null, mostrado = false;
             let premio = { disponible: false, premio: 5000, recibido: false, uid: null }, pidiendo = null, reclamando = false;
             const fmt = n => Number(n).toLocaleString('es-MX');
             const equiv = n => window.MONEDA_PAYPAL === 'USD' ? '$' + (n / 100000).toFixed(2) + ' USD' : '$' + (n / 5000).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
@@ -7447,12 +7478,13 @@
             }
             function esperar(n) {
                 if (aviso || capa || cerradoVisita || !puede() || pospuesto() || !sesionActiva()) { esperando = false; return; }
-                if (document.hidden || otraVentana()) { if (n < 120) setTimeout(() => esperar(n + 1), 4000); else esperando = false; return; }
+                if (document.hidden || otraVentana() || document.querySelector('.ngp-aviso')) { if (n < 120) setTimeout(() => esperar(n + 1), 4000); else esperando = false; return; }
                 esperando = false;
                 mostrarAviso();
             }
 
             function mostrarAviso() {
+                mostrado = true;
                 aviso = document.createElement('div');
                 aviso.className = 'nga-aviso';
                 aviso.setAttribute('role', 'region');
@@ -7597,7 +7629,275 @@
             else window.addEventListener('load', () => setTimeout(registrarServicio, 1500), { once: true });
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarPerfil, { once: true }); else pintarPerfil();
             window.addEventListener('monedaPayPalDetectada', () => document.querySelectorAll('.nga-eq').forEach(e => { e.textContent = equiv(Number(e.dataset.n)); }));
-            window.appNG = { revisar, instalar };
+            window.appNG = { revisar, instalar, enApp, puedeIOS, ocupado: () => !!aviso || !!capa || esperando || !!relojNuevo || reclamando || !!pidiendo, yaMostro: () => mostrado };
+        })();
+
+
+        (() => {
+            const DIAS = 7;
+            const ESPERA = 25000;
+            const L_POSP = 'ng-push-pedir-hasta';
+            const L_APAGADO = 'ng-push-apagado';
+            const L_LLAVE = 'ng-push-llave';
+            const L_SYNC = 'ng-push-sync';
+            const IR = { inicio: 'tab-inicio', ganar: 'tab-ofertas', canjear: 'tab-canjear', referidos: 'tab-referidos', historial: 'tab-historial', perfil: 'tab-perfil', premium: 'tab-premium' };
+            const ua = navigator.userAgent || '';
+            const esIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+            const esIOS = esIPad || /iPhone|iPod/i.test(ua);
+            const esAndroid = /Android/i.test(ua);
+            const dentroDeOtraApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|GSA\//i.test(ua);
+            const CAMPANA = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6l-1.6 2.7a.9.9 0 0 0 .8 1.4h13.6a.9.9 0 0 0 .8-1.4L18 12.6V9a6 6 0 0 0-6-6z" fill="#fff"/><path d="M9.6 18.6a2.4 2.4 0 0 0 4.8 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+            const PALOMITA = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+            const TACHADA = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6l-1.6 2.7a.9.9 0 0 0 .8 1.4h13.6a.9.9 0 0 0 .8-1.4L18 12.6V9a6 6 0 0 0-6-6z" fill="#fff" opacity=".9"/><path d="M4 4l16 16" stroke="#7f1d1d" stroke-width="4.2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+            let llave = null, configurado = null, aviso = null, vigia = null, cerradoVisita = false, trabajando = false, esperando = false, relojPedir = null, irPendiente = null, ultimoEstado = '';
+
+            const uidActual = () => { try { return currentUser ? currentUser.id : null; } catch (e) { return null; } };
+            const sesionActiva = () => { if (!uidActual()) return false; const app = document.getElementById('app-container'); return !!app && !app.classList.contains('hidden'); };
+            const avisar = (m, t) => { if (typeof mostrarNotificacion === 'function') mostrarNotificacion(m, t || 'success'); };
+            const enApp = () => ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches) || navigator.standalone === true;
+            const hostOk = () => /^(www\.)?netgamermx\.com$/i.test(location.hostname) || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+            const soporta = () => window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && hostOk();
+            const plataforma = () => esIPad ? 'ipad' : /iPhone|iPod/i.test(ua) ? 'iphone' : esAndroid ? 'android' : /CrOS/i.test(ua) ? 'chromeos' : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : 'otro';
+            const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+            const guardar = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+            const pospuesto = () => Number(leer(L_POSP) || 0) > Date.now();
+            const posponer = () => guardar(L_POSP, String(Date.now() + DIAS * 864e5));
+            const aBytes = b => { const s = String(b).replace(/-/g, '+').replace(/_/g, '/'); const t = atob(s + '='.repeat((4 - s.length % 4) % 4)); const u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; };
+            const mismaLlave = (s, k) => { try { const a = new Uint8Array(s.options.applicationServerKey), b = aBytes(k); return a.length === b.length && a.every((x, i) => x === b[i]); } catch (e) { return true; } };
+
+            function otraVentana() {
+                const area = innerWidth * innerHeight;
+                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#ng-vpn,#premium-aviso-vence,.eng-capa,.nga-capa';
+                for (const el of document.querySelectorAll(sel)) {
+                    if (aviso && aviso.contains(el)) continue;
+                    const cs = getComputedStyle(el);
+                    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+                    const b = el.getBoundingClientRect();
+                    const w = Math.max(0, Math.min(b.right, innerWidth) - Math.max(b.left, 0));
+                    const hh = Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0));
+                    if (w * hh >= area * 0.35) return true;
+                }
+                const app = document.querySelector('.nga-aviso:not(.ngp-aviso)');
+                return !!app && !app.classList.contains('nga-oculto');
+            }
+
+            async function obtenerLlave() {
+                if (llave) return llave;
+                try { const c = JSON.parse(leer(L_LLAVE) || 'null'); if (c && c.k && c.h > Date.now()) { llave = c.k; configurado = true; return llave; } } catch (e) {}
+                if (typeof _supabase === 'undefined') return null;
+                try {
+                    const { data, error } = await _supabase.functions.invoke('notificaciones-push', { body: { accion: 'llave' } });
+                    if (!error && data && data.ok && data.llave) {
+                        llave = data.llave; configurado = true;
+                        guardar(L_LLAVE, JSON.stringify({ k: llave, h: Date.now() + 864e5 }));
+                        return llave;
+                    }
+                    if (!error && data && data.error) configurado = false;
+                } catch (e) {}
+                return null;
+            }
+
+            async function registro() {
+                if (!soporta()) return null;
+                let r = null;
+                try { r = await navigator.serviceWorker.getRegistration('/'); } catch (e) {}
+                if (!r) { try { r = await navigator.serviceWorker.register('/sw.js', { scope: '/' }); } catch (e) { return null; } }
+                if (r.active) return r;
+                return await Promise.race([navigator.serviceWorker.ready, new Promise(res => setTimeout(() => res(null), 10000))]);
+            }
+            async function suscripcionActual() {
+                if (!soporta() || Notification.permission !== 'granted') return null;
+                try { const r = await registro(); return r ? await r.pushManager.getSubscription() : null; } catch (e) { return null; }
+            }
+
+            async function suscribir(silencioso) {
+                const k = await obtenerLlave();
+                if (!k) return { error: 'sin_configurar' };
+                const r = await registro();
+                if (!r) return { error: 'sin_servicio' };
+                let s = await r.pushManager.getSubscription();
+                if (s && !mismaLlave(s, k)) { try { await s.unsubscribe(); } catch (e) {} s = null; }
+                if (!s) s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(k) });
+                const j = s.toJSON();
+                if (!j || !j.endpoint || !j.keys) return { error: 'sin_datos' };
+                const marca = uidActual() + '|' + j.endpoint;
+                let previo = null;
+                try { previo = JSON.parse(leer(L_SYNC) || 'null'); } catch (e) {}
+                if (silencioso && previo && previo.m === marca && previo.h > Date.now()) return { ok: true };
+                const { data, error } = await _supabase.rpc('push_guardar', { p_endpoint: j.endpoint, p_p256dh: String(j.keys.p256dh || '').replace(/=+$/, ''), p_auth: String(j.keys.auth || '').replace(/=+$/, ''), p_plataforma: plataforma() });
+                if (error || !data || !data.ok) return { error: (data && data.error) || 'guardar' };
+                guardar(L_SYNC, JSON.stringify({ m: marca, h: Date.now() + 3 * 864e5 }));
+                return { ok: true };
+            }
+
+            async function sincronizar() {
+                if (!soporta() || !sesionActiva() || Notification.permission !== 'granted' || leer(L_APAGADO)) return;
+                try { await suscribir(true); } catch (e) {}
+            }
+
+            async function estado() {
+                if (!soporta()) return esIOS && !enApp() && !dentroDeOtraApp && window.appNG && appNG.puedeIOS && appNG.puedeIOS() ? 'ios-instalar' : 'no';
+                const p = Notification.permission;
+                if (p === 'granted' && !leer(L_APAGADO) && await suscripcionActual()) return 'activas';
+                if (configurado !== true) return 'no';
+                if (p === 'denied') return 'bloqueadas';
+                return 'apagadas';
+            }
+
+            function pasosDesbloquear() {
+                if (esIOS) return 'Ve a <b>Ajustes</b> del ' + (esIPad ? 'iPad' : 'iPhone') + ' → <b>Notificaciones</b> → <b>NetGamer</b> y activa <b>Permitir notificaciones</b>.';
+                if (esAndroid && enApp()) return 'Ve a <b>Ajustes</b> del celular → <b>Apps</b> → <b>NetGamer</b> → <b>Notificaciones</b> y actívalas.';
+                if (enApp()) return 'Abre el menú <b>•••</b> de la ventana de NetGamer → <b>Configuración de la aplicación</b> y permite las <b>Notificaciones</b>.';
+                return 'Toca el ícono que está junto a la dirección de la página (el candado o los ajustes), entra a <b>Permisos</b> y cambia <b>Notificaciones</b> a <b>Permitir</b>. Después recarga la página.';
+            }
+
+            async function pintar() {
+                const el = document.getElementById('ngp-perfil');
+                if (!el) return;
+                if (soporta() && configurado === null && sesionActiva()) await obtenerLlave();
+                const e = await estado();
+                if (e === 'no' || !sesionActiva()) { el.hidden = true; el.innerHTML = ''; ultimoEstado = e; return; }
+                if (e === ultimoEstado && el.innerHTML && !trabajando) { el.hidden = false; return; }
+                ultimoEstado = e;
+                const temas = '<div class="ngp-temas"><span>📋 Encuestas nuevas</span><span>🎁 Premios y bonos</span><span>✅ Tus canjes</span><span>📣 Novedades</span></div>';
+                if (e === 'ios-instalar') {
+                    el.innerHTML = '<div class="ngp-tarjeta"><div class="ngp-fila"><span class="ngp-campana">' + CAMPANA + '</span><div><h3>Notificaciones de NetGamer</h3><p>En ' + (esIPad ? 'iPad' : 'iPhone') + ' las notificaciones llegan solo con la app instalada. Instálala y actívalas desde aquí.</p></div></div>' + temas + '<button type="button" class="nga-btn ngp-amarillo" data-ngp="instalar">Instalar la app</button></div>';
+                    el.querySelector('[data-ngp="instalar"]').onclick = () => { if (window.appNG) appNG.instalar(); };
+                } else if (e === 'activas') {
+                    el.innerHTML = '<div class="ngp-tarjeta ngp-activas"><div class="ngp-fila"><span class="ngp-ok">' + PALOMITA + '</span><div><h3>Notificaciones activadas</h3><p>Te avisaremos en este dispositivo cuando haya encuestas nuevas, premios y novedades.</p></div></div><button type="button" class="ngp-sec" data-ngp="apagar">Desactivar en este dispositivo</button></div>';
+                    el.querySelector('[data-ngp="apagar"]').onclick = desactivar;
+                } else if (e === 'bloqueadas') {
+                    el.innerHTML = '<div class="ngp-tarjeta ngp-bloqueadas"><div class="ngp-fila"><span class="ngp-no">' + TACHADA + '</span><div><h3>Notificaciones bloqueadas</h3><p>Las bloqueaste en este ' + (enApp() ? 'dispositivo' : 'navegador') + ', por eso no te llegan los avisos.</p></div></div><p class="ngp-pasos">' + pasosDesbloquear() + '</p></div>';
+                } else {
+                    el.innerHTML = '<div class="ngp-tarjeta"><div class="ngp-fila"><span class="ngp-campana">' + CAMPANA + '</span><div><h3>Activa las notificaciones</h3><p>Entérate al momento de lo nuevo en NetGamer, sin tener que entrar a revisar.</p></div></div>' + temas + '<button type="button" class="nga-btn ngp-amarillo" data-ngp="activar">Activar notificaciones</button></div>';
+                    el.querySelector('[data-ngp="activar"]').onclick = activar;
+                }
+                if (trabajando) el.querySelectorAll('button').forEach(b => { b.disabled = true; });
+                el.hidden = false;
+            }
+
+            async function activar() {
+                if (trabajando) return;
+                if (!soporta()) { if (esIOS && window.appNG) appNG.instalar(); else avisar('Tu navegador no permite notificaciones. Abre NetGamer en Chrome, Edge o Safari.', 'info'); return; }
+                trabajando = true;
+                document.querySelectorAll('[data-ngp="activar"]').forEach(b => { b.disabled = true; });
+                let p = Notification.permission;
+                try {
+                    if (p === 'default') p = await Notification.requestPermission();
+                    if (p !== 'granted') {
+                        posponer(); cerradoVisita = true; quitarAviso();
+                        if (p === 'denied') avisar('Sin problema. Si cambias de opinión, puedes activarlas desde tu Perfil.', 'info');
+                        return;
+                    }
+                    guardar(L_APAGADO, null);
+                    guardar(L_SYNC, null);
+                    const r = await suscribir(false);
+                    quitarAviso(); cerradoVisita = true;
+                    if (r.ok) avisar('¡Listo! Te avisaremos cuando haya novedades en NetGamer.', 'success');
+                    else avisar('No se pudieron activar las notificaciones. Intenta de nuevo en un momento.', 'error');
+                } catch (e) {
+                    quitarAviso(); cerradoVisita = true;
+                    avisar('No se pudieron activar las notificaciones. Intenta de nuevo en un momento.', 'error');
+                } finally {
+                    trabajando = false;
+                    ultimoEstado = '';
+                    pintar();
+                }
+            }
+
+            async function desactivar() {
+                if (trabajando) return;
+                trabajando = true;
+                document.querySelectorAll('[data-ngp="apagar"]').forEach(b => { b.disabled = true; });
+                try {
+                    const s = await suscripcionActual();
+                    if (s) {
+                        const ep = s.endpoint;
+                        try { await s.unsubscribe(); } catch (e) {}
+                        try { await _supabase.rpc('push_quitar', { p_endpoint: ep }); } catch (e) {}
+                    }
+                    guardar(L_APAGADO, '1');
+                    guardar(L_SYNC, null);
+                    avisar('Listo. Ya no recibirás notificaciones en este dispositivo.', 'info');
+                } finally {
+                    trabajando = false;
+                    ultimoEstado = '';
+                    pintar();
+                }
+            }
+
+            const puedePedir = () => soporta() && !dentroDeOtraApp && Notification.permission === 'default' && !leer(L_APAGADO) && !pospuesto() && !cerradoVisita && sesionActiva() && configurado === true;
+            function esperarPedir(n) {
+                if (aviso || !puedePedir() || (window.appNG && appNG.yaMostro && appNG.yaMostro())) { esperando = false; return; }
+                if (document.hidden || otraVentana() || (window.appNG && appNG.ocupado && appNG.ocupado())) { if (n < 120) setTimeout(() => esperarPedir(n + 1), 4000); else esperando = false; return; }
+                esperando = false;
+                mostrarAviso();
+            }
+            function mostrarAviso() {
+                aviso = document.createElement('div');
+                aviso.className = 'nga-aviso ngp-aviso';
+                aviso.setAttribute('role', 'region');
+                aviso.setAttribute('aria-label', 'Activar notificaciones de NetGamer');
+                aviso.innerHTML = '<span class="ngp-campana">' + CAMPANA + '</span>'
+                    + '<div class="nga-aviso-txt"><b>¿Te avisamos de lo nuevo?</b><span>Recibe un aviso cuando haya encuestas nuevas, premios y novedades en NetGamer.</span></div>'
+                    + '<div class="nga-aviso-acc"><button type="button" class="nga-btn" data-ngp="si">Activar</button><button type="button" class="nga-ahora" data-ngp="no">Ahora no</button></div>';
+                aviso.querySelector('[data-ngp="si"]').onclick = activar;
+                aviso.querySelector('[data-ngp="no"]').onclick = ahoraNo;
+                document.body.appendChild(aviso);
+                vigia = setInterval(() => { if (!aviso) return; const ocultar = !sesionActiva() || otraVentana(); aviso.classList.toggle('nga-oculto', ocultar); }, 1500);
+            }
+            function quitarAviso() {
+                clearInterval(vigia); vigia = null;
+                if (aviso) aviso.remove();
+                aviso = null;
+            }
+            function ahoraNo() {
+                posponer();
+                cerradoVisita = true;
+                quitarAviso();
+                avisar('Listo. Puedes activarlas cuando quieras desde tu Perfil.', 'info');
+            }
+
+            function irA(destino) {
+                const tab = IR[destino];
+                if (!tab || !document.getElementById(tab)) return;
+                if (!sesionActiva() || typeof switchTab !== 'function') { irPendiente = destino; return; }
+                irPendiente = null;
+                try { switchTab(tab); } catch (e) {}
+            }
+            function leerIr() {
+                try {
+                    const u = new URL(location.href);
+                    const d = u.searchParams.get('ir');
+                    if (!d) return;
+                    u.searchParams.delete('ir');
+                    history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
+                    if (IR[d]) irPendiente = d;
+                } catch (e) {}
+            }
+
+            async function revisar() {
+                if (irPendiente) irA(irPendiente);
+                if (!sesionActiva()) return;
+                await sincronizar();
+                await pintar();
+                if (relojPedir || esperando || cerradoVisita) return;
+                relojPedir = setTimeout(() => {
+                    relojPedir = null;
+                    if (esperando || aviso || !puedePedir()) return;
+                    esperando = true;
+                    esperarPedir(0);
+                }, ESPERA);
+            }
+
+            leerIr();
+            if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+                const d = e.data;
+                if (!d || d.tipo !== 'ng-push-abrir' || typeof d.u !== 'string') return;
+                try { const u = new URL(d.u, location.origin); if (u.origin === location.origin) irA(u.searchParams.get('ir') || 'inicio'); } catch (er) {}
+            });
+            document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[onclick*="tab-perfil"]')) setTimeout(pintar, 50); }, true);
+            window.pushNG = { revisar, activar, desactivar, pintar, estado };
         })();
 
         function mostrarHintScrollOfertas(mostrar) {
