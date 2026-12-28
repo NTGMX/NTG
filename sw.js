@@ -1,4 +1,4 @@
-const VERSION = 'ng-app-v1';
+const VERSION = 'ng-app-v2';
 const SIN_CONEXION = '/__ng-sin-conexion';
 
 const PAGINA_SIN_CONEXION = `<!doctype html>
@@ -61,5 +61,35 @@ self.addEventListener('fetch', evento => {
       const guardada = await caches.match(SIN_CONEXION);
       return guardada || Response.error();
     }
+  })());
+});
+
+self.addEventListener('push', evento => {
+  let d = {};
+  try { d = evento.data ? evento.data.json() : {}; } catch (error) { d = { b: evento.data ? evento.data.text() : '' }; }
+  const destino = typeof d.u === 'string' && d.u.startsWith('/') && !d.u.startsWith('//') ? d.u : '/';
+  const titulo = String(d.t || 'NetGamer').slice(0, 80);
+  evento.waitUntil(self.registration.showNotification(titulo, {
+    body: String(d.b || 'Hay novedades en NetGamer.').slice(0, 240),
+    icon: '/icono-app-192.png',
+    badge: '/icono-notificacion.png',
+    lang: 'es-MX',
+    tag: typeof d.g === 'string' ? d.g.slice(0, 40) : 'netgamer',
+    data: { u: destino }
+  }));
+});
+
+self.addEventListener('notificationclick', evento => {
+  evento.notification.close();
+  const destino = new URL((evento.notification.data && evento.notification.data.u) || '/', self.location.origin).href;
+  evento.waitUntil((async () => {
+    const ventanas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const ventana of ventanas) {
+      if (new URL(ventana.url).origin !== self.location.origin) continue;
+      try { await ventana.focus(); } catch (error) {}
+      ventana.postMessage({ tipo: 'ng-push-abrir', u: destino });
+      return;
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(destino);
   })());
 });
