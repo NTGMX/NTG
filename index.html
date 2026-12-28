@@ -7654,8 +7654,8 @@
             const L_POSP = 'ng-push-pedir-hasta';
             const L_APAGADO = 'ng-push-apagado';
             const L_LLAVE = 'ng-push-llave';
-            const L_SYNC = 'ng-push-sync';
-            const IR = { inicio: 'tab-inicio', ganar: 'tab-ofertas', canjear: 'tab-canjear', referidos: 'tab-referidos', historial: 'tab-historial', perfil: 'tab-perfil', premium: 'tab-premium' };
+            const L_SYNC = 'ng-push-sync-v2';
+            const IR = { ruleta: 'tab-inicio', inicio: 'tab-inicio', ganar: 'tab-ofertas', canjear: 'tab-canjear', referidos: 'tab-referidos', historial: 'tab-historial', perfil: 'tab-perfil', premium: 'tab-premium' };
             const ua = navigator.userAgent || '';
             const esIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
             const esIOS = esIPad || /iPhone|iPod/i.test(ua);
@@ -7742,7 +7742,7 @@
                 if (silencioso && previo && previo.m === marca && previo.h > Date.now()) return { ok: true };
                 const { data, error } = await _supabase.rpc('push_guardar', { p_endpoint: j.endpoint, p_p256dh: String(j.keys.p256dh || '').replace(/=+$/, ''), p_auth: String(j.keys.auth || '').replace(/=+$/, ''), p_plataforma: plataforma() });
                 if (error || !data || !data.ok) return { error: (data && data.error) || 'guardar' };
-                guardar(L_SYNC, JSON.stringify({ m: marca, h: Date.now() + 3 * 864e5 }));
+                guardar(L_SYNC, JSON.stringify({ m: marca, h: Date.now() + 12 * 36e5 }));
                 return { ok: true };
             }
 
@@ -7942,6 +7942,7 @@
                 if (!sesionActiva() || typeof switchTab !== 'function') { irPendiente = destino; return; }
                 irPendiente = null;
                 try { switchTab(tab); } catch (e) {}
+                if (destino === 'ruleta') setTimeout(() => { const r = document.getElementById('ruleta-escenario'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450);
             }
             function leerIr() {
                 try {
