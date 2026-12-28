@@ -7994,6 +7994,88 @@
             window.pushNG = { revisar, activar, desactivar, pintar, estado, cerrarVentana };
         })();
 
+
+        (() => {
+            const AUSENCIA = 10 * 60000;
+            const CADA = 30 * 60000;
+            const QUIETO = 60000;
+            const ESCRITURA = 15 * 60000;
+            const ENTRE_RECARGAS = 10 * 60000;
+            const L_RECARGA = 'ng-actualizo-en';
+            let firma = null, ocultoDesde = 0, actividad = Date.now(), escritura = 0, revisando = false, pendiente = false, vigia = null, ultimaRevision = Date.now();
+
+            const limpiar = v => String(v || '').replace(/^W\//, '').replace(/"/g, '').trim();
+            async function leerFirma() {
+                const r = await fetch(location.origin + location.pathname, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' });
+                if (!r.ok) return null;
+                return limpiar(r.headers.get('etag')) || limpiar(r.headers.get('last-modified')) || null;
+            }
+
+            function hayVentana() {
+                const area = innerWidth * innerHeight;
+                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],.nga-capa,.ngp-capa,.eng-capa';
+                for (const el of document.querySelectorAll(sel)) {
+                    const cs = getComputedStyle(el);
+                    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+                    const b = el.getBoundingClientRect();
+                    const w = Math.max(0, Math.min(b.right, innerWidth) - Math.max(b.left, 0));
+                    const hh = Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0));
+                    if (w * hh >= area * 0.2) return true;
+                }
+                return false;
+            }
+            function ocupado() {
+                const a = document.activeElement;
+                if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return true;
+                if (Date.now() - escritura < ESCRITURA) return true;
+                if (document.documentElement.dataset.tab === 'tab-juegos') return true;
+                return hayVentana();
+            }
+            function recargoHacePoco() {
+                try { return Date.now() - Number(sessionStorage.getItem(L_RECARGA) || 0) < ENTRE_RECARGAS; } catch (e) { return false; }
+            }
+            function recargar() {
+                if (recargoHacePoco()) { pendiente = false; return; }
+                try { sessionStorage.setItem(L_RECARGA, String(Date.now())); } catch (e) {}
+                clearInterval(vigia); vigia = null;
+                location.reload();
+            }
+            function intentar(alVolver) {
+                if (!pendiente) return;
+                if (alVolver && !document.hidden && !ocupado()) { recargar(); return; }
+                if (vigia) return;
+                vigia = setInterval(() => {
+                    if (!pendiente) { clearInterval(vigia); vigia = null; return; }
+                    if (!document.hidden && !ocupado() && Date.now() - actividad >= QUIETO) recargar();
+                }, 15000);
+            }
+            async function revisar(alVolver) {
+                if (revisando || pendiente || navigator.onLine === false) return;
+                revisando = true;
+                ultimaRevision = Date.now();
+                try {
+                    const f = await leerFirma();
+                    if (!f) return;
+                    if (!firma) { firma = f; return; }
+                    if (f !== firma) { pendiente = true; intentar(alVolver); }
+                } catch (e) {} finally { revisando = false; }
+            }
+
+            ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(t => addEventListener(t, () => { actividad = Date.now(); }, { passive: true, capture: true }));
+            addEventListener('input', () => { escritura = Date.now(); }, true);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { ocultoDesde = Date.now(); return; }
+                const fuera = ocultoDesde ? Date.now() - ocultoDesde : 0;
+                ocultoDesde = 0;
+                if (pendiente) { intentar(true); return; }
+                if (fuera >= AUSENCIA) revisar(true);
+            });
+            addEventListener('pageshow', e => { if (e.persisted) revisar(true); });
+            setInterval(() => { if (!document.hidden && Date.now() - ultimaRevision >= CADA) revisar(false); }, 60000);
+            setTimeout(() => revisar(false), 4000);
+            window.ngActualizar = { revisar, estado: () => ({ firma, pendiente }) };
+        })();
+
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
             if (!hint) return;
