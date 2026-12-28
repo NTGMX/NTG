@@ -938,6 +938,16 @@
             <p id="pu-plat" class="text-xs text-slate-400 -mt-2"></p>
 
             <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-5">
+                <div class="flex items-start justify-between gap-3 flex-wrap mb-1">
+                    <h3 class="text-sm font-black text-white"><i class="fa-solid fa-robot text-emerald-400 mr-1.5"></i>Notificaciones automáticas</h3>
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-300 cursor-pointer"><input id="pa-pausado" type="checkbox" class="w-4 h-4 accent-red-500" onchange="paGuardar('pausado', this.checked)"> Pausar todas</label>
+                </div>
+                <p class="text-xs text-slate-400 mb-4">Salen solas a cada usuario con notificaciones activas, en cuanto pasa cada cosa y a cualquier hora. Cada vez se elige un texto distinto al azar.</p>
+                <div id="pa-tipos" class="grid sm:grid-cols-2 gap-3"></div>
+                <p id="pa-nota" class="text-[11px] text-slate-500 mt-3"></p>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-5">
                 <h3 class="text-sm font-black text-white mb-1"><i class="fa-solid fa-paper-plane text-amber-400 mr-1.5"></i>Nueva notificación</h3>
                 <p class="text-xs text-slate-400 mb-4">Primero mándate una prueba para ver cómo se ve en tu celular. Recomendado: máximo 2 o 3 por semana; si llegan demasiadas, la gente las bloquea.</p>
                 <div class="grid lg:grid-cols-[1fr_300px] gap-5">
@@ -986,7 +996,7 @@
             <div class="flex items-start justify-between gap-3 flex-wrap">
                 <div>
                     <h2 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-envelope-open-text text-indigo-400"></i> Correos automáticos</h2>
-                    <p class="text-sm text-slate-400 mt-1">Se envían solos con Brevo. Máximo 1 correo promocional por usuario cada 20 h, y solo de 9 am a 9 pm (hora CDMX).</p>
+                    <p class="text-sm text-slate-400 mt-1">Se envían solos con Brevo. Máximo 1 correo promocional por usuario cada 20 h, a cualquier hora del día.</p>
                 </div>
                 <button onclick="cargarCorreos()" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
                     <i class="fa-solid fa-rotate-right mr-1"></i>Actualizar
@@ -4192,6 +4202,7 @@ async function cargarPush() {
         return;
     }
     _puResumen = d;
+    cargarPushAuto();
     document.getElementById('pu-disp').textContent = Number(d.dispositivos || 0).toLocaleString('es-MX');
     document.getElementById('pu-usuarios').textContent = Number(d.usuarios || 0).toLocaleString('es-MX');
     document.getElementById('pu-nuevos').textContent = Number(d.nuevos_7d || 0).toLocaleString('es-MX');
@@ -4285,6 +4296,77 @@ function puCopiar(id) {
     const v = document.getElementById(id).value;
     if (!v) return;
     navigator.clipboard.writeText(v).then(() => mostrarToast('Copiada', 'success')).catch(() => { document.getElementById(id).select(); document.execCommand('copy'); mostrarToast('Copiada', 'success'); });
+}
+
+const PA_FUNCION = 'https://meiwuluwrdjszxeyoqtt.supabase.co/functions/v1/notificaciones-auto';
+const PA_TIPOS = [
+    { id: 'encuesta', cfg: 'encuestas', icono: 'fa-clipboard-list', color: 'text-sky-300 bg-sky-500/15', nombre: 'Encuestas disponibles', cuando: 'Revisa CPX cada 30 min por usuario y avisa cuando le aparece una encuesta nueva, con los minutos y el dinero reales.' },
+    { id: 'ruleta', cfg: 'ruleta', icono: 'fa-dharmachakra', color: 'text-fuchsia-300 bg-fuchsia-500/15', nombre: 'Giro diario de la ruleta', cuando: 'Cuando se reinicia su giro gratis (a las 12 de la noche, hora de CDMX) y todavía no ha girado.' },
+    { id: 'canje_recibido', cfg: 'canje_recibido', icono: 'fa-inbox', color: 'text-indigo-300 bg-indigo-500/15', nombre: 'Solicitud de canje recibida', cuando: 'Al momento en que el usuario pide un canje.' },
+    { id: 'canje_procesado', cfg: 'canje_procesado', icono: 'fa-money-bill-wave', color: 'text-emerald-300 bg-emerald-500/15', nombre: '¡Hemos enviado tu dinero!', cuando: 'Al momento en que marcas su canje como Procesado.' },
+    { id: 'canje_disponible', cfg: 'canje_disponible', icono: 'fa-trophy', color: 'text-amber-300 bg-amber-500/15', nombre: '¡Ya puedes canjear!', cuando: 'Cuando su saldo llega a 100,000 NC. Dice cuánto le alcanza en MXN o en USD según su país.' },
+];
+
+async function cargarPushAuto() {
+    const caja = document.getElementById('pa-tipos');
+    const { data, error } = await _supabase.rpc('admin_push_auto_resumen');
+    if (error || !data || data.error) {
+        caja.innerHTML = `<p class="text-sm text-red-300">No se pudo cargar: ${escapeHtml(error?.message || data?.error || 'error')}</p>`;
+        return;
+    }
+    const cfg = data.config || {};
+    const pt = data.por_tipo || {};
+    document.getElementById('pa-pausado').checked = !!cfg.pausado;
+    caja.innerHTML = PA_TIPOS.map(t => {
+        const c = pt[t.id] || { hoy: 0, total: 0, entregadas_hoy: 0 };
+        const activo = !!cfg[t.cfg];
+        return `<div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3 flex flex-col gap-2 ${cfg.pausado ? 'opacity-60' : ''}">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg ${t.color} flex items-center justify-center shrink-0"><i class="fa-solid ${t.icono}"></i></div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-black text-white">${t.nombre}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${t.cuando}</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0" title="${activo ? 'Encendida' : 'Apagada'}">
+                    <input type="checkbox" class="sr-only peer" ${activo ? 'checked' : ''} onchange="paGuardar('${t.cfg}', this.checked)">
+                    <span class="w-10 h-6 bg-slate-700 rounded-full peer-checked:bg-emerald-500 transition after:content-[''] after:absolute after:top-1 after:left-1 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></span>
+                </label>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] text-slate-400">Últimas 24 h: <b class="text-white">${c.hoy}</b> · llegaron a <b class="text-emerald-400">${c.entregadas_hoy}</b> equipos · Total: ${c.total}</p>
+                <button onclick="paProbar('${t.id}', this)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white shrink-0"><i class="fa-solid fa-mobile-screen mr-1"></i>Probar</button>
+            </div>
+        </div>`;
+    }).join('');
+    const n = Number(data.con_datos_encuestas || 0);
+    document.getElementById('pa-nota').textContent = cfg.pausado
+        ? 'Todas las automáticas están en pausa.'
+        : `Encuestas: ${n} usuario${n === 1 ? '' : 's'} ya tiene${n === 1 ? '' : 'n'} los datos para revisar sus encuestas. Los demás se completan solos la próxima vez que entren a NetGamer.`;
+}
+
+async function paGuardar(campo, valor) {
+    const { data, error } = await _supabase.rpc('admin_push_auto_config', { p_cambios: { [campo]: valor } });
+    if (error || data?.error) { avisoPanel('No se pudo guardar: ' + (error?.message || data?.error)); cargarPushAuto(); return; }
+    mostrarToast(campo === 'pausado' ? (valor ? 'Automáticas en pausa' : 'Automáticas reanudadas') : (valor ? 'Notificación encendida' : 'Notificación apagada'), 'success');
+    cargarPushAuto();
+}
+
+async function paProbar(tipo, btn) {
+    btn.disabled = true;
+    const antes = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+    try {
+        const token = await obtenerTokenSesionValido();
+        const res = await fetch(PA_FUNCION, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ accion: 'prueba', tipo }) });
+        const r = await res.json().catch(() => ({ error: 'respuesta_invalida' }));
+        if (!r.ok) avisoPanel(PU_ERRORES[r.error] || ('No se pudo enviar la prueba: ' + (r.error || 'error')));
+        else mostrarToast(r.entregadas ? `Prueba enviada: "${r.titulo}"` : 'No se pudo entregar a tus dispositivos', r.entregadas ? 'success' : 'error');
+    } catch (e) {
+        avisoPanel('No se pudo enviar la prueba.');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = antes;
+    }
 }
 
 async function cargarCorreos() {
