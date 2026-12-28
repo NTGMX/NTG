@@ -12984,4 +12984,97 @@ document.addEventListener('DOMContentLoaded', () => {
                 pista = _torreAudio.createBuffer(1, datos.length, FS);
                 pista.getChannelData(0).set(datos);
                 if (quiere) sonar();
-       
+            }).catch(function () { generando = null;  });
+            return generando;
+        }
+
+        function sonar() {
+            if (fuente || !pista || !_torreAudio || document.hidden) return;
+            var t = _torreAudio.currentTime;
+            fuente = _torreAudio.createBufferSource();
+            volumen = _torreAudio.createGain();
+            fuente.buffer = pista; fuente.loop = true;
+            volumen.gain.setValueAtTime(0.0001, t);
+            volumen.gain.linearRampToValueAtTime(VOLUMEN, t + 0.5);
+            fuente.connect(volumen); volumen.connect(_torreAudio.destination);
+            fuente.start(t, punto);
+            inicio = t - punto;
+        }
+
+        function callar() {
+            if (!fuente) return;
+            var t = _torreAudio.currentTime;
+            punto = Math.max(0, t - inicio) % pista.duration;
+            volumen.gain.cancelScheduledValues(t);
+            volumen.gain.setValueAtTime(volumen.gain.value, t);
+            volumen.gain.linearRampToValueAtTime(0, t + 0.25);
+            fuente.stop(t + 0.3);
+            fuente = volumen = null;
+        }
+
+        function abrirAudio() {
+            _torreAudio = _torreAudio || new (window.AudioContext || window.webkitAudioContext)();
+            if (_torreAudio.state === 'suspended') _torreAudio.resume();
+        }
+
+        document.addEventListener('visibilitychange', function () { if (document.hidden) { quiere = false; callar(); } });
+
+        return {
+            precalentar: function () {
+                if (!_torreSonido) return;
+                try { calcular().catch(function () {}); } catch (e) {}
+            },
+            preparar: function () {
+                punto = 0;
+                if (!_torreSonido) return;
+                try { abrirAudio(); generar(); } catch (e) {}
+            },
+            debe: function (jugando) {
+                var si = jugando && _torreSonido && !document.hidden;
+                if (si === quiere) return;
+                quiere = si;
+                try {
+                    if (!si) return callar();
+                    abrirAudio();
+                    if (pista) sonar(); else generar();
+                } catch (e) {}
+            }
+        };
+    })();
+</script>
+<script>
+    (function () {
+        if (!window.NV_ON) return;
+        var raiz = document.documentElement;
+
+        var torre = document.getElementById('modal-torre'), cpx = document.getElementById('muro-cpx');
+        function revisarTapada() {
+            raiz.classList.toggle('nv-tapada', !!(torre && !torre.classList.contains('hidden')) || !!(cpx && cpx.classList.contains('cpx-completa')));
+        }
+        if (window.MutationObserver) {
+            var ob = new MutationObserver(revisarTapada);
+            [torre, cpx].forEach(function (el) { if (el) ob.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+        }
+
+        function medir(listo) {
+            var prev = 0, dts = [];
+            requestAnimationFrame(function paso(t) {
+                if (document.hidden) return;
+                if (prev) dts.push(t - prev);
+                prev = t;
+                if (dts.length < 60) return requestAnimationFrame(paso);
+                dts.sort(function (a, b) { return a - b; });
+                listo(dts[30]);
+            });
+        }
+        setTimeout(function () {
+            medir(function (ms) {
+                if (ms < 25) return;
+                raiz.classList.add('nv-ligero');
+                setTimeout(function () { medir(function (ms2) { if (ms2 > 40) raiz.classList.add('nv-sin-nieve'); }); }, 1500);
+            });
+        }, 6000);
+    })();
+</script>
+</body>
+</html>
