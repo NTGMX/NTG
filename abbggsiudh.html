@@ -1266,6 +1266,49 @@ let ticketsRealtimeChannel = null;
 
 
 
+const adminCaptcha = (() => {
+    const LLAVE = '0x4AAAAAAHGwO-2HPaWkpGBi';
+    let cargando = null, widget = null, caja = null;
+    function cargar() {
+        if (window.turnstile) return Promise.resolve();
+        if (cargando) return cargando;
+        cargando = new Promise((ok, mal) => {
+            window.__adminCaptchaListo = () => ok();
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__adminCaptchaListo&render=explicit';
+            s.async = true;
+            s.onerror = () => { cargando = null; s.remove(); mal(new Error('carga')); };
+            document.head.appendChild(s);
+            setTimeout(() => { if (!window.turnstile) { cargando = null; mal(new Error('tiempo')); } }, 20000);
+        });
+        return cargando;
+    }
+    function quitar() {
+        try { if (widget !== null && window.turnstile) turnstile.remove(widget); } catch (e) {}
+        widget = null;
+        if (caja) caja.remove();
+        caja = null;
+    }
+    async function token(junto) {
+        try {
+            await cargar();
+            quitar();
+            caja = document.createElement('div');
+            caja.style.cssText = 'display:flex;justify-content:center;margin:8px 0';
+            if (junto && junto.parentNode) junto.parentNode.insertBefore(caja, junto); else document.body.appendChild(caja);
+            const t = await new Promise((ok, mal) => {
+                let listo = false;
+                const fin = (v, e) => { if (listo) return; listo = true; clearTimeout(reloj); if (v) ok(v); else mal(e || new Error('captcha')); };
+                const reloj = setTimeout(() => fin(null, new Error('tiempo')), 90000);
+                widget = turnstile.render(caja, { sitekey: LLAVE, appearance: 'interaction-only', language: 'es', theme: 'dark', action: 'admin', callback: v => fin(v), 'error-callback': () => { fin(null, new Error('error')); return true; }, 'timeout-callback': () => fin(null, new Error('tiempo')) });
+            });
+            setTimeout(quitar, 400);
+            return t;
+        } catch (e) { quitar(); return undefined; }
+    }
+    return { token };
+})();
+
 async function iniciarSesionAdmin() {
     const email = document.getElementById('login-email').value.trim();
     const password = document.getElementById('login-password').value;
@@ -1278,10 +1321,11 @@ async function iniciarSesionAdmin() {
     btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin mr-2"></i>Entrando...';
     errorEl.classList.add('hidden');
 
-    const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
+    const captchaToken = await adminCaptcha.token(btn);
+    const { data, error } = await _supabase.auth.signInWithPassword({ email, password, options: { captchaToken } });
 
     if (error || !data.user) {
-        showLoginError('Credenciales incorrectas. Verifica tu email y contraseña.');
+        showLoginError(String((error && error.message) || '').toLowerCase().includes('captcha') ? 'No pudimos comprobar que no eres un robot. Intenta de nuevo.' : 'Credenciales incorrectas. Verifica tu email y contraseña.');
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-2"></i>Entrar al panel';
         return;
