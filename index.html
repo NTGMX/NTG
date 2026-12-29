@@ -1440,6 +1440,8 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
         .ng-captcha { display: flex; justify-content: center; margin: 4px 0; min-height: 0; }
         .ng-captcha:empty { display: none; }
+        .ng-captcha.ng-captcha-fija { display: block; min-height: 65px; margin: 8px 0 4px; }
+        .ng-captcha.ng-captcha-fija:empty { display: block; }
         .ng-captcha iframe { max-width: 100%; }
 
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -9266,10 +9268,71 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             document.addEventListener('focusin', e => {
                 if (e.target instanceof Element && e.target.closest('#login-form, #register-form, #recover-email-form')) precargar();
             });
-            return { token, quitar, precargar };
+            return { token, quitar, precargar, cargar };
+        })();
+
+        const ngCaptchaFijo = (() => {
+            const LLAVE = '0x4AAAAAAHGwO-2HPaWkpGBi';
+            const FORMAS = { 'login-form': 'login', 'register-form': 'registro' };
+            const estado = {};
+            const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) dibujar(e.target.dataset.captcha); })) : null;
+            function avisar(s, v) { const l = s.esperando; s.esperando = []; l.forEach(fn => fn(v)); }
+            function renovar(s) { setTimeout(() => { try { if (s.widget !== null && window.turnstile) turnstile.reset(s.widget); } catch (e) {} }, 300); }
+            async function dibujar(id) {
+                const s = estado[id];
+                if (!s || s.widget !== null || s.dibujando) return;
+                s.dibujando = true;
+                try { await ngCaptcha.cargar(); } catch (e) { s.dibujando = false; s.falla = true; avisar(s, null); return; }
+                try {
+                    s.widget = turnstile.render(s.caja, {
+                        sitekey: LLAVE,
+                        appearance: 'always',
+                        size: 'flexible',
+                        theme: 'dark',
+                        language: 'es',
+                        action: FORMAS[id],
+                        callback: v => { s.token = v; s.falla = false; avisar(s, v); },
+                        'expired-callback': () => { s.token = null; },
+                        'error-callback': () => { s.token = null; s.falla = true; avisar(s, null); return true; },
+                        'timeout-callback': () => { s.token = null; renovar(s); }
+                    });
+                } catch (e) { s.falla = true; avisar(s, null); }
+                s.dibujando = false;
+            }
+            function preparar() {
+                Object.keys(FORMAS).forEach(id => {
+                    const form = document.getElementById(id);
+                    if (!form || estado[id]) return;
+                    const btn = form.querySelector('button[type="submit"]');
+                    if (!btn) return;
+                    const caja = document.createElement('div');
+                    caja.className = 'ng-captcha ng-captcha-fija';
+                    caja.dataset.captcha = id;
+                    caja.setAttribute('aria-label', 'Verificación de seguridad');
+                    btn.parentNode.insertBefore(caja, btn);
+                    estado[id] = { caja, widget: null, token: null, esperando: [], falla: false, dibujando: false };
+                    if (io) io.observe(caja); else dibujar(id);
+                });
+            }
+            function token(form) {
+                const s = form && estado[form.id];
+                if (!s) return null;
+                if (s.token) { const v = s.token; s.token = null; renovar(s); return Promise.resolve(v); }
+                if (s.widget === null && !s.dibujando) dibujar(form.id);
+                return new Promise(ok => {
+                    let listo = false;
+                    const fin = v => { if (listo) return; listo = true; if (v) { s.token = null; renovar(s); } ok(v || undefined); };
+                    s.esperando.push(fin);
+                    setTimeout(() => fin(undefined), 90000);
+                });
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preparar, { once: true }); else preparar();
+            return { token, preparar };
         })();
 
         window.ngCaptchaToken = async function (junto) {
+            const fijo = ngCaptchaFijo.token(junto && junto.closest ? junto.closest('form') : null);
+            if (fijo) return fijo;
             try {
                 const t = await ngCaptcha.token(junto);
                 setTimeout(() => ngCaptcha.quitar(), 400);
