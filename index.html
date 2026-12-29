@@ -377,6 +377,41 @@
             .cg-quitar { width: 2.4rem; }
         }
         @media (prefers-reduced-motion: reduce) { .cg-fila, .cg-marca, .cg-quitar { transition: none; } }
+        .ra { position: fixed; inset: 0; z-index: 6500; display: flex; align-items: center; justify-content: center; padding: 1.5rem; text-align: center;
+            background: radial-gradient(circle at 50% 42%, rgba(225, 29, 72, 0.28), rgba(2, 6, 23, 0.94) 62%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+            animation: raEntra .25s ease-out both; }
+        .ra.hidden { display: none; }
+        .ra.sale { animation: raSale .35s ease-in forwards; }
+        @keyframes raEntra { from { opacity: 0; } }
+        @keyframes raSale { to { opacity: 0; transform: scale(1.04); } }
+        .ra-centro { width: 100%; max-width: 22rem; }
+        .ra-x { position: relative; width: 8.5rem; height: 8.5rem; margin: 0 auto; }
+        .ra-x::before, .ra-x::after { content: ''; position: absolute; inset: 0.6rem; border-radius: 9999px; border: 2px solid rgba(251, 113, 133, 0.55); animation: raOnda 1.6s ease-out 0.9s infinite; opacity: 0; }
+        .ra-x::after { animation-delay: 1.5s; }
+        @keyframes raOnda { 0% { opacity: .9; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.55); } }
+        .ra-x svg { position: relative; width: 100%; height: 100%; overflow: visible; animation: raSacude .45s ease-in-out 0.95s both; }
+        .ra-disco { fill: url(#ra-degradado); transform-origin: 60px 60px; animation: raDisco .5s cubic-bezier(.34, 1.56, .64, 1) 0.1s both; }
+        .ra-aro { fill: none; stroke: #fda4af; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 339; stroke-dashoffset: 339; transform: rotate(-90deg); transform-origin: 60px 60px; animation: raTraza .55s ease-out 0.25s forwards; }
+        .ra-l1, .ra-l2 { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 52; stroke-dashoffset: 52; }
+        .ra-l1 { animation: raTraza .22s ease-out 0.55s forwards; }
+        .ra-l2 { animation: raTraza .22s ease-out 0.75s forwards; }
+        @keyframes raDisco { from { transform: scale(0); } }
+        @keyframes raTraza { to { stroke-dashoffset: 0; } }
+        @keyframes raSacude { 0%, 100% { transform: translateX(0) rotate(0); } 20% { transform: translateX(-7px) rotate(-4deg); } 40% { transform: translateX(6px) rotate(3deg); } 60% { transform: translateX(-4px) rotate(-2deg); } 80% { transform: translateX(2px) rotate(1deg); } }
+        .ra h2 { margin-top: 1.4rem; font-size: 1.65rem; line-height: 1.2; font-weight: 900; color: #fff; letter-spacing: -0.02em; animation: raSube .4s ease-out 0.6s both; }
+        .ra-premio { margin-top: 0.4rem; font-size: 0.95rem; font-weight: 600; color: rgb(203, 213, 225); animation: raSube .4s ease-out 0.75s both; }
+        .ra-nc { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.1rem; padding: 0.55rem 1rem; border-radius: 9999px; font-size: 0.88rem; font-weight: 800;
+            color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); animation: raSube .4s ease-out 1s both; }
+        .ra-nc b { color: #fff; }
+        @keyframes raSube { from { opacity: 0; transform: translateY(10px); } }
+        .ra-barra { width: 9rem; height: 4px; margin: 1.6rem auto 0; border-radius: 9999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
+        .ra-barra span { display: block; height: 100%; background: #fb7185; transform-origin: left; animation: raTiempo 3s linear both; }
+        @keyframes raTiempo { from { transform: scaleX(0); } }
+        @media (prefers-reduced-motion: reduce) {
+            .ra, .ra-x svg, .ra-disco, .ra h2, .ra-premio, .ra-nc { animation: none; }
+            .ra-aro, .ra-l1, .ra-l2 { animation: none; stroke-dashoffset: 0; }
+            .ra-x::before, .ra-x::after { display: none; }
+        }
         .hc-tarjeta { cursor: pointer; }
         .hc-ver { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: 0.6rem; padding: 0.6rem 0 0.1rem;
             border-top: 1px solid rgba(51, 65, 85, 0.5); font-size: 0.78rem; font-weight: 800; color: #c084fc; cursor: pointer; }
@@ -2793,6 +2828,24 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
     </div>
 
     <div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 pointer-events-none max-w-xs w-full sm:max-w-sm"></div>
+
+    <div id="aviso-rechazo" class="ra hidden" role="alertdialog" aria-modal="true" aria-labelledby="ra-titulo" aria-describedby="ra-premio">
+        <div class="ra-centro">
+            <div class="ra-x" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                    <defs><radialGradient id="ra-degradado" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></radialGradient></defs>
+                    <circle class="ra-disco" cx="60" cy="60" r="50"/>
+                    <circle class="ra-aro" cx="60" cy="60" r="54"/>
+                    <path class="ra-l1" d="M42 42 L78 78"/>
+                    <path class="ra-l2" d="M78 42 L42 78"/>
+                </svg>
+            </div>
+            <h2 id="ra-titulo">Tu canje fue rechazado</h2>
+            <p id="ra-premio" class="ra-premio"></p>
+            <p class="ra-nc"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Te devolvimos <b id="ra-nc"></b></span></p>
+            <div class="ra-barra"><span></span></div>
+        </div>
+    </div>
 
     <div id="detalle-canje" class="dc hidden" role="dialog" aria-modal="true" aria-labelledby="dc-titulo">
         <div class="dc-caja">
@@ -6471,6 +6524,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 setTimeout(() => inicializarRuleta(), 500);
                 inicializarIframeMuro('cpx');
                 iniciarEncuestasDisponibles();
+                setTimeout(() => avisoRechazo.revisar(), 1500);
                 setTimeout(revisarCanjesEntregados, 1800);
                 setTimeout(() => { if (window.misionesNG) misionesNG.iniciar(); }, 0);
                 setTimeout(() => { if (window.canjeNG) canjeNG.iniciar(); }, 0);
@@ -6936,10 +6990,68 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             return s.length > 6 ? s.slice(0, 3) + '•••' + s.slice(-2) : s;
         }
 
+        const avisoRechazo = (() => {
+            const $ = id => document.getElementById(id);
+            const vistos = new Set();
+            let revisando = false, mostrando = false, reloj = null, espera = null;
+            const abierto = id => { const e = $(id); return !!e && !e.classList.contains('hidden'); };
+            const bloqueado = () => abierto('detalle-canje') || abierto('modal-aviso-canje') || abierto('pantalla-usuario-suspendido');
+            async function revisar() {
+                clearTimeout(espera);
+                if (!currentUser || revisando || mostrando) return;
+                if (bloqueado()) { espera = setTimeout(revisar, 4000); return; }
+                revisando = true;
+                try {
+                    const { data, error } = await _supabase
+                        .from('retiros_pendientes')
+                        .select('*')
+                        .eq('user_id', currentUser.id)
+                        .eq('estatus', 'Rechazado')
+                        .eq('aviso_rechazo_visto', false)
+                        .order('resuelto_en', { ascending: true })
+                        .limit(5);
+                    if (error || !data) return;
+                    const c = data.find(x => !vistos.has(x.id));
+                    if (!c) return;
+                    if (bloqueado()) espera = setTimeout(revisar, 4000);
+                    else mostrar(c);
+                } catch (e) {
+                } finally {
+                    revisando = false;
+                }
+            }
+            function terminar() {
+                mostrando = false;
+                setTimeout(revisar, 600);
+                setTimeout(revisarCanjesEntregados, 900);
+            }
+            function mostrar(c) {
+                const caja = $('aviso-rechazo');
+                mostrando = true;
+                vistos.add(c.id);
+                Promise.resolve(_supabase.rpc('cerrar_aviso_rechazo', { p_retiro: c.id })).catch(() => {});
+                historialCargado.canjes = false;
+                $('ra-premio').textContent = c.tipo_premio || '';
+                $('ra-nc').textContent = Number(c.netcoins_deducidos || 0).toLocaleString('es-MX') + ' NC';
+                if (caja.parentElement !== document.body) document.body.appendChild(caja);
+                caja.classList.remove('sale', 'hidden');
+                clearTimeout(reloj);
+                reloj = setTimeout(() => {
+                    caja.classList.add('sale');
+                    reloj = setTimeout(() => {
+                        caja.classList.add('hidden');
+                        caja.classList.remove('sale');
+                        if (!detalleCanje.abrirCanje(c, terminar)) terminar();
+                    }, 340);
+                }, 3000);
+            }
+            return { revisar, ocupado: () => mostrando };
+        })();
+
         async function revisarCanjesEntregados() {
             if (!currentUser || _revisandoCanjes) return;
             const modal = document.getElementById('modal-aviso-canje');
-            if (!modal || !modal.classList.contains('hidden')) return;
+            if (!modal || !modal.classList.contains('hidden') || avisoRechazo.ocupado()) return;
             _revisandoCanjes = true;
             try {
                 const { data, error } = await _supabase
@@ -7069,6 +7181,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                     (payload) => {
                         if (payload.new && payload.new.estatus === 'Procesado' && payload.new.aviso_entrega_visto === false) {
                             setTimeout(revisarCanjesEntregados, 800);
+                        }
+                        if (payload.new && payload.new.estatus === 'Rechazado' && payload.new.aviso_rechazo_visto === false) {
+                            setTimeout(() => avisoRechazo.revisar(), 500);
                         }
                     }
                 )
@@ -10688,7 +10803,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
         const detalleCanje = (() => {
             const $ = id => document.getElementById(id);
-            let canjes = [], actual = null, regresarA = null, enHistorial = false;
+            let canjes = [], actual = null, regresarA = null, enHistorial = false, alCerrar = null;
 
             const folio = c => 'NG-' + String(c.id || '').slice(0, 13).toUpperCase();
             const nc = n => Number(n || 0).toLocaleString('es-MX') + ' NC';
@@ -10763,6 +10878,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 $('detalle-canje').classList.add('hidden');
                 document.body.style.overflow = '';
                 regresarA?.focus({ preventScroll: true });
+                if (alCerrar) { const fn = alCerrar; alCerrar = null; setTimeout(fn, 300); }
             }
 
             function cerrar() {
@@ -10810,7 +10926,19 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             });
             window.addEventListener('popstate', () => { enHistorial = false; ocultar(); });
 
-            return { abrir, cerrar, guardar(d) { canjes = d; } };
+            function abrirCanje(c, fn) {
+                if (!c || !$('detalle-canje').classList.contains('hidden')) return false;
+                actual = c;
+                regresarA = null;
+                alCerrar = fn || null;
+                pintar(c);
+                $('detalle-canje').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                try { history.pushState({ detalleCanje: 1 }, ''); enHistorial = true; } catch (e) { enHistorial = false; }
+                $('detalle-canje').querySelector('[data-dc="cerrar"]').focus({ preventScroll: true });
+                return true;
+            }
+            return { abrir, abrirCanje, cerrar, guardar(d) { canjes = d; } };
         })();
 
         async function cargarHistorialCanjes() {
