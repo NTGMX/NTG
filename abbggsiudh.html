@@ -4175,6 +4175,7 @@ const CO_TIPOS = [
     { id: 'canje_disponible', icono: 'fa-trophy', nombre: '¡Ya puedes canjear!', cuando: 'Cuando su saldo llega a 100,000 NC. Muestra lo que ya alcanza y cómo canjear.' },
     { id: 'canje_recibido', icono: 'fa-inbox', nombre: 'Canje recibido', cuando: 'Al pedir un canje. Detalle, estado y plazo de 24 a 72 horas hábiles.' },
     { id: 'canje_entregado', icono: 'fa-circle-check', nombre: 'Premio entregado', cuando: 'Cuando marcas el canje como Procesado. Dónde revisarlo y pide su opinión.' },
+    { id: 'canje_rechazado', icono: 'fa-circle-xmark', nombre: 'Canje rechazado', cuando: 'Al instante cuando rechazas un canje. Muestra el motivo, las NC devueltas y cómo volver a canjear.' },
     { id: 'te_extranamos', icono: 'fa-heart', nombre: 'Te extrañamos', cuando: '3 días sin entrar. Su saldo, lo nuevo y qué hacer hoy. Máximo 3 por ausencia.' },
     { id: 'novedad', icono: 'fa-bullhorn', nombre: 'Novedades', cuando: 'Cuando publicas una novedad abajo. Llega a todos los usuarios.' },
 ];
@@ -4348,6 +4349,7 @@ const PA_TIPOS = [
     { id: 'ruleta', cfg: 'ruleta', icono: 'fa-dharmachakra', color: 'text-fuchsia-300 bg-fuchsia-500/15', nombre: 'Giro diario de la ruleta', cuando: 'Cuando se reinicia su giro gratis (a las 12 de la noche, hora de CDMX) y todavía no ha girado.' },
     { id: 'canje_recibido', cfg: 'canje_recibido', icono: 'fa-inbox', color: 'text-indigo-300 bg-indigo-500/15', nombre: 'Solicitud de canje recibida', cuando: 'Al momento en que el usuario pide un canje.' },
     { id: 'canje_procesado', cfg: 'canje_procesado', icono: 'fa-money-bill-wave', color: 'text-emerald-300 bg-emerald-500/15', nombre: '¡Hemos enviado tu dinero!', cuando: 'Al momento en que marcas su canje como Procesado.' },
+    { id: 'canje_rechazado', cfg: 'canje_rechazado', icono: 'fa-circle-xmark', color: 'text-rose-300 bg-rose-500/15', nombre: 'Tu canje no pudo completarse', cuando: 'Al instante cuando rechazas un canje. Le avisa que sus NC ya le fueron devueltas.' },
     { id: 'canje_disponible', cfg: 'canje_disponible', icono: 'fa-trophy', color: 'text-amber-300 bg-amber-500/15', nombre: '¡Ya puedes canjear!', cuando: 'Cuando su saldo llega a 100,000 NC. Dice cuánto le alcanza en MXN o en USD según su país.' },
 ];
 
@@ -5245,7 +5247,7 @@ function esNetcoins(d, a, b) {
 
 function esActividad(d) {
     const x = d.actividad, h = d.hoy, g = esGrupos(), gente = n => `${esN(n)} ${n === 1 ? 'persona' : 'personas'}`;
-    const correos = { bienvenida: 'Bienvenida', canje_entregado: 'Canje entregado', canje_disponible: 'Ya puedes canjear', canje_recibido: 'Canje recibido', te_extranamos: 'Te extrañamos', novedad: 'Novedades' };
+    const correos = { bienvenida: 'Bienvenida', canje_entregado: 'Canje entregado', canje_rechazado: 'Canje rechazado', canje_disponible: 'Ya puedes canjear', canje_recibido: 'Canje recibido', te_extranamos: 'Te extrañamos', novedad: 'Novedades' };
     return `<div class="es-rejilla">
             ${esDato('Partidas en la Torre', esN(x.partidas.n), `${gente(x.partidas.usuarios)} · récord de ${esN(x.partidas.record)} pisos`)}
             ${esDato('Noticias leídas', esN(x.noticias.n), gente(x.noticias.usuarios))}
