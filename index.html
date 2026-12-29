@@ -1437,6 +1437,11 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 .ms-ir:focus-visible,.ms-btn:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.c3d-flota,.c3d-brillo,.cx-rayos,.cx-toca{animation:none!important}}
 
+
+        .ng-captcha { display: flex; justify-content: center; margin: 4px 0; min-height: 0; }
+        .ng-captcha:empty { display: none; }
+        .ng-captcha iframe { max-width: 100%; }
+
         html.ng-torneo-pausa #perfil-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -6057,8 +6062,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         async function reenviarCodigo() {
             const email = document.getElementById("verify-email-address").innerText;
             iniciarCooldownReenvio('btn-reenviar-codigo');
-            const { error } = await _supabase.auth.resend({ type: 'signup', email });
-            if (error) mostrarNotificacion("Error al reenviar el código. Intenta de nuevo.", "error");
+            const captchaToken = await ngCaptchaToken(document.getElementById('btn-reenviar-codigo'));
+            const { error } = await _supabase.auth.resend({ type: 'signup', email, options: { captchaToken } });
+            if (error) mostrarNotificacion(ngEsErrorCaptcha(error) ? "No pudimos comprobar que no eres un robot. Intenta de nuevo." : "Error al reenviar el código. Intenta de nuevo.", "error");
             else mostrarNotificacion("¡Código reenviado! Revisa tu correo o bandeja de spam.", "success");
         }
 
@@ -6109,13 +6115,14 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             btn.disabled = true;
             btn.innerText = "Enviando...";
 
-            const { error } = await _supabase.auth.resetPasswordForEmail(email);
+            const captchaToken = await ngCaptchaToken(btn);
+            const { error } = await _supabase.auth.resetPasswordForEmail(email, { captchaToken });
 
             btn.disabled = false;
             btn.innerText = "Continuar";
 
             if (error) {
-                mostrarNotificacion("No pudimos enviar el código. Verifica el correo e intenta de nuevo.", "error");
+                mostrarNotificacion(ngEsErrorCaptcha(error) ? "No pudimos comprobar que no eres un robot. Intenta de nuevo." : "No pudimos enviar el código. Verifica el correo e intenta de nuevo.", "error");
                 return;
             }
 
@@ -6185,8 +6192,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         async function reenviarCodigoRecuperacion() {
             if (!_recoverEmailActual) return;
             iniciarCooldownReenvio('btn-reenviar-codigo-recover');
-            const { error } = await _supabase.auth.resetPasswordForEmail(_recoverEmailActual);
-            if (error) mostrarNotificacion("Error al reenviar el código. Intenta de nuevo.", "error");
+            const captchaToken = await ngCaptchaToken(document.getElementById('btn-reenviar-codigo-recover'));
+            const { error } = await _supabase.auth.resetPasswordForEmail(_recoverEmailActual, { captchaToken });
+            if (error) mostrarNotificacion(ngEsErrorCaptcha(error) ? "No pudimos comprobar que no eres un robot. Intenta de nuevo." : "Error al reenviar el código. Intenta de nuevo.", "error");
             else mostrarNotificacion("¡Código reenviado! Revisa tu correo o bandeja de spam.", "success");
         }
 
@@ -6288,10 +6296,11 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 const password = document.getElementById("login-password").value;
                 const btn = e.target.querySelector('button[type="submit"]');
                 btn.disabled = true; btn.innerText = "Ingresando...";
-                const { data: loginData, error } = await _supabase.auth.signInWithPassword({ email, password });
+                const captchaToken = await ngCaptchaToken(btn);
+                const { data: loginData, error } = await _supabase.auth.signInWithPassword({ email, password, options: { captchaToken } });
                 btn.disabled = false; btn.innerText = "Ingresar";
                 if (error) {
-                    mostrarNotificacion("Credenciales incorrectas. Verifica tu correo y contraseña.", "error");
+                    mostrarNotificacion(ngEsErrorCaptcha(error) ? "No pudimos comprobar que no eres un robot. Intenta de nuevo." : "Credenciales incorrectas. Verifica tu correo y contraseña.", "error");
                 } else {
                     mostrarSplashYluego(async () => {
                         await verificarSesionActiva();
@@ -6334,14 +6343,15 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 btn.disabled = true; btn.innerText = "Creando cuenta...";
                 
                 
+                const captchaToken = await ngCaptchaToken(btn);
                 const { data, error } = await _supabase.auth.signUp({
                     email, password,
-                    options: { data: { username, referred_by: refCodeGuardado || null, mayor_de_edad: true }, emailRedirectTo: null }
+                    options: { data: { username, referred_by: refCodeGuardado || null, mayor_de_edad: true }, emailRedirectTo: null, captchaToken }
                 });
                 btn.disabled = false; btn.innerText = "Registrarse";
 
                 if (error) {
-                    mostrarNotificacion(traducirErrorRegistro(error), "error");
+                    mostrarNotificacion(ngEsErrorCaptcha(error) ? "No pudimos comprobar que no eres un robot. Intenta de nuevo." : traducirErrorRegistro(error), "error");
                     return;
                 }
 
@@ -9200,6 +9210,77 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             window.misionesNG = { iniciar, cargar, abrirPendiente, cerrar };
         })();
 
+
+        const ngCaptcha = (() => {
+            const LLAVE = '0x4AAAAAAHGwO-2HPaWkpGBi';
+            let cargando = null, widget = null, caja = null;
+            function cargar() {
+                if (window.turnstile) return Promise.resolve();
+                if (cargando) return cargando;
+                cargando = new Promise((ok, mal) => {
+                    window.__ngCaptchaListo = () => ok();
+                    const s = document.createElement('script');
+                    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__ngCaptchaListo&render=explicit';
+                    s.async = true;
+                    s.onerror = () => { cargando = null; s.remove(); mal(new Error('carga')); };
+                    document.head.appendChild(s);
+                    setTimeout(() => { if (!window.turnstile) { cargando = null; mal(new Error('tiempo')); } }, 20000);
+                });
+                return cargando;
+            }
+            function quitar() {
+                try { if (widget !== null && window.turnstile) turnstile.remove(widget); } catch (e) {}
+                widget = null;
+                if (caja) caja.remove();
+                caja = null;
+            }
+            async function token(junto) {
+                await cargar();
+                quitar();
+                caja = document.createElement('div');
+                caja.className = 'ng-captcha';
+                const p = junto && junto.closest ? junto.closest('p') : null;
+                if (p && p.parentNode) p.parentNode.insertBefore(caja, p.nextSibling);
+                else if (junto && junto.parentNode) junto.parentNode.insertBefore(caja, junto);
+                else document.body.appendChild(caja);
+                return new Promise((ok, mal) => {
+                    let listo = false;
+                    const fin = (t, e) => { if (listo) return; listo = true; clearTimeout(reloj); if (t) ok(t); else mal(e || new Error('captcha')); };
+                    const reloj = setTimeout(() => fin(null, new Error('tiempo')), 90000);
+                    try {
+                        widget = turnstile.render(caja, {
+                            sitekey: LLAVE,
+                            appearance: 'interaction-only',
+                            language: 'es',
+                            theme: 'dark',
+                            action: 'acceso',
+                            callback: t => fin(t),
+                            'error-callback': () => { fin(null, new Error('error')); return true; },
+                            'expired-callback': () => {},
+                            'timeout-callback': () => fin(null, new Error('tiempo'))
+                        });
+                    } catch (e) { fin(null, e); }
+                });
+            }
+            function precargar() { cargar().catch(() => {}); }
+            document.addEventListener('focusin', e => {
+                if (e.target instanceof Element && e.target.closest('#login-form, #register-form, #recover-email-form')) precargar();
+            });
+            return { token, quitar, precargar };
+        })();
+
+        window.ngCaptchaToken = async function (junto) {
+            try {
+                const t = await ngCaptcha.token(junto);
+                setTimeout(() => ngCaptcha.quitar(), 400);
+                return t;
+            } catch (e) {
+                ngCaptcha.quitar();
+                return undefined;
+            }
+        };
+        window.ngEsErrorCaptcha = err => String((err && (err.message || err.code)) || '').toLowerCase().includes('captcha');
+
         function mostrarHintScrollOfertas(mostrar) {
             const hint = document.getElementById('ofertas-scroll-hint');
             if (!hint) return;
@@ -10799,7 +10880,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             <p><strong>Finalidades primarias</strong> (necesarias para darte el servicio): (i) crear y administrar tu cuenta; (ii) acreditar bonos, recompensas de referidos, de ofertas, de noticias, de la ruleta y de los juegos; (iii) procesar y enviar tus canjes; (iv) procesar tus compras de vidas o Premium; (v) prevenir fraude, uso de múltiples cuentas, bots y abuso de bonos, incluida la revisión de partidas y canjes; (vi) atenderte por el chat de soporte; y (vii) cumplir obligaciones legales y atender requerimientos de autoridad.</p>
             <p><strong>Finalidades secundarias</strong> (no necesarias para el servicio): (i) generar estadísticas de uso para mejorar la Plataforma; (ii) mostrar en la sección pública de "Canjes recientes" un nombre o alias abreviado, el método y el monto de canjes aprobados; y (iii) enviarte correos electrónicos y notificaciones con novedades, encuestas disponibles para ti, el aviso de tu giro diario de la ruleta y recordatorios de tu saldo. Puedes pedirnos por el chat de soporte que no usemos tus datos para estas finalidades; también puedes dejar de recibir esos correos con el enlace que viene al final de cada uno, y desactivar las notificaciones desde tu Perfil o desde los ajustes de tu dispositivo. Tu negativa no afectará tu cuenta ni tus canjes. Los avisos sobre el estado de tus canjes forman parte del servicio.</p>
             <h3 class="font-bold text-white mb-2 mt-4">4. Transferencias y encargados</h3>
-            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); MercadoPago y PayPal (pagos); Brevo (envío de correos electrónicos); los servicios de notificaciones de Google, Apple, Microsoft o Mozilla, según tu dispositivo, que solo entregan las notificaciones y las reciben cifradas; y los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti (si activaste las notificaciones, también cuando no estás en la página, para avisarte de encuestas nuevas). Para revisar que no uses VPN, proxy ni Tor, también podemos consultar tu dirección IP con proxycheck.io (esa revisión no se guarda en tu cuenta). Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
+            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); MercadoPago y PayPal (pagos); Brevo (envío de correos electrónicos); Cloudflare (comprobar que no eres un robot al registrarte, iniciar sesión o recuperar tu contraseña; para esto analiza datos técnicos de tu conexión y navegador); los servicios de notificaciones de Google, Apple, Microsoft o Mozilla, según tu dispositivo, que solo entregan las notificaciones y las reciben cifradas; y los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti (si activaste las notificaciones, también cuando no estás en la página, para avisarte de encuestas nuevas). Para revisar que no uses VPN, proxy ni Tor, también podemos consultar tu dirección IP con proxycheck.io (esa revisión no se guarda en tu cuenta). Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
             <p>Las respuestas que des dentro de una encuesta u oferta las recaba directamente el proveedor correspondiente (y, en su caso, el cliente que realiza el estudio), conforme a su propio aviso de privacidad, que te recomendamos leer antes de participar. NetGamer no recibe tus respuestas; solo recibe la confirmación de que completaste la encuesta u oferta y la recompensa correspondiente.</p>
             <p>También podremos compartir datos con autoridades competentes cuando la ley lo exija. Estas comunicaciones no requieren tu consentimiento conforme a la ley aplicable.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Cookies y tecnologías similares</h3>
