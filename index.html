@@ -3,6 +3,24 @@
 <head>
     <meta name='impact-site-verification' value='2b2cde58-4dd6-42c7-b564-d08b9c5a4a22'>
     <meta charset="UTF-8">
+    <script>
+        (function () {
+            try {
+                var p = new URLSearchParams(location.search);
+                if (p.get('app') === 'android' || (document.referrer || '').indexOf('android-app://com.netgamermx.app') === 0) sessionStorage.setItem('ng_app_android', '1');
+                if (p.has('app')) {
+                    p.delete('app');
+                    var q = p.toString();
+                    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+                }
+                if (sessionStorage.getItem('ng_app_android') === '1') document.documentElement.classList.add('ng-app-android');
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        html.ng-app-android #landing-container, html.ng-app-android #landing-scroll-hint, html.ng-app-android #auth-container > button[onclick="regresarAlLanding()"] { display: none !important; }
+        html.ng-app-android #auth-container { background: radial-gradient(ellipse 120% 70% at 50% 0%, rgba(124, 58, 237, 0.28), transparent 60%), radial-gradient(ellipse 90% 60% at 50% 100%, rgba(79, 70, 229, 0.18), transparent 60%), #0b1120; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    </style>
     <style>html.ng-revisando body{visibility:hidden!important}
         html.ng-torneo-pausa [data-torneo]{display:none!important}
         html:not(.ng-torneo-pausa) [data-sin-torneo]{display:none!important}</style>
@@ -164,12 +182,6 @@
             line-height: 1.05;
         }
 
-
-        #paypal-buttons-premium {
-            position: relative;
-            z-index: 0;
-            isolation: isolate;
-        }
 
         #landing-container .text-6xl {
             font-size: clamp(2rem, 5vw, 3.75rem);
@@ -626,7 +638,7 @@
         .formas-ganar > * { flex: 0 0 100%; min-width: 0; }
         @media (min-width: 640px) { .formas-ganar > * { flex-basis: calc((100% - 1.5rem) / 2); } }
         @media (min-width: 1024px) { .formas-ganar > * { flex-basis: calc((100% - 3rem) / 3); } }
-        #tab-premium.active, #tab-perfil.active { max-width: 46rem; margin-left: auto; margin-right: auto; }
+        #tab-perfil.active { max-width: 46rem; margin-left: auto; margin-right: auto; }
         #tab-canjear.active { max-width: 60rem; margin-left: auto; margin-right: auto; }
         #tab-inicio { container-type: inline-size; container-name: inicio; }
         @container inicio (min-width: 960px) {
@@ -3254,7 +3266,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                     </details>
                     <details class="faq-item">
                         <summary>¿Tengo que pagar o invertir algo?</summary>
-                        <p>No. Registrarte y ganar NetCoins es gratis. Existe una membresía Premium opcional con beneficios extra (<span data-torneo>1 ticket diario para el torneo y </span>sin anuncios en NetGamer, entre otros), pero no la necesitas para ganar ni para retirar.</p>
+                        <p>No. Registrarte, ganar NetCoins y canjearlas es completamente gratis. No tienes que pagar ni invertir nada en ningún momento.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cómo gano NetCoins?</summary>
@@ -3607,9 +3619,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                     </button>
                     <button onclick="switchTab('tab-juegos', event)" data-torneo class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
                         <i class="fa-solid fa-trophy shrink-0"></i> <span class="sidebar-label">Torneos</span>
-                    </button>
-                    <button id="sidebar-btn-premium" onclick="switchTab('tab-premium', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-amber-400 hover:bg-amber-500/10 transition text-left text-sm font-bold border border-amber-500/30">
-                        <i class="fa-solid fa-crown shrink-0"></i> <span class="sidebar-label">Premium</span>
                     </button>
                     <button onclick="switchTab('tab-perfil', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
                         <i class="fa-solid fa-circle-user shrink-0"></i> <span class="sidebar-label">Perfil</span>
@@ -4519,7 +4528,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                         <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-question text-purple-400"></i> Preguntas frecuentes</h3>
                         <details>
                             <summary>¿Qué es un ticket y cómo lo consigo?</summary>
-                            <p>Es tu pase para jugar: <strong>1 ticket = 1 partida</strong>. Ganas <strong>1 ticket por cada encuesta que completes</strong> en Ofertas. Si en una encuesta no calificas, esa no cuenta. Tus tickets no caducan: los puedes guardar. Con Premium recibes 1 ticket gratis cada día.</p>
+                            <p>Es tu pase para jugar: <strong>1 ticket = 1 partida</strong>. Ganas <strong>1 ticket por cada encuesta que completes</strong> en Ofertas. Si en una encuesta no calificas, esa no cuenta. Tus tickets no caducan: los puedes guardar.</p>
                         </details>
                         <details>
                             <summary>¿Cómo se juega?</summary>
@@ -4562,176 +4571,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                     </div>
                 </div>
 
-                <div id="tab-premium" class="tab-content space-y-4 sm:space-y-6">
-
-                    <div id="premium-activo" class="hidden space-y-4">
-
-                        <div class="bg-gradient-to-br from-amber-900/40 to-yellow-900/30 border border-amber-500/50 rounded-2xl p-6 sm:p-8 text-center shadow-lg shadow-amber-900/20">
-                            <div class="text-6xl mb-3">👑</div>
-                            <h2 class="text-3xl font-black text-amber-300 mb-1">¡Eres Premium!</h2>
-                            <p class="text-slate-300 text-sm">Estás disfrutando de todos los beneficios exclusivos de NetGamer Premium.</p>
-                        </div>
-
-                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-3">
-                            <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Detalles de tu suscripción</h3>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2 text-sm text-slate-300">
-                                    <i class="fa-solid fa-calendar-check text-emerald-400 w-4"></i> Inicio
-                                </div>
-                                <span id="premium-fecha-inicio" class="text-sm font-bold text-white">—</span>
-                            </div>
-                            <div class="h-px bg-slate-700"></div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2 text-sm text-slate-300">
-                                    <i class="fa-solid fa-calendar-day text-blue-400 w-4"></i> Vencimiento
-                                </div>
-                                <span id="premium-fecha-vence" class="text-sm font-bold text-white">—</span>
-                            </div>
-                            <div class="h-px bg-slate-700"></div>
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2 text-sm text-slate-300">
-                                    <i class="fa-solid fa-calendar-xmark text-amber-400 w-4"></i> Renovar antes del
-                                </div>
-                                <span id="premium-fecha-renovar" class="text-sm font-bold text-amber-300">—</span>
-                            </div>
-                            <div id="premium-aviso-vence" class="hidden bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-center">
-                                <p class="text-rose-400 text-xs font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Tu suscripción vence pronto — renueva para no perder tus beneficios</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4">
-                            <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-3">Tus beneficios activos</h3>
-                            <ul class="space-y-3">
-                                <li class="flex items-center gap-3 text-sm text-slate-200" data-torneo>
-                                    <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-ticket text-amber-400 text-xs"></i></span>
-                                    <span><strong class="text-white">1 ticket gratis al día</strong> <span class="text-slate-400 text-xs">para el torneo de la Torre</span></span>
-                                </li>
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-ban text-emerald-400 text-xs"></i></span>
-                                    <span><strong class="text-white">Sin anuncios en NetGamer</strong></span>
-                                </li>
-
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
-                                    <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-crown text-amber-400 text-xs"></i></span>
-                                    Badge <span class="text-amber-400 font-bold ml-1">👑 Premium</span> en tu perfil
-                                </li>
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
-                                    <span class="w-7 h-7 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-headset text-blue-400 text-xs"></i></span>
-                                    Soporte prioritario
-                                </li>
-
-                            </ul>
-                        </div>
-
-                        <button onclick="iniciarPagoPremium()" id="btn-renovar-premium"
-                            class="w-full bg-slate-700 hover:bg-slate-600 border border-slate-600 text-slate-200 font-bold py-3 rounded-xl transition active:scale-95 text-sm flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-rotate-right text-amber-400"></i> Renovar suscripción — <span data-precio-mxn="49">$49 MXN</span>
-                        </button>
-
-                    </div>
-
-                    <div id="premium-oferta">
-                        <div class="text-center mb-6">
-                            <span class="inline-block bg-amber-500/20 text-amber-400 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-widest border border-amber-500/30 mb-3">Membresía</span>
-                            <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">NetGamer <span class="text-amber-400">Premium</span></h2>
-                            <p class="text-slate-400 text-sm">Disfruta la plataforma sin anuncios que te interrumpan</p>
-                        </div>
-
-                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-amber-500/60 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-amber-900/20 mb-4">
-                            <div class="text-center mb-6 mt-2">
-                                <div class="text-5xl font-black text-white mb-1"><span data-precio-mxn="49">$49 MXN</span></div>
-                                <p class="text-slate-400 text-sm">por mes · Un único pago, sin cobros automáticos</p>
-                            </div>
-                            <ul class="space-y-3 mb-6">
-                                <li class="flex items-center gap-3 text-sm text-slate-200" data-torneo>
-                                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
-                                    <span><strong class="text-white">1 ticket gratis al día</strong> <span class="text-slate-400">para el torneo de la Torre</span></span>
-                                </li>
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
-                                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
-                                    <span><strong class="text-white">Sin anuncios en NetGamer</strong></span>
-                                </li>
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
-                                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Badge <span class="text-amber-400 font-bold">👑 Premium</span> en tu perfil
-                                </li>
-                                <li class="flex items-center gap-3 text-sm text-slate-200">
-                                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Soporte prioritario
-                                </li>
-                            </ul>
-                            <button onclick="iniciarPagoPremium()" id="btn-pagar-premium"
-                                class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-extrabold py-4 rounded-xl shadow-lg shadow-amber-700/30 transition-all active:scale-95 text-base flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-crown"></i><span>Premium — <span data-precio-mxn="49">$49 MXN</span>/mes</span>
-                            </button>
-                            <p id="premium-texto-pago" class="text-center text-xs text-slate-500 mt-3">Pago seguro vía MercadoPago · Tarjeta, OXXO, transferencia</p>
-                        </div>
-
-                        <div id="premium-metodos-pago" class="bg-slate-800 border border-slate-700 rounded-xl p-4 flex flex-wrap items-center justify-center gap-3">
-                            <span class="text-xs text-slate-500 font-semibold uppercase tracking-wider w-full text-center mb-1">Métodos de pago aceptados por MercadoPago</span>
-                            <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-credit-card text-blue-400"></i> Tarjeta</span>
-                            <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-store text-red-400"></i> OXXO</span>
-                            <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-emerald-400"></i> Transferencia</span>
-                        </div>
-                    </div>
-                    <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 p-5 tn-faq" id="premium-preguntas">
-                        <h3 class="font-extrabold text-white text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-question text-amber-400"></i> Preguntas frecuentes sobre Premium</h3>
-                        <details>
-                            <summary>¿Qué incluye Premium?</summary>
-                            <p>Mientras tu Premium esté activo tienes:</p>
-                            <ul class="pm-lista">
-                                <li data-torneo><strong>1 ticket gratis al día</strong> para jugar en el torneo de la Torre.</li>
-                                <li><strong>Sin anuncios en NetGamer.</strong></li>
-                                <li><strong>Distintivo 👑 Premium</strong> en tu perfil.</li>
-                                <li><strong>Soporte prioritario:</strong> tu chat nos aparece marcado como Premium para atenderlo antes.</li>
-                            </ul>
-                        </details>
-                        <details>
-                            <summary>¿Qué anuncios se quitan?</summary>
-                            <p>Los anuncios de imagen y video que aparecen en <strong>pantalla completa</strong> mientras usas NetGamer. Con Premium activo ya no te sale ninguno, en cualquier celular o computadora donde entres con tu cuenta.</p><p>Lo que sí puedes ver son <strong>avisos de NetGamer</strong> (por ejemplo, una novedad o un evento) y el contenido propio de las páginas de encuestas, que son de otras empresas.</p>
-                        </details>
-                        <details>
-                            <summary>¿Cuánto cuesta y cuánto dura?</summary>
-                            <p>Cuesta <strong data-precio-mxn="49">$49 MXN</strong> y dura <strong>1 mes</strong> desde que se confirma tu pago. Ese es el total: no hay cargos extra de NetGamer. En esta misma sección verás la fecha en que empieza y la fecha en que vence.</p>
-                        </details>
-                        <details>
-                            <summary>¿Se cobra solo cada mes?</summary>
-                            <p><strong>No.</strong> Es un solo pago por un mes. No guardamos tu tarjeta y no hay cobros automáticos, así que no tienes que cancelar nada. Si quieres seguir, tú decides cuándo renovar.</p>
-                        </details>
-                        <details>
-                            <summary>¿Cómo puedo pagar?</summary>
-                            <p><strong>En México:</strong> con MercadoPago, usando tarjeta, OXXO o transferencia.</p><p><strong>En otros países:</strong> con PayPal, usando tu cuenta de PayPal o una tarjeta de crédito o débito. El cobro es en dólares.</p><p>NetGamer nunca ve ni guarda los datos de tu tarjeta.</p>
-                        </details>
-                        <details>
-                            <summary>¿Cuándo se activa mi Premium?</summary>
-                            <p>Se activa <strong>solo</strong>, en cuanto MercadoPago o PayPal nos confirma el pago. Con tarjeta o PayPal normalmente es en poco tiempo. Con OXXO o transferencia puede tardar más, porque depende de que se acredite tu pago. Si ya pagaste y no lo ves, recarga la página.</p>
-                        </details>
-                        <details data-torneo>
-                            <summary>¿Cómo recibo mi ticket diario?</summary>
-                            <p>Entra a la sección <strong>Torneos</strong> y se agrega solo a tus tickets, una vez por día. El día cambia a la medianoche (hora del centro de México).</p><p><strong>Importante:</strong> si un día no entras a Torneos, el ticket de ese día no se guarda para después. Los que ya recibiste <strong>no caducan</strong>.</p>
-                        </details>
-                        <details>
-                            <summary>¿Con Premium gano más NetCoins o me pagan más rápido?</summary>
-                            <p><strong>No.</strong> Comprar Premium no da NetCoins, ni giros extra en la ruleta, ni más encuestas, y los canjes tienen el mismo plazo para todos: de 24 a 72 horas hábiles.<span data-torneo> El ticket diario te da una partida más en el torneo, pero no asegura que ganes un premio.</span></p><p>Premium es <strong>opcional</strong>: puedes ganar y canjear sin comprarlo.</p>
-                        </details>
-                        <details>
-                            <summary>¿Puedo renovar antes de que se venza?</summary>
-                            <p><strong>Sí, y no pierdes días.</strong> El mes nuevo se suma a los días que todavía te quedan. Solo toca "Renovar suscripción" en esta sección.</p>
-                        </details>
-                        <details>
-                            <summary>¿Qué pasa cuando se termina?</summary>
-                            <p>Tu cuenta vuelve a ser gratuita: regresan los anuncios y dejas de recibir <span data-torneo>el ticket diario, </span>el distintivo y el soporte prioritario. <strong>Conservas</strong> tus NetCoins, tu historial, tus giros extra y los tickets que no usaste.</p>
-                        </details>
-                        <details>
-                            <summary>¿Puedo pedir un reembolso?</summary>
-                            <p>Como es un beneficio digital que se activa al momento, una vez activado no hay reembolso. <strong>Sí lo corregimos o te devolvemos tu dinero</strong> si te cobraron dos veces, si te cobraron y Premium no se activó, o si la falla fue de NetGamer. Esto no limita tus derechos como consumidor.</p>
-                        </details>
-                        <details>
-                            <summary>Pagué y no se activó, ¿qué hago?</summary>
-                            <p>Primero recarga la página. Si pagaste en OXXO o por transferencia, espera a que se acredite tu pago. Si ya se acreditó y sigue sin activarse, escríbenos por el chat de soporte con tu <strong>comprobante</strong>, la <strong>fecha</strong> y el <strong>correo de tu cuenta</strong> de NetGamer. Nunca nos mandes los datos de tu tarjeta ni tu contraseña.</p>
-                        </details>
-                        <p class="pm-pie">¿Te quedó otra duda? <button type="button" onclick="abrirSoporte()">Escríbenos por el chat</button>. Al comprar Premium aceptas los <button type="button" onclick="abrirTerminos()">Términos y Condiciones</button> (sección 6).</p>
-                    </div>
-                </div>
-
                 <div id="tab-perfil" class="tab-content space-y-4 sm:space-y-5">
 
                     <div class="relative overflow-hidden rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-950/60 via-slate-900 to-slate-900 p-5">
@@ -4741,7 +4580,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 flex-wrap mb-0.5">
                                     <h2 id="perfil-nombre" class="text-lg font-black text-white leading-tight truncate"></h2>
-                                    <span id="perfil-badge-premium" class="hidden text-[10px] bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-full px-2 py-0.5 font-bold shrink-0">👑 Premium</span>
                                 </div>
                                 <p id="perfil-email" class="text-xs text-slate-400 truncate"></p>
                                 <p id="perfil-miembro-desde" class="text-[10px] text-slate-500 mt-0.5"></p>
@@ -4809,13 +4647,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                             </div>
                             <div class="flex items-center justify-between px-4 py-3 gap-3">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-crown text-amber-400 text-xs"></i></span>
-                                    <span class="text-xs text-slate-400">Plan</span>
-                                </div>
-                                <span id="perfil-info-plan" class="text-xs font-bold text-slate-300">—</span>
-                            </div>
-                            <div class="flex items-center justify-between px-4 py-3 gap-3">
-                                <div class="flex items-center gap-2.5">
                                     <span class="w-7 h-7 rounded-lg bg-slate-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-fingerprint text-slate-400 text-xs"></i></span>
                                     <span class="text-xs text-slate-400">ID de cuenta</span>
                                 </div>
@@ -4844,16 +4675,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-slate-600 text-xs group-hover:text-purple-400 transition"></i>
-                        </button>
-                        <button id="perfil-btn-premium" onclick="switchTab('tab-premium', event)" class="tab-btn w-full flex items-center justify-between bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 hover:border-amber-500/50 rounded-xl px-4 py-3 transition active:scale-95 group">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-crown text-amber-400 text-sm"></i></span>
-                                <div class="text-left">
-                                    <p class="text-sm font-extrabold text-amber-300">Obtener Premium</p>
-                                    <p class="text-[11px] text-slate-400">Sin anuncios en NetGamer<span data-torneo> · 1 ticket diario</span> · Soporte prioritario</p>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-amber-500/60 text-xs group-hover:text-amber-400 transition"></i>
                         </button>
                         <button id="btn-recargar-vidas-perfil" data-torneo onclick="abrirRecargarVidas()" class="w-full flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-rose-500/40 rounded-xl px-4 py-3 transition active:scale-95 group">
                             <div class="flex items-center gap-3">
@@ -5103,28 +4924,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 <button onclick="torneoConseguirTickets()" class="tn-btn-encuestas w-full flex items-center justify-center gap-2 font-extrabold rounded-xl py-3 transition active:scale-95">
                     <i class="fa-solid fa-clipboard-list"></i> Ir a encuestas
                 </button>
-
-                <div id="vidas-bloque-premium">
-                <div class="flex items-center gap-3 my-3">
-                    <div class="flex-1 h-px bg-slate-700"></div>
-                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">¿Quieres más?</p>
-                    <div class="flex-1 h-px bg-slate-700"></div>
-                </div>
-
-                <button onclick="cerrarRecargarVidas(); switchTab('tab-premium', null)" class="w-full flex items-center justify-between bg-gradient-to-r from-amber-950/60 to-slate-800 hover:from-amber-900/60 border border-amber-500/40 rounded-xl px-4 py-3.5 transition active:scale-95 group mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-xl">👑</div>
-                        <div class="text-left">
-                            <p class="text-sm font-extrabold text-white">NetGamer Premium</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5"><span data-torneo>1 ticket gratis al día + </span>sin anuncios en NetGamer</p>
-                        </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <p class="text-lg font-black text-amber-400 group-hover:text-amber-300" data-precio-mxn="49">$49 MXN</p>
-                        <p class="text-[10px] text-slate-500">por mes</p>
-                    </div>
-                </button>
-                </div>
 
                 <button onclick="cerrarRecargarVidas()" class="w-full text-sm font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl py-3 mt-3 transition active:scale-95">
                     Ahora no
@@ -7201,7 +7000,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         let _ultimaFirmaPerfil = null;
         async function aplicarDatosPerfilEnVivo(p) {
             const firma = JSON.stringify([
-                p.netcoins, p.total_referidos, p.is_premium, p.premium_desde, p.premium_hasta,
+                p.netcoins, p.total_referidos,
                 p.vidas_hoy, p.vidas_reset_fecha, p.vidas_ilimitadas, p.vidas_ilimitadas_permanente
             ]);
             if (firma === _ultimaFirmaPerfil) return;
@@ -7223,10 +7022,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             document.getElementById("stat-total-referidos").innerText = totalRef;
             pintarNcReferidos(totalRef);
 
-            isPremium = !!p.is_premium;
-            _premiumFechas = { premium_desde: p.premium_desde, premium_hasta: p.premium_hasta };
-            await aplicarEstadoPremium();
-
             if (esPrimeraVez) pintarTickets(); else cargarTorreResumen();
             cargarTabPerfil(p);
         }
@@ -7235,7 +7030,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             if (!currentUser) return;
             const { data } = await _supabase
                 .from('perfiles')
-                .select('netcoins, total_referidos, is_premium, premium_desde, premium_hasta, vidas_hoy, vidas_reset_fecha, vidas_ilimitadas, vidas_ilimitadas_permanente')
+                .select('netcoins, total_referidos, vidas_hoy, vidas_reset_fecha, vidas_ilimitadas, vidas_ilimitadas_permanente')
                 .eq('id', currentUser.id)
                 .single();
             if (data) await aplicarDatosPerfilEnVivo(data);
@@ -7297,7 +7092,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         }
 
         function marcarPerfilEnMenu(tabId) {
-            if (!['tab-premium', 'tab-juegos'].includes(tabId)) return;
+            if (tabId !== 'tab-juegos') return;
             document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
                 if ((btn.getAttribute('onclick') || '').includes('tab-perfil')) { btn.classList.add('text-purple-400'); btn.classList.remove('text-slate-400'); }
             });
@@ -7382,7 +7177,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             document.getElementById('pf-borrar-nc').textContent = nc.toLocaleString('en-US');
             document.getElementById('pf-borrar-eq').textContent = document.getElementById('user-balance-eq')?.textContent || '';
             document.getElementById('pf-borrar-consejo').hidden = nc < 100000;
-            document.getElementById('pf-borrar-premium').hidden = !(typeof isPremium !== 'undefined' && isPremium);
             ['pf-borrar-pass', 'pf-borrar-texto'].forEach(id => { document.getElementById(id).value = ''; });
             document.getElementById('pf-borrar-casilla').checked = false;
             document.getElementById('pf-borrar-error').hidden = true;
@@ -7634,7 +7428,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
             function otraVentana() {
                 const area = innerWidth * innerHeight;
-                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#premium-aviso-vence';
+                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso';
                 for (const el of document.querySelectorAll(sel)) {
                     if (capa && capa.contains(el)) continue;
                     const cs = getComputedStyle(el);
@@ -7883,7 +7677,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
             function otraVentana() {
                 const area = innerWidth * innerHeight;
-                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#ng-vpn,#premium-aviso-vence,.eng-capa';
+                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#ng-vpn,.eng-capa';
                 for (const el of document.querySelectorAll(sel)) {
                     if ((capa && capa.contains(el)) || (aviso && aviso.contains(el))) continue;
                     const cs = getComputedStyle(el);
@@ -8182,7 +7976,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             const L_APAGADO = 'ng-push-apagado';
             const L_LLAVE = 'ng-push-llave';
             const L_SYNC = 'ng-push-sync-v2';
-            const IR = { ruleta: 'tab-inicio', inicio: 'tab-inicio', ganar: 'tab-ofertas', canjear: 'tab-canjear', referidos: 'tab-referidos', historial: 'tab-historial', perfil: 'tab-perfil', premium: 'tab-premium' };
+            const IR = { ruleta: 'tab-inicio', inicio: 'tab-inicio', ganar: 'tab-ofertas', canjear: 'tab-canjear', referidos: 'tab-referidos', historial: 'tab-historial', perfil: 'tab-perfil' };
             const ua = navigator.userAgent || '';
             const esIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
             const esIOS = esIPad || /iPhone|iPod/i.test(ua);
@@ -8210,7 +8004,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
             function otraVentana() {
                 const area = innerWidth * innerHeight;
-                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#ng-vpn,#premium-aviso-vence,.eng-capa,.nga-capa';
+                const sel = '[aria-modal="true"],[role="dialog"],[id*="modal"],[id*="popup"],[id*="overlay"],#splash-screen,#vpn-aviso,#ng-vpn,.eng-capa,.nga-capa';
                 for (const el of document.querySelectorAll(sel)) {
                     if ((aviso && aviso.contains(el)) || (ventana && ventana.contains(el))) continue;
                     const cs = getComputedStyle(el);
@@ -11019,20 +10813,14 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
             const data = datosPerfil || (await _supabase
                 .from('perfiles')
-                .select('netcoins, total_referidos, is_premium, vidas_hoy, vidas_reset_fecha, vidas_ilimitadas, vidas_ilimitadas_permanente, premium_hasta')
+                .select('netcoins, total_referidos, vidas_hoy, vidas_reset_fecha, vidas_ilimitadas, vidas_ilimitadas_permanente')
                 .eq('id', userId)
                 .single()).data;
 
             if (data) {
-                const isPremium = !!data.is_premium;
-
                 document.getElementById('perfil-stat-nc').textContent        = (data.netcoins || 0).toLocaleString('es-MX');
                 document.getElementById('perfil-stat-referidos').textContent = data.total_referidos || 0;
                 pintarTickets();
-                document.getElementById('perfil-info-plan').textContent      = isPremium ? '👑 Premium' : 'Gratuito';
-                document.getElementById('perfil-info-plan').className        = `text-xs font-bold ${isPremium ? 'text-amber-400' : 'text-slate-300'}`;
-                document.getElementById('perfil-badge-premium').classList.toggle('hidden', !isPremium);
-                document.getElementById('perfil-btn-premium').classList.toggle('hidden', isPremium);
             }
         }
 
@@ -11053,32 +10841,31 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             : '';
 
         const textoPrivacidad = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 28 de diciembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 29 de diciembre de 2026</p>
             <h3 class="font-bold text-white mb-2">1. Responsable de tus datos</h3>
             <p>El presente Aviso de Privacidad se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normatividad aplicable. El responsable del tratamiento de tus datos personales es el titular y operador de NetGamer ("NetGamer", "la Plataforma" o "nosotros"), sitio disponible en netgamermx.com, con domicilio en México. Para cualquier asunto relacionado con tus datos personales puedes contactarnos a través del chat de soporte integrado en la Plataforma${_correoLegal}.</p>
             <h3 class="font-bold text-white mb-2 mt-4">2. Datos personales que recabamos</h3>
             <p>Recabamos únicamente los datos necesarios para operar la Plataforma:</p>
             <p><strong>a) Datos de identificación y contacto:</strong> correo electrónico, nombre de usuario y tu confirmación de que eres mayor de edad. Tu contraseña la administra nuestro proveedor de autenticación y se guarda cifrada; nadie en NetGamer puede verla.</p>
             <p><strong>b) Datos técnicos:</strong> dirección IP (al registrarte, al abrir la página para revisar que no uses VPN, proxy ni Tor, y al consultar las encuestas disponibles para ti), fecha de tu última conexión e información técnica básica del navegador y dispositivo, utilizados para seguridad, prevención de fraude (incluida la detección y el bloqueo de cuentas duplicadas en una misma conexión) y para mostrarte las encuestas que corresponden a tu país y dispositivo.</p>
-            <p><strong>c) Datos de actividad:</strong> saldo e historial de NetCoins, canjes solicitados, ofertas y encuestas completadas en los muros de ofertas, noticias leídas, uso de la ruleta diaria, vidas, suscripción Premium y referidos.</p>
+            <p><strong>c) Datos de actividad:</strong> saldo e historial de NetCoins, canjes solicitados, ofertas y encuestas completadas en los muros de ofertas, noticias leídas, uso de la ruleta diaria, vidas y referidos.</p>
             <p><strong>d) Datos de juego:</strong> resultados de cada partida (altura, perfectos, duración, premio) y, solo en partidas que requieren revisión de seguridad, los tiempos de cada toque.</p>
             <p><strong>e) Datos de soporte y opiniones:</strong> mensajes, imágenes y archivos que nos envíes por el chat de soporte, así como las calificaciones y comentarios que nos dejes después de recibir un canje.</p>
             <p><strong>f) Datos patrimoniales o financieros:</strong> cuando solicitas un canje, los datos necesarios para enviarlo: banco, nombre del beneficiario y CLABE (SPEI) o correo de PayPal (y, en canjes anteriores, ID de jugador de Free Fire). Al capturarlos y enviar tu solicitud nos otorgas tu consentimiento expreso para tratarlos con ese fin y para mostrártelos como cuentas guardadas en tus siguientes canjes, de modo que no tengas que escribirlos otra vez. Solo aparecen en tu cuenta y puedes quitarlos de esa lista desde el formulario de canje.</p>
-            <p><strong>g) Datos de pago:</strong> las compras se procesan directamente en MercadoPago o PayPal. NetGamer no recibe ni guarda números de tarjeta; solo recibe la confirmación, el monto y el identificador del pago.</p>
-            <p><strong>h) Datos de notificaciones:</strong> si activas las notificaciones, guardamos el identificador que tu navegador o la app generan para recibirlas (no incluye tu número de teléfono ni tus contactos), el tipo de dispositivo y, junto con él, la dirección IP y la información del navegador de tu última visita, para enviarte los avisos y revisar qué encuestas nuevas hay disponibles para ti. Si desactivas las notificaciones en tu Perfil, borramos ese identificador.</p>
+            <p><strong>g) Datos de notificaciones:</strong> si activas las notificaciones, guardamos el identificador que tu navegador o la app generan para recibirlas (no incluye tu número de teléfono ni tus contactos), el tipo de dispositivo y, junto con él, la dirección IP y la información del navegador de tu última visita, para enviarte los avisos y revisar qué encuestas nuevas hay disponibles para ti. Si desactivas las notificaciones en tu Perfil, borramos ese identificador.</p>
             <p>No recabamos datos personales sensibles (salud, origen étnico, creencias, preferencias sexuales, datos biométricos, etc.). Te pedimos no enviarlos por el chat de soporte.</p>
             <h3 class="font-bold text-white mb-2 mt-4">3. Finalidades del tratamiento</h3>
-            <p><strong>Finalidades primarias</strong> (necesarias para darte el servicio): (i) crear y administrar tu cuenta; (ii) acreditar bonos, recompensas de referidos, de ofertas, de noticias, de la ruleta y de los juegos; (iii) procesar y enviar tus canjes; (iv) procesar tus compras de vidas o Premium; (v) prevenir fraude, uso de múltiples cuentas, bots y abuso de bonos, incluida la revisión de partidas y canjes; (vi) atenderte por el chat de soporte; y (vii) cumplir obligaciones legales y atender requerimientos de autoridad.</p>
+            <p><strong>Finalidades primarias</strong> (necesarias para darte el servicio): (i) crear y administrar tu cuenta; (ii) acreditar bonos, recompensas de referidos, de ofertas, de noticias, de la ruleta y de los juegos; (iii) procesar y enviar tus canjes; (iv) prevenir fraude, uso de múltiples cuentas, bots y abuso de bonos, incluida la revisión de partidas y canjes; (v) atenderte por el chat de soporte; y (vi) cumplir obligaciones legales y atender requerimientos de autoridad.</p>
             <p><strong>Finalidades secundarias</strong> (no necesarias para el servicio): (i) generar estadísticas de uso para mejorar la Plataforma; (ii) mostrar en la sección pública de "Canjes recientes" un nombre o alias abreviado, el método y el monto de canjes aprobados; y (iii) enviarte correos electrónicos y notificaciones con novedades, encuestas disponibles para ti, el aviso de tu giro diario de la ruleta y recordatorios de tu saldo. Puedes pedirnos por el chat de soporte que no usemos tus datos para estas finalidades; también puedes dejar de recibir esos correos con el enlace que viene al final de cada uno, y desactivar las notificaciones desde tu Perfil o desde los ajustes de tu dispositivo. Tu negativa no afectará tu cuenta ni tus canjes. Los avisos sobre el estado de tus canjes forman parte del servicio.</p>
             <h3 class="font-bold text-white mb-2 mt-4">4. Transferencias y encargados</h3>
-            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); MercadoPago y PayPal (pagos); Brevo (envío de correos electrónicos); Cloudflare (comprobar que no eres un robot al registrarte, iniciar sesión o recuperar tu contraseña; para esto analiza datos técnicos de tu conexión y navegador); los servicios de notificaciones de Google, Apple, Microsoft o Mozilla, según tu dispositivo, que solo entregan las notificaciones y las reciben cifradas; y los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti (si activaste las notificaciones, también cuando no estás en la página, para avisarte de encuestas nuevas). Para revisar que no uses VPN, proxy ni Tor, también podemos consultar tu dirección IP con proxycheck.io (esa revisión no se guarda en tu cuenta). Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
+            <p>No vendemos ni rentamos tus datos personales. Para operar, compartimos información con proveedores que la tratan por nuestra cuenta (encargados): Supabase (base de datos, autenticación y servidores, con infraestructura que puede ubicarse fuera de México); PayPal (envío de los canjes que pides por PayPal); Brevo (envío de correos electrónicos); Cloudflare (comprobar que no eres un robot al registrarte, iniciar sesión o recuperar tu contraseña; para esto analiza datos técnicos de tu conexión y navegador); los servicios de notificaciones de Google, Apple, Microsoft o Mozilla, según tu dispositivo, que solo entregan las notificaciones y las reciben cifradas; y los muros de ofertas y encuestas CPX Research, AdGem y BitLabs, a los que enviamos tu identificador interno de usuario para acreditar las ofertas que completes y, en el caso de CPX Research, también tu dirección IP y la información de tu navegador para consultar qué encuestas están disponibles para ti (si activaste las notificaciones, también cuando no estás en la página, para avisarte de encuestas nuevas). Para revisar que no uses VPN, proxy ni Tor, también podemos consultar tu dirección IP con proxycheck.io (esa revisión no se guarda en tu cuenta). Cuando sea necesario para enviar un canje, compartimos los datos de destino con el banco, PayPal o la plataforma de juego correspondiente.</p>
             <p>Las respuestas que des dentro de una encuesta u oferta las recaba directamente el proveedor correspondiente (y, en su caso, el cliente que realiza el estudio), conforme a su propio aviso de privacidad, que te recomendamos leer antes de participar. NetGamer no recibe tus respuestas; solo recibe la confirmación de que completaste la encuesta u oferta y la recompensa correspondiente.</p>
             <p>También podremos compartir datos con autoridades competentes cuando la ley lo exija. Estas comunicaciones no requieren tu consentimiento conforme a la ley aplicable.</p>
             <h3 class="font-bold text-white mb-2 mt-4">5. Cookies y tecnologías similares</h3>
             <p>NetGamer usa el almacenamiento local del navegador (localStorage y sessionStorage) para mantener tu sesión iniciada, recordar tu código de referido durante el registro y guardar preferencias como el sonido de los juegos o el menú lateral. No usamos cookies de rastreo propias. Los muros de ofertas que se muestran dentro de la Plataforma y los sitios que abras desde un anuncio pueden usar sus propias cookies conforme a sus políticas; puedes bloquearlas o borrarlas desde la configuración de tu navegador.</p>
             <h3 class="font-bold text-white mb-2 mt-4">6. Seguridad y conservación</h3>
-            <p>Aplicamos medidas de seguridad administrativas, técnicas y físicas razonables: conexión cifrada (HTTPS), contraseñas cifradas, reglas de acceso a nivel de base de datos y operaciones sensibles (saldo, canjes, partidas, Premium) procesadas solo en el servidor. Ningún sistema es 100% infalible; si ocurriera una vulneración que afecte de forma significativa tus derechos, te lo informaremos.</p>
-            <p>Conservamos tus datos mientras tu cuenta esté activa. Cuando eliminas tu cuenta, borramos en ese momento tu perfil, correo, contraseña, saldo de NetCoins, historiales, referidos, conversaciones de soporte y demás datos ligados a tu cuenta. Solo conservamos, sin ligarlos a ninguna cuenta y con acceso restringido: (a) el registro de los pagos ya realizados (canjes pagados y pagos de Premium: monto, fecha, método y cuenta de destino o comprobante del proveedor), durante 5 años, para cumplir obligaciones fiscales y atender aclaraciones; y (b) una huella cifrada e irreversible de tu correo y de la dirección IP de tu conexión, durante 12 meses, con el único fin de evitar que el bono de bienvenida y las recompensas por invitación se cobren de nuevo. Al terminar esos plazos se borran.</p>
+            <p>Aplicamos medidas de seguridad administrativas, técnicas y físicas razonables: conexión cifrada (HTTPS), contraseñas cifradas, reglas de acceso a nivel de base de datos y operaciones sensibles (saldo, canjes y partidas) procesadas solo en el servidor. Ningún sistema es 100% infalible; si ocurriera una vulneración que afecte de forma significativa tus derechos, te lo informaremos.</p>
+            <p>Conservamos tus datos mientras tu cuenta esté activa. Cuando eliminas tu cuenta, borramos en ese momento tu perfil, correo, contraseña, saldo de NetCoins, historiales, referidos, conversaciones de soporte y demás datos ligados a tu cuenta. Solo conservamos, sin ligarlos a ninguna cuenta y con acceso restringido: (a) el registro de los pagos ya realizados (canjes pagados: monto, fecha, método y cuenta de destino), durante 5 años, para cumplir obligaciones fiscales y atender aclaraciones; y (b) una huella cifrada e irreversible de tu correo y de la dirección IP de tu conexión, durante 12 meses, con el único fin de evitar que el bono de bienvenida y las recompensas por invitación se cobren de nuevo. Al terminar esos plazos se borran.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Derechos ARCO y revocación del consentimiento</h3>
             <p>Tienes derecho a Acceder a tus datos, Rectificarlos, Cancelarlos u Oponerte a su tratamiento (derechos ARCO), así como a revocar tu consentimiento y a pedir la eliminación de tu cuenta. Para ejercerlos, escríbenos por el chat de soporte desde tu cuenta${_correoLegal} indicando: tu nombre de usuario y correo, el derecho que deseas ejercer, los datos a los que se refiere tu solicitud y, en su caso, los documentos que la respalden.</p>
             <p>Te responderemos en un plazo máximo de 20 días hábiles y, si procede, la haremos efectiva dentro de los 15 días hábiles siguientes. La revocación del consentimiento o la cancelación de datos necesarios para el servicio puede implicar que no podamos seguir prestándotelo (por ejemplo, procesar canjes pendientes). Si consideras que tu solicitud no fue atendida, puedes acudir a la autoridad en materia de protección de datos personales.</p>
@@ -11090,7 +10877,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         `;
 
         const textoTerminos = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 26 de diciembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 29 de diciembre de 2026</p>
             <h3 class="font-bold text-white mb-2">1. Aceptación</h3>
             <p>Estos Términos y Condiciones regulan el uso de NetGamer (netgamermx.com, "la Plataforma"). Al crear una cuenta o usar la Plataforma aceptas estos Términos y el Aviso de Privacidad. Si no estás de acuerdo, no te registres ni uses la Plataforma.</p>
             <p><strong>NetGamer es solo para personas mayores de edad (18 años o más).</strong> Al crear una cuenta o usar la Plataforma confirmas que tienes 18 años cumplidos. Los menores de edad no pueden registrarse, participar, comprar ni canjear, ni siquiera con la autorización o supervisión de un adulto. Podemos pedirte que confirmes tu edad. Si detectamos que una cuenta pertenece a un menor de 18 años, podremos suspenderla o cancelarla conforme a la sección 9.</p>
@@ -11099,7 +10886,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             <p>a) Completar ofertas, encuestas y tareas en los muros de ofertas de proveedores asociados (por ejemplo, CPX Research, AdGem y BitLabs). La acreditación depende de que el proveedor confirme que completaste la oferta.</p>
             <p>En las encuestas debes responder con información verdadera y con atención. El proveedor decide si calificas para cada encuesta: puede terminarla antes si no cumples el perfil buscado, en cuyo caso puede no haber recompensa o solo un premio menor. Si el proveedor revierte o cancela después una encuesta u oferta ya acreditada (por ejemplo, por respuestas inconsistentes, apresuradas o fraudulentas), NetGamer descontará de tu saldo las NetCoins correspondientes. Si ya habías canjeado esas NetCoins, tu saldo puede quedar en negativo y las NetCoins que ganes después se usarán primero para cubrirlo. Si tienes cancelaciones frecuentes o detectamos respuestas falsas, aleatorias o contradictorias, podremos rechazar tus canjes y suspender o bloquear tu cuenta conforme a la sección 9.</p>
             <p>b) Leer noticias en la sección correspondiente, con un límite de 100 noticias con recompensa por día. Si al momento de entrar a las noticias tienes encuestas disponibles en la Plataforma, para recibir recompensa por noticias primero debes completar en su totalidad al menos una encuesta ese día; las encuestas en las que el proveedor te descalifica, aunque otorguen un premio de consolación, no cuentan como completadas, y una encuesta que después sea revertida o cancelada por el proveedor deja de contar. Una vez completada, las noticias con recompensa quedan desbloqueadas hasta el final de ese día (hora del centro de México). Si no tienes encuestas disponibles, puedes recibir recompensa por noticias sin este requisito. Siempre puedes leer noticias sin recompensa.</p>
-            <p>c) Girar la Ruleta Diaria: 1 giro gratis por día natural (hora del centro de México), igual para todos los usuarios. Además, cada encuesta de CPX Research completada correctamente a partir del 14 de noviembre de 2026 da 1 giro extra gratis; los giros extra se acumulan, no caducan y se usan después del giro gratis del día. Las encuestas en las que el usuario no califica no dan giro extra, y si CPX Research cancela una encuesta, se descuenta el giro extra que otorgó. Ninguna compra ni suscripción da giros: los giros no se venden. El premio de cada giro es aleatorio entre los montos mostrados en la ruleta y lo determina el servidor.</p>
+            <p>c) Girar la Ruleta Diaria: 1 giro gratis por día natural (hora del centro de México), igual para todos los usuarios. Además, cada encuesta de CPX Research completada correctamente a partir del 14 de noviembre de 2026 da 1 giro extra gratis; los giros extra se acumulan, no caducan y se usan después del giro gratis del día. Las encuestas en las que el usuario no califica no dan giro extra, y si CPX Research cancela una encuesta, se descuenta el giro extra que otorgó. Los giros no se venden. El premio de cada giro es aleatorio entre los montos mostrados en la ruleta y lo determina el servidor.</p>
             <p>d) Participar en el Torneo semanal de la Torre NetGamer, un juego en el que el resultado depende de la habilidad del jugador conforme a las reglas publicadas en el juego y en la sección 6. Cada partida usa 1 ticket al iniciarse; el ticket no se devuelve una vez iniciada la partida, aunque la abandones. Las partidas que no se terminan dentro del tiempo límite del juego se dan por finalizadas.</p>
             <p>e) Invitar amigos con tu enlace o código de invitación.</p>
             <p>f) Reclamar el bono de bienvenida al registrarte por primera vez.</p>
@@ -11114,18 +10901,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             <p><strong>Comisión por referidos.</strong> Quien invita recibe una comisión equivalente al <strong>15%</strong> de las NetCoins que la persona invitada obtenga por encuestas y ofertas completadas en los muros de NetGamer, mientras ambas cuentas estén activas. La comisión la paga NetGamer y no se descuenta de lo que gana la persona invitada. No generan comisión los bonos, la ruleta, los regalos, los eventos ni otras comisiones. Si una encuesta u oferta es rechazada o revertida por la empresa que la ofrece, se descuenta la comisión correspondiente. No se paga comisión cuando ambas cuentas comparten conexión a internet, se usan VPN o cuentas duplicadas, ni a cuentas suspendidas. NetGamer puede modificar el porcentaje o terminar el programa avisando con anticipación en la página; las comisiones ya acreditadas no se retiran salvo por reversos o fraude.</p>
             <p>Para evitar abusos, NetGamer verifica la dirección IP de cada cuenta: <strong>solo se otorga un bono de bienvenida y un bono de referido por dirección IP</strong>. Los montos de los bonos pueden cambiar; el monto aplicable es el vigente al momento de reclamarlo.</p>
             <p><strong>Una cuenta por conexión:</strong> si creas una cuenta nueva desde una dirección IP que ya pertenece a otra cuenta que recibió el bono de bienvenida, la cuenta nueva <strong>quedará bloqueada automáticamente</strong> y no podrá usarse ni generar NetCoins, ya que los proveedores de encuestas y ofertas pueden cancelar los pagos cuando detectan varias cuentas en la misma conexión. Debes usar tu cuenta original. Si compartes internet con otras personas (familia, escuela o trabajo) y nunca habías creado una cuenta, escríbenos a soporte con el correo de la cuenta bloqueada para revisar tu caso.</p>
-            <h3 class="font-bold text-white mb-2 mt-4">6. Tickets, Torneo semanal, Premium y compras</h3>
+            <h3 class="font-bold text-white mb-2 mt-4">6. Tickets y Torneo semanal</h3>
             <p><strong>Tickets.</strong> Cada partida del torneo usa 1 ticket. Recibes 1 ticket por cada encuesta de CPX Research que completes correctamente a partir del 11 de diciembre de 2026; las encuestas en las que no calificas no dan ticket y, si CPX Research cancela una encuesta, se descuenta el ticket que otorgó. Los tickets no caducan, no se venden por separado y no se pueden transferir. Las vidas ya no existen.</p>
             <p><strong>Torneo semanal.</strong> Cada semana el bote empieza en 10,000 NetCoins y cada partida iniciada le suma 1,000 NetCoins más; el bote lo aporta NetGamer y los jugadores no ponen NetCoins. En cada partida ganas 1 punto por piso y 1 punto extra por cada bloque perfecto, y los puntos de todas tus partidas de la semana se suman. La semana va del lunes a las 00:00 al domingo a las 23:59 (hora del centro de México). Al cierre, el bote se reparte automáticamente entre los tres jugadores con más puntos: 50% para el primer lugar, 30% para el segundo y 20% para el tercero, y se acredita el lunes alrededor de la 1:05 a.m. En caso de empate gana quien alcanzó primero esa puntuación. Si hay menos de tres jugadores con puntos, la parte no asignada pasa al bote de la semana siguiente, excepto la parte correspondiente a los 10,000 NetCoins de base, que no se acumula. Las partidas sospechosas, rechazadas o que sigan en revisión al momento del cierre no suman puntos. Las cuentas suspendidas no participan.</p>
-            <p><strong>Premium.</strong> Es una membresía opcional. No es necesaria para registrarse, ganar NetCoins, participar en el torneo ni solicitar canjes. Se rige por las siguientes condiciones:</p>
-            <p><strong>a) Beneficios.</strong> Durante el periodo pagado incluye: (i) 1 ticket gratis por día para el Torneo semanal; (ii) navegación sin anuncios en NetGamer, en los términos del inciso c); (iii) distintivo Premium en tu perfil; y (iv) atención prioritaria en el chat de soporte. No incluye NetCoins, giros adicionales en la Ruleta Diaria, más encuestas ni plazos distintos para los canjes, y no garantiza obtener premios en el torneo.</p>
-            <p><strong>b) Ticket diario.</strong> Se entrega una vez por día (hora del centro de México) al abrir la sección Torneos o al jugar. El ticket de un día en el que no hagas ninguna de las dos cosas no se entrega después. Los tickets ya entregados no caducan, aunque termine tu Premium.</p>
-            <p><strong>c) Sin anuncios en NetGamer.</strong> Con Premium activo no se muestran los anuncios de imagen o video en pantalla completa dentro de netgamermx.com. Este beneficio <strong>no aplica en PulsoMX ni en ningún otro sitio externo</strong>, donde la publicidad se sigue mostrando. Tampoco abarca los avisos propios de NetGamer (novedades, eventos o mensajes sobre tu cuenta) ni el contenido de los muros de encuestas y ofertas, que pertenece a terceros.</p>
-            <p><strong>d) Duración y renovación.</strong> Cada pago cubre un mes a partir de que se confirma. Premium <strong>no se renueva automáticamente</strong> y no genera cobros recurrentes. Si renuevas antes del vencimiento, el nuevo mes se suma al tiempo que te quede. Al terminar el periodo, tu cuenta vuelve a ser gratuita y conservas tus NetCoins, giros extra y tickets disponibles.</p>
-            <p><strong>e) Activación.</strong> Premium se activa automáticamente cuando MercadoPago o PayPal confirma el pago. Los pagos en OXXO o por transferencia pueden tardar más en confirmarse. La membresía corresponde a la cuenta desde la que se hizo la compra y no se puede transferir a otra.</p>
-            <p><strong>f) Solo mayores de edad.</strong> Premium solo lo puede comprar una persona de 18 años o más.</p>
-            <p><strong>g) Cambios.</strong> El precio y los beneficios pueden cambiar para compras futuras; los cambios no reducen los beneficios del periodo que ya pagaste.</p>
-            <p><strong>Pagos y reembolsos.</strong> El precio que se muestra antes de pagar es el total a pagar, en pesos mexicanos o, si pagas desde fuera de México con PayPal, en dólares estadounidenses. Los pagos se procesan en MercadoPago o PayPal. Al ser contenido digital que se activa de inmediato, las compras no son reembolsables una vez activado el beneficio, salvo cobro duplicado, cobro sin que se active el beneficio o falla atribuible a NetGamer, casos en que lo corregiremos o te reembolsaremos. Esto no limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Comprar Premium no otorga NetCoins.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Canjes de recompensas</h3>
             <p>Puedes solicitar el canje de tus NetCoins por recompensas como transferencia bancaria (SPEI) o PayPal, según los montos mínimos y equivalencias que se muestran en la sección de canjes al momento de solicitarlo. Debes contar con saldo suficiente y dar datos de destino correctos; NetGamer no se hace responsable de envíos hechos a datos incorrectos proporcionados por el usuario.</p>
             <p>Todos los canjes pasan por revisión antes de enviarse. NetGamer puede revisar, de forma manual o automática, el origen de las NetCoins (ofertas, partidas, referidos, etc.) y pedirte información adicional. El tiempo estimado de envío de un canje aprobado es de <strong>24 a 72 horas hábiles</strong>, aunque puede variar. Si un canje se rechaza sin que haya incumplimiento de tu parte, se te devolverán las NetCoins descontadas. Las equivalencias y montos mínimos pueden cambiar para solicitudes futuras, avisándolo previamente dentro de la Plataforma; no afectan a canjes ya solicitados.</p>
@@ -11143,9 +10921,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             <p>g) Dar respuestas falsas, aleatorias o contradictorias en las encuestas, o completar ofertas y encuestas a nombre de otra persona.</p>
             <p>Si detectamos una infracción, podremos anular las NetCoins obtenidas indebidamente, rechazar canjes y suspender o cancelar la cuenta. En casos graves (fraude, múltiples cuentas, bots o manipulación) la cancelación será definitiva y se perderá el saldo de NetCoins. Si consideras que se trata de un error, puedes aclararlo por el chat de soporte.</p>
             <h3 class="font-bold text-white mb-2 mt-4">10. Publicidad y sitios de terceros</h3>
-            <p>La Plataforma muestra anuncios de imagen o video en pantalla completa, que ayudan a financiar las recompensas. Las cuentas con Premium activo no ven estos anuncios, conforme a la sección 6. Registramos impresiones y clics con fines estadísticos y de facturación. Los anuncios, muros de ofertas y enlaces externos pertenecen a terceros: sus productos, ofertas y políticas son responsabilidad de cada tercero.</p>
+            <p>La Plataforma muestra anuncios de imagen o video en pantalla completa, que ayudan a financiar las recompensas. Registramos impresiones y clics con fines estadísticos y de facturación. Los anuncios, muros de ofertas y enlaces externos pertenecen a terceros: sus productos, ofertas y políticas son responsabilidad de cada tercero.</p>
             <h3 class="font-bold text-white mb-2 mt-4">11. Marcas de terceros</h3>
-            <p>NetGamer no está afiliado, patrocinado ni respaldado por PayPal, MercadoPago ni ninguna otra marca mencionada en la Plataforma. PayPal, MercadoPago y demás nombres y logotipos son marcas de sus respectivos titulares y se usan solo para identificar las recompensas y métodos de pago disponibles.</p>
+            <p>NetGamer no está afiliado, patrocinado ni respaldado por PayPal ni por ninguna otra marca mencionada en la Plataforma. PayPal y demás nombres y logotipos son marcas de sus respectivos titulares y se usan solo para identificar las recompensas y métodos de pago disponibles.</p>
             <h3 class="font-bold text-white mb-2 mt-4">12. Soporte</h3>
             <p>Puedes contactarnos por el chat de soporte integrado${_correoLegal} para dudas, aclaraciones, problemas con tu cuenta o canjes, y para ejercer tus derechos sobre tus datos personales.</p>
             <h3 class="font-bold text-white mb-2 mt-4">13. Disponibilidad y responsabilidad</h3>
@@ -11153,7 +10931,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             <h3 class="font-bold text-white mb-2 mt-4">14. Cambios a la Plataforma y a estos Términos</h3>
             <p>Podemos modificar, suspender o retirar funciones de la Plataforma, así como actualizar estos Términos. Publicaremos la versión vigente con su fecha de actualización y, si el cambio es relevante, lo avisaremos dentro de la Plataforma antes de que entre en vigor. Si continúas usando la Plataforma después de esa fecha, aceptas los Términos actualizados; si no estás de acuerdo, puedes dejar de usarla y solicitar el canje de tu saldo conforme a la sección 7.</p>
             <h3 class="font-bold text-white mb-2 mt-4">15. Terminación</h3>
-            <p>Puedes eliminar tu cuenta en cualquier momento desde Perfil → Eliminar cuenta permanentemente (también puedes pedirlo por el chat de soporte). La eliminación es inmediata y permanente: se pierden tu saldo de NetCoins, tus giros extra, tickets, referidos e historial, y los días de Premium que te queden, sin reembolso. Antes te recomendamos canjear tu saldo disponible. No es posible eliminar la cuenta mientras tengas un canje en proceso. Lo que conservamos después de la eliminación se explica en el Aviso de Privacidad. NetGamer puede suspender o cancelar cuentas que incumplan estos Términos, conforme a la sección 9.</p>
+            <p>Puedes eliminar tu cuenta en cualquier momento desde Perfil → Eliminar cuenta permanentemente (también puedes pedirlo por el chat de soporte). La eliminación es inmediata y permanente: se pierden tu saldo de NetCoins, tus giros extra, tickets, referidos e historial. Antes te recomendamos canjear tu saldo disponible. No es posible eliminar la cuenta mientras tengas un canje en proceso. Lo que conservamos después de la eliminación se explica en el Aviso de Privacidad. NetGamer puede suspender o cancelar cuentas que incumplan estos Términos, conforme a la sección 9.</p>
             <h3 class="font-bold text-white mb-2 mt-4">16. Ley aplicable</h3>
             <p>Estos Términos se rigen por las leyes de los Estados Unidos Mexicanos. Antes de cualquier reclamación te invitamos a contactarnos por el chat de soporte para buscar una solución. Lo anterior no limita tu derecho de acudir a la Procuraduría Federal del Consumidor (PROFECO) o a los tribunales competentes.</p>
         `;
@@ -11206,7 +10984,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
         function abrirSeccionPorLink() {
             const secciones = { '#canjear': 'tab-canjear', '#historial': 'tab-historial', '#juegos': 'tab-juegos', '#torneos': 'tab-juegos',
-                                '#referidos': 'tab-referidos', '#premium': 'tab-premium', '#inicio': 'tab-inicio' };
+                                '#referidos': 'tab-referidos', '#inicio': 'tab-inicio' };
             const tab = secciones[(location.hash || '').toLowerCase()];
             if (!tab) return;
             let intentos = 0;
@@ -12176,8 +11954,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         };
 
         function abrirRecargarVidas() {
-            const yaPremium = !!(isPremium && _premiumFechas && _premiumFechas.premium_hasta && new Date(_premiumFechas.premium_hasta) >= new Date());
-            document.getElementById('vidas-bloque-premium')?.classList.toggle('hidden', yaPremium);
             document.getElementById('modal-recargar-vidas').classList.remove('hidden');
         }
 
@@ -12191,218 +11967,6 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         function cerrarRecargarVidas() {
             document.getElementById('modal-recargar-vidas').classList.add('hidden');
         }
-
-        let isPremium = false;
-        let _premiumFechas = null;
-        async function cargarEstadoPremium(userId) {
-            const { data, error } = await _supabase
-                .from('perfiles')
-                .select('is_premium, premium_desde, premium_hasta')
-                .eq('id', userId)
-                .single();
-            if (!error && data) {
-                isPremium = !!data.is_premium;
-                _premiumFechas = { premium_desde: data.premium_desde, premium_hasta: data.premium_hasta };
-                aplicarEstadoPremium();
-            }
-        }
-
-        async function aplicarEstadoPremium() {
-            if (isPremium && typeof _anuncioMostrandose !== 'undefined' && _anuncioMostrandose) cerrarAnuncioPersonalizado();
-
-            const premiumActivoEl = document.getElementById('premium-activo');
-            const premiumOfertaEl2 = document.getElementById('premium-oferta');
-            if (premiumActivoEl) premiumActivoEl.classList.toggle('hidden', !isPremium);
-            if (premiumOfertaEl2) premiumOfertaEl2.classList.toggle('hidden', isPremium);
-
-            if (isPremium) {
-                let fechas = _premiumFechas || null;
-                if (!fechas) {
-                    const { data } = await _supabase
-                        .from('perfiles')
-                        .select('premium_desde, premium_hasta')
-                        .eq('id', currentUser.id)
-                        .single();
-                    fechas = data;
-                }
-
-                if (fechas) {
-                    const fmt = (iso) => iso ? new Date(iso).toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' }) : '—';
-                    const elInicio  = document.getElementById('premium-fecha-inicio');
-                    const elVence   = document.getElementById('premium-fecha-vence');
-                    const elRenovar = document.getElementById('premium-fecha-renovar');
-                    if (elInicio)  elInicio.textContent  = fmt(fechas.premium_desde);
-                    if (elVence)   elVence.textContent   = fmt(fechas.premium_hasta);
-                    if (elRenovar) elRenovar.textContent = fmt(fechas.premium_hasta);
-
-                    if (fechas.premium_hasta) {
-                        const diasRestantes = (new Date(fechas.premium_hasta) - new Date()) / (1000 * 60 * 60 * 24);
-                        const avisoEl = document.getElementById('premium-aviso-vence');
-                        if (avisoEl && diasRestantes <= 3) avisoEl.classList.remove('hidden');
-                    }
-                }
-                _premiumFechas = null;
-            }
-            actualizarTextosRuleta();
-        }
-
-        async function iniciarPagoPremium() {
-            if (!currentUser) {
-                mostrarNotificacion('Debes iniciar sesión primero.', 'error');
-                return;
-            }
-
-            const monedaDetectada = window.MONEDA_PAYPAL || 'MXN';
-
-            if (monedaDetectada === 'MXN') {
-                await iniciarPagoPremiumMercadoPago();
-            } else {
-                await iniciarPagoPremiumPayPal();
-            }
-        }
-
-        async function iniciarPagoPremiumMercadoPago() {
-            const btn = document.getElementById(isPremium ? 'btn-renovar-premium' : 'btn-pagar-premium');
-            const htmlOriginal = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando link de pago...';
-
-            try {
-                const { data: { session: pmSession } } = await _supabase.auth.getSession();
-                const { data, error } = await _supabase.functions.invoke('create-payment', {
-                    body: { user_id: currentUser.id, plan: 'premium_mensual' },
-                    headers: { Authorization: `Bearer ${pmSession?.access_token}` }
-                });
-
-                if (error || !data?.init_point) {
-                    throw new Error(error?.message || 'No se pudo generar el link de pago.');
-                }
-
-                mostrarNotificacion('Redirigiendo a MercadoPago...', 'info');
-                const esMobil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-                const urlPago = esMobil
-                    ? 'https://www.mercadopago.com.mx/payment-link/v1/redirect?preference-id=' + data.preference_id
-                    : data.init_point;
-                if (esMobil) {
-                    window.location.href = urlPago;
-                } else {
-                    window.open(urlPago, '_blank', 'noopener');
-                }
-            } catch (err) {
-                mostrarNotificacion('Error: ' + err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = htmlOriginal;
-            }
-        }
-
-        let _paypalCarga = null;
-        function cargarPayPal() {
-            if (window.paypal) return Promise.resolve();
-            if (!_paypalCarga) {
-                _paypalCarga = new Promise((ok, mal) => {
-                    const s = document.createElement('script');
-                    s.src = 'https://www.paypal.com/sdk/js?client-id=BAA_OdUNqQ1kMiEU8IuN0BxEhGvBkVlvCaWn9TqjIEFFzQuGUH1tSRYMCnzzEp4BMDMPZA12qKDjDwbL6Q&currency=USD';
-                    s.onload = () => window.paypal ? ok() : mal(new Error('PayPal no respondió.'));
-                    s.onerror = () => { s.remove(); mal(new Error('No se pudo cargar PayPal. Revisa tu conexión e intenta otra vez.')); };
-                    document.head.appendChild(s);
-                }).catch(e => { _paypalCarga = null; throw e; });
-            }
-            return _paypalCarga;
-        }
-
-        async function iniciarPagoPremiumPayPal() {
-            const btn = document.getElementById(isPremium ? 'btn-renovar-premium' : 'btn-pagar-premium');
-            const htmlOriginal = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Abriendo PayPal...';
-
-            try {
-                await cargarPayPal();
-                let paypalContainer = document.getElementById('paypal-buttons-premium');
-                if (!paypalContainer) {
-                    paypalContainer = document.createElement('div');
-                    paypalContainer.id = 'paypal-buttons-premium';
-                    paypalContainer.className = 'w-full mt-4';
-                } else {
-                    paypalContainer.innerHTML = '';
-                }
-                btn.parentNode.insertBefore(paypalContainer, btn.nextSibling);
-
-                paypal.Buttons({
-                    createOrder: (data, actions) => {
-                        return actions.order.create({
-                            intent: 'CAPTURE',
-                            application_context: { shipping_preference: 'NO_SHIPPING' },
-                            purchase_units: [{
-                                reference_id: currentUser.id,
-                                amount: {
-                                    currency_code: 'USD',
-                                    value: '2.50',
-                                    breakdown: {
-                                        item_total: {
-                                            currency_code: 'USD',
-                                            value: '2.50'
-                                        }
-                                    }
-                                },
-                                description: 'NetGamer Premium — Suscripción mensual',
-                                items: [{
-                                    name: 'Premium Mensual',
-                                    category: 'DIGITAL_GOODS',
-                                    description: document.documentElement.classList.contains('ng-torneo-pausa') ? 'Sin anuncios en NetGamer, badge Premium y soporte prioritario' : '1 ticket diario, sin anuncios en NetGamer y badge Premium',
-                                    unit_amount: {
-                                        currency_code: 'USD',
-                                        value: '2.50',
-                                    },
-                                    quantity: 1,
-                                }],
-                            }],
-                        });
-                    },
-
-                    onApprove: async (data, actions) => {
-                        try {
-                            const { data: { session: pmSession } } = await _supabase.auth.getSession();
-                            const response = await _supabase.functions.invoke('paypal-capture-order', {
-                                body: { orderID: data.orderID },
-                                headers: { Authorization: `Bearer ${pmSession?.access_token}` }
-                            });
-
-                            if (response.data?.success) {
-                                mostrarNotificacion(`✅ Premium activado por $${response.data.amount} ${response.data.currency}`, 'success');
-                                setTimeout(() => location.reload(), 1500);
-                            } else {
-                                mostrarNotificacion(response.data?.error || 'No pudimos confirmar tu pago. Escríbenos por soporte y lo revisamos.', 'error');
-                            }
-                        } catch (err) {
-                            console.error(err);
-                            mostrarNotificacion('Error confirmando pago: ' + err.message, 'error');
-                        }
-                    },
-
-                    onError: (err) => {
-                        console.error('PayPal Error:', err);
-                        mostrarNotificacion('Error en PayPal: ' + (err.message || err), 'error');
-                    }
-                }).render('#paypal-buttons-premium').catch(err => {
-                    console.error('Error renderizando PayPal:', err);
-                    mostrarNotificacion('Error cargando PayPal: ' + err.message, 'error');
-                });
-
-            } catch (err) {
-                mostrarNotificacion('Error: ' + err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = htmlOriginal;
-            }
-        }
-
-        const _cargarDatosPerfilOriginal = cargarDatosPerfil;
-        cargarDatosPerfil = async function(user) {
-            await _cargarDatosPerfilOriginal(user);
-            await cargarEstadoPremium(user.id);
-        };
 
         async function verificarBadgeSoporte(userId) {
             const { data } = await _supabase
@@ -12814,7 +12378,6 @@ window.codInv = (function () {
                     <li><i class="fa-solid fa-xmark"></i><span>Tus giros extra, tickets, partidas y premios de la ruleta y el torneo.</span></li>
                     <li><i class="fa-solid fa-xmark"></i><span>Tu enlace y código de invitación, y tu lista de referidos.</span></li>
                     <li><i class="fa-solid fa-xmark"></i><span>Tus conversaciones con soporte y las fotos que enviaste.</span></li>
-                    <li id="pf-borrar-premium" hidden><i class="fa-solid fa-xmark"></i><span>Tu Premium activo: los días que te queden se pierden y no tienen reembolso.</span></li>
                 </ul>
 
                 <p class="pf-sub">Lo único que conservamos, porque la ley nos lo pide:</p>
@@ -13768,7 +13331,7 @@ function urlSegura(url) {
         <video id="anuncio-video" class="max-w-full max-h-full object-contain hidden" autoplay playsinline disablePictureInPicture></video>
     </a>
     <div style="position:absolute;left:0;right:0;bottom:14px;padding:0 16px;text-align:center;pointer-events:none;z-index:9999">
-        <p style="display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.92);font-size:11px;line-height:1.4;font-weight:600;color:#cbd5e1">Publicidad · <span style="color:#fcd34d">👑 Con Premium no ves estos anuncios</span></p>
+        <p style="display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.92);font-size:11px;line-height:1.4;font-weight:600;color:#cbd5e1">Publicidad</p>
     </div>
 </div>
 
@@ -13837,7 +13400,7 @@ function _reanudarAnuncioPendienteSiExiste() {
     const pendiente = _leerAnuncioPendiente();
     if (!pendiente) return false;
 
-    if (!currentUser || isPremium) {
+    if (!currentUser) {
         _limpiarAnuncioPendiente();
         return false;
     }
@@ -13865,7 +13428,7 @@ function programarSiguienteAnuncio() {
 }
 
 async function intentarMostrarAnuncio() {
-    if (!currentUser || isPremium || _anuncioMostrandose || document.hidden) {
+    if (!currentUser || _anuncioMostrandose || document.hidden) {
         programarSiguienteAnuncio();
         return;
     }
@@ -13885,7 +13448,7 @@ async function intentarMostrarAnuncio() {
     }
 
     const data = await _obtenerAnunciosActivos();
-    if (isPremium || !data || data.length === 0) {
+    if (!data || data.length === 0) {
         programarSiguienteAnuncio();
         return;
     }
@@ -14055,15 +13618,6 @@ function aplicarConversionesMonedas() {
         });
     }
     
-    document.querySelectorAll('[data-precio-mxn="49"]').forEach(elem => {
-        const textoOriginal = elem.textContent.trim();
-        
-        if (textoOriginal.includes('$49') || textoOriginal.includes('49')) {
-            const nuevoTexto = textoOriginal.replace(/\$49\s*MXN/, () => '$2.50 USD');
-            elem.textContent = nuevoTexto;
-        }
-    });
-    
     document.querySelectorAll('.texto-portada-usd').forEach(elem => { elem.textContent = elem.dataset.usd; });
     document.querySelectorAll('.spei-portada').forEach(elem => { elem.style.display = 'none'; });
     if (typeof actualizarEstadisticas === 'function' && typeof statsContadores !== 'undefined') actualizarEstadisticas();
@@ -14077,16 +13631,6 @@ function aplicarConversionesMonedas() {
         elem.style.display = 'none';
     });
 
-    const textoPago = document.getElementById('premium-texto-pago');
-    if (textoPago) textoPago.textContent = 'Pago seguro vía PayPal · Cuenta PayPal o tarjeta de crédito/débito';
-    const metodos = document.getElementById('premium-metodos-pago');
-    if (metodos) {
-        metodos.innerHTML = '<span class="text-xs text-slate-500 font-semibold uppercase tracking-wider w-full text-center mb-1">Métodos de pago aceptados por PayPal</span>'
-            + '<span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-brands fa-paypal text-sky-400"></i> PayPal</span>'
-            + '<span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-credit-card text-blue-400"></i> Tarjeta de crédito o débito</span>';
-    }
-    const textoVidas = document.getElementById('vidas-texto-pago');
-    if (textoVidas) textoVidas.textContent = 'Pago seguro · Vidas vía MercadoPago · Premium vía PayPal';
 }
 
 window.addEventListener('monedaPayPalDetectada', aplicarConversionesMonedas);
@@ -14211,7 +13755,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const APIKEY = 'sb_publishable_gZgGIamNJqf8ir8vvt1OTw_bJ-rosi4';
         const SECCIONES = { 'tab-inicio': 'Inicio', 'tab-ofertas': 'Ofertas', 'tab-referidos': 'Referidos',
             'tab-canjear': 'Canjear', 'tab-historial': 'Historial', 'tab-juegos': 'Juegos',
-            'tab-premium': 'Premium', 'tab-perfil': 'Perfil' };
+            'tab-perfil': 'Perfil' };
         const MAX_BUFFER = 150, MAX_ERRORES = 5;
         let apagado = false, buffer = [], token = null, enviando = false, errores = 0;
         let ultimoTexto = '', ultimoMs = 0, teniaSesion = false, revisado = false;
@@ -14395,6 +13939,20 @@ document.addEventListener('DOMContentLoaded', () => {
         window.ngAct = {
             seccion(tabId) { agregar('s', SECCIONES[tabId] || tabId); }
         };
+    })();
+</script>
+<script>
+    (function () {
+        if (!document.documentElement.classList.contains('ng-app-android')) return;
+        var portada = document.getElementById('landing-container');
+        if (!portada) return;
+        function abrirCuenta() {
+            if (portada.classList.contains('hidden')) return;
+            if (sessionStorage.getItem('ref_code')) irARegistro(); else irALogin();
+        }
+        regresarAlLanding = function () { irALogin(); };
+        new MutationObserver(abrirCuenta).observe(portada, { attributes: true, attributeFilter: ['class'] });
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', abrirCuenta); else abrirCuenta();
     })();
 </script>
 <script>
