@@ -263,11 +263,6 @@
                         Resueltos
                     </button>
                 </div>
-                <button id="btn-filtro-premium" type="button" onclick="toggleSoloPremium()"
-                    class="hidden w-full text-xs font-bold py-1.5 rounded-lg border border-amber-500/30 bg-slate-800 text-amber-400 hover:bg-amber-500/10 transition flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-crown"></i> Premium
-                    <span id="premium-abiertos-count" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20">0</span>
-                </button>
             </div>
 
             <div class="flex items-center justify-between px-3 py-2 border-b border-slate-700/50">
@@ -307,9 +302,6 @@
                         <div class="min-w-0">
                             <p class="flex items-center gap-1.5 min-w-0">
                                 <span id="chat-user-email" class="font-bold text-sm text-white truncate">—</span>
-                                <span id="chat-user-premium-badge" class="hidden shrink-0 text-[10px] font-black uppercase tracking-wide text-amber-950 bg-gradient-to-r from-amber-400 to-yellow-500 px-1.5 py-0.5 rounded-md">
-                                    <i class="fa-solid fa-crown md:mr-0.5"></i><span class="hidden md:inline">Premium</span>
-                                </span>
                             </p>
                             <p id="chat-user-id" class="text-xs text-slate-500 truncate font-mono">—</p>
                         </div>
@@ -414,7 +406,7 @@
             <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <h2 class="text-lg font-black text-white">Anuncios Personalizados</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Salen en pantalla completa cada 1-2 min. Los usuarios Premium no los ven.</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Salen en pantalla completa cada 1-2 min.</p>
                 </div>
                 <button onclick="abrirFormNuevoAnuncio()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 flex items-center gap-2 flex-shrink-0">
                     <i class="fa-solid fa-plus"></i> <span>Nuevo<span class="hidden sm:inline"> Anuncio</span></span>
@@ -738,7 +730,6 @@
                 <summary style="margin-top:0">¿Cómo se calculan estos números?</summary>
                 <ul class="es-notas list-disc pl-5 mt-2">
                     <li><b>Encuestas y ofertas:</b> es lo que CPX y los demás muros reportan que te deben por cada encuesta. El dinero te llega cuando ellos te pagan, y pueden cancelar alguna después (aquí se resta sola).</li>
-                    <li><b>Premium:</b> es el precio completo que pagó el usuario. MercadoPago y PayPal te descuentan su comisión: anótala en Dinero como gasto si quieres una ganancia exacta.</li>
                     <li><b>Canjes pagados:</b> cuentan el día en que los marcaste como procesados, con el valor en pesos del premio.</li>
                     <li><b>Lo que NetGamer no puede saber</b> (hosting, dominio, publicidad, lo que ganas con los anuncios de PulsoMX) se anota a mano en Dinero.</li>
                     <li><b>Pesos y dólares:</b> todo se convierte con un solo tipo de cambio, el que ves arriba. No es el que había el día de cada movimiento.</li>
@@ -1253,12 +1244,6 @@ const MINUTOS_EN_LINEA = 6;
 let adminUser = null;
 let todosLosTickets = [];
 let filtroActual = 'all';
-let soloPremium = false;
-
-function _ticketEsPremium(t) {
-    const p = t.perfiles;
-    return !!(p?.is_premium && p?.premium_hasta && new Date(p.premium_hasta) >= new Date());
-}
 let ticketActivoId = null;
 let chatRealtimeChannel = null;
 let adminFilesSelected = [];
@@ -1470,7 +1455,7 @@ async function cargarTickets() {
         .from('support_tickets')
         .select(`
             id, status, created_at, updated_at, user_id, unread_admin${columnas},
-            perfiles ( email, is_premium, premium_hasta )
+            perfiles ( email )
         `)
         .order('updated_at', { ascending: false });
     let { data: tickets, error } = await consulta(', user_read_at');
@@ -1490,20 +1475,8 @@ function renderTicketsList() {
     let lista = todosLosTickets.filter(t => {
         if (filtroActual === 'open' && t.status !== 'open') return false;
         if (filtroActual === 'resolved' && t.status !== 'resolved') return false;
-        if (filtroActual === 'open' && soloPremium && !_ticketEsPremium(t)) return false;
         return true;
     });
-
-    const btnPremium = document.getElementById('btn-filtro-premium');
-    if (btnPremium) {
-        btnPremium.classList.toggle('hidden', filtroActual !== 'open');
-        btnPremium.classList.toggle('bg-amber-500', soloPremium);
-        btnPremium.classList.toggle('text-amber-950', soloPremium);
-        btnPremium.classList.toggle('bg-slate-800', !soloPremium);
-        btnPremium.classList.toggle('text-amber-400', !soloPremium);
-        document.getElementById('premium-abiertos-count').textContent =
-            todosLosTickets.filter(t => t.status === 'open' && _ticketEsPremium(t)).length;
-    }
 
     document.getElementById('tickets-count').textContent = lista.length;
 
@@ -1543,7 +1516,7 @@ function renderTicketsList() {
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-1">
-                        <p class="ticket-email text-sm font-semibold text-white truncate">${_ticketEsPremium(t) ? '<i class="fa-solid fa-crown text-amber-400 mr-1" title="Premium"></i>' : ''}${escapeHtml(email)}</p>
+                        <p class="ticket-email text-sm font-semibold text-white truncate">${escapeHtml(email)}</p>
                         <span class="ticket-date text-xs text-slate-500 flex-shrink-0">${fecha}</span>
                     </div>
                     <div class="flex items-center justify-between mt-0.5">
@@ -1556,14 +1529,8 @@ function renderTicketsList() {
     }).join('');
 }
 
-function toggleSoloPremium() {
-    soloPremium = !soloPremium;
-    renderTicketsList();
-}
-
 function setFiltro(f) {
     filtroActual = f;
-    if (f !== 'open') soloPremium = false;
     document.querySelectorAll('.filter-btn').forEach(btn => {
         const isActive = btn.dataset.filter === f;
         btn.className = btn.className.replace(/bg-purple-600 text-white|bg-slate-800 text-slate-400 hover:bg-slate-700/g, '').trim();
@@ -1611,8 +1578,6 @@ async function abrirTicket(ticketId) {
         actualizarBadgeStatus(ticket.status);
 
 
-        const esPremiumActivo = !!(ticket.perfiles?.is_premium && ticket.perfiles?.premium_hasta && new Date(ticket.perfiles.premium_hasta) >= new Date());
-        document.getElementById('chat-user-premium-badge').classList.toggle('hidden', !esPremiumActivo);
 
         if (ticket.unread_admin > 0) {
             ticket.unread_admin = 0;
@@ -4192,7 +4157,7 @@ async function _coLlamarFuncion(cuerpo) {
 }
 
 const PU_FUNCION = 'https://meiwuluwrdjszxeyoqtt.supabase.co/functions/v1/notificaciones-push';
-const PU_DESTINOS = [['inicio', 'Inicio'], ['ganar', 'Ganar (encuestas y ofertas)'], ['canjear', 'Canjear'], ['referidos', 'Referidos'], ['historial', 'Historial'], ['perfil', 'Perfil'], ['premium', 'Premium']];
+const PU_DESTINOS = [['inicio', 'Inicio'], ['ganar', 'Ganar (encuestas y ofertas)'], ['canjear', 'Canjear'], ['referidos', 'Referidos'], ['historial', 'Historial'], ['perfil', 'Perfil']];
 const PU_PLATAFORMAS = { android: 'Android', iphone: 'iPhone', ipad: 'iPad', windows: 'Windows', mac: 'Mac', linux: 'Linux', chromeos: 'Chromebook', otro: 'Otro' };
 const PU_ERRORES = {
     sin_configurar: 'Faltan las llaves en Supabase. Sigue los 3 pasos del cuadro amarillo.',
@@ -4843,10 +4808,10 @@ const esSuma = (...v) => v.some(x => x == null) ? null : v.reduce((a, b) => a + 
 function esTotales(r) {
     if (!r) return null;
     const t = {
-        muros: esJunta(0, r.muros_usd), premium: esJunta(r.premium_mxn, r.premium_usd), otros: esJunta(r.manual_in_mxn, r.manual_in_usd),
+        muros: esJunta(0, r.muros_usd), otros: esJunta(r.manual_in_mxn, r.manual_in_usd),
         canjes: esJunta(r.canjes_mxn, 0), gastos: esJunta(r.gastos_mxn, r.gastos_usd)
     };
-    t.entra = esSuma(t.muros, t.premium, t.otros);
+    t.entra = esSuma(t.muros, t.otros);
     t.sale = esSuma(t.canjes, t.gastos);
     t.ganancia = t.entra == null || t.sale == null ? null : t.entra - t.sale;
     return t;
@@ -5101,7 +5066,7 @@ function esManualPor(d, tipo) {
     return [...m].map(([nombre, [mx, us]]) => ({ nombre, valor: esJunta(mx, us) || 0, texto: esDM(esJunta(mx, us)), nota: 'Anotado a mano' }));
 }
 function esGrafDinero() {
-    const g = esGrupos(), ent = g.map(x => esJunta(x.suma('premium_mxn') + x.suma('in_mxn'), x.suma('muros_usd') + x.suma('premium_usd') + x.suma('in_usd'))),
+    const g = esGrupos(), ent = g.map(x => esJunta(x.suma('in_mxn'), x.suma('muros_usd') + x.suma('in_usd'))),
         sal = g.map(x => esJunta(x.suma('canjes_mxn') + x.suma('out_mxn'), x.suma('out_usd')));
     return esTarjeta('Lo que entra y lo que sale', `En ${ES.moneda === 'MXN' ? 'pesos' : 'dólares'}, ${g.texto}`, esGrafica(g.map(x => x.corto), g.map(x => x.largo),
         [{ nombre: 'Entra', color: 'var(--es-in)', valores: ent }, { nombre: 'Sale', color: 'var(--es-out)', valores: sal }], esDM,
@@ -5112,7 +5077,7 @@ function esResumen(d, a, b, t, u) {
     const fuentes = [
         ...d.muros.reduce((m, x) => { const f = m.find(y => y.red === x.red); if (f) { f.usd += Number(x.usd); f.n += x.n; } else m.push({ red: x.red, usd: Number(x.usd), n: x.n }); return m; }, [])
             .map(x => ({ nombre: ({ cpx: 'Encuestas CPX', adgem: 'Ofertas AdGem', bitlabs: 'Encuestas BitLabs' })[x.red] || x.red, valor: esJunta(0, x.usd) || 0, texto: esDM(esJunta(0, x.usd)) })),
-        { nombre: 'Premium', valor: t.premium || 0, texto: esDM(t.premium), nota: `${esN(a.premium_n)} ${a.premium_n === 1 ? 'pago' : 'pagos'}` }, ...esManualPor(d, 'ingreso')].sort((x, y) => y.valor - x.valor);
+        ...esManualPor(d, 'ingreso')].sort((x, y) => y.valor - x.valor);
     const salidas = [...esMetodos(d), ...esManualPor(d, 'gasto')].sort((x, y) => y.valor - x.valor);
     const puntos = [];
     const mejor = d.serie.reduce((m, x) => Number(x.muros_usd) > Number(m.muros_usd) ? x : m, d.serie[0]);
@@ -5147,7 +5112,7 @@ function esDinero(d, a, b, t, u) {
     const g = t2 => t2 || {};
     const grupo = n => `<tr class="grupo"><td colspan="${u ? 4 : 2}">${n}</td></tr>`;
     const tabla = esTabla(['', 'Este periodo', ...(u ? ['Anterior', 'Cambio'] : [])], [
-        grupo('Entra'), fila('Encuestas y ofertas', t.muros, g(u).muros), fila('Premium', t.premium, g(u).premium), fila('Otros ingresos', t.otros, g(u).otros), fila('Total que entra', t.entra, g(u).entra, 'total'),
+        grupo('Entra'), fila('Encuestas y ofertas', t.muros, g(u).muros), fila('Otros ingresos', t.otros, g(u).otros), fila('Total que entra', t.entra, g(u).entra, 'total'),
         grupo('Sale'), fila('Canjes pagados', t.canjes, g(u).canjes), fila('Otros gastos', t.gastos, g(u).gastos), fila('Total que sale', t.sale, g(u).sale, 'total'),
         grupo('Resultado'), fila('Ganancia', t.ganancia, g(u).ganancia, 'total')]);
     const manuales = d.manuales.length ? esTabla(['Movimiento', 'Monto', ''], d.manuales.map(m => `<tr><td class="larga"><b class="text-white">${escapeHtml(m.concepto)}</b><br><span class="es-sub">${esFecha(m.fecha)} · ${escapeHtml(m.categoria)}</span></td>
@@ -5156,11 +5121,10 @@ function esDinero(d, a, b, t, u) {
     return `${esTarjeta('Estado de resultados', `Todo en ${ES.moneda === 'MXN' ? 'pesos (MXN)' : 'dólares (USD)'}`, tabla)}
         ${esGrafDinero()}
         <div class="es-rejilla">
-            ${esDato('Pagos Premium recibidos', esN(a.premium_n), `${esN(d.premium.iniciados)} intentos de pago en el periodo · ${esN(d.premium.devueltos)} devueltos`)}
             ${esDato('Ingreso por usuario activo', esDM(a.activos > 0 && t.entra != null ? t.entra / a.activos : null), 'Lo que entró entre los usuarios con actividad')}
             ${esDato('Canjes por pagar hoy', `$${esN(d.hoy.pendientes_mxn)} MXN`, `${esN(d.hoy.pendientes_n)} pendientes`)}
         </div>
-        ${esTarjeta('Anotar un ingreso o un gasto', 'Para lo que NetGamer no puede saber solo. No anotes aquí encuestas, Premium ni canjes: ya se cuentan.', `
+        ${esTarjeta('Anotar un ingreso o un gasto', 'Para lo que NetGamer no puede saber solo. No anotes aquí encuestas ni canjes: ya se cuentan.', `
             <form onsubmit="esGuardar(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-2 mt-3">
                 <select id="es-m-tipo" class="es-campo sm:col-span-1" onchange="esCategorias()" aria-label="Tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select>
                 <select id="es-m-cat" class="es-campo sm:col-span-2" aria-label="Categoría"></select>
@@ -5185,7 +5149,6 @@ function esUsuarios(d, a, b) {
             ${esDato('Usuarios registrados', esN(h.registrados), `${esN(h.verificados)} verificaron su correo`)}
             ${esDato('Nuevos en el periodo', esN(a.nuevos), '', b && esDelta(a.nuevos, b.nuevos, 1))}
             ${esDato('Entraron en 24 horas', esN(h.activos_1), `${esN(h.activos_7)} en 7 días · ${esN(h.activos_30)} en 30 días`)}
-            ${esDato('Premium activos', esN(h.premium), esPct(h.premium, h.registrados) + ' de los registrados')}
             ${esDato('Invitados por amigos', esN(h.referidos), 'Desde el inicio')}
             ${esDato('Cuentas suspendidas', esN(h.suspendidos), 'Incluye las bloqueadas por IP repetida')}
         </div>
@@ -5194,7 +5157,7 @@ function esUsuarios(d, a, b) {
             ${esTarjeta('Usuarios con actividad', g.modo === 'dia' ? 'Ganaron NetCoins ese día' : 'Promedio por día, ' + g.texto, esGrafica(g.map(x => x.corto), g.map(x => x.largo), [{ nombre: g.modo === 'dia' ? 'Usuarios' : 'Usuarios al día', color: 'var(--es-in)', valores: col('activos', g.modo !== 'dia') }], v => esN(v, 1), { titulo: 'Usuarios con actividad' }))}
         </div>
         <div class="es-dos">
-            ${esTarjeta('Hasta dónde llegan', 'De quienes se registraron en este periodo, cuántos llegaron a cada paso', e.registrados ? esBarras([paso('Se registraron', e.registrados), paso('Verificaron su correo', e.verificados), paso('Ganaron algo además del bono', e.ganaron), paso('Completaron una encuesta', e.encuesta), paso('Recibieron un canje', e.canje), paso('Compraron Premium', e.premium)], 'var(--es-in)') : esVacio('Nadie se registró en este periodo.'))}
+            ${esTarjeta('Hasta dónde llegan', 'De quienes se registraron en este periodo, cuántos llegaron a cada paso', e.registrados ? esBarras([paso('Se registraron', e.registrados), paso('Verificaron su correo', e.verificados), paso('Ganaron algo además del bono', e.ganaron), paso('Completaron una encuesta', e.encuesta), paso('Recibieron un canje', e.canje)], 'var(--es-in)') : esVacio('Nadie se registró en este periodo.'))}
             ${esTarjeta('Dispositivos', disp ? `De ${esN(disp)} usuarios; este dato se guarda desde hace poco` : '', esBarras(d.dispositivos.map(x => ({ nombre: x.nombre.charAt(0).toUpperCase() + x.nombre.slice(1), valor: x.n, texto: esPct(x.n, disp, 0), nota: esN(x.n) + (x.n === 1 ? ' usuario' : ' usuarios') })), 'var(--es-in)', 'Todavía no hay datos.'))}
         </div>
         ${esTarjeta('Países', 'Usuarios de siempre, y lo que pasó en este periodo', esTabla(['País', 'Usuarios', 'Nuevos', 'Encuestas', `Generó (${ES.moneda})`], paises.map(p => `<tr><td>${escapeHtml(esPais(p.pais))}</td><td>${esN(p.total)}</td><td>${esN(p.nuevos)}</td><td>${esN(p.completas)}</td><td>${esD(esJunta(0, p.usd))}</td></tr>`)) + (d.paises.length > 12 ? `<p class="es-sub">Y ${d.paises.length - 12} países más.</p>` : ''))}
