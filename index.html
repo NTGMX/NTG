@@ -7,6 +7,17 @@
         (function () {
             try {
                 var p = new URLSearchParams(location.search);
+                var ref = (document.referrer || '').indexOf('android-app://com.netgamermx.app') === 0;
+                var solo = window.matchMedia && matchMedia('(display-mode: standalone)').matches;
+                var android = (navigator.userAgent || '').indexOf('Android') >= 0;
+                if (android && (ref || (p.get('app') === 'android' && solo))) sessionStorage.setItem('ng_app_play', '1');
+            } catch (e) {}
+        })();
+    </script>
+    <script>
+        (function () {
+            try {
+                var p = new URLSearchParams(location.search);
                 if (p.get('app') === 'android' || (document.referrer || '').indexOf('android-app://com.netgamermx.app') === 0) sessionStorage.setItem('ng_app_android', '1');
                 if (p.has('app')) {
                     p.delete('app');
@@ -87,6 +98,133 @@
     <title>NetGamer · Contesta encuestas y gana dinero real</title>
     <meta name="description" content="Gana NetCoins contestando encuestas, leyendo noticias y completando ofertas, y canjéalos por PayPal o SPEI. Registro gratis. Solo mayores de 18 años.">
     <meta name="theme-color" content="#020617">
+    <style>
+        .nr-tarjeta { position: relative; margin-top: 1rem; border-radius: 20px; padding: 16px 14px 14px; background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(245,158,11,.28), transparent 60%), linear-gradient(150deg, #2a1d06, #111827 72%); border: 1px solid rgba(251,191,36,.55); box-shadow: 0 12px 28px -12px rgba(245,158,11,.55); color: #e2e8f0; font-family: inherit; }
+        .nr-tarjeta.nr-hecho { background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(16,185,129,.25), transparent 60%), linear-gradient(150deg, #062a22, #111827 72%); border-color: rgba(52,211,153,.5); box-shadow: none; }
+        .nr-tarjeta.nr-perdida { background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(245,158,11,.2), transparent 60%), linear-gradient(150deg, #2a0f14, #111827 72%); border-color: rgba(248,113,113,.5); }
+        .nr-cinta { position: absolute; top: -10px; left: 14px; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, #fde047, #f59e0b); color: #1c1917; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; box-shadow: 0 4px 10px rgba(245,158,11,.45); }
+        .nr-hecho .nr-cinta { background: #10b981; color: #052e2b; box-shadow: none; }
+        .nr-perdida .nr-cinta { background: #f87171; color: #450a0a; box-shadow: none; }
+        .nr-fila { display: flex; align-items: center; gap: 12px; }
+        .nr-cofre { width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center; border-radius: 16px; background: radial-gradient(circle at 50% 40%, rgba(253,224,71,.35), transparent 70%); font-size: 30px; }
+        .nr-hecho .nr-cofre { background: radial-gradient(circle, rgba(16,185,129,.3), transparent 70%); }
+        .nr-cofre svg, .nr-grande svg { width: 100%; height: 100%; display: block; }
+        .nr-cofre svg { width: 52px; height: 52px; }
+        .nr-late svg { animation: nrLate 1.6s ease-in-out infinite; }
+        @keyframes nrLate { 0%, 100% { transform: scale(1) rotate(0); } 10% { transform: scale(1.08) rotate(-6deg); } 20% { transform: scale(1.08) rotate(6deg); } 30% { transform: scale(1) rotate(0); } }
+        .nr-txt { flex: 1; min-width: 0; }
+        .nr-txt b { display: block; font-size: 15.5px; font-weight: 900; color: #fff; line-height: 1.25; }
+        .nr-txt small { display: block; margin-top: 3px; font-size: 12px; color: #fde68a; font-weight: 600; line-height: 1.4; }
+        .nr-hecho .nr-txt small { color: #a7f3d0; }
+        .nr-perdida .nr-txt small { color: #fecaca; }
+        .nr-barra { margin-top: 12px; height: 9px; border-radius: 9px; background: rgba(15,23,42,.8); border: 1px solid #3f3214; overflow: hidden; }
+        .nr-barra i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #f59e0b, #fde047); }
+        .nr-dias { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; font-weight: 700; color: #94a3b8; }
+        .nr-dias b { color: #fde047; }
+        .nr-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; border: 0; border-radius: 13px; padding: 13px; font-size: 14.5px; font-weight: 900; color: #1c1917; background: linear-gradient(135deg, #fde047, #f59e0b); box-shadow: 0 10px 22px -10px rgba(245,158,11,.95); cursor: pointer; font-family: inherit; transition: filter .15s, transform .15s; }
+        .nr-btn:hover { filter: brightness(1.06); }
+        .nr-btn:active { transform: scale(.98); }
+        .nr-btn.nr-gris { background: #1e293b; color: #cbd5e1; box-shadow: none; border: 1px solid #334155; cursor: default; }
+        .nr-btn.nr-gris b { color: #fff; margin-left: 4px; font-variant-numeric: tabular-nums; }
+        .nr-ver { display: block; width: 100%; margin-top: 8px; border: 0; background: none; color: #fbbf24; font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; padding: 4px; }
+        .nr-btn:focus-visible, .nr-ver:focus-visible, .nr-x:focus-visible { outline: 2px solid #fde047; outline-offset: 2px; }
+        html.nr-bloqueo, html.nr-bloqueo body { overflow: hidden !important; }
+        .nr-capa { position: fixed; inset: 0; z-index: 9465; display: flex; align-items: flex-end; justify-content: center; background: rgba(2,6,23,.75); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: nrAparece .2s ease; font-family: inherit; }
+        .nr-capa.nr-centro { align-items: center; padding: 18px; }
+        @keyframes nrAparece { from { opacity: 0; } to { opacity: 1; } }
+        .nr-capa *, .nr-capa *::before, .nr-capa *::after { box-sizing: border-box; }
+        .nr-hoja { position: relative; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; border-radius: 26px 26px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); background: #0f172a; border: 1px solid rgba(251,191,36,.4); border-bottom: 0; color: #e2e8f0; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: nrHoja .35s cubic-bezier(.2,1,.4,1); }
+        @keyframes nrHoja { from { transform: translateY(100%); } to { transform: none; } }
+        .nr-centro .nr-hoja { max-width: 400px; border-radius: 24px; border-bottom: 1px solid rgba(251,191,36,.4); text-align: center; padding: 26px 18px 18px; overflow: hidden; animation: nrZoom .4s cubic-bezier(.2,1.4,.4,1); }
+        @keyframes nrZoom { from { transform: translateY(18px) scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
+        @media (min-width: 641px) { .nr-capa { align-items: center; padding: 20px; } .nr-hoja { border-radius: 24px; border-bottom: 1px solid rgba(251,191,36,.4); } }
+        .nr-agarre { width: 44px; height: 5px; border-radius: 9px; background: #334155; margin: -2px auto 12px; }
+        .nr-centro .nr-agarre { display: none; }
+        .nr-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 15px; line-height: 1; cursor: pointer; font-family: inherit; z-index: 2; }
+        .nr-hoja h3 { margin: 0; padding-right: 40px; font-size: 19px; font-weight: 900; color: #fff; line-height: 1.25; }
+        .nr-centro .nr-hoja h3 { padding: 0; margin-top: 12px; font-size: 22px; }
+        .nr-sub { margin: 4px 0 0; font-size: 12.5px; color: #94a3b8; line-height: 1.5; }
+        .nr-sub b { color: #fde047; }
+        .nr-centro .nr-dias { text-align: left; }
+        .nr-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+        .nr-dia { position: relative; border-radius: 14px; padding: 8px 4px 7px; text-align: center; background: #111827; border: 1px solid #1f2a44; }
+        .nr-dia svg { width: 34px; height: 34px; display: block; margin: 0 auto; }
+        .nr-dia span { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #94a3b8; }
+        .nr-dia.nr-ok { background: rgba(16,185,129,.08); border-color: rgba(52,211,153,.45); }
+        .nr-dia.nr-ok svg, .nr-dia.nr-perdido svg { opacity: .3; filter: grayscale(.6); }
+        .nr-dia.nr-perdido { background: rgba(239,68,68,.07); border-color: rgba(248,113,113,.45); }
+        .nr-dia.nr-perdido span { color: #f87171; }
+        .nr-marca { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 11px; display: grid; place-items: center; box-shadow: 0 0 0 3px #0f172a; }
+        .nr-ok .nr-marca { background: #10b981; }
+        .nr-perdido .nr-marca { background: #ef4444; }
+        .nr-dia.nr-hoy { background: radial-gradient(circle at 50% 35%, rgba(253,224,71,.3), transparent 70%), #1c1606; border: 2px solid #fbbf24; box-shadow: 0 0 18px -2px rgba(251,191,36,.7); }
+        .nr-dia.nr-hoy span { color: #fde047; }
+        .nr-dia.nr-hoy svg { animation: nrLate 1.6s ease-in-out infinite; }
+        .nr-dia.nr-bloq svg { opacity: .28; filter: grayscale(1); }
+        .nr-dia.nr-bloq span { color: #475569; }
+        .nr-dia.nr-ultimo { border-color: rgba(167,139,250,.6); }
+        .nr-leyenda { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; margin-top: 10px; font-size: 11px; color: #94a3b8; }
+        .nr-leyenda i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+        .nr-nota { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.5; color: #fde68a; background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.3); border-radius: 12px; padding: 10px 12px; text-align: left; }
+        .nr-nota b { color: #fbbf24; }
+        .nr-grande { width: 110px; height: 110px; margin: 0 auto; display: grid; place-items: center; border-radius: 30px; background: radial-gradient(circle, rgba(253,224,71,.35), transparent 70%); }
+        .nr-grande svg { width: 104px; height: 104px; animation: nrLate 1.6s ease-in-out infinite; }
+        .nr-brillo { position: absolute; left: -20%; right: -20%; top: -150px; height: 300px; background: radial-gradient(closest-side, rgba(245,158,11,.38), transparent); pointer-events: none; }
+        .nr-centro .nr-hoja > *:not(.nr-brillo):not(.nr-x) { position: relative; }
+        .nr-fuego { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px; border-radius: 999px; background: rgba(249,115,22,.15); border: 1px solid rgba(249,115,22,.45); color: #fdba74; font-size: 13px; font-weight: 900; }
+        .nr-trofeo { font-size: 64px; line-height: 1; }
+        .nr-total { margin-top: 10px; font-size: 30px; font-weight: 900; color: #fbbf24; }
+        .nr-total small { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-top: 4px; }
+        .nr-tarde { background: none; border: 0; color: #94a3b8; font-size: 12.5px; font-weight: 800; margin-top: 8px; padding: 6px; cursor: pointer; font-family: inherit; }
+    </style>
+    <style>
+        .ngt-tarjeta { position: relative; margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 14px 14px; border-radius: 18px; background: radial-gradient(ellipse 70% 130% at 100% 0%, rgba(16,185,129,.22), transparent 60%), linear-gradient(135deg, #0f2a2a, #111827 70%); border: 1px solid rgba(52,211,153,.5); box-shadow: 0 10px 26px rgba(0,0,0,.28); color: #e2e8f0; font-family: inherit; }
+        .ngt-tarjeta[hidden] { display: none; }
+        .ngt-oro { flex-basis: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(253,224,71,.14), rgba(245,158,11,.06)); border: 1px solid rgba(251,191,36,.5); text-align: left; }
+        .ngt-oro-cofre { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; font-size: 26px; }
+        .ngt-oro-cofre svg { width: 40px; height: 40px; display: block; animation: ngtLate 1.6s ease-in-out infinite; }
+        @keyframes ngtLate { 0%, 100% { transform: scale(1) rotate(0); } 10% { transform: scale(1.08) rotate(-6deg); } 20% { transform: scale(1.08) rotate(6deg); } 30% { transform: scale(1) rotate(0); } }
+        .ngt-oro b { display: block; font-size: 13.5px; font-weight: 900; color: #fde047; line-height: 1.3; }
+        .ngt-oro span { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: #fde68a; }
+        .ngt-oro em { font-style: normal; font-weight: 900; color: #fbbf24; white-space: nowrap; }
+        .ngt-hoja .ngt-oro { margin-top: 12px; }
+        .ngt-cinta { position: absolute; top: -10px; left: 14px; padding: 3px 9px; border-radius: 999px; background: #10b981; color: #052e2b; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; box-shadow: 0 4px 10px rgba(16,185,129,.4); }
+        .ngt-ico { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #10b981, #047857); display: grid; place-items: center; font-size: 24px; box-shadow: 0 8px 18px -6px rgba(16,185,129,.8); }
+        .ngt-txt { flex: 1; min-width: 0; padding-right: 22px; }
+        .ngt-txt b { display: block; color: #fff; font-size: 15px; font-weight: 800; line-height: 1.25; }
+        .ngt-txt small { display: block; color: #cbd5e1; font-size: 12px; margin-top: 4px; font-weight: 600; line-height: 1.4; }
+        .ngt-btn { flex-basis: 100%; border: 0; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 18px -8px rgba(16,185,129,.95); white-space: nowrap; cursor: pointer; font-family: inherit; transition: filter .15s, transform .15s; }
+        .ngt-btn:hover { filter: brightness(1.1); }
+        .ngt-btn:active { transform: scale(.97); }
+        .ngt-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 9px; background: transparent; color: #94a3b8; font-size: 15px; line-height: 1; cursor: pointer; font-family: inherit; }
+        .ngt-x:hover { color: #fff; background: rgba(148,163,184,.15); }
+        .ngt-btn:focus-visible, .ngt-x:focus-visible, .ngt-ir:focus-visible, .ngt-ok:focus-visible, .ngt-cerrar:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; }
+        @media (max-width: 359px) { .ngt-tarjeta { gap: 10px; padding: 15px 12px 13px; } .ngt-ico { width: 42px; height: 42px; font-size: 21px; } }
+        html.ngt-bloqueo, html.ngt-bloqueo body { overflow: hidden !important; }
+        .ngt-capa { position: fixed; inset: 0; z-index: 9470; display: flex; align-items: flex-end; justify-content: center; background: rgba(2,6,23,.72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: ngtAparece .2s ease; font-family: inherit; }
+        @keyframes ngtAparece { from { opacity: 0; } to { opacity: 1; } }
+        .ngt-capa *, .ngt-capa *::before, .ngt-capa *::after { box-sizing: border-box; }
+        .ngt-hoja { position: relative; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: #0f172a; border: 1px solid rgba(52,211,153,.4); border-bottom: 0; border-radius: 26px 26px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); color: #e2e8f0; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: ngtHoja .35s cubic-bezier(.2,1,.4,1); }
+        @keyframes ngtHoja { from { transform: translateY(100%); } to { transform: none; } }
+        @media (min-width: 641px) { .ngt-capa { align-items: center; padding: 20px; } .ngt-hoja { border-bottom: 1px solid rgba(52,211,153,.4); border-radius: 24px; } }
+        .ngt-agarre { width: 44px; height: 5px; border-radius: 9px; background: #334155; margin: -4px auto 14px; }
+        .ngt-cerrar { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 15px; line-height: 1; cursor: pointer; font-family: inherit; }
+        .ngt-hoja h2 { margin: 0; padding-right: 44px; font-size: 19px; font-weight: 900; color: #fff; line-height: 1.25; }
+        .ngt-hoja > p { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+        .ngt-pasos { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+        .ngt-paso { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #111827; border: 1px solid #1f2a44; transition: border-color .2s, background .2s; }
+        .ngt-paso.ngt-hecho { border-color: rgba(52,211,153,.55); background: rgba(16,185,129,.08); }
+        .ngt-num { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: #334155; color: #fff; font-size: 14px; font-weight: 900; display: grid; place-items: center; }
+        .ngt-paso.ngt-hecho .ngt-num { background: #10b981; }
+        .ngt-paso-txt { flex: 1; min-width: 0; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+        .ngt-paso-txt b { display: block; color: #fff; font-size: 14.5px; font-weight: 800; }
+        .ngt-ir { flex-shrink: 0; min-width: 92px; text-align: center; text-decoration: none; border-radius: 12px; padding: 11px 12px; font-size: 13.5px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 18px -8px rgba(16,185,129,.95); }
+        .ngt-paso.ngt-hecho .ngt-ir { background: #1e293b; box-shadow: none; color: #6ee7b7; border: 1px solid rgba(52,211,153,.4); }
+        .ngt-nota { margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.5; color: #fde68a; background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.3); border-radius: 12px; padding: 10px 12px; }
+        .ngt-nota b { color: #fbbf24; }
+        .ngt-ok { width: 100%; margin-top: 16px; border: 0; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 900; color: #fff; background: #1e293b; border: 1px solid #334155; cursor: pointer; font-family: inherit; }
+        .ngt-ok:hover { background: #273449; }
+    </style>
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="application-name" content="NetGamer">
@@ -6325,6 +6463,8 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 iniciarEncuestasDisponibles();
                 setTimeout(() => avisoRechazo.revisar(), 1500);
                 setTimeout(revisarCanjesEntregados, 1800);
+                setTimeout(() => { if (window.rachaNG) rachaNG.iniciar(); }, 400);
+                setTimeout(() => { if (window.testersNG) testersNG.pintar(); }, 300);
                 setTimeout(() => { if (window.misionesNG) misionesNG.iniciar(); }, 0);
                 setTimeout(() => { if (window.canjeNG) canjeNG.iniciar(); }, 0);
                 setTimeout(() => { if (window.appNG) appNG.accesos(); }, 0);
@@ -8949,8 +9089,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 capa.setAttribute('aria-modal', 'true');
                 capa.setAttribute('aria-labelledby', 'cx-tit');
                 capa.dataset.id = c.id;
+                capa._esp = c.pedir ? c : null;
                 capa.innerHTML = '<div class="cx-rayos"></div><div class="cx-halo"></div><button class="cx-cerrar" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>'
-                    + '<div class="cx-titulo"><small>' + (c.nuevo ? 'Misión completada' : 'Cofre por abrir') + '</small><h2 id="cx-tit">' + (c.nuevo ? '¡Ganaste un cofre de ' + tipo + '!' : 'Tu cofre de ' + tipo + ' te espera') + '</h2><p>Toca el cofre para abrirlo</p></div>'
+                    + '<div class="cx-titulo"><small>' + (c.titulo || (c.nuevo ? 'Misión completada' : 'Cofre por abrir')) + '</small><h2 id="cx-tit">' + (c.subtitulo || (c.nuevo ? '¡Ganaste un cofre de ' + tipo + '!' : 'Tu cofre de ' + tipo + ' te espera')) + '</h2><p>Toca el cofre para abrirlo</p></div>'
                     + '<button class="cx-cofre" type="button" aria-label="Abrir cofre de ' + tipo + '">' + cofre3D(tipo, reduce() ? '' : 'c3d-flota') + '<span class="cx-haz"></span></button>'
                     + '<div class="cx-toca"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>Toca para abrir</div>'
                     + '<div class="cx-ruleta"><div class="cx-visor"><div class="cx-marca"></div><div class="cx-tira"></div></div></div>'
@@ -8994,7 +9135,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 capa.querySelector('.cx-cerrar').style.visibility = 'hidden';
                 c3.classList.remove('c3d-flota');
                 c3.style.transform = 'rotateX(-16deg) rotateY(-24deg)';
-                const pedido = (async () => { try { const { data, error } = await _supabase.rpc('cofre_mision_abrir', { p_id: c.id }); return error ? { error: 'red' } : data; } catch (e) { return { error: 'red' }; } })();
+                const pedido = c.pedir ? Promise.resolve().then(c.pedir).catch(() => ({ error: 'red' })) : (async () => { try { const { data, error } = await _supabase.rpc('cofre_mision_abrir', { p_id: c.id }); return error ? { error: 'red' } : data; } catch (e) { return { error: 'red' }; } })();
                 const sacudir = () => c3.animate([{ transform: 'rotateX(-16deg) rotateY(-24deg)' }, { transform: 'rotateX(-16deg) rotateY(-30deg) rotateZ(-4deg) translateX(-6px)' }, { transform: 'rotateX(-16deg) rotateY(-18deg) rotateZ(4deg) translateX(6px)' }, { transform: 'rotateX(-16deg) rotateY(-30deg) rotateZ(-5deg) translateX(-7px)' }, { transform: 'rotateX(-16deg) rotateY(-18deg) rotateZ(5deg) translateX(7px)' }, { transform: 'rotateX(-16deg) rotateY(-24deg)' }], { duration: reduce() ? 1 : 520, easing: 'ease-in-out' }).finished;
                 await sacudir();
                 let res = null, vueltas = 0;
@@ -9002,7 +9143,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 while (res === null && vueltas < 40) { await Promise.race([listo, esperar(reduce() ? 300 : 0)]); if (res === null) { await sacudir(); vueltas++; } }
                 if (!capa) return;
                 if (!res || !res.ok) {
-                    const motivo = res && res.error === 'cuenta_bloqueada' ? 'Tu cuenta no puede abrir cofres en este momento.' : res && res.error === 'cofre_invalido' ? 'Este cofre ya no está disponible.' : 'No pudimos abrir tu cofre. Revisa tu conexión e intenta de nuevo; tu cofre sigue guardado.';
+                    const motivo = res && res.mensaje ? res.mensaje : res && res.error === 'cuenta_bloqueada' ? 'Tu cuenta no puede abrir cofres en este momento.' : res && res.error === 'cofre_invalido' ? 'Este cofre ya no está disponible.' : 'No pudimos abrir tu cofre. Revisa tu conexión e intenta de nuevo; tu cofre sigue guardado.';
                     const tit = capa.querySelector('.cx-titulo');
                     tit.querySelector('small').textContent = 'Algo salió mal';
                     tit.querySelector('h2').textContent = 'No se abrió el cofre';
@@ -9058,7 +9199,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 const r = capa.querySelector('.cx-ruleta');
                 r.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
                 setTimeout(() => { if (capa) r.style.display = 'none'; }, 300);
-                const mas = pendientesRestantes(id);
+                const mas = capa._esp ? 0 : pendientesRestantes(id);
                 const p = capa.querySelector('.cx-premio'); p.style.display = 'flex'; p.style.setProperty('--c', x.c);
                 p.innerHTML = '<div class="cx-premio-luz">' + moneda(x.c, 3) + '</div><div class="cx-rareza">' + x.r + (x.mayor ? ' · Premio mayor' : '') + '</div><div class="cx-mas">+' + fmt(x.nc) + ' <small>NC</small></div><div class="cx-eq">Equivale a <b>' + eq(x.nc) + '</b>. Ya están en tu saldo.</div>'
                     + '<div class="cx-acc">' + (mas ? '<button class="cx-sig" type="button"><i class="fa-solid fa-box-open" aria-hidden="true"></i>Abrir siguiente cofre (' + mas + ' más)</button>' : '') + '<button class="cx-ok" type="button">¡Genial!</button></div>';
@@ -9080,8 +9221,10 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
             function cerrar(sinRecargar) {
                 if (!capa) return;
+                const esp = capa._esp;
                 capa.remove(); capa = null;
                 document.documentElement.classList.remove('cx-bloqueo');
+                if (esp && esp.alCerrar) setTimeout(esp.alCerrar, 0);
                 document.removeEventListener('keydown', tecla, true);
                 if (!sinRecargar) { cargar(); if (cola.length) setTimeout(() => intentarMostrar(), 600); }
             }
@@ -9118,7 +9261,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             }
 
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enlazar, { once: true }); else enlazar();
-            window.misionesNG = { iniciar, cargar, abrirPendiente, cerrar };
+            window.misionesNG = { iniciar, cargar, abrirPendiente, cerrar, mini, abrirEspecial: c => mostrar(Object.assign({ id: 'especial', tipo: 'oro', nuevo: true }, c)) };
         })();
 
 
@@ -13953,6 +14096,326 @@ document.addEventListener('DOMContentLoaded', () => {
         regresarAlLanding = function () { irALogin(); };
         new MutationObserver(abrirCuenta).observe(portada, { attributes: true, attributeFilter: ['class'] });
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', abrirCuenta); else abrirCuenta();
+    })();
+</script>
+<script>
+    (function () {
+        var GRUPO = "https://groups.google.com/g/netgamer-testers";
+        var PRUEBA = "https://play.google.com/apps/testing/com.netgamermx.app";
+        var TIENDA = "https://play.google.com/store/apps/details?id=com.netgamermx.app";
+        var LLAVE_CERRADO = 'ng-testers-cerrado';
+        var LLAVE_PASOS = 'ng-testers-pasos';
+        var ua = navigator.userAgent || '';
+        var capa = null, focoPrevio = null;
+
+        function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function esAndroid() { return ua.indexOf('Android') >= 0; }
+        function enAppPlay() { return document.documentElement.classList.contains('ng-app-android'); }
+        function hayUsuario() { try { return !!currentUser; } catch (e) { return false; } }
+        function pasosHechos() { var v = leer(LLAVE_PASOS) || ''; return v.split(',').filter(function (x) { return x !== ''; }); }
+        function marcar(n) { var p = pasosHechos(); if (p.indexOf(String(n)) < 0) { p.push(String(n)); guardar(LLAVE_PASOS, p.join(',')); } }
+        function cofreOro() { return window.misionesNG && misionesNG.mini ? misionesNG.mini('oro') : '🎁'; }
+        function toca() { return esAndroid() && !enAppPlay() && hayUsuario() && leer(LLAVE_CERRADO) !== '1'; }
+
+        function pintar() {
+            var t = document.getElementById('ngt-tarjeta');
+            if (!toca()) { if (t) t.remove(); return; }
+            if (t) return;
+            var saldo = document.getElementById('ng-saldo');
+            if (!saldo || !saldo.parentNode) return;
+            t = document.createElement('section');
+            t.id = 'ngt-tarjeta';
+            t.className = 'ngt-tarjeta';
+            t.setAttribute('aria-label', 'Prueba la app de NetGamer');
+            t.innerHTML = '<span class="ngt-cinta">NUEVO · APP ANDROID</span>'
+                + '<span class="ngt-ico" aria-hidden="true">📱</span>'
+                + '<div class="ngt-txt"><b>Prueba la app de NetGamer</b><small>Sé de los primeros. Es tu misma cuenta con tus mismas NetCoins.</small></div>'
+                + '<div class="ngt-oro"><span class="ngt-oro-cofre">' + cofreOro() + '</span><div><b>Cofres de oro diarios en la app</b><span>Ábrela cada día y gana premios de 1,000 hasta <em>1,000,000 NC</em></span></div></div>'
+                + '<button type="button" class="ngt-btn" data-ngt="abrir">Quiero probarla</button>'
+                + '<button type="button" class="ngt-x" data-ngt="x" aria-label="Cerrar y no volver a mostrar">✕</button>';
+            t.querySelector('[data-ngt="abrir"]').onclick = abrir;
+            t.querySelector('[data-ngt="x"]').onclick = function () {
+                guardar(LLAVE_CERRADO, '1');
+                t.remove();
+                if (typeof mostrarNotificacion === 'function') mostrarNotificacion('Listo, ya no te lo volvemos a mostrar.', 'info');
+            };
+            var ini = document.getElementById('nga-inicio');
+            var ancla = ini && ini.parentNode === saldo.parentNode ? ini : saldo;
+            ancla.after(t);
+        }
+
+        function paso(n, titulo, texto, link, boton) {
+            var hecho = pasosHechos().indexOf(String(n)) >= 0;
+            return '<li class="ngt-paso' + (hecho ? ' ngt-hecho' : '') + '" data-paso="' + n + '">'
+                + '<span class="ngt-num">' + (hecho ? '✓' : n) + '</span>'
+                + '<div class="ngt-paso-txt"><b>' + titulo + '</b>' + texto + '</div>'
+                + '<a class="ngt-ir" href="' + link + '" target="_blank" rel="noopener" data-paso="' + n + '">' + (hecho ? 'Otra vez' : boton) + '</a></li>';
+        }
+
+        function abrir() {
+            if (capa) return;
+            focoPrevio = document.activeElement;
+            capa = document.createElement('div');
+            capa.className = 'ngt-capa';
+            capa.innerHTML = '<div class="ngt-hoja" role="dialog" aria-modal="true" aria-labelledby="ngt-tit">'
+                + '<div class="ngt-agarre"></div>'
+                + '<button type="button" class="ngt-cerrar" data-ngt="cerrar" aria-label="Cerrar">✕</button>'
+                + '<h2 id="ngt-tit">Prueba la app en 3 pasos</h2>'
+                + '<p>Toma menos de 1 minuto. Haz los pasos en orden.</p>'
+                + '<div class="ngt-oro"><span class="ngt-oro-cofre">' + cofreOro() + '</span><div><b>Te esperan 15 cofres de oro</b><span>Uno cada día que entres a la app. Cada uno da de 1,000 hasta <em>1,000,000 NC</em>.</span></div></div>'
+                + '<ol class="ngt-pasos">'
+                + paso(1, 'Únete al grupo', 'Toca <b style="display:inline;font-size:inherit">Unirse al grupo</b>.', GRUPO, 'Unirme')
+                + paso(2, 'Activa la prueba', 'Toca <b style="display:inline;font-size:inherit">Convertirse en tester</b>.', PRUEBA, 'Activar')
+                + paso(3, 'Descarga la app', 'Toca <b style="display:inline;font-size:inherit">Instalar</b> y entra con tu cuenta.', TIENDA, 'Descargar')
+                + '</ol>'
+                + '<div class="ngt-nota"><span>⚠️ Usa el <b>mismo Gmail</b> que tienes en tu Play Store.</span><span>📌 Déjala instalada <b>al menos 14 días</b>. Así nos ayudas a que la app salga para todos.</span></div>'
+                + '<button type="button" class="ngt-ok" data-ngt="cerrar">Listo</button>'
+                + '</div>';
+            capa.addEventListener('click', function (e) {
+                var a = e.target.closest ? e.target.closest('a[data-paso]') : null;
+                if (a) {
+                    var n = a.getAttribute('data-paso');
+                    marcar(n);
+                    var li = a.closest('li');
+                    if (li) { li.classList.add('ngt-hecho'); li.querySelector('.ngt-num').textContent = '✓'; }
+                    setTimeout(function () { a.textContent = 'Otra vez'; }, 400);
+                    return;
+                }
+                if (e.target === capa || (e.target.closest && e.target.closest('[data-ngt="cerrar"]'))) cerrar();
+            });
+            document.addEventListener('keydown', tecla);
+            document.documentElement.classList.add('ngt-bloqueo');
+            document.body.appendChild(capa);
+            var primero = capa.querySelector('.ngt-cerrar');
+            if (primero) primero.focus();
+        }
+        function tecla(e) { if (e.key === 'Escape') cerrar(); }
+        function cerrar() {
+            if (!capa) return;
+            capa.remove();
+            capa = null;
+            document.removeEventListener('keydown', tecla);
+            document.documentElement.classList.remove('ngt-bloqueo');
+            if (focoPrevio && focoPrevio.focus) { try { focoPrevio.focus(); } catch (e) {} }
+        }
+
+        window.testersNG = { pintar: pintar, abrir: abrir };
+    })();
+</script>
+<script>
+    (function () {
+        var estado = null, capa = null, focoPrevio = null, reloj = null, diferencia = 0, pidiendo = null, popupIntento = 0;
+        var TOTAL = 15;
+        function enApp() { try { return sessionStorage.getItem('ng_app_play') === '1'; } catch (e) { return false; } }
+        function uid() { try { return currentUser ? currentUser.id : null; } catch (e) { return null; } }
+        function cofre() { return window.misionesNG && misionesNG.mini ? misionesNG.mini('oro') : '🎁'; }
+        function fmt(n) { return Number(n).toLocaleString('es-MX'); }
+        function hoyMX() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date(Date.now() + diferencia)); } catch (e) { return new Date().toDateString(); } }
+        function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function abiertos() { return estado && estado.abiertos ? estado.abiertos.map(Number) : []; }
+        function perdidos() { var a = abiertos(), r = []; if (!estado || !estado.iniciada) return r; for (var d = 1; d < estado.dia; d++) if (a.indexOf(d) < 0) r.push(d); return r; }
+
+        async function cargar() {
+            if (!enApp() || !uid() || typeof _supabase === 'undefined') return null;
+            if (pidiendo) return pidiendo;
+            var quien = uid();
+            pidiendo = (async function () {
+                try {
+                    var r = await _supabase.rpc('racha_app_estado');
+                    if (!r.error && r.data && r.data.ok && uid() === quien) {
+                        estado = r.data;
+                        if (estado.ahora) diferencia = Date.parse(estado.ahora) - Date.now();
+                    }
+                } catch (e) {}
+                pidiendo = null;
+                return estado;
+            })();
+            return pidiendo;
+        }
+
+        function barra(abiertosN, dia, quedan) {
+            return '<div class="nr-barra"><i style="width:' + Math.round(abiertosN / TOTAL * 100) + '%"></i></div><div class="nr-dias"><span>Día <b>' + dia + '</b> de ' + TOTAL + '</span><span>' + quedan + (quedan === 1 ? ' cofre' : ' cofres') + ' por ganar</span></div>';
+        }
+        function quedan() { var dia = estado.iniciada ? estado.dia : 1; return TOTAL - dia + 1 - (estado.reclamado_hoy ? 1 : 0); }
+        function falta() {
+            if (!estado || !estado.reinicio) return '--:--:--';
+            var f = Math.max(0, Math.floor((Date.parse(estado.reinicio) - (Date.now() + diferencia)) / 1000));
+            function d2(n) { return (n < 10 ? '0' : '') + n; }
+            return d2(Math.floor(f / 3600)) + ':' + d2(Math.floor(f % 3600 / 60)) + ':' + d2(f % 60);
+        }
+
+        function pintar() {
+            var t = document.getElementById('nr-tarjeta');
+            if (!enApp() || !uid() || !estado || estado.terminada) { if (t) t.remove(); pararReloj(); return; }
+            var saldo = document.getElementById('ng-saldo');
+            if (!saldo || !saldo.parentNode) return;
+            if (!t) {
+                t = document.createElement('section');
+                t.id = 'nr-tarjeta';
+                t.setAttribute('aria-label', 'Racha de la app');
+                saldo.after(t);
+            }
+            var dia = estado.iniciada ? estado.dia : 1;
+            var nAb = abiertos().length;
+            var per = perdidos();
+            var ayer = estado.iniciada && dia > 1 && per.indexOf(dia - 1) >= 0;
+            if (estado.reclamado_hoy) {
+                t.className = 'nr-tarjeta nr-hecho';
+                t.innerHTML = '<span class="nr-cinta">✓ RECLAMADO HOY</span><div class="nr-fila"><span class="nr-cofre" aria-hidden="true">✅</span><div class="nr-txt"><b>¡Listo! Ya abriste tu cofre del día ' + dia + '</b><small>Tu cofre del día ' + (dia + 1) + ' sale a las <b style="display:inline;font-size:inherit;color:#fff">12:00 de la noche</b>.</small></div></div>'
+                    + barra(nAb, dia, quedan())
+                    + '<div class="nr-btn nr-gris" role="timer"><i class="fa-regular fa-clock" aria-hidden="true"></i>Nuevo cofre en <b class="nr-cuenta">' + falta() + '</b></div>'
+                    + '<button type="button" class="nr-ver" data-nr="cal">Ver mis 15 días <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+                iniciarReloj();
+            } else {
+                t.className = 'nr-tarjeta' + (ayer ? ' nr-perdida' : '');
+                t.innerHTML = '<span class="nr-cinta">' + (ayer ? '💔 COFRE PERDIDO' : '🔥 RACHA DE LA APP') + '</span><div class="nr-fila"><span class="nr-cofre nr-late">' + cofre() + '</span><div class="nr-txt">'
+                    + (ayer ? '<b>Ayer no entraste a la app</b><small>Perdiste el cofre del día ' + (dia - 1) + ', pero tu racha sigue. ¡Hoy toca el del día ' + dia + '!</small>' : '<b>¡Tu cofre de oro de hoy está listo!</b><small>Día ' + dia + ' de ' + TOTAL + ' · Entra a la app cada día y gana un cofre.</small>')
+                    + '</div></div>' + barra(nAb, dia, quedan())
+                    + '<button type="button" class="nr-btn" data-nr="abrir"><i class="fa-solid fa-box-open" aria-hidden="true"></i>Reclamar cofre ' + (ayer ? 'del día ' + dia : 'de oro') + '</button>'
+                    + '<button type="button" class="nr-ver" data-nr="cal">Ver mis 15 días <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+                pararReloj();
+            }
+            var b = t.querySelector('[data-nr="abrir"]'); if (b) b.onclick = abrirCofre;
+            t.querySelector('[data-nr="cal"]').onclick = abrirCalendario;
+        }
+
+        function iniciarReloj() {
+            if (reloj) return;
+            reloj = setInterval(function () {
+                var es = document.querySelectorAll('.nr-cuenta');
+                if (!es.length) { pararReloj(); return; }
+                var txt = falta();
+                for (var i = 0; i < es.length; i++) es[i].textContent = txt;
+                if (txt === '00:00:00') { pararReloj(); setTimeout(function () { cargar().then(function () { pintar(); revisarPopup(); }); }, 1500); }
+            }, 1000);
+        }
+        function pararReloj() { if (reloj) { clearInterval(reloj); reloj = null; } }
+
+        function abrirCapa(clase, html) {
+            cerrarCapa();
+            focoPrevio = document.activeElement;
+            capa = document.createElement('div');
+            capa.className = 'nr-capa ' + (clase || '');
+            capa.innerHTML = html;
+            capa.addEventListener('click', function (e) {
+                if (e.target === capa || (e.target.closest && e.target.closest('[data-nr="cerrar"]'))) { cerrarCapa(); return; }
+                if (e.target.closest && e.target.closest('[data-nr="abrir"]')) { cerrarCapa(); abrirCofre(); }
+            });
+            document.addEventListener('keydown', tecla);
+            document.documentElement.classList.add('nr-bloqueo');
+            document.body.appendChild(capa);
+            var f = capa.querySelector('.nr-btn') || capa.querySelector('.nr-x');
+            if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 60);
+        }
+        function tecla(e) { if (e.key === 'Escape') cerrarCapa(); }
+        function cerrarCapa() {
+            if (!capa) return;
+            capa.remove(); capa = null;
+            document.removeEventListener('keydown', tecla);
+            document.documentElement.classList.remove('nr-bloqueo');
+            if (focoPrevio && focoPrevio.focus) { try { focoPrevio.focus({ preventScroll: true }); } catch (e) {} }
+        }
+
+        function calendario() {
+            var dia = estado.iniciada ? estado.dia : 1, a = abiertos(), per = perdidos(), h = '<div class="nr-cal">';
+            for (var d = 1; d <= TOTAL; d++) {
+                var cls = a.indexOf(d) >= 0 ? 'nr-ok' : per.indexOf(d) >= 0 ? 'nr-perdido' : d === dia ? 'nr-hoy' : 'nr-bloq';
+                var marca = cls === 'nr-ok' ? '<span class="nr-marca"><i class="fa-solid fa-check" aria-hidden="true"></i></span>' : cls === 'nr-perdido' ? '<span class="nr-marca"><i class="fa-solid fa-xmark" aria-hidden="true"></i></span>' : '';
+                var etiqueta = cls === 'nr-hoy' ? 'HOY' : cls === 'nr-perdido' ? 'Perdido' : 'Día ' + d;
+                h += '<div class="nr-dia ' + cls + (d === TOTAL ? ' nr-ultimo' : '') + '" aria-label="Día ' + d + ': ' + (cls === 'nr-ok' ? 'abierto' : cls === 'nr-perdido' ? 'perdido' : cls === 'nr-hoy' ? 'hoy' : 'próximo') + '">' + cofre() + marca + '<span>' + etiqueta + '</span></div>';
+            }
+            return h + '</div><div class="nr-leyenda"><span><i style="background:#10b981"></i>Abierto</span><span><i style="background:#fbbf24"></i>Hoy</span>' + (per.length ? '<span><i style="background:#ef4444"></i>Perdido</span>' : '') + '<span><i style="background:#475569"></i>Próximos</span></div>';
+        }
+
+        function abrirCalendario() {
+            if (!estado) return;
+            var dia = estado.iniciada ? estado.dia : 1;
+            abrirCapa('', '<div class="nr-hoja" role="dialog" aria-modal="true" aria-labelledby="nr-tit"><div class="nr-agarre"></div><button type="button" class="nr-x" data-nr="cerrar" aria-label="Cerrar">✕</button>'
+                + '<h3 id="nr-tit">🔥 Racha de la app</h3><p class="nr-sub">Entra a la app de NetGamer cada día y abre 1 cofre de oro. Son ' + TOTAL + ' días.</p>'
+                + calendario()
+                + '<div class="nr-nota"><span>🏆 Cada cofre da de 1,000 hasta <b>1,000,000 NC</b>.</span><span>🕛 Cada cofre nuevo sale a las <b>12:00 de la noche</b> (hora de México).</span><span>⏰ Si un día no entras, pierdes el cofre de ese día, pero tu racha sigue.</span></div>'
+                + (estado.reclamado_hoy ? '<button type="button" class="nr-btn nr-gris" data-nr="cerrar" style="cursor:pointer">Nuevo cofre en <b class="nr-cuenta">' + falta() + '</b></button>' : '<button type="button" class="nr-btn" data-nr="abrir"><i class="fa-solid fa-box-open" aria-hidden="true"></i>Reclamar cofre del día ' + dia + '</button>')
+                + '</div>');
+            if (estado.reclamado_hoy) iniciarReloj();
+        }
+
+        function otraVentana() {
+            var els = document.querySelectorAll('.cx-capa, .nga-capa, .ngt-capa, .nr-capa, .ngp-aviso, #vpn-aviso, #ng-vpn, .eng-capa, #splash-screen');
+            for (var i = 0; i < els.length; i++) { var cs = getComputedStyle(els[i]); if (cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) !== 0 && els[i].getClientRects().length) return true; }
+            return false;
+        }
+
+        function revisarPopup() {
+            if (!enApp() || !estado || estado.terminada || estado.reclamado_hoy) return;
+            var k = 'ng-racha-popup-' + uid();
+            if (leer(k) === hoyMX()) return;
+            if (document.hidden || otraVentana()) { if (popupIntento++ < 30) setTimeout(revisarPopup, 4000); return; }
+            guardar(k, hoyMX());
+            var dia = estado.iniciada ? estado.dia : 1;
+            var per = perdidos();
+            var ayer = estado.iniciada && dia > 1 && per.indexOf(dia - 1) >= 0;
+            abrirCapa('nr-centro', '<div class="nr-hoja" role="dialog" aria-modal="true" aria-labelledby="nr-tit"><div class="nr-brillo"></div><button type="button" class="nr-x" data-nr="cerrar" aria-label="Cerrar">✕</button>'
+                + '<div class="nr-grande">' + cofre() + '</div><h3 id="nr-tit">¡Tu cofre de oro te espera!</h3><div class="nr-fuego">🔥 Racha: día ' + dia + ' de ' + TOTAL + '</div>'
+                + '<p class="nr-sub" style="margin-top:10px">' + (ayer ? 'Ayer no entraste y perdiste ese cofre, pero tu racha sigue. ' : '') + 'Por entrar hoy a la app de NetGamer ganas <b>1 cofre de oro</b>. Cada noche a las 12 sale uno nuevo, hasta completar los ' + TOTAL + '.</p>'
+                + barra(abiertos().length, dia, quedan())
+                + '<button type="button" class="nr-btn" data-nr="abrir"><i class="fa-solid fa-box-open" aria-hidden="true"></i>Reclamar mi cofre</button><button type="button" class="nr-tarde" data-nr="cerrar">Más tarde</button></div>');
+        }
+
+        function celebrar() {
+            var n = abiertos().length;
+            abrirCapa('nr-centro', '<div class="nr-hoja" role="dialog" aria-modal="true" aria-labelledby="nr-tit"><div class="nr-brillo"></div><div class="nr-trofeo" aria-hidden="true">🏆</div><h3 id="nr-tit">¡Completaste tu racha!</h3>'
+                + '<p class="nr-sub">' + (n === TOTAL ? 'Abriste tus ' + TOTAL + ' cofres de oro.' : 'Abriste ' + n + ' de ' + TOTAL + ' cofres de oro.') + ' Gracias por usar la app de NetGamer.</p>'
+                + '<div class="nr-total">' + n + ' / ' + TOTAL + '<small>cofres de oro abiertos</small></div>'
+                + calendario() + '<button type="button" class="nr-btn" data-nr="cerrar">¡Genial!</button></div>');
+        }
+
+        var abriendo = false;
+        function abrirCofre() {
+            if (abriendo || !estado || estado.reclamado_hoy || estado.terminada) return;
+            if (!window.misionesNG || !misionesNG.abrirEspecial) { if (typeof mostrarNotificacion === 'function') mostrarNotificacion('No pudimos abrir tu cofre. Intenta de nuevo en un momento.', 'error'); return; }
+            abriendo = true;
+            var dia = estado.iniciada ? estado.dia : 1;
+            var terminaHoy = dia === TOTAL;
+            misionesNG.abrirEspecial({
+                tipo: 'oro',
+                titulo: '🔥 Racha de la app · Día ' + dia + ' de ' + TOTAL,
+                subtitulo: '¡Tu cofre de oro de hoy!',
+                pedir: async function () {
+                    try {
+                        var r = await _supabase.rpc('racha_app_abrir');
+                        if (r.error || !r.data) return { error: 'red' };
+                        var d = r.data;
+                        if (d.ok) return d;
+                        if (d.error === 'ya_reclamado') d.mensaje = 'Ya abriste tu cofre de hoy. El siguiente sale a las 12:00 de la noche.';
+                        else if (d.error === 'terminada') d.mensaje = 'Tu racha de ' + TOTAL + ' días ya terminó.';
+                        return d;
+                    } catch (e) { return { error: 'red' }; }
+                },
+                alCerrar: function () {
+                    abriendo = false;
+                    cargar().then(function () {
+                        pintar();
+                        if (terminaHoy && estado && estado.terminada) celebrar();
+                    });
+                }
+            });
+        }
+
+        async function iniciar() {
+            if (!enApp() || !uid()) return;
+            await cargar();
+            pintar();
+            setTimeout(revisarPopup, 2500);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden || !enApp() || !uid() || !estado) return;
+            if (estado.reinicio && Date.now() + diferencia >= Date.parse(estado.reinicio)) { popupIntento = 0; cargar().then(function () { pintar(); revisarPopup(); }); }
+        });
+
+        window.rachaNG = { iniciar: iniciar, cargar: cargar, pintar: pintar, calendario: abrirCalendario };
     })();
 </script>
 <script>
