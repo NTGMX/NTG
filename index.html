@@ -178,8 +178,17 @@
         .nr-tarde { background: none; border: 0; color: #94a3b8; font-size: 12.5px; font-weight: 800; margin-top: 8px; padding: 6px; cursor: pointer; font-family: inherit; }
     </style>
     <style>
-        .ngt-tarjeta { position: relative; margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 14px 14px; border-radius: 18px; background: radial-gradient(ellipse 70% 130% at 100% 0%, rgba(16,185,129,.22), transparent 60%), linear-gradient(135deg, #0f2a2a, #111827 70%); border: 1px solid rgba(52,211,153,.5); box-shadow: 0 10px 26px rgba(0,0,0,.28); color: #e2e8f0; font-family: inherit; }
-        .ngt-tarjeta[hidden] { display: none; }
+        .ngt-tarjeta { position: relative; margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 14px 14px; border-radius: 18px; background: radial-gradient(ellipse 70% 130% at 100% 0%, rgba(16,185,129,.22), transparent 60%), linear-gradient(135deg, #0f2a2a, #111827 70%); border: 1px solid rgba(52,211,153,.5); box-shadow: 0 10px 26px rgba(0,0,0,.28); color: #e2e8f0; font-family: inherit; }
+        .ngt-tarjeta.ngt-casi { background: radial-gradient(ellipse 70% 130% at 100% 0%, rgba(245,158,11,.22), transparent 60%), linear-gradient(135deg, #2a1f0a, #111827 70%); border-color: rgba(251,191,36,.55); }
+        .ngt-tarjeta.ngt-lista { background: radial-gradient(ellipse 70% 130% at 100% 0%, rgba(16,185,129,.3), transparent 60%), linear-gradient(135deg, #052e2b, #0f172a 75%); border-color: rgba(52,211,153,.6); }
+        .ngt-cinta { position: absolute; top: -10px; left: 14px; padding: 3px 9px; border-radius: 999px; background: #10b981; color: #052e2b; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; box-shadow: 0 4px 10px rgba(16,185,129,.4); }
+        .ngt-casi .ngt-cinta { background: linear-gradient(135deg, #fde047, #f59e0b); color: #1c1917; box-shadow: 0 4px 10px rgba(245,158,11,.45); }
+        .ngt-ico { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #10b981, #047857); display: grid; place-items: center; font-size: 24px; box-shadow: 0 8px 18px -6px rgba(16,185,129,.8); }
+        .ngt-casi .ngt-ico { background: linear-gradient(135deg, #f59e0b, #b45309); box-shadow: 0 8px 18px -6px rgba(245,158,11,.8); }
+        .ngt-txt { flex: 1; min-width: 0; padding-right: 22px; }
+        .ngt-txt b { display: block; color: #fff; font-size: 15px; font-weight: 800; line-height: 1.25; }
+        .ngt-txt small { display: block; color: #cbd5e1; font-size: 12px; margin-top: 4px; font-weight: 600; line-height: 1.45; }
+        .ngt-txt small strong { color: #fde68a; font-weight: 800; }
         .ngt-oro { flex-basis: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(253,224,71,.14), rgba(245,158,11,.06)); border: 1px solid rgba(251,191,36,.5); text-align: left; }
         .ngt-oro-cofre { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; font-size: 26px; }
         .ngt-oro-cofre svg { width: 40px; height: 40px; display: block; animation: ngtLate 1.6s ease-in-out infinite; }
@@ -187,19 +196,17 @@
         .ngt-oro b { display: block; font-size: 13.5px; font-weight: 900; color: #fde047; line-height: 1.3; }
         .ngt-oro span { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: #fde68a; }
         .ngt-oro em { font-style: normal; font-weight: 900; color: #fbbf24; white-space: nowrap; }
-        .ngt-hoja .ngt-oro { margin-top: 12px; }
-        .ngt-cinta { position: absolute; top: -10px; left: 14px; padding: 3px 9px; border-radius: 999px; background: #10b981; color: #052e2b; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; box-shadow: 0 4px 10px rgba(16,185,129,.4); }
-        .ngt-ico { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #10b981, #047857); display: grid; place-items: center; font-size: 24px; box-shadow: 0 8px 18px -6px rgba(16,185,129,.8); }
-        .ngt-txt { flex: 1; min-width: 0; padding-right: 22px; }
-        .ngt-txt b { display: block; color: #fff; font-size: 15px; font-weight: 800; line-height: 1.25; }
-        .ngt-txt small { display: block; color: #cbd5e1; font-size: 12px; margin-top: 4px; font-weight: 600; line-height: 1.4; }
-        .ngt-btn { flex-basis: 100%; border: 0; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 18px -8px rgba(16,185,129,.95); white-space: nowrap; cursor: pointer; font-family: inherit; transition: filter .15s, transform .15s; }
-        .ngt-btn:hover { filter: brightness(1.1); }
-        .ngt-btn:active { transform: scale(.97); }
+        .ngt-acciones { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; }
+        .ngt-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 12px; padding: 13px 14px; font-size: 14.5px; font-weight: 900; color: #fff; text-decoration: none; background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 18px -8px rgba(16,185,129,.95); white-space: nowrap; cursor: pointer; font-family: inherit; transition: filter .15s, transform .15s; }
+        .ngt-casi .ngt-btn { color: #1c1917; background: linear-gradient(135deg, #fde047, #f59e0b); box-shadow: 0 8px 18px -8px rgba(245,158,11,.95); }
+        .ngt-btn:hover { filter: brightness(1.08); }
+        .ngt-btn:active { transform: scale(.98); }
+        .ngt-sec { border: 0; background: none; color: #94a3b8; font-size: 12.5px; font-weight: 800; padding: 6px; cursor: pointer; font-family: inherit; border-radius: 8px; }
+        .ngt-sec:hover { color: #e2e8f0; }
         .ngt-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 9px; background: transparent; color: #94a3b8; font-size: 15px; line-height: 1; cursor: pointer; font-family: inherit; }
         .ngt-x:hover { color: #fff; background: rgba(148,163,184,.15); }
-        .ngt-btn:focus-visible, .ngt-x:focus-visible, .ngt-ir:focus-visible, .ngt-ok:focus-visible, .ngt-cerrar:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; }
-        @media (max-width: 359px) { .ngt-tarjeta { gap: 10px; padding: 15px 12px 13px; } .ngt-ico { width: 42px; height: 42px; font-size: 21px; } }
+        .ngt-btn:focus-visible, .ngt-sec:focus-visible, .ngt-x:focus-visible, .ngt-ir:focus-visible, .ngt-ok:focus-visible, .ngt-cerrar:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; }
+        @media (max-width: 359px) { .ngt-tarjeta { gap: 10px; padding: 17px 12px 13px; } .ngt-ico { width: 42px; height: 42px; font-size: 21px; } }
         html.ngt-bloqueo, html.ngt-bloqueo body { overflow: hidden !important; }
         .ngt-capa { position: fixed; inset: 0; z-index: 9470; display: flex; align-items: flex-end; justify-content: center; background: rgba(2,6,23,.72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: ngtAparece .2s ease; font-family: inherit; }
         @keyframes ngtAparece { from { opacity: 0; } to { opacity: 1; } }
@@ -211,25 +218,28 @@
         .ngt-cerrar { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 15px; line-height: 1; cursor: pointer; font-family: inherit; }
         .ngt-hoja h2 { margin: 0; padding-right: 44px; font-size: 19px; font-weight: 900; color: #fff; line-height: 1.25; }
         .ngt-hoja > p { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
-        .ngt-pasos { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-        .ngt-paso { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #111827; border: 1px solid #1f2a44; transition: border-color .2s, background .2s; }
-        .ngt-paso.ngt-hecho { border-color: rgba(52,211,153,.55); background: rgba(16,185,129,.08); }
+        .ngt-hoja .ngt-oro { margin-top: 12px; }
+        .ngt-pasos { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+        .ngt-paso { position: relative; display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 14px; background: #111827; border: 1px solid #1f2a44; transition: border-color .25s, background .25s, opacity .25s, box-shadow .25s; }
+        .ngt-paso.ngt-antes { opacity: .62; }
+        .ngt-paso.ngt-actual { background: rgba(16,185,129,.08); border: 2px solid #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,.12), 0 12px 26px -14px rgba(16,185,129,.9); }
+        .ngt-sigue { position: absolute; top: -10px; right: 12px; padding: 2px 9px; border-radius: 999px; background: #10b981; color: #052e2b; font-size: 10.5px; font-weight: 900; letter-spacing: .03em; animation: ngtPulso 1.6s ease-in-out infinite; }
+        @keyframes ngtPulso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
         .ngt-num { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: #334155; color: #fff; font-size: 14px; font-weight: 900; display: grid; place-items: center; }
-        .ngt-paso.ngt-hecho .ngt-num { background: #10b981; }
-        .ngt-paso-txt { flex: 1; min-width: 0; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
-        .ngt-paso-txt b { display: block; color: #fff; font-size: 14.5px; font-weight: 800; }
-        .ngt-ir { flex-shrink: 0; min-width: 92px; text-align: center; text-decoration: none; border-radius: 12px; padding: 11px 12px; font-size: 13.5px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 18px -8px rgba(16,185,129,.95); }
-        .ngt-paso.ngt-hecho .ngt-ir { background: #1e293b; box-shadow: none; color: #6ee7b7; border: 1px solid rgba(52,211,153,.4); }
+        .ngt-actual .ngt-num { background: #10b981; }
+        .ngt-paso-txt { flex: 1; min-width: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
+        .ngt-paso-txt > strong { display: block; color: #fff; font-size: 14.5px; font-weight: 800; margin-bottom: 1px; }
+        .ngt-paso-txt b { color: #fff; }
+        .ngt-paso-txt i { display: block; margin-top: 5px; font-style: normal; font-size: 11.5px; color: #fcd34d; }
+        .ngt-ir { flex-shrink: 0; min-width: 92px; text-align: center; text-decoration: none; border-radius: 12px; padding: 11px 12px; font-size: 13.5px; font-weight: 900; color: #cbd5e1; background: #1e293b; border: 1px solid #334155; }
+        .ngt-actual .ngt-ir { color: #fff; border-color: transparent; background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 8px 18px -8px rgba(16,185,129,.95); }
         .ngt-nota { margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.5; color: #fde68a; background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.3); border-radius: 12px; padding: 10px 12px; }
         .ngt-nota b { color: #fbbf24; }
-        .ngt-ok { width: 100%; margin-top: 16px; border: 0; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 900; color: #fff; background: #1e293b; border: 1px solid #334155; cursor: pointer; font-family: inherit; }
+        .ngt-ok { width: 100%; margin-top: 16px; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 900; color: #fff; background: #1e293b; border: 1px solid #334155; cursor: pointer; font-family: inherit; }
         .ngt-ok:hover { background: #273449; }
     </style>
-    <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="application-name" content="NetGamer">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="NetGamer">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__ngInstalar=e;});</script>
@@ -7808,8 +7818,8 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             const conPremio = () => premio.disponible && premio.premio > 0 && premio.uid === uidActual();
 
             const enApp = () => ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches) || navigator.standalone === true;
-            const puedeIOS = () => esIOS && !enApp() && !dentroDeOtraApp;
-            const puede = () => !enApp() && (!!pendiente || puedeIOS());
+            const puedeIOS = () => false;
+            const puede = () => false;
             const pospuesto = () => { try { return Number(localStorage.getItem(LLAVE) || 0) > Date.now(); } catch (e) { return false; } };
             const posponer = () => { try { localStorage.setItem(LLAVE, String(Date.now() + DIAS * 864e5)); } catch (e) {} };
             const avisar = (m, t) => { if (typeof mostrarNotificacion === 'function') mostrarNotificacion(m, t || 'success'); };
@@ -7845,6 +7855,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             }
 
             async function reclamar() {
+                return;
                 if (reclamando || !enApp() || !sesionActiva() || !conPremio()) return;
                 reclamando = true;
                 try {
@@ -14104,53 +14115,112 @@ document.addEventListener('DOMContentLoaded', () => {
         var PRUEBA = "https://play.google.com/apps/testing/com.netgamermx.app";
         var TIENDA = "https://play.google.com/store/apps/details?id=com.netgamermx.app";
         var LLAVE_CERRADO = 'ng-testers-cerrado';
-        var LLAVE_PASOS = 'ng-testers-pasos';
         var ua = navigator.userAgent || '';
-        var capa = null, focoPrevio = null;
+        var capa = null, focoPrevio = null, tieneApp = null, quienApp = null, pidiendo = null;
 
         function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
         function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
         function esAndroid() { return ua.indexOf('Android') >= 0; }
         function enAppPlay() { return document.documentElement.classList.contains('ng-app-android'); }
-        function hayUsuario() { try { return !!currentUser; } catch (e) { return false; } }
-        function pasosHechos() { var v = leer(LLAVE_PASOS) || ''; return v.split(',').filter(function (x) { return x !== ''; }); }
-        function marcar(n) { var p = pasosHechos(); if (p.indexOf(String(n)) < 0) { p.push(String(n)); guardar(LLAVE_PASOS, p.join(',')); } }
+        function uid() { try { return currentUser ? currentUser.id : null; } catch (e) { return null; } }
+        function llavePasos() { return 'ng-testers-paso-' + (uid() || 'x'); }
+        function llaveExito() { return 'ng-testers-exito-' + (uid() || 'x'); }
+        function pasoMax() { var n = Number(leer(llavePasos()) || 0); return n >= 1 && n <= 3 ? n : 0; }
+        function marcar(n) { if (n > pasoMax()) guardar(llavePasos(), String(n)); }
         function cofreOro() { return window.misionesNG && misionesNG.mini ? misionesNG.mini('oro') : '🎁'; }
-        function toca() { return esAndroid() && !enAppPlay() && hayUsuario() && leer(LLAVE_CERRADO) !== '1'; }
+        function toca() { return esAndroid() && !enAppPlay() && !!uid() && leer(LLAVE_CERRADO) !== '1'; }
+
+        function revisarApp() {
+            var quien = uid();
+            if (!quien || typeof _supabase === 'undefined') return Promise.resolve(false);
+            if (quienApp === quien && tieneApp !== null) return Promise.resolve(tieneApp);
+            if (pidiendo) return pidiendo;
+            pidiendo = _supabase.rpc('app_play_estado', { p_en_app: false }).then(function (r) {
+                pidiendo = null;
+                if (uid() !== quien) return false;
+                quienApp = quien;
+                tieneApp = !!(r && !r.error && r.data && r.data.tiene_app);
+                return tieneApp;
+            }, function () { pidiendo = null; return false; });
+            return pidiendo;
+        }
+
+        function modo() {
+            if (tieneApp) return leer(llaveExito()) === '1' ? 'nada' : 'lista';
+            return pasoMax() >= 2 ? 'casi' : 'inicio';
+        }
 
         function pintar() {
             var t = document.getElementById('ngt-tarjeta');
             if (!toca()) { if (t) t.remove(); return; }
-            if (t) return;
-            var saldo = document.getElementById('ng-saldo');
-            if (!saldo || !saldo.parentNode) return;
-            t = document.createElement('section');
-            t.id = 'ngt-tarjeta';
-            t.className = 'ngt-tarjeta';
-            t.setAttribute('aria-label', 'Prueba la app de NetGamer');
-            t.innerHTML = '<span class="ngt-cinta">NUEVO · APP ANDROID</span>'
-                + '<span class="ngt-ico" aria-hidden="true">📱</span>'
-                + '<div class="ngt-txt"><b>Prueba la app de NetGamer</b><small>Sé de los primeros. Es tu misma cuenta con tus mismas NetCoins.</small></div>'
-                + '<div class="ngt-oro"><span class="ngt-oro-cofre">' + cofreOro() + '</span><div><b>Cofres de oro diarios en la app</b><span>Ábrela cada día y gana premios de 1,000 hasta <em>1,000,000 NC</em></span></div></div>'
-                + '<button type="button" class="ngt-btn" data-ngt="abrir">Quiero probarla</button>'
-                + '<button type="button" class="ngt-x" data-ngt="x" aria-label="Cerrar y no volver a mostrar">✕</button>';
-            t.querySelector('[data-ngt="abrir"]').onclick = abrir;
-            t.querySelector('[data-ngt="x"]').onclick = function () {
-                guardar(LLAVE_CERRADO, '1');
-                t.remove();
-                if (typeof mostrarNotificacion === 'function') mostrarNotificacion('Listo, ya no te lo volvemos a mostrar.', 'info');
-            };
-            var ini = document.getElementById('nga-inicio');
-            var ancla = ini && ini.parentNode === saldo.parentNode ? ini : saldo;
-            ancla.after(t);
+            revisarApp().then(dibujar);
         }
 
-        function paso(n, titulo, texto, link, boton) {
-            var hecho = pasosHechos().indexOf(String(n)) >= 0;
-            return '<li class="ngt-paso' + (hecho ? ' ngt-hecho' : '') + '" data-paso="' + n + '">'
-                + '<span class="ngt-num">' + (hecho ? '✓' : n) + '</span>'
-                + '<div class="ngt-paso-txt"><b>' + titulo + '</b>' + texto + '</div>'
-                + '<a class="ngt-ir" href="' + link + '" target="_blank" rel="noopener" data-paso="' + n + '">' + (hecho ? 'Otra vez' : boton) + '</a></li>';
+        function dibujar() {
+            var t = document.getElementById('ngt-tarjeta');
+            if (!toca()) { if (t) t.remove(); return; }
+            var m = modo();
+            if (m === 'nada') { if (t) t.remove(); return; }
+            var saldo = document.getElementById('ng-saldo');
+            if (!saldo || !saldo.parentNode) return;
+            if (!t) {
+                t = document.createElement('section');
+                t.id = 'ngt-tarjeta';
+                t.setAttribute('aria-label', 'Prueba la app de NetGamer');
+                var ini = document.getElementById('nga-inicio');
+                (ini && ini.parentNode === saldo.parentNode ? ini : saldo).after(t);
+            }
+            var clave = m + pasoMax();
+            if (t.dataset.modo === clave) return;
+            t.dataset.modo = clave;
+            var cerrar = '<button type="button" class="ngt-x" data-ngt="x" aria-label="Cerrar y no volver a mostrar">✕</button>';
+            if (m === 'lista') {
+                t.className = 'ngt-tarjeta ngt-lista';
+                t.innerHTML = '<span class="ngt-cinta">✓ LISTO</span><span class="ngt-ico" aria-hidden="true">✅</span>'
+                    + '<div class="ngt-txt"><b>¡Ya tienes la app de NetGamer!</b><small>Gracias por ser tester. Ábrela cada día y reclama tu <strong>cofre de oro</strong> 🔥</small></div>'
+                    + '<div class="ngt-acciones"><button type="button" class="ngt-btn" data-ngt="entendido">Entendido</button></div>' + cerrar;
+            } else if (m === 'casi') {
+                t.className = 'ngt-tarjeta ngt-casi';
+                t.innerHTML = '<span class="ngt-cinta">CASI LISTO</span><span class="ngt-ico" aria-hidden="true">⏳</span>'
+                    + '<div class="ngt-txt"><b>¡Ya casi! Solo falta descargar la app</b><small>Si en Google Play todavía no aparece, es normal: <strong>Google tarda hasta 2 horas</strong> en activarte. Vuelve aquí y toca Descargar.</small></div>'
+                    + '<div class="ngt-oro"><span class="ngt-oro-cofre">' + cofreOro() + '</span><div><b>Te esperan 15 cofres de oro</b><span>Uno cada día que entres a la app. Cada uno da de 1,000 hasta <em>1,000,000 NC</em>.</span></div></div>'
+                    + '<div class="ngt-acciones"><a class="ngt-btn" href="' + TIENDA + '" target="_blank" rel="noopener" data-ngt="tienda"><i class="fa-brands fa-google-play" aria-hidden="true"></i>Descargar app</a><button type="button" class="ngt-sec" data-ngt="abrir">Ver los 3 pasos otra vez</button></div>' + cerrar;
+            } else {
+                t.className = 'ngt-tarjeta';
+                t.innerHTML = '<span class="ngt-cinta">NUEVO · APP ANDROID</span><span class="ngt-ico" aria-hidden="true">📱</span>'
+                    + '<div class="ngt-txt"><b>Prueba la app de NetGamer</b><small>Sé de los primeros. Es tu misma cuenta con tus mismas NetCoins.</small></div>'
+                    + '<div class="ngt-oro"><span class="ngt-oro-cofre">' + cofreOro() + '</span><div><b>Cofres de oro diarios en la app</b><span>Ábrela cada día y gana premios de 1,000 hasta <em>1,000,000 NC</em></span></div></div>'
+                    + '<div class="ngt-acciones"><button type="button" class="ngt-btn" data-ngt="abrir">' + (pasoMax() ? 'Continuar con los pasos' : 'Quiero probarla') + '</button></div>' + cerrar;
+            }
+            t.onclick = function (e) {
+                var b = e.target.closest ? e.target.closest('[data-ngt]') : null;
+                if (!b) return;
+                var a = b.getAttribute('data-ngt');
+                if (a === 'abrir') abrir();
+                else if (a === 'tienda') marcar(3);
+                else if (a === 'entendido') { guardar(llaveExito(), '1'); t.remove(); }
+                else if (a === 'x') {
+                    if (m === 'lista') guardar(llaveExito(), '1'); else guardar(LLAVE_CERRADO, '1');
+                    t.remove();
+                    if (m !== 'lista' && typeof mostrarNotificacion === 'function') mostrarNotificacion('Listo, ya no te lo volvemos a mostrar.', 'info');
+                }
+            };
+        }
+
+        function paso(n, actual, titulo, texto, link, boton, extra) {
+            var cls = n === actual ? ' ngt-actual' : n < actual ? ' ngt-antes' : '';
+            return '<li class="ngt-paso' + cls + '" data-paso="' + n + '">'
+                + (n === actual ? '<span class="ngt-sigue">👉 SIGUE AQUÍ</span>' : '')
+                + '<span class="ngt-num">' + n + '</span>'
+                + '<div class="ngt-paso-txt"><strong>' + titulo + '</strong>' + texto + (extra ? '<i>' + extra + '</i>' : '') + '</div>'
+                + '<a class="ngt-ir" href="' + link + '" target="_blank" rel="noopener" data-paso="' + n + '">' + boton + '</a></li>';
+        }
+
+        function pasos() {
+            var actual = Math.min(pasoMax() + 1, 3);
+            return paso(1, actual, 'Únete al grupo de testers', 'Toca <b>Unirse al grupo</b> y regresa aquí.', GRUPO, 'Unirme')
+                + paso(2, actual, 'Activa tu acceso', 'Toca <b>Convertirse en tester</b> y regresa aquí.', PRUEBA, 'Activar')
+                + paso(3, actual, 'Descarga la app', 'Toca <b>Instalar</b> y entra con tu cuenta de NetGamer.', TIENDA, 'Descargar', '¿Dice que no está disponible? Es normal: Google tarda hasta 2 horas en activarte. Vuelve más tarde.');
         }
 
         function abrir() {
@@ -14164,22 +14234,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 + '<h2 id="ngt-tit">Prueba la app en 3 pasos</h2>'
                 + '<p>Toma menos de 1 minuto. Haz los pasos en orden.</p>'
                 + '<div class="ngt-oro"><span class="ngt-oro-cofre">' + cofreOro() + '</span><div><b>Te esperan 15 cofres de oro</b><span>Uno cada día que entres a la app. Cada uno da de 1,000 hasta <em>1,000,000 NC</em>.</span></div></div>'
-                + '<ol class="ngt-pasos">'
-                + paso(1, 'Únete al grupo', 'Toca <b style="display:inline;font-size:inherit">Unirse al grupo</b>.', GRUPO, 'Unirme')
-                + paso(2, 'Activa la prueba', 'Toca <b style="display:inline;font-size:inherit">Convertirse en tester</b>.', PRUEBA, 'Activar')
-                + paso(3, 'Descarga la app', 'Toca <b style="display:inline;font-size:inherit">Instalar</b> y entra con tu cuenta.', TIENDA, 'Descargar')
-                + '</ol>'
-                + '<div class="ngt-nota"><span>⚠️ Usa el <b>mismo Gmail</b> que tienes en tu Play Store.</span><span>📌 Déjala instalada <b>al menos 14 días</b>. Así nos ayudas a que la app salga para todos.</span></div>'
-                + '<button type="button" class="ngt-ok" data-ngt="cerrar">Listo</button>'
+                + '<ol class="ngt-pasos">' + pasos() + '</ol>'
+                + '<div class="ngt-nota"><span>⚠️ Usa el <b>mismo Gmail</b> en los 3 pasos y en tu Play Store.</span><span>📌 Déjala instalada <b>al menos 14 días</b>. Así nos ayudas a que la app salga para todos.</span></div>'
+                + '<button type="button" class="ngt-ok" data-ngt="cerrar">Cerrar</button>'
                 + '</div>';
             capa.addEventListener('click', function (e) {
                 var a = e.target.closest ? e.target.closest('a[data-paso]') : null;
                 if (a) {
-                    var n = a.getAttribute('data-paso');
-                    marcar(n);
-                    var li = a.closest('li');
-                    if (li) { li.classList.add('ngt-hecho'); li.querySelector('.ngt-num').textContent = '✓'; }
-                    setTimeout(function () { a.textContent = 'Otra vez'; }, 400);
+                    marcar(Number(a.getAttribute('data-paso')));
+                    setTimeout(function () { var ol = capa && capa.querySelector('.ngt-pasos'); if (ol) ol.innerHTML = pasos(); dibujar(); }, 500);
                     return;
                 }
                 if (e.target === capa || (e.target.closest && e.target.closest('[data-ngt="cerrar"]'))) cerrar();
@@ -14187,8 +14250,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.addEventListener('keydown', tecla);
             document.documentElement.classList.add('ngt-bloqueo');
             document.body.appendChild(capa);
-            var primero = capa.querySelector('.ngt-cerrar');
-            if (primero) primero.focus();
+            var primero = capa.querySelector('.ngt-actual .ngt-ir') || capa.querySelector('.ngt-cerrar');
+            if (primero) setTimeout(function () { try { primero.focus({ preventScroll: true }); } catch (e) {} }, 60);
         }
         function tecla(e) { if (e.key === 'Escape') cerrar(); }
         function cerrar() {
@@ -14197,8 +14260,15 @@ document.addEventListener('DOMContentLoaded', () => {
             capa = null;
             document.removeEventListener('keydown', tecla);
             document.documentElement.classList.remove('ngt-bloqueo');
-            if (focoPrevio && focoPrevio.focus) { try { focoPrevio.focus(); } catch (e) {} }
+            dibujar();
+            if (focoPrevio && focoPrevio.focus) { try { focoPrevio.focus({ preventScroll: true }); } catch (e) {} }
         }
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden || !toca()) return;
+            if (capa) { var ol = capa.querySelector('.ngt-pasos'); if (ol) ol.innerHTML = pasos(); }
+            if (!tieneApp && pasoMax() >= 2) { tieneApp = null; quienApp = null; pintar(); } else dibujar();
+        });
 
         window.testersNG = { pintar: pintar, abrir: abrir };
     })();
@@ -14405,6 +14475,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         async function iniciar() {
             if (!enApp() || !uid()) return;
+            try { _supabase.rpc('app_play_estado', { p_en_app: true }).then(function () {}, function () {}); } catch (e) {}
             await cargar();
             pintar();
             setTimeout(revisarPopup, 2500);
