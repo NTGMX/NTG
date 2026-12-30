@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.netgamermx.app",
+      "sha256_cert_fingerprints": [
+        "63:B4:6B:0F:52:A3:48:A2:36:7E:9A:15:51:9C:18:9E:80:FC:8C:9C:F7:6A:A4:98:62:3C:DF:5F:2D:30:81:6B"
+      ]
+    }
+  }
+]
