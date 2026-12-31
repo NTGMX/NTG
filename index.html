@@ -254,6 +254,31 @@
         .nr-trofeo { font-size: 64px; line-height: 1; }
         .nr-total { margin-top: 10px; font-size: 30px; font-weight: 900; color: #fbbf24; }
         .nr-total small { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-top: 4px; }
+        .nr-op { border-color: rgba(139,92,246,.45) !important; }
+        .nr-op .nr-brillo { background: radial-gradient(closest-side, rgba(139,92,246,.35), transparent); }
+        .nr-op-ico { width: 64px; height: 64px; margin: 0 auto; border-radius: 20px; display: grid; place-items: center; font-size: 32px; background: linear-gradient(135deg, #8b5cf6, #4f46e5); box-shadow: 0 14px 30px -12px rgba(139,92,246,.9); }
+        .nr-op-gracias .nr-op-ico { background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 14px 30px -12px rgba(16,185,129,.9); }
+        .nr-estrellas { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+        .nr-est { width: 44px; height: 44px; border-radius: 12px; border: 1px solid #273449; background: #111827; color: #475569; font-size: 22px; line-height: 1; cursor: pointer; font-family: inherit; transition: transform .15s, color .15s, background .15s, border-color .15s; }
+        .nr-est.nr-est-si { color: #fbbf24; background: rgba(251,191,36,.12); border-color: rgba(251,191,36,.45); }
+        .nr-est:active { transform: scale(.9); }
+        .nr-est:focus-visible, .nr-chip:focus-visible, .nr-op-txt:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+        .nr-est-txt { margin-top: 8px; min-height: 18px; font-size: 13px; font-weight: 800; color: #fde68a; }
+        .nr-preg { display: block; margin: 16px 0 8px; text-align: left; font-size: 12.5px; font-weight: 800; color: #cbd5e1; }
+        .nr-opc { color: #64748b; font-weight: 600; }
+        .nr-obl { color: #f87171; }
+        .nr-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+        .nr-chip { border: 1px solid #334155; background: #111827; color: #cbd5e1; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .nr-chip.nr-chip-si { background: rgba(139,92,246,.18); border-color: #8b5cf6; color: #e9d5ff; }
+        .nr-op-txt { width: 100%; min-height: 90px; resize: none; border-radius: 12px; background: #0b1222; border: 1px solid #334155; color: #f1f5f9; padding: 10px 12px; font-size: 14px; line-height: 1.45; font-family: inherit; outline: none; }
+        .nr-op-txt:focus { border-color: #8b5cf6; }
+        .nr-op-pie { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 11.5px; color: #64748b; text-align: left; }
+        .nr-op-falta { color: #fca5a5; font-weight: 700; }
+        .nr-op-listo { color: #6ee7b7; font-weight: 700; }
+        .nr-op-error { margin-top: 10px; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; color: #fecaca; background: rgba(239,68,68,.1); border: 1px solid rgba(248,113,113,.4); text-align: left; }
+        .nr-btn.nr-btn-morado { color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 10px 22px -10px rgba(139,92,246,.95); }
+        .nr-btn[disabled] { opacity: .45; cursor: not-allowed; filter: none; }
+        .nr-op-priv { margin-top: 10px; font-size: 11.5px; color: #64748b; line-height: 1.45; }
         .nr-tarde { background: none; border: 0; color: #94a3b8; font-size: 12.5px; font-weight: 800; margin-top: 8px; padding: 6px; cursor: pointer; font-family: inherit; }
     </style>
     <style>
@@ -14461,8 +14486,9 @@ document.addEventListener('DOMContentLoaded', () => {
             capa.className = 'nr-capa ' + (clase || '');
             capa.innerHTML = html;
             capa.addEventListener('click', function (e) {
-                if (e.target === capa || (e.target.closest && e.target.closest('[data-nr="cerrar"]'))) { cerrarCapa(); return; }
-                if (e.target.closest && e.target.closest('[data-nr="abrir"]')) { cerrarCapa(); abrirCofre(); }
+                if ((e.target === capa && !capa.querySelector('.nr-op')) || (e.target.closest && e.target.closest('[data-nr="cerrar"]'))) { cerrarCapa(); return; }
+                if (e.target.closest && e.target.closest('[data-nr="abrir"]')) { cerrarCapa(); abrirCofre(); return; }
+                if (e.target.closest && e.target.closest('[data-nr="opinion"]')) { cerrarCapa(); opIntento = 0; setTimeout(function () { revisarOpinion(true); }, 350); }
             });
             document.addEventListener('keydown', tecla);
             document.documentElement.classList.add('nr-bloqueo');
@@ -14529,7 +14555,124 @@ document.addEventListener('DOMContentLoaded', () => {
             abrirCapa('nr-centro', '<div class="nr-hoja" role="dialog" aria-modal="true" aria-labelledby="nr-tit"><div class="nr-brillo"></div><div class="nr-trofeo" aria-hidden="true">🏆</div><h3 id="nr-tit">¡Completaste tu racha!</h3>'
                 + '<p class="nr-sub">' + (n === TOTAL ? 'Abriste tus ' + TOTAL + ' cofres de oro.' : 'Abriste ' + n + ' de ' + TOTAL + ' cofres de oro.') + ' Gracias por usar la app de NetGamer.</p>'
                 + '<div class="nr-total">' + n + ' / ' + TOTAL + '<small>cofres de oro abiertos</small></div>'
-                + calendario() + '<button type="button" class="nr-btn" data-nr="cerrar">¡Genial!</button></div>');
+                + calendario() + '<button type="button" class="nr-btn" data-nr="opinion">¡Genial!</button></div>');
+        }
+
+        var GUSTA = ['Encuestas', 'Racha de cofres', 'Misiones', 'Ruleta', 'Canjes rápidos', 'Diseño', 'Se abre rápido'];
+        var FALLA = ['Se traba o va lento', 'Pocas encuestas', 'No pude canjear', 'Errores al entrar', 'Difícil de usar', 'Notificaciones'];
+        var ETQ_ESTRELLAS = ['', 'Muy mala 😞', 'Mala 😕', 'Regular 😐', 'Buena 🙂', '¡Excelente! 🤩'];
+        var opEstrellas = 0, opEtiquetas = [], opEnviando = false, opIntento = 0;
+
+        function llaveOpinion() { return 'ng-opinion-' + uid(); }
+        function opinionPospuesta() {
+            try { var v = JSON.parse(leer(llaveOpinion()) || 'null'); return v && typeof v === 'object' ? v : { n: 0, f: '' }; } catch (e) { return { n: 0, f: '' }; }
+        }
+
+        async function revisarOpinion(forzar) {
+            if (!enApp() || !uid() || typeof _supabase === 'undefined') return;
+            var p = opinionPospuesta();
+            if (!forzar && (p.n >= 2 || p.f === hoyMX())) return;
+            var d = null;
+            try { var r = await _supabase.rpc('opinion_app_estado'); d = r && !r.error ? r.data : null; } catch (e) { d = null; }
+            if (!d || !d.ok || !d.pide) return;
+            esperarOpinion();
+        }
+        function esperarOpinion() {
+            if (document.hidden || otraVentana()) { if (opIntento++ < 30) setTimeout(esperarOpinion, 3000); return; }
+            mostrarOpinion();
+        }
+
+        function htmlOpinion() {
+            var bajo = opEstrellas > 0 && opEstrellas <= 2;
+            var lista = bajo ? FALLA : GUSTA;
+            var estrellas = '';
+            for (var n = 1; n <= 5; n++) estrellas += '<button type="button" class="nr-est' + (n <= opEstrellas ? ' nr-est-si' : '') + '" data-est="' + n + '" aria-label="' + n + (n === 1 ? ' estrella' : ' estrellas') + '" aria-pressed="' + (n <= opEstrellas ? 'true' : 'false') + '">★</button>';
+            return '<div class="nr-hoja nr-op" role="dialog" aria-modal="true" aria-labelledby="nr-op-tit"><div class="nr-brillo"></div>'
+                + '<div class="nr-op-ico" aria-hidden="true">💬</div><h3 id="nr-op-tit">¿Qué te pareció la app?</h3>'
+                + '<p class="nr-sub">Terminaste tus ' + TOTAL + ' días de prueba. Tu opinión nos ayuda a mejorar NetGamer y a que la app salga para todos.</p>'
+                + '<div class="nr-estrellas" role="group" aria-label="Califica la app">' + estrellas + '</div>'
+                + '<div class="nr-est-txt" aria-live="polite">' + ETQ_ESTRELLAS[opEstrellas] + '</div>'
+                + '<div class="nr-preg">' + (bajo ? '¿Qué falló?' : '¿Qué es lo que más te gustó?') + ' <span class="nr-opc">(opcional, te ayuda a escribir)</span></div>'
+                + '<div class="nr-chips">' + lista.map(function (c) { return '<button type="button" class="nr-chip' + (opEtiquetas.indexOf(c) >= 0 ? ' nr-chip-si' : '') + '" data-chip="' + c + '" aria-pressed="' + (opEtiquetas.indexOf(c) >= 0 ? 'true' : 'false') + '">' + c + '</button>'; }).join('') + '</div>'
+                + '<label class="nr-preg" for="nr-op-txt">' + (bajo ? 'Cuéntanos qué pasó para arreglarlo' : 'Cuéntanos tu opinión de la app') + ' <span class="nr-obl">*</span></label>'
+                + '<textarea id="nr-op-txt" class="nr-op-txt" maxlength="500" placeholder="' + (bajo ? 'Ej.: al abrir el cofre se quedó cargando y tuve que cerrar la app…' : 'Ej.: me gustó la racha de cofres, pero me gustaría más encuestas en la tarde…') + '"></textarea>'
+                + '<div class="nr-op-pie"><span class="nr-op-aviso"></span><span class="nr-op-num">0/500</span></div>'
+                + '<div class="nr-op-error" hidden></div>'
+                + '<button type="button" class="nr-btn nr-btn-morado" data-op="enviar" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Enviar mi opinión</button>'
+                + '<button type="button" class="nr-tarde" data-op="tarde">Ahora no</button>'
+                + '<div class="nr-op-priv">Tu opinión es privada: solo la ve el equipo de NetGamer.</div></div>';
+        }
+
+        function mostrarOpinion() {
+            opEstrellas = 0; opEtiquetas = []; opEnviando = false;
+            abrirCapa('nr-centro', htmlOpinion());
+            enlazarOpinion('');
+        }
+
+        function enlazarOpinion(texto) {
+            if (!capa) return;
+            var ta = capa.querySelector('#nr-op-txt');
+            if (ta) { ta.value = texto || ''; ta.addEventListener('input', revisarEnvio); }
+            capa.querySelectorAll('[data-est]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var antes = opEstrellas > 0 && opEstrellas <= 2;
+                    opEstrellas = Number(b.getAttribute('data-est'));
+                    if ((opEstrellas <= 2) !== antes) opEtiquetas = [];
+                    var t = capa.querySelector('#nr-op-txt') ? capa.querySelector('#nr-op-txt').value : '';
+                    capa.querySelector('.nr-hoja').outerHTML = htmlOpinion();
+                    enlazarOpinion(t);
+                });
+            });
+            capa.querySelectorAll('[data-chip]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var c = b.getAttribute('data-chip'), i = opEtiquetas.indexOf(c);
+                    if (i >= 0) opEtiquetas.splice(i, 1); else opEtiquetas.push(c);
+                    b.classList.toggle('nr-chip-si', i < 0);
+                    b.setAttribute('aria-pressed', i < 0 ? 'true' : 'false');
+                });
+            });
+            var env = capa.querySelector('[data-op="enviar"]');
+            if (env) env.addEventListener('click', enviarOpinion);
+            var tarde = capa.querySelector('[data-op="tarde"]');
+            if (tarde) tarde.addEventListener('click', function () {
+                var p = opinionPospuesta();
+                guardar(llaveOpinion(), JSON.stringify({ n: (p.n || 0) + 1, f: hoyMX() }));
+                cerrarCapa();
+            });
+            revisarEnvio();
+        }
+
+        function revisarEnvio() {
+            if (!capa) return false;
+            var ta = capa.querySelector('#nr-op-txt'), av = capa.querySelector('.nr-op-aviso'), num = capa.querySelector('.nr-op-num'), env = capa.querySelector('[data-op="enviar"]');
+            if (!ta || !env) return false;
+            var hay = ta.value.trim().length > 0;
+            av.className = 'nr-op-aviso ' + (opEstrellas && hay ? 'nr-op-listo' : 'nr-op-falta');
+            av.textContent = !opEstrellas ? 'Elige de 1 a 5 estrellas' : hay ? '✓ ¡Gracias por escribirnos!' : 'Escribe tu opinión para poder enviarla';
+            num.textContent = ta.value.length + '/500';
+            var ok = !!opEstrellas && hay && !opEnviando;
+            env.disabled = !ok;
+            return ok;
+        }
+
+        async function enviarOpinion() {
+            if (!revisarEnvio()) return;
+            var ta = capa.querySelector('#nr-op-txt'), env = capa.querySelector('[data-op="enviar"]'), err = capa.querySelector('.nr-op-error');
+            opEnviando = true; env.disabled = true; err.hidden = true;
+            env.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>Enviando…';
+            var d = null;
+            try { var r = await _supabase.rpc('opinion_app_enviar', { p_estrellas: opEstrellas, p_etiquetas: opEtiquetas, p_comentario: ta.value.trim() }); d = r && !r.error ? r.data : null; } catch (e) { d = null; }
+            if (d && (d.ok || d.error === 'ya_enviada')) {
+                abrirCapa('nr-centro', '<div class="nr-hoja nr-op nr-op-gracias" role="dialog" aria-modal="true" aria-labelledby="nr-op-tit"><div class="nr-brillo"></div><div class="nr-op-ico" aria-hidden="true">✅</div><h3 id="nr-op-tit">¡Gracias por tu opinión!</h3>'
+                    + '<p class="nr-sub">Nos ayuda muchísimo. Sigue usando NetGamer: hay encuestas, misiones y la ruleta todos los días.</p>'
+                    + '<button type="button" class="nr-btn nr-btn-morado" data-nr="cerrar">Volver a NetGamer</button></div>');
+                return;
+            }
+            opEnviando = false;
+            env.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Enviar mi opinión';
+            err.textContent = d && d.error === 'comentario' ? 'Escribe tu opinión para poder enviarla.' : d && d.error === 'estrellas' ? 'Elige de 1 a 5 estrellas.' : 'No pudimos enviar tu opinión. Revisa tu conexión e inténtalo de nuevo.';
+            err.hidden = false;
+            revisarEnvio();
         }
 
         var abriendo = false;
@@ -14570,6 +14713,7 @@ document.addEventListener('DOMContentLoaded', () => {
             await cargar();
             pintar();
             setTimeout(revisarPopup, 2500);
+            if (estado && estado.terminada) setTimeout(function () { opIntento = 0; revisarOpinion(false); }, 3500);
         }
 
         document.addEventListener('visibilitychange', function () {
@@ -14577,7 +14721,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (estado.reinicio && Date.now() + diferencia >= Date.parse(estado.reinicio)) { popupIntento = 0; cargar().then(function () { pintar(); revisarPopup(); }); }
         });
 
-        window.rachaNG = { iniciar: iniciar, cargar: cargar, pintar: pintar, calendario: abrirCalendario };
+        window.rachaNG = { iniciar: iniciar, cargar: cargar, pintar: pintar, calendario: abrirCalendario, opinion: function () { revisarOpinion(true); } };
     })();
 </script>
 <script>
