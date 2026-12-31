@@ -867,6 +867,20 @@
                     <button onclick="descargarEncuestasNG()" class="text-xs font-bold px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition"><i class="fa-solid fa-file-arrow-down mr-1"></i>Descargar Excel</button>
                 </div>
             </div>
+            <section id="opapp" class="rounded-2xl border border-violet-500/30 bg-slate-900/70 p-4 sm:p-5">
+                <div class="flex items-start justify-between gap-3 flex-wrap">
+                    <div>
+                        <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-mobile-screen-button text-violet-400"></i> Opiniones de la app de Play</h3>
+                        <p class="text-xs text-slate-400 mt-1">Las escriben los testers al terminar su racha de 15 cofres. Te sirven para el resumen que pide Google al solicitar producción.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="cargarOpinionesApp()" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"><i class="fa-solid fa-rotate-right mr-1"></i>Actualizar</button>
+                        <button onclick="copiarOpinionesApp()" class="text-xs font-bold px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition"><i class="fa-solid fa-copy mr-1"></i>Copiar todas</button>
+                    </div>
+                </div>
+                <div id="opapp-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4"></div>
+                <div id="opapp-lista" class="space-y-2 mt-4"><p class="text-center text-slate-500 py-4 text-sm">Cargando...</p></div>
+            </section>
             <div id="encng-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
             <div id="encng-resumen" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             <div id="encng-filtros" class="flex gap-2 flex-wrap items-center"></div>
@@ -2121,7 +2135,7 @@ function cambiarModulo(modulo) {
     if (modulo === 'juegos') { cargarEstadoTorneo(); cargarRevisionTorre(); cargarRegalosTickets(); }
     if (modulo === 'opiniones') cargarOpiniones();
     if (modulo === 'correos') cargarCorreos();
-    if (modulo === 'encuestas') cargarEncuestasNG();
+    if (modulo === 'encuestas') { cargarEncuestasNG(); cargarOpinionesApp(); }
     if (modulo === 'push') cargarPush();
 }
 
@@ -2312,6 +2326,34 @@ function encNGDia(f) { if (!f) return '—'; const d = new Date(f); return isNaN
 function encNGTiempo(s) { s = Number(s) || 0; return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
 function encNGEstrellas(n) { n = Math.max(0, Math.min(5, Number(n) || 0)); return '★'.repeat(n) + '<span style="color:#475569">' + '★'.repeat(5 - n) + '</span>'; }
 function encNGNps(n) { n = Number(n); return n >= 9 ? ['encng-pro', 'Promotor'] : n >= 7 ? ['encng-pas', 'Pasivo'] : ['encng-det', 'Detractor']; }
+
+let opApp = [];
+function opAppEsc(t) { const d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+async function cargarOpinionesApp() {
+    const lista = document.getElementById('opapp-lista'), kpis = document.getElementById('opapp-kpis');
+    if (!lista) return;
+    const { data, error } = await _supabase.rpc('admin_opiniones_app');
+    if (error || !data || data.error) {
+        lista.innerHTML = '<p class="text-center text-red-400 py-4 text-sm">No se pudieron cargar las opiniones de la app.</p>';
+        kpis.innerHTML = '';
+        return;
+    }
+    opApp = Array.isArray(data.lista) ? data.lista : [];
+    const kpi = (v, t, c) => '<div class="rounded-xl bg-slate-950/60 border border-slate-800 p-3 text-center"><b class="block text-xl font-black ' + c + '">' + v + '</b><span class="text-[11px] font-bold text-slate-400">' + t + '</span></div>';
+    kpis.innerHTML = kpi(data.promedio != null ? data.promedio + ' ★' : '—', 'Promedio', 'text-amber-400') + kpi(encNGNum(data.total), 'Opiniones', 'text-white')
+        + kpi(encNGNum(data.bajas), 'De 1 o 2 estrellas', 'text-rose-400') + kpi(encNGNum(data.terminaron), 'Terminaron la racha', 'text-emerald-400');
+    if (!opApp.length) { lista.innerHTML = '<p class="text-center text-slate-500 py-4 text-sm">Todavía no hay opiniones. Llegan cuando un tester termina sus 15 días.</p>'; return; }
+    lista.innerHTML = opApp.map(o => '<div class="rounded-xl bg-slate-950/60 border ' + (o.estrellas <= 2 ? 'border-rose-500/40' : 'border-slate-800') + ' p-3">'
+        + '<div class="flex justify-between gap-2 text-xs text-slate-400"><b class="text-white">' + opAppEsc(o.usuario) + '</b><span>' + encNGFecha(o.creado_en) + '</span></div>'
+        + '<div class="text-amber-400 text-sm mt-1">' + encNGEstrellas(o.estrellas) + '</div>'
+        + (o.etiquetas && o.etiquetas.length ? '<div class="flex flex-wrap gap-1.5 mt-2">' + o.etiquetas.map(t => '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">' + opAppEsc(t) + '</span>').join('') + '</div>' : '')
+        + '<p class="encng-cita mt-2">' + opAppEsc(o.comentario) + '</p></div>').join('');
+}
+function copiarOpinionesApp() {
+    if (!opApp.length) { alert('Todavía no hay opiniones para copiar.'); return; }
+    const texto = opApp.map(o => '★'.repeat(o.estrellas) + ' (' + o.estrellas + '/5) · ' + o.usuario + ' · ' + encNGDia(o.creado_en) + (o.etiquetas && o.etiquetas.length ? '\n' + o.etiquetas.join(', ') : '') + '\n' + o.comentario).join('\n\n');
+    navigator.clipboard.writeText(texto).then(() => alert('Opiniones copiadas.'), () => alert('No se pudieron copiar.'));
+}
 
 async function cargarEncuestasNG() {
     const lista = document.getElementById('encng-lista');
