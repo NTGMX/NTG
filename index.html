@@ -4268,7 +4268,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                             <iframe id="iframe-cpx" src="about:blank" title="Encuestas CPX Research" style="width:100%; height:2000px; border:none;" frameborder="0"></iframe>
                         </div>
                         <div id="muro-adgem" class="muro-panel hidden">
-                            <iframe id="iframe-adgem" src="about:blank" title="Ofertas AdGem" style="width:100%; height:690px; border:none;" frameborder="0" scrolling="yes"></iframe>
+                            <iframe id="iframe-adgem" src="about:blank" title="Ofertas AdGem" style="width:100%; height:690px; border:none; display:block;" frameborder="0" scrolling="yes"></iframe>
                         </div>
                         <div id="muro-bitlabs" class="muro-panel hidden">
                             <iframe id="iframe-bitlabs" src="about:blank" style="width:100%; height:690px; border:none;" frameborder="0" scrolling="yes"></iframe>
@@ -10240,7 +10240,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         function inicializarIframeMuro(muro) {
             if (!currentUser) return;
             const iframes = {
-                adgem:   { id: 'iframe-adgem',    url: `https://adunits.adgem.com/wall?appid=34344&playerid=${encodeURIComponent(currentUser.id)}` },
+                adgem:   { id: 'iframe-adgem',    url: `https://adunits.adgem.com/wall?appid=34344&player_id=${encodeURIComponent(String(currentUser.id).toLowerCase())}` },
                 bitlabs: { id: 'iframe-bitlabs',  url: `https://web.bitlabs.ai?token=${bitlabsAppToken}&uid=${currentUser.id.toLowerCase()}` }
             };
             if (muro === 'cpx') { abrirEncuestasCpx(); return; }
@@ -15099,6 +15099,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return { revisar: revisar };
         })();
     </script>
+    <style>
+        #iframe-adgem { height: clamp(560px, calc(100vh - 200px), 900px) !important; }
+        @supports (height: 100dvh) { #iframe-adgem { height: clamp(560px, calc(100dvh - 200px), 900px) !important; } }
+    </style>
 <script>
     window.nvMusica = (function () {
         if (!window.NV_ON || !window.Worker || !window.URL) return null;
