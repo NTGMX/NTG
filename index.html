@@ -3691,7 +3691,8 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                         <i class="fa-solid fa-user-plus text-purple-400 shrink-0"></i>
                         <span>Te invitó un amigo: recibes <strong>5,000 NC extra</strong> al crear tu cuenta.</span>
                     </div>
-                    <div class="ng-chk flex items-center gap-2 px-0.5 -mt-4">
+                    <div class="ng-chk flex items-center gap-2 px-0.5 -mt-4" style="position:relative">
+                        <span class="ngr-globo" id="ngr-globo" role="alert">👇 Marca estas 2 casillas para continuar con Google</span>
                         <input type="checkbox" id="register-aceptar-terminos" required
                             class="w-4 h-4 shrink-0 rounded border-slate-600 bg-slate-900 text-purple-600 focus:ring-purple-500 focus:ring-offset-slate-800 cursor-pointer">
                         <label for="register-aceptar-terminos" class="text-xs text-slate-400 leading-none cursor-pointer select-none">
@@ -15031,6 +15032,49 @@ document.addEventListener('DOMContentLoaded', () => {
         (function () {
             var anio = String(new Date().getFullYear());
             document.querySelectorAll('[data-ng-anio]').forEach(function (e) { e.textContent = anio; });
+        })();
+    </script>
+    <style>
+        .ng-chk.ngr-marca { border-radius: 10px; box-shadow: 0 0 0 2px rgba(248,113,113,.85), 0 0 0 6px rgba(239,68,68,.18); background: rgba(239,68,68,.08); animation: ngrTiembla .45s; }
+        .ng-chk.ngr-marca input[type="checkbox"] { border-radius: 4px; box-shadow: 0 0 0 3px rgba(248,113,113,.55); animation: ngrLate 1s ease-in-out 3; }
+        .ng-chk.ngr-bien { border-radius: 10px; box-shadow: 0 0 0 2px rgba(52,211,153,.6); background: rgba(16,185,129,.07); transition: box-shadow .3s, background .3s; }
+        @keyframes ngrTiembla { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+        @keyframes ngrLate { 0%, 100% { box-shadow: 0 0 0 3px rgba(248,113,113,.55); } 50% { box-shadow: 0 0 0 7px rgba(248,113,113,.15); } }
+        .ngr-globo { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translate(-50%, 6px); z-index: 5; width: max-content; max-width: min(300px, 86vw); padding: 8px 12px; border-radius: 12px; background: #ef4444; color: #fff; font-size: 12.5px; font-weight: 800; line-height: 1.35; text-align: center; box-shadow: 0 10px 25px -6px rgba(239,68,68,.6); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, transform .25s, visibility .25s; }
+        .ngr-globo::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 7px solid transparent; border-top-color: #ef4444; }
+        .ngr-globo.ngr-ver { opacity: 1; visibility: visible; transform: translate(-50%, 0); animation: ngrBrinca 1s ease-in-out 2 .3s; }
+        @keyframes ngrBrinca { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -4px); } }
+        @media (prefers-reduced-motion: reduce) { .ng-chk.ngr-marca, .ng-chk.ngr-marca input[type="checkbox"], .ngr-globo.ngr-ver { animation: none; } }
+    </style>
+    <script>
+        (function () {
+            var t = document.getElementById('register-aceptar-terminos'), e = document.getElementById('register-mayor-edad'), globo = document.getElementById('ngr-globo');
+            if (!t || !e || !globo) return;
+            var filas = [t.closest('.ng-chk'), e.closest('.ng-chk')], reloj = null, activo = false;
+            function limpiar() { filas.forEach(function (f) { f.classList.remove('ngr-marca', 'ngr-bien'); }); globo.classList.remove('ngr-ver'); activo = false; }
+            function pintar() {
+                if (!activo) return;
+                [t, e].forEach(function (c, i) { filas[i].classList.toggle('ngr-marca', !c.checked); filas[i].classList.toggle('ngr-bien', c.checked); });
+                if (t.checked && e.checked) { globo.classList.remove('ngr-ver'); clearTimeout(reloj); reloj = setTimeout(limpiar, 1200); }
+            }
+            document.addEventListener('click', function (ev) {
+                var b = ev.target instanceof Element ? ev.target.closest('#register-view .ngg-boton') : null;
+                if (!b || (t.checked && e.checked)) return;
+                ev.preventDefault();
+                ev.stopPropagation();
+                activo = true;
+                clearTimeout(reloj);
+                filas.forEach(function (f) { f.classList.remove('ngr-marca'); });
+                void filas[0].offsetWidth;
+                pintar();
+                globo.classList.remove('ngr-ver');
+                void globo.offsetWidth;
+                globo.classList.add('ngr-ver');
+                filas[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+                reloj = setTimeout(function () { globo.classList.remove('ngr-ver'); }, 4500);
+            }, true);
+            t.addEventListener('change', pintar);
+            e.addEventListener('change', pintar);
         })();
     </script>
 <script>
