@@ -1,0 +1,2 @@
+offerwall-verification=ow-8c9796f30430f28057b8
+# Offerwall.GG site verification — https://offerwall.gg
