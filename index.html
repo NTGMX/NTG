@@ -3669,8 +3669,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 <form id="register-form" class="space-y-2.5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Nombre de Usuario</label>
-                        <input type="text" id="register-username" autocomplete="username" minlength="3" maxlength="7"
+                        <input type="text" id="register-username" autocomplete="username" minlength="4" maxlength="20" autocapitalize="off" spellcheck="false" placeholder="De 4 a 20 caracteres"
                             class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-purple-500 transition" required>
+                        <div id="ngn-ayuda" class="ngn-ayuda" aria-live="polite">Letras, números, punto o guion bajo. De 4 a 20 caracteres.</div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Correo Electrónico</label>
@@ -6443,8 +6444,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 }
 
                 const username = document.getElementById("register-username").value.trim();
-                if (username.length < 3 || username.length > 7) {
-                    mostrarNotificacion("El nombre de usuario debe tener entre 3 y 7 caracteres.", "error");
+                const revisionNombre = window.ngNombre ? await ngNombre.revisar(username) : { ok: true };
+                if (!revisionNombre.ok) {
+                    mostrarNotificacion(revisionNombre.mensaje, "error");
                     return;
                 }
 
@@ -6504,6 +6506,8 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 return "Ese correo no es válido. Revisa que esté bien escrito.";
             if (codigo === 'over_email_send_rate_limit' || codigo === 'over_request_rate_limit' || m.includes('rate limit') || m.includes('too many'))
                 return "Hiciste demasiados intentos. Espera unos minutos e inténtalo de nuevo.";
+            if (m.includes('database error saving new user'))
+                return "Ese nombre de usuario ya está ocupado o no es válido. Prueba con otro.";
             if (m.includes('security purposes'))
                 return "Por seguridad, espera unos segundos antes de intentarlo de nuevo.";
             if (codigo === 'signup_disabled' || m.includes('signups not allowed'))
@@ -14744,7 +14748,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function conGoogle(u) { return proveedores(u).indexOf('google') >= 0; }
         function sinContrasena(u) { u = u || (typeof currentUser !== 'undefined' ? currentUser : null); var p = proveedores(u); return p.indexOf('google') >= 0 && p.indexOf('email') < 0; }
         function nombreValido(n) {
-            if (n.length < 3 || n.length > 7) return false;
+            if (n.length < 4 || n.length > 20) return false;
             for (var i = 0; i < n.length; i++) if (LETRAS.indexOf(n.charAt(i)) < 0) return false;
             return true;
         }
@@ -14805,8 +14809,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 + '<h2 id="ngg-tit">¡Ya casi! Termina tu registro</h2><p class="ngg-sub">Solo falta elegir tu nombre de usuario</p>'
                 + '<div class="ngg-cuenta"><span class="ngg-av">' + (foto ? '<img src="' + esc(foto) + '" alt="" referrerpolicy="no-referrer">' : esc(inicial)) + '</span><div class="ngg-cuenta-txt"><b>' + esc(nombre || 'Tu cuenta de Google') + '</b><span>' + esc(u.email || '') + '</span></div>' + G + '</div>'
                 + '<label class="ngg-lbl" for="ngg-usuario">Nombre de usuario</label>'
-                + '<input id="ngg-usuario" class="ngg-inp" type="text" maxlength="7" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="De 3 a 7 caracteres">'
-                + '<div id="ngg-ayuda" class="ngg-ayuda" aria-live="polite">Letras, números, punto o guion bajo. De 3 a 7 caracteres.</div>'
+                + '<input id="ngg-usuario" class="ngg-inp" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="De 4 a 20 caracteres">'
+                + '<div id="ngg-ayuda" class="ngg-ayuda" aria-live="polite">Letras, números, punto o guion bajo. De 4 a 20 caracteres.</div>'
                 + (referidor ? '<div class="ngg-chip ngg-verde"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span>Te invitó <b>' + esc(referidor) + '</b>. Su código ya quedó aplicado.</span></div>' : '')
                 + '<label class="ngg-chk"><input id="ngg-terminos" type="checkbox"><span>He leído y acepto los <button type="button" data-ngg="terminos">Términos y Condiciones</button> y el <button type="button" data-ngg="privacidad">Aviso de Privacidad</button> de NetGamer.</span></label>'
                 + '<label class="ngg-chk"><input id="ngg-edad" type="checkbox"><span>Confirmo que tengo <b style="color:#fff">18 años o más</b>.</span></label>'
@@ -14846,8 +14850,8 @@ document.addEventListener('DOMContentLoaded', () => {
             validar();
             clearTimeout(reloj);
             var n = (capa.querySelector('#ngg-usuario').value || '').trim();
-            if (!n) { ayuda('Letras, números, punto o guion bajo. De 3 a 7 caracteres.', ''); return; }
-            if (!nombreValido(n)) { ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Usa de 3 a 7 caracteres: letras, números, punto o guion bajo (sin espacios).', 'ngg-mal'); return; }
+            if (!n) { ayuda('Letras, números, punto o guion bajo. De 4 a 20 caracteres.', ''); return; }
+            if (!nombreValido(n)) { ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Usa de 4 a 20 caracteres: letras, números, punto o guion bajo (sin espacios).', 'ngg-mal'); return; }
             ayuda('<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Revisando…', '');
             var mio = ++consulta;
             reloj = setTimeout(async function () {
@@ -14857,8 +14861,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 var d = r && !r.error ? r.data : null;
                 if (!d || !d.ok) { ayuda('No pudimos revisar el nombre. Revisa tu conexión.', 'ngg-mal'); return; }
                 if (d.disponible) { disponible = true; ayuda('<i class="fa-solid fa-circle-check" aria-hidden="true"></i> ¡Disponible!', 'ngg-bien'); }
-                else if (d.motivo === 'ocupado') ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Ese nombre ya está ocupado. Prueba con otro, por ejemplo <b style="color:#fff">' + esc((n + Math.floor(10 + Math.random() * 89)).slice(0, 7)) + '</b>.', 'ngg-mal');
-                else ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Usa de 3 a 7 caracteres: letras, números, punto o guion bajo.', 'ngg-mal');
+                else if (d.motivo === 'ocupado') ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Ese nombre ya está ocupado. Prueba con otro, por ejemplo <b style="color:#fff">' + esc((n + Math.floor(10 + Math.random() * 89)).slice(0, 20)) + '</b>.', 'ngg-mal');
+                else ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Usa de 4 a 20 caracteres: letras, números, punto o guion bajo.', 'ngg-mal');
                 validar();
             }, 450);
         }
@@ -15031,6 +15035,68 @@ document.addEventListener('DOMContentLoaded', () => {
         (function () {
             var anio = String(new Date().getFullYear());
             document.querySelectorAll('[data-ng-anio]').forEach(function (e) { e.textContent = anio; });
+        })();
+    </script>
+    <style>
+        #register-username.ngn-bien { border-color: #10b981; }
+        #register-username.ngn-mal { border-color: #f87171; }
+        .ngn-ayuda { min-height: 18px; margin-top: 6px; font-size: 12px; color: #94a3b8; line-height: 1.4; }
+        .ngn-ayuda.ngn-bien { color: #6ee7b7; }
+        .ngn-ayuda.ngn-mal { color: #fca5a5; }
+    </style>
+    <script>
+        window.ngNombre = (function () {
+            var LETRAS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.ÁÉÍÓÚáéíóúÑñÜü';
+            var TXT_BASE = 'Letras, números, punto o guion bajo. De 4 a 20 caracteres.';
+            var TXT_FORMATO = 'Usa de 4 a 20 caracteres: letras, números, punto o guion bajo (sin espacios).';
+            var i = document.getElementById('register-username'), a = document.getElementById('ngn-ayuda'), reloj = null, consulta = 0;
+            function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+            function valido(n) {
+                if (n.length < 4 || n.length > 20) return false;
+                for (var k = 0; k < n.length; k++) if (LETRAS.indexOf(n.charAt(k)) < 0) return false;
+                return true;
+            }
+            function ayuda(html, clase) {
+                if (!a || !i) return;
+                a.innerHTML = html;
+                a.className = 'ngn-ayuda' + (clase ? ' ' + clase : '');
+                i.classList.remove('ngn-bien', 'ngn-mal');
+                if (clase) i.classList.add(clase);
+            }
+            async function consultar(n) {
+                try {
+                    var r = await _supabase.rpc('nombre_usuario_disponible', { p_username: n });
+                    return r && !r.error && r.data && r.data.ok ? r.data : null;
+                } catch (e) { return null; }
+            }
+            function sugerencia(n) { return (n + Math.floor(10 + Math.random() * 89)).slice(0, 20); }
+            function alEscribir() {
+                clearTimeout(reloj);
+                var n = (i.value || '').trim(), mio = ++consulta;
+                if (!n) { ayuda(TXT_BASE, ''); return; }
+                if (!valido(n)) { ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ' + TXT_FORMATO + ' <span style="color:#64748b">(' + n.length + '/20)</span>', 'ngn-mal'); return; }
+                ayuda('<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Revisando…', '');
+                reloj = setTimeout(async function () {
+                    var d = await consultar(n);
+                    if (mio !== consulta) return;
+                    if (!d) { ayuda('No pudimos revisar el nombre. Revisa tu conexión.', ''); return; }
+                    if (d.disponible) ayuda('<i class="fa-solid fa-circle-check" aria-hidden="true"></i> ¡Disponible!', 'ngn-bien');
+                    else if (d.motivo === 'ocupado') ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Ese nombre ya está ocupado. Prueba con otro, por ejemplo <b style="color:#fff">' + esc(sugerencia(n)) + '</b>.', 'ngn-mal');
+                    else ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ' + TXT_FORMATO, 'ngn-mal');
+                }, 450);
+            }
+            async function revisar(n) {
+                n = (n || '').trim();
+                if (!valido(n)) { ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ' + TXT_FORMATO, 'ngn-mal'); return { ok: false, mensaje: 'Tu nombre de usuario debe tener de 4 a 20 caracteres: letras, números, punto o guion bajo (sin espacios).' }; }
+                var d = await consultar(n);
+                if (d && !d.disponible && d.motivo === 'ocupado') {
+                    ayuda('<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Ese nombre ya está ocupado. Prueba con otro, por ejemplo <b style="color:#fff">' + esc(sugerencia(n)) + '</b>.', 'ngn-mal');
+                    return { ok: false, mensaje: 'Ese nombre de usuario ya está ocupado. Prueba con otro.' };
+                }
+                return { ok: true };
+            }
+            if (i && a) i.addEventListener('input', alEscribir);
+            return { revisar: revisar };
         })();
     </script>
 <script>
