@@ -14965,6 +14965,49 @@ document.addEventListener('DOMContentLoaded', () => {
         window.ngEquivalencias = { alternar: alternar, oculto: oculto };
     })();
 </script>
+    <style>
+        .r15-heroe { grid-template-columns: minmax(0, 1fr) 5.75rem; grid-template-areas: "chip chip" "tit aro" "sub sub" "ej ej" "ins ins"; column-gap: .9rem; row-gap: 0; align-items: center; }
+        .r15-heroe-txt { display: contents; }
+        .r15-chip { grid-area: chip; justify-self: start; }
+        .ref-heroe .r15-heroe h2 { grid-area: tit; text-align: left; margin-top: .8rem; font-size: clamp(1.3rem, 5.6vw, 2rem); }
+        .r15-aro { grid-area: aro; width: 5.75rem; height: 5.75rem; margin: .8rem 0 0; align-self: center; }
+        .r15-aro b { font-size: 1.45rem; }
+        .r15-aro span { display: none; }
+        .r15-sub { grid-area: sub; text-align: left; margin-top: .75rem !important; }
+        .r15-ejemplo { grid-area: ej; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: .5rem; margin-top: 1rem; }
+        .r15-ej-paso { flex-direction: column; justify-content: center; text-align: center; gap: .2rem; padding: .7rem .5rem; border-radius: .9rem; font-size: .78rem; color: #cbd5e1; min-width: 0; }
+        .r15-ej-paso i { font-size: 1rem; color: #93c5fd; }
+        .r15-ej-tu i { color: #fcd34d; }
+        .r15-ej-paso b { display: block; font-size: 1.05rem; font-weight: 900; white-space: nowrap; }
+        .r15-ej-flecha { align-self: center; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; background: rgba(148,163,184,.12); color: #cbd5e1; font-size: .8rem; }
+        .r15-insignias { grid-area: ins; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: .75rem; }
+        .r15-insignias span { flex-direction: column; justify-content: center; text-align: center; gap: .35rem; padding: .65rem .35rem; font-size: .7rem; line-height: 1.25; border-radius: .75rem; min-width: 0; }
+        .r15-insignias i { width: 1.35rem; height: 1.35rem; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(74,222,128,.15); font-size: .62rem; }
+        .ref-nota { justify-content: flex-start; align-items: center; text-align: left; margin-top: 1rem !important; padding: .75rem .85rem; border-radius: .9rem; background: rgba(16,185,129,.08); border: 1px solid rgba(52,211,153,.3); font-size: .82rem; }
+        .ref-nota i { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: .65rem; background: rgba(16,185,129,.15); margin-top: 0; }
+        @media (max-width: 359px) {
+            .r15-heroe { grid-template-columns: minmax(0, 1fr) 4.75rem; column-gap: .6rem; }
+            .r15-aro { width: 4.75rem; height: 4.75rem; }
+            .r15-aro b { font-size: 1.2rem; }
+            .r15-ejemplo { gap: .35rem; }
+            .r15-ej-paso { padding: .6rem .35rem; font-size: .7rem; }
+            .r15-ej-paso b { font-size: .9rem; }
+            .r15-ej-flecha { width: 1.5rem; height: 1.5rem; font-size: .7rem; }
+            .r15-insignias { gap: .35rem; }
+            .r15-insignias span { padding: .55rem .25rem; font-size: .64rem; }
+        }
+        @media (min-width: 768px) {
+            .r15-heroe { grid-template-columns: minmax(0, 1fr) 11rem; grid-template-areas: "chip aro" "tit aro" "sub aro" "ej aro" "ins aro"; column-gap: 2rem; }
+            .r15-aro { width: 11rem; height: 11rem; margin: 0; }
+            .r15-aro b { font-size: 2.5rem; }
+            .r15-aro span { display: block; }
+            .ref-heroe .r15-heroe h2 { margin-top: .7rem; }
+            .r15-ejemplo { max-width: 32rem; }
+            .r15-ej-paso { flex-direction: row; gap: .45rem; padding: .7rem .85rem; font-size: .85rem; }
+            .r15-ej-paso b { display: inline; font-size: .95rem; }
+            .r15-insignias span { flex-direction: row; justify-content: flex-start; text-align: left; font-size: .76rem; padding: .6rem .65rem; }
+        }
+    </style>
 <script>
     window.nvMusica = (function () {
         if (!window.NV_ON || !window.Worker || !window.URL) return null;
