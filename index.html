@@ -4235,6 +4235,11 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shrink-0"></span>
                                 AdGem
                             </button>
+                            <button id="tab-muro-owgg" onclick="cambiarMuroTab('owgg')"
+                                class="hidden muro-tab-btn flex items-center gap-2 px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-slate-400 hover:text-white transition">
+                                <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shrink-0"></span>
+                                Más ofertas
+                            </button>
                             <button id="tab-muro-bitlabs" onclick="cambiarMuroTab('bitlabs')"
                                 class="hidden muro-tab-btn flex items-center gap-2 px-4 py-3 text-sm font-bold whitespace-nowrap border-b-2 border-transparent text-slate-400 hover:text-white transition">
                                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shrink-0"></span>
@@ -4269,6 +4274,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                         </div>
                         <div id="muro-adgem" class="muro-panel hidden">
                             <iframe id="iframe-adgem" src="about:blank" title="Ofertas AdGem" style="width:100%; height:690px; border:none; display:block;" frameborder="0" scrolling="yes"></iframe>
+                        </div>
+                        <div id="muro-owgg" class="muro-panel hidden">
+                            <iframe id="iframe-owgg" src="about:blank" title="Más ofertas" style="width:100%; height:800px; border:none; display:block;" frameborder="0" scrolling="yes"></iframe>
                         </div>
                         <div id="muro-bitlabs" class="muro-panel hidden">
                             <iframe id="iframe-bitlabs" src="about:blank" style="width:100%; height:690px; border:none;" frameborder="0" scrolling="yes"></iframe>
@@ -10241,6 +10249,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             if (!currentUser) return;
             const iframes = {
                 adgem:   { id: 'iframe-adgem',    url: `https://adunits.adgem.com/wall?appid=34344&player_id=${encodeURIComponent(String(currentUser.id).toLowerCase())}` },
+                owgg:    { id: 'iframe-owgg',     url: `https://offerwall.gg/wall/bd504a08fae369d687a342ff530b7550?userId=${encodeURIComponent(String(currentUser.id).toLowerCase())}` },
                 bitlabs: { id: 'iframe-bitlabs',  url: `https://web.bitlabs.ai?token=${bitlabsAppToken}&uid=${currentUser.id.toLowerCase()}` }
             };
             if (muro === 'cpx') { abrirEncuestasCpx(); return; }
@@ -10445,7 +10454,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         }
         document.addEventListener('click', clicEncuesta, true);
         document.addEventListener('auxclick', e => { if (e.button === 1) clicEncuesta(e); }, true);
-        const MUROS_VPN = ['iframe-cpx', 'iframe-adgem', 'iframe-bitlabs'];
+        const MUROS_VPN = ['iframe-cpx', 'iframe-adgem', 'iframe-owgg', 'iframe-bitlabs'];
         if (window.ngVpn) {
             ngVpn.alBloquear(() => {
                 MUROS_VPN.forEach(id => {
@@ -12283,7 +12292,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
 
         function applySandbox(iframe) {
             var id  = iframe.id || '';
-            if (id === 'iframe-bitlabs' || id === 'iframe-monlix' || id === 'iframe-adgem' || id === 'iframe-cpx') return;
+            if (id === 'iframe-bitlabs' || id === 'iframe-monlix' || id === 'iframe-adgem' || id === 'iframe-owgg' || id === 'iframe-cpx') return;
             if (!iframe.hasAttribute('sandbox')) {
                 iframe.setAttribute('sandbox', AD_SANDBOX);
             }
@@ -15103,6 +15112,26 @@ document.addEventListener('DOMContentLoaded', () => {
         #iframe-adgem { height: clamp(560px, calc(100vh - 200px), 900px) !important; }
         @supports (height: 100dvh) { #iframe-adgem { height: clamp(560px, calc(100dvh - 200px), 900px) !important; } }
     </style>
+    <style>
+        #iframe-owgg { height: clamp(560px, calc(100vh - 200px), 900px) !important; }
+        @supports (height: 100dvh) { #iframe-owgg { height: clamp(560px, calc(100dvh - 200px), 900px) !important; } }
+    </style>
+    <script>
+    (function () {
+        var OWGG_PARA_TODOS = true;
+        var ADMIN = '07edf1ba-310d-46ab-9fb5-0acca034a6f9';
+        function revisar() {
+            var b = document.getElementById('tab-muro-owgg');
+            if (!b) return;
+            var u = null;
+            try { u = currentUser || null; } catch (e) { u = null; }
+            var ver = !!u && (OWGG_PARA_TODOS || u.id === ADMIN);
+            b.classList.toggle('hidden', !ver);
+        }
+        revisar();
+        setInterval(revisar, 1500);
+    })();
+    </script>
 <script>
     window.nvMusica = (function () {
         if (!window.NV_ON || !window.Worker || !window.URL) return null;
