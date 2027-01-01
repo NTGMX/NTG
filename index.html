@@ -2633,58 +2633,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         @media (max-width: 380px) { .vpn-tarjeta { padding:1.25rem 1rem 1.1rem; } .vpn-titulo { font-size:1.28rem; } .vpn-icono { width:4.4rem; height:4.4rem; font-size:1.8rem; } }
         @media (prefers-reduced-motion: reduce) { .vpn-icono::after, .vpn-tarjeta, .vpn-punto, .vpn-sacude { animation:none; } }
     </style>
-    <div id="ng-vpn" hidden role="alertdialog" aria-modal="true" aria-labelledby="vpn-titulo" aria-describedby="vpn-texto">
-        <div class="vpn-tarjeta" id="vpn-tarjeta">
-            <div class="vpn-logo">Net<span>Gamer</span></div>
-            <div class="vpn-icono" aria-hidden="true"><i class="fa-solid fa-user-secret" id="vpn-icono"></i><span class="vpn-mini"><i class="fa-solid fa-lock" id="vpn-mini"></i></span></div>
-            <p class="vpn-etiqueta" id="vpn-etiqueta">Conexión no permitida</p>
-            <h1 id="vpn-titulo" class="vpn-titulo">Detectamos una VPN activa</h1>
-            <p id="vpn-texto" class="vpn-texto">Por seguridad, <b>NetGamer no se puede usar con VPN, proxy ni Tor</b>. Desactívala y la página se abrirá sola, sin perder nada de tu cuenta ni de tus NetCoins.</p>
-
-            <div class="vpn-datos" aria-label="Detalles de la conexión">
-                <div class="vpn-fila"><span><i class="fa-solid fa-shield-halved"></i>Tipo detectado</span><b id="vpn-tipo">VPN</b></div>
-                <div class="vpn-fila" id="vpn-fila-proveedor" hidden><span><i class="fa-solid fa-server"></i>Servicio</span><b id="vpn-proveedor"></b></div>
-                <div class="vpn-fila"><span><i class="fa-solid fa-wifi"></i>Tu conexión (IP)</span><b class="vpn-mono" id="vpn-ip">•••.•••.•••.•••</b></div>
-                <div class="vpn-fila"><span><i class="fa-solid fa-circle-info"></i>Estado</span><b class="vpn-estado" id="vpn-estado"><span class="vpn-punto"></span>Acceso en pausa</b></div>
-            </div>
-
-            <div class="vpn-seccion">
-                <h3>Cómo desactivarla</h3>
-                <div class="vpn-tabs" role="tablist" aria-label="Tu dispositivo">
-                    <button type="button" class="vpn-tab" role="tab" id="vpn-tab-cel" aria-controls="vpn-pasos-cel" aria-selected="true"><i class="fa-solid fa-mobile-screen"></i> Celular</button>
-                    <button type="button" class="vpn-tab" role="tab" id="vpn-tab-pc" aria-controls="vpn-pasos-pc" aria-selected="false" tabindex="-1"><i class="fa-solid fa-desktop"></i> Computadora</button>
-                </div>
-                <ol class="vpn-pasos" id="vpn-pasos-cel" role="tabpanel" aria-labelledby="vpn-tab-cel">
-                    <li>Abre tu app de VPN (por ejemplo NordVPN, Proton, Surfshark o <b>1.1.1.1 / WARP</b>) y toca <b>Desconectar</b>.</li>
-                    <li><b>iPhone:</b> Ajustes → General → <b>VPN y administración de dispositivos</b> → apaga la VPN. Si tienes iCloud+, apaga también <b>Relay privado</b> en Ajustes → tu nombre → iCloud.</li>
-                    <li><b>Android:</b> Ajustes → Conexiones (o Redes e internet) → <b>VPN</b> → desconéctala o desactiva “VPN siempre activa”.</li>
-                    <li>Si usas <b>Opera</b> u <b>Opera GX</b>, apaga su VPN integrada desde el menú del navegador.</li>
-                    <li>Conéctate a tus <b>datos móviles</b> o al <b>wifi de tu casa</b> y toca el botón de abajo.</li>
-                </ol>
-                <ol class="vpn-pasos" id="vpn-pasos-pc" role="tabpanel" aria-labelledby="vpn-tab-pc" hidden>
-                    <li>Cierra o desconecta tu programa de VPN (normalmente está junto al reloj de la barra de tareas).</li>
-                    <li>Desactiva las <b>extensiones de VPN o proxy</b> del navegador: en Chrome o Edge entra a <code>chrome://extensions</code> o <code>edge://extensions</code>.</li>
-                    <li><b>Opera:</b> Configuración → Privacidad y seguridad → <b>VPN</b> → apágala. <b>Edge:</b> apaga “Secure Network” si lo tienes activo.</li>
-                    <li><b>Windows:</b> Configuración → Red e Internet → <b>Proxy</b> → apaga “Usar un servidor proxy”.</li>
-                    <li>Si estás en <b>Tor Browser</b>, abre NetGamer en Chrome, Edge, Firefox o Safari normal.</li>
-                </ol>
-            </div>
-
-            <details class="vpn-porque">
-                <summary><span><i class="fa-solid fa-circle-question" style="margin-right:.4rem"></i>¿Por qué no se permite?</span><i class="fa-solid fa-chevron-down"></i></summary>
-                <ul>
-                    <li>Las NetCoins se cambian por <b>dinero real</b>; las VPN se usan para crear cuentas falsas y hacer trampa.</li>
-                    <li>Los proveedores de encuestas y ofertas <b>cancelan lo que se completa con VPN</b>, y esas NetCoins se descuentan.</li>
-                    <li>Está en los <b>Términos y Condiciones, sección 9</b>. Solo tu conexión normal mantiene tu cuenta segura.</li>
-                </ul>
-            </details>
-
-            <button type="button" class="vpn-boton" id="vpn-reintentar"><i class="fa-solid fa-rotate-right"></i> <span>Ya la apagué — Revisar</span></button>
-            <p class="vpn-aviso" id="vpn-aviso" role="status" aria-live="polite">Revisamos tu conexión automáticamente cada 10 segundos.</p>
-            <div class="vpn-barra" aria-hidden="true"><span id="vpn-barra"></span></div>
-            <p class="vpn-pie">¿No usas VPN? Algunos internets de escuelas, trabajos o cafés pasan por un proxy: prueba con tus datos móviles. Si sigue saliendo, escríbenos a <a href="mailto:soporte@netgamermx.com">soporte@netgamermx.com</a>.<br>NetGamer · Código VPN-01</p>
-        </div>
-    </div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"ng-vpn\" hidden role=\"alertdialog\" aria-modal=\"true\" aria-labelledby=\"vpn-titulo\" aria-describedby=\"vpn-texto\">\n        <div class=\"vpn-tarjeta\" id=\"vpn-tarjeta\">\n            <div class=\"vpn-logo\">Net<span>Gamer<\/span><\/div>\n            <div class=\"vpn-icono\" aria-hidden=\"true\"><i class=\"fa-solid fa-user-secret\" id=\"vpn-icono\"><\/i><span class=\"vpn-mini\"><i class=\"fa-solid fa-lock\" id=\"vpn-mini\"><\/i><\/span><\/div>\n            <p class=\"vpn-etiqueta\" id=\"vpn-etiqueta\">Conexión no permitida<\/p>\n            <h1 id=\"vpn-titulo\" class=\"vpn-titulo\">Detectamos una VPN activa<\/h1>\n            <p id=\"vpn-texto\" class=\"vpn-texto\">Por seguridad, <b>NetGamer no se puede usar con VPN, proxy ni Tor<\/b>. Desactívala y la página se abrirá sola, sin perder nada de tu cuenta ni de tus NetCoins.<\/p>\n\n            <div class=\"vpn-datos\" aria-label=\"Detalles de la conexión\">\n                <div class=\"vpn-fila\"><span><i class=\"fa-solid fa-shield-halved\"><\/i>Tipo detectado<\/span><b id=\"vpn-tipo\">VPN<\/b><\/div>\n                <div class=\"vpn-fila\" id=\"vpn-fila-proveedor\" hidden><span><i class=\"fa-solid fa-server\"><\/i>Servicio<\/span><b id=\"vpn-proveedor\"><\/b><\/div>\n                <div class=\"vpn-fila\"><span><i class=\"fa-solid fa-wifi\"><\/i>Tu conexión (IP)<\/span><b class=\"vpn-mono\" id=\"vpn-ip\">•••.•••.•••.•••<\/b><\/div>\n                <div class=\"vpn-fila\"><span><i class=\"fa-solid fa-circle-info\"><\/i>Estado<\/span><b class=\"vpn-estado\" id=\"vpn-estado\"><span class=\"vpn-punto\"><\/span>Acceso en pausa<\/b><\/div>\n            <\/div>\n\n            <div class=\"vpn-seccion\">\n                <h3>Cómo desactivarla<\/h3>\n                <div class=\"vpn-tabs\" role=\"tablist\" aria-label=\"Tu dispositivo\">\n                    <button type=\"button\" class=\"vpn-tab\" role=\"tab\" id=\"vpn-tab-cel\" aria-controls=\"vpn-pasos-cel\" aria-selected=\"true\"><i class=\"fa-solid fa-mobile-screen\"><\/i> Celular<\/button>\n                    <button type=\"button\" class=\"vpn-tab\" role=\"tab\" id=\"vpn-tab-pc\" aria-controls=\"vpn-pasos-pc\" aria-selected=\"false\" tabindex=\"-1\"><i class=\"fa-solid fa-desktop\"><\/i> Computadora<\/button>\n                <\/div>\n                <ol class=\"vpn-pasos\" id=\"vpn-pasos-cel\" role=\"tabpanel\" aria-labelledby=\"vpn-tab-cel\">\n                    <li>Abre tu app de VPN (por ejemplo NordVPN, Proton, Surfshark o <b>1.1.1.1 / WARP<\/b>) y toca <b>Desconectar<\/b>.<\/li>\n                    <li><b>iPhone:<\/b> Ajustes → General → <b>VPN y administración de dispositivos<\/b> → apaga la VPN. Si tienes iCloud+, apaga también <b>Relay privado<\/b> en Ajustes → tu nombre → iCloud.<\/li>\n                    <li><b>Android:<\/b> Ajustes → Conexiones (o Redes e internet) → <b>VPN<\/b> → desconéctala o desactiva “VPN siempre activa”.<\/li>\n                    <li>Si usas <b>Opera<\/b> u <b>Opera GX<\/b>, apaga su VPN integrada desde el menú del navegador.<\/li>\n                    <li>Conéctate a tus <b>datos móviles<\/b> o al <b>wifi de tu casa<\/b> y toca el botón de abajo.<\/li>\n                <\/ol>\n                <ol class=\"vpn-pasos\" id=\"vpn-pasos-pc\" role=\"tabpanel\" aria-labelledby=\"vpn-tab-pc\" hidden>\n                    <li>Cierra o desconecta tu programa de VPN (normalmente está junto al reloj de la barra de tareas).<\/li>\n                    <li>Desactiva las <b>extensiones de VPN o proxy<\/b> del navegador: en Chrome o Edge entra a <code>chrome://extensions<\/code> o <code>edge://extensions<\/code>.<\/li>\n                    <li><b>Opera:<\/b> Configuración → Privacidad y seguridad → <b>VPN<\/b> → apágala. <b>Edge:<\/b> apaga “Secure Network” si lo tienes activo.<\/li>\n                    <li><b>Windows:<\/b> Configuración → Red e Internet → <b>Proxy<\/b> → apaga “Usar un servidor proxy”.<\/li>\n                    <li>Si estás en <b>Tor Browser<\/b>, abre NetGamer en Chrome, Edge, Firefox o Safari normal.<\/li>\n                <\/ol>\n            <\/div>\n\n            <details class=\"vpn-porque\">\n                <summary><span><i class=\"fa-solid fa-circle-question\" style=\"margin-right:.4rem\"><\/i>¿Por qué no se permite?<\/span><i class=\"fa-solid fa-chevron-down\"><\/i><\/summary>\n                <ul>\n                    <li>Las NetCoins se cambian por <b>dinero real<\/b>; las VPN se usan para crear cuentas falsas y hacer trampa.<\/li>\n                    <li>Los proveedores de encuestas y ofertas <b>cancelan lo que se completa con VPN<\/b>, y esas NetCoins se descuentan.<\/li>\n                    <li>Está en los <b>Términos y Condiciones, sección 9<\/b>. Solo tu conexión normal mantiene tu cuenta segura.<\/li>\n                <\/ul>\n            <\/details>\n\n            <button type=\"button\" class=\"vpn-boton\" id=\"vpn-reintentar\"><i class=\"fa-solid fa-rotate-right\"><\/i> <span>Ya la apagué — Revisar<\/span><\/button>\n            <p class=\"vpn-aviso\" id=\"vpn-aviso\" role=\"status\" aria-live=\"polite\">Revisamos tu conexión automáticamente cada 10 segundos.<\/p>\n            <div class=\"vpn-barra\" aria-hidden=\"true\"><span id=\"vpn-barra\"><\/span><\/div>\n            <p class=\"vpn-pie\">¿No usas VPN? Algunos internets de escuelas, trabajos o cafés pasan por un proxy: prueba con tus datos móviles. Si sigue saliendo, escríbenos a <a href=\"mailto:soporte@netgamermx.com\">soporte@netgamermx.com<\/a>.<br>NetGamer · Código VPN-01<\/p>\n        <\/div>\n    <\/div>");</script>
     <script>
     (function () {
         var URL_REVISAR = 'https://meiwuluwrdjszxeyoqtt.supabase.co/functions/v1/revisar-conexion';
@@ -2887,30 +2836,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         </symbol>
     </svg>
 
-    <div id="pantalla-sitio-suspendido" class="hidden fixed inset-0 bg-slate-950 flex items-center justify-center z-[2147483647] p-6">
-        <div class="max-w-md w-full text-center space-y-5">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 text-3xl">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <h1 class="text-xl sm:text-2xl font-black text-white">Hemos suspendido temporalmente el sitio para todas las personas</h1>
-            <p id="motivo-sitio-suspendido" class="text-sm text-slate-400 leading-relaxed whitespace-pre-line"></p>
-            <p class="text-xs text-slate-600 pt-2">NetGamer</p>
-        </div>
-    </div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"pantalla-sitio-suspendido\" class=\"hidden fixed inset-0 bg-slate-950 flex items-center justify-center z-[2147483647] p-6\">\n        <div class=\"max-w-md w-full text-center space-y-5\">\n            <div class=\"w-16 h-16 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 text-3xl\">\n                <i class=\"fa-solid fa-triangle-exclamation\"><\/i>\n            <\/div>\n            <h1 class=\"text-xl sm:text-2xl font-black text-white\">Hemos suspendido temporalmente el sitio para todas las personas<\/h1>\n            <p id=\"motivo-sitio-suspendido\" class=\"text-sm text-slate-400 leading-relaxed whitespace-pre-line\"><\/p>\n            <p class=\"text-xs text-slate-600 pt-2\">NetGamer<\/p>\n        <\/div>\n    <\/div>");</script>
 
-    <div id="pantalla-usuario-suspendido" class="hidden fixed inset-0 bg-slate-950 flex items-center justify-center z-[2147483647] p-6" style="position: fixed !important; z-index: 2147483647 !important;">
-        <div class="max-w-md w-full text-center space-y-5">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 text-3xl">
-                <i class="fa-solid fa-ban"></i>
-            </div>
-            <h1 class="text-xl sm:text-2xl font-black text-white">Tu cuenta fue suspendida permanentemente</h1>
-            <p id="motivo-usuario-suspendido" class="text-sm text-slate-400 leading-relaxed whitespace-pre-line"></p>
-            <button onclick="cerrarSesionDesdeSuspension()" class="mt-2 inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white font-bold text-sm px-5 py-2.5 rounded-xl transition">
-                <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
-            </button>
-            <p class="text-xs text-slate-600 pt-2">Si crees que esto es un error, contacta a soporte a través de otro medio. NetGamer</p>
-        </div>
-    </div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"pantalla-usuario-suspendido\" class=\"hidden fixed inset-0 bg-slate-950 flex items-center justify-center z-[2147483647] p-6\" style=\"position: fixed !important; z-index: 2147483647 !important;\">\n        <div class=\"max-w-md w-full text-center space-y-5\">\n            <div class=\"w-16 h-16 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 text-3xl\">\n                <i class=\"fa-solid fa-ban\"><\/i>\n            <\/div>\n            <h1 class=\"text-xl sm:text-2xl font-black text-white\">Tu cuenta fue suspendida permanentemente<\/h1>\n            <p id=\"motivo-usuario-suspendido\" class=\"text-sm text-slate-400 leading-relaxed whitespace-pre-line\"><\/p>\n            <button onclick=\"cerrarSesionDesdeSuspension()\" class=\"mt-2 inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white font-bold text-sm px-5 py-2.5 rounded-xl transition\">\n                <i class=\"fa-solid fa-right-from-bracket\"><\/i> Cerrar sesión\n            <\/button>\n            <p class=\"text-xs text-slate-600 pt-2\">Si crees que esto es un error, contacta a soporte a través de otro medio. NetGamer<\/p>\n        <\/div>\n    <\/div>");</script>
 
     <style>
         #pantalla-ip-duplicada { position:fixed !important; inset:0; z-index:2147483647 !important; overflow-y:auto; color:#e2e8f0;
@@ -2961,187 +2889,19 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         .ipd-pie { margin-top:1rem; text-align:center; font-size:.68rem; color:#64748b; line-height:1.5; }
         @media (prefers-reduced-motion: reduce) { .ipd-icono::after, .ipd-tarjeta { animation:none; } }
     </style>
-    <div id="pantalla-ip-duplicada" hidden role="alertdialog" aria-modal="true" aria-labelledby="ipd-titulo" aria-describedby="ipd-texto">
-        <div class="ipd-tarjeta">
-            <div class="ipd-logo">Net<span>Gamer</span></div>
-            <div class="ipd-icono" aria-hidden="true"><i class="fa-solid fa-network-wired"></i><span class="ipd-mini"><i class="fa-solid fa-lock"></i></span></div>
-            <p class="ipd-etiqueta">Acceso bloqueado</p>
-            <h1 id="ipd-titulo" class="ipd-titulo">Esta conexión ya está registrada en otra cuenta</h1>
-            <p id="ipd-texto" class="ipd-texto">Detectamos que la <b>dirección IP</b> con la que creaste esta cuenta <b>ya pertenece a otra cuenta de NetGamer</b>. Solo se permite <b>una cuenta por persona y por conexión</b>, por lo que <b>no es posible entrar a NetGamer con esta cuenta</b>.</p>
-            <div class="ipd-dato"><span><i class="fa-solid fa-wifi" style="margin-right:.4rem"></i>Conexión detectada</span><b id="ipd-ip">•••.•••.•••.•••</b></div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"pantalla-ip-duplicada\" hidden role=\"alertdialog\" aria-modal=\"true\" aria-labelledby=\"ipd-titulo\" aria-describedby=\"ipd-texto\">\n        <div class=\"ipd-tarjeta\">\n            <div class=\"ipd-logo\">Net<span>Gamer<\/span><\/div>\n            <div class=\"ipd-icono\" aria-hidden=\"true\"><i class=\"fa-solid fa-network-wired\"><\/i><span class=\"ipd-mini\"><i class=\"fa-solid fa-lock\"><\/i><\/span><\/div>\n            <p class=\"ipd-etiqueta\">Acceso bloqueado<\/p>\n            <h1 id=\"ipd-titulo\" class=\"ipd-titulo\">Esta conexión ya está registrada en otra cuenta<\/h1>\n            <p id=\"ipd-texto\" class=\"ipd-texto\">Detectamos que la <b>dirección IP<\/b> con la que creaste esta cuenta <b>ya pertenece a otra cuenta de NetGamer<\/b>. Solo se permite <b>una cuenta por persona y por conexión<\/b>, por lo que <b>no es posible entrar a NetGamer con esta cuenta<\/b>.<\/p>\n            <div class=\"ipd-dato\"><span><i class=\"fa-solid fa-wifi\" style=\"margin-right:.4rem\"><\/i>Conexión detectada<\/span><b id=\"ipd-ip\">•••.•••.•••.•••<\/b><\/div>\n\n            <div class=\"ipd-seccion\">\n                <h3>¿Qué puedo hacer?<\/h3>\n                <ol class=\"ipd-pasos\">\n                    <li>Toca <b>“Cerrar sesión”<\/b> aquí abajo.<\/li>\n                    <li>Entra con tu <b>cuenta original<\/b>: la primera que creaste en NetGamer. Ahí siguen tu saldo y tus canjes.<\/li>\n                    <li>¿Nunca habías creado una cuenta y compartes internet con alguien (familia, escuela o trabajo)? Escríbenos a <a href=\"mailto:soporte@netgamermx.com\">soporte@netgamermx.com<\/a> con el correo de esta cuenta y lo revisamos.<\/li>\n                <\/ol>\n            <\/div>\n\n            <div class=\"ipd-porque\"><b><i class=\"fa-solid fa-shield-halved\" style=\"margin-right:.35rem\"><\/i>¿Por qué pasa esto?<\/b> Los proveedores de encuestas y ofertas detectan cuando varias cuentas usan la misma conexión y pueden <b>cancelar los pagos de todas<\/b>. Para proteger tus NetCoins y las de toda la comunidad, crear varias cuentas no está permitido (Términos y Condiciones, sección 9).<\/div>\n\n            <button type=\"button\" id=\"ipd-cerrar-sesion\" class=\"ipd-boton\" onclick=\"ipdCerrarSesion()\"><i class=\"fa-solid fa-right-from-bracket\"><\/i> Cerrar sesión<\/button>\n            <p class=\"ipd-pie\">Esta pantalla aparecerá cada vez que entres con esta cuenta.<br>NetGamer · Código IP-DUP<\/p>\n        <\/div>\n    <\/div>");</script>
 
-            <div class="ipd-seccion">
-                <h3>¿Qué puedo hacer?</h3>
-                <ol class="ipd-pasos">
-                    <li>Toca <b>“Cerrar sesión”</b> aquí abajo.</li>
-                    <li>Entra con tu <b>cuenta original</b>: la primera que creaste en NetGamer. Ahí siguen tu saldo y tus canjes.</li>
-                    <li>¿Nunca habías creado una cuenta y compartes internet con alguien (familia, escuela o trabajo)? Escríbenos a <a href="mailto:soporte@netgamermx.com">soporte@netgamermx.com</a> con el correo de esta cuenta y lo revisamos.</li>
-                </ol>
-            </div>
-
-            <div class="ipd-porque"><b><i class="fa-solid fa-shield-halved" style="margin-right:.35rem"></i>¿Por qué pasa esto?</b> Los proveedores de encuestas y ofertas detectan cuando varias cuentas usan la misma conexión y pueden <b>cancelar los pagos de todas</b>. Para proteger tus NetCoins y las de toda la comunidad, crear varias cuentas no está permitido (Términos y Condiciones, sección 9).</div>
-
-            <button type="button" id="ipd-cerrar-sesion" class="ipd-boton" onclick="ipdCerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</button>
-            <p class="ipd-pie">Esta pantalla aparecerá cada vez que entres con esta cuenta.<br>NetGamer · Código IP-DUP</p>
-        </div>
-    </div>
-
-    <div id="toast-sesion">
-        <div id="toast-sesion-inner" class="flex items-center gap-3 px-5 py-4 rounded-2xl shadow-2xl border text-sm font-semibold">
-            <span id="toast-sesion-icon" class="text-xl shrink-0"></span>
-            <div>
-                <p id="toast-sesion-titulo" class="font-extrabold text-base"></p>
-                <p id="toast-sesion-msg" class="font-normal text-xs opacity-80 mt-0.5"></p>
-            </div>
-        </div>
-    </div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"toast-sesion\">\n        <div id=\"toast-sesion-inner\" class=\"flex items-center gap-3 px-5 py-4 rounded-2xl shadow-2xl border text-sm font-semibold\">\n            <span id=\"toast-sesion-icon\" class=\"text-xl shrink-0\"><\/span>\n            <div>\n                <p id=\"toast-sesion-titulo\" class=\"font-extrabold text-base\"><\/p>\n                <p id=\"toast-sesion-msg\" class=\"font-normal text-xs opacity-80 mt-0.5\"><\/p>\n            <\/div>\n        <\/div>\n    <\/div>");</script>
 
     <div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 pointer-events-none max-w-xs w-full sm:max-w-sm"></div>
 
-    <div id="aviso-rechazo" class="ra hidden" role="alertdialog" aria-modal="true" aria-labelledby="ra-titulo" aria-describedby="ra-premio">
-        <div class="ra-centro">
-            <div class="ra-x" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                    <defs><radialGradient id="ra-degradado" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></radialGradient></defs>
-                    <circle class="ra-disco" cx="60" cy="60" r="50"/>
-                    <circle class="ra-aro" cx="60" cy="60" r="54"/>
-                    <path class="ra-l1" d="M42 42 L78 78"/>
-                    <path class="ra-l2" d="M78 42 L42 78"/>
-                </svg>
-            </div>
-            <h2 id="ra-titulo">Tu canje fue rechazado</h2>
-            <p id="ra-premio" class="ra-premio"></p>
-            <p class="ra-nc"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Te devolvimos <b id="ra-nc"></b></span></p>
-            <div class="ra-barra"><span></span></div>
-        </div>
-    </div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"aviso-rechazo\" class=\"ra hidden\" role=\"alertdialog\" aria-modal=\"true\" aria-labelledby=\"ra-titulo\" aria-describedby=\"ra-premio\">\n        <div class=\"ra-centro\">\n            <div class=\"ra-x\" aria-hidden=\"true\">\n                <svg viewBox=\"0 0 120 120\">\n                    <defs><radialGradient id=\"ra-degradado\" cx=\"40%\" cy=\"35%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fb7185\"/><stop offset=\"1\" stop-color=\"#be123c\"/><\/radialGradient><\/defs>\n                    <circle class=\"ra-disco\" cx=\"60\" cy=\"60\" r=\"50\"/>\n                    <circle class=\"ra-aro\" cx=\"60\" cy=\"60\" r=\"54\"/>\n                    <path class=\"ra-l1\" d=\"M42 42 L78 78\"/>\n                    <path class=\"ra-l2\" d=\"M78 42 L42 78\"/>\n                <\/svg>\n            <\/div>\n            <h2 id=\"ra-titulo\">Tu canje fue rechazado<\/h2>\n            <p id=\"ra-premio\" class=\"ra-premio\"><\/p>\n            <p class=\"ra-nc\"><i class=\"fa-solid fa-rotate-left\" aria-hidden=\"true\"><\/i><span>Te devolvimos <b id=\"ra-nc\"><\/b><\/span><\/p>\n            <div class=\"ra-barra\"><span><\/span><\/div>\n        <\/div>\n    <\/div>");</script>
 
-    <div id="detalle-canje" class="dc hidden" role="dialog" aria-modal="true" aria-labelledby="dc-titulo">
-        <div class="dc-caja">
-            <div class="dc-cabeza">
-                <h2 id="dc-titulo">Detalle del canje</h2>
-                <button type="button" class="dc-cerrar" data-dc="cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="dc-cuerpo" class="dc-cuerpo"></div>
-            <div class="dc-pie"><button type="button" class="dc-ayuda" data-dc="ayuda"><i class="fa-solid fa-headset"></i> Ayuda con este canje</button></div>
-        </div>
-    </div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"detalle-canje\" class=\"dc hidden\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dc-titulo\">\n        <div class=\"dc-caja\">\n            <div class=\"dc-cabeza\">\n                <h2 id=\"dc-titulo\">Detalle del canje<\/h2>\n                <button type=\"button\" class=\"dc-cerrar\" data-dc=\"cerrar\" aria-label=\"Cerrar\"><i class=\"fa-solid fa-xmark\"><\/i><\/button>\n            <\/div>\n            <div id=\"dc-cuerpo\" class=\"dc-cuerpo\"><\/div>\n            <div class=\"dc-pie\"><button type=\"button\" class=\"dc-ayuda\" data-dc=\"ayuda\"><i class=\"fa-solid fa-headset\"><\/i> Ayuda con este canje<\/button><\/div>\n        <\/div>\n    <\/div>");</script>
 
-    <div id="modal-aviso-canje" class="hidden fixed inset-0 z-[6500] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="aviso-canje-titulo">
-        <div class="aviso-tarjeta relative w-full max-w-md overflow-y-auto bg-slate-900 border border-emerald-500/40 rounded-3xl shadow-2xl shadow-emerald-900/30">
-            <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-emerald-500/20 to-transparent pointer-events-none rounded-t-3xl"></div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"modal-aviso-canje\" class=\"hidden fixed inset-0 z-[6500] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"aviso-canje-titulo\">\n        <div class=\"aviso-tarjeta relative w-full max-w-md overflow-y-auto bg-slate-900 border border-emerald-500/40 rounded-3xl shadow-2xl shadow-emerald-900/30\">\n            <div class=\"absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-emerald-500/20 to-transparent pointer-events-none rounded-t-3xl\"><\/div>\n\n            <div id=\"aviso-canje-paso-1\" class=\"relative px-5 sm:px-7 pt-7 pb-6\">\n                <div class=\"text-center\">\n                    <div class=\"aviso-check w-16 h-16 mx-auto rounded-full bg-emerald-500 flex items-center justify-center text-white text-3xl shadow-lg shadow-emerald-500/40\">\n                        <i class=\"fa-solid fa-check\"><\/i>\n                    <\/div>\n                    <p class=\"aviso-etiqueta mt-4 text-[11px] font-black tracking-[.2em] uppercase text-emerald-400\">Canje entregado<\/p>\n                    <h2 id=\"aviso-canje-titulo\" class=\"mt-1 text-2xl font-black text-white leading-tight\">¡Tu premio ya está en tu cuenta! 🎉<\/h2>\n                    <p class=\"aviso-texto mt-3 text-[15px] text-slate-300 leading-relaxed\">\n                        <span id=\"aviso-canje-detalle\" class=\"font-black text-white\"><\/span><span id=\"aviso-canje-texto\"><\/span><span id=\"aviso-canje-medio\" class=\"font-black text-emerald-300\"><\/span>.\n                    <\/p>\n                <\/div>\n\n                <div class=\"aviso-destino mt-5 bg-slate-800/70 border border-slate-700 rounded-2xl p-3.5 flex items-center gap-3\">\n                    <div id=\"aviso-canje-icono\" class=\"w-11 h-11 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 text-lg\"><i class=\"fa-solid fa-gift\"><\/i><\/div>\n                    <div class=\"min-w-0 flex-1\">\n                        <p class=\"text-[11px] text-slate-400\">Enviado a<\/p>\n                        <p id=\"aviso-canje-destino\" class=\"text-sm font-bold text-white truncate\"><\/p>\n                    <\/div>\n                    <span class=\"shrink-0 text-[10px] font-black text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-full\">PAGADO<\/span>\n                <\/div>\n                <p class=\"mt-2 text-[11px] text-slate-500 text-center\">Si todavía no lo ves, espera unos minutos o escríbenos desde Soporte.<\/p>\n\n                <div class=\"aviso-separador my-6 h-px bg-slate-800\"><\/div>\n\n                <div>\n                    <h3 class=\"aviso-opinion-titulo text-lg font-black text-white\">Tu opinión nos ayuda a crecer 💬<\/h3>\n                    <p class=\"aviso-opinion-desc mt-1.5 text-sm text-slate-400 leading-relaxed\">¿Qué te pareció NetGamer? Tu calificación ayuda a que más personas se animen a usarla.<\/p>\n\n                    <p class=\"mt-4 text-xs font-bold text-slate-300\">¿Cómo calificarías a NetGamer?<\/p>\n                    <div id=\"aviso-canje-estrellas\" class=\"mt-1.5 flex gap-1.5\" role=\"radiogroup\" aria-label=\"Calificación\">\n                        <button type=\"button\" role=\"radio\" class=\"estrella-opinion text-3xl leading-none\" data-valor=\"1\" aria-label=\"1 estrella\" onclick=\"elegirEstrellasOpinion(1)\">★<\/button>\n                        <button type=\"button\" role=\"radio\" class=\"estrella-opinion text-3xl leading-none\" data-valor=\"2\" aria-label=\"2 estrellas\" onclick=\"elegirEstrellasOpinion(2)\">★<\/button>\n                        <button type=\"button\" role=\"radio\" class=\"estrella-opinion text-3xl leading-none\" data-valor=\"3\" aria-label=\"3 estrellas\" onclick=\"elegirEstrellasOpinion(3)\">★<\/button>\n                        <button type=\"button\" role=\"radio\" class=\"estrella-opinion text-3xl leading-none\" data-valor=\"4\" aria-label=\"4 estrellas\" onclick=\"elegirEstrellasOpinion(4)\">★<\/button>\n                        <button type=\"button\" role=\"radio\" class=\"estrella-opinion text-3xl leading-none\" data-valor=\"5\" aria-label=\"5 estrellas\" onclick=\"elegirEstrellasOpinion(5)\">★<\/button>\n                    <\/div>\n\n                    <label for=\"aviso-canje-mensaje\" class=\"block mt-4 text-xs font-bold text-slate-300\">Comentario <span class=\"font-normal text-slate-500\">(opcional)<\/span><\/label>\n                    <textarea id=\"aviso-canje-mensaje\" rows=\"3\" maxlength=\"800\" oninput=\"actualizarContadorOpinion()\"\n                        placeholder=\"Ej. Me llegó mi pago rápido, NetGamer sí es confiable y lo recomiendo…\"\n                        class=\"mt-1.5 w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition resize-none\"><\/textarea>\n                    <div class=\"mt-1 flex justify-between gap-3 text-[11px] text-slate-500\">\n                        <span id=\"aviso-canje-error\" class=\"text-rose-400\"><\/span>\n                        <span class=\"shrink-0\"><span id=\"aviso-canje-contador\">0<\/span>/800<\/span>\n                    <\/div>\n\n                    <button id=\"btn-enviar-opinion\" onclick=\"enviarOpinionCanje()\" disabled\n                        class=\"mt-3 w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black py-3.5 rounded-xl transition flex items-center justify-center gap-2\">\n                        <i class=\"fa-solid fa-paper-plane\"><\/i> Enviar opinión\n                    <\/button>\n                    <button id=\"btn-opinion-ahora-no\" onclick=\"cerrarAvisoCanje()\" class=\"mt-2 w-full text-slate-400 hover:text-white hover:bg-slate-800 font-bold text-sm py-2.5 rounded-xl transition\">\n                        Ahora no\n                    <\/button>\n                <\/div>\n            <\/div>\n\n            <div id=\"aviso-canje-paso-2\" class=\"hidden relative px-6 sm:px-8 py-10 text-center\">\n                <div class=\"w-16 h-16 mx-auto rounded-full bg-purple-600 flex items-center justify-center text-white text-3xl shadow-lg shadow-purple-600/40\">\n                    <i class=\"fa-solid fa-heart\"><\/i>\n                <\/div>\n                <h2 class=\"mt-5 text-2xl font-black text-white\">¡Gracias por tu opinión!<\/h2>\n                <p class=\"mt-2 text-sm text-slate-400 leading-relaxed\">La leemos con atención y nos ayuda a mejorar NetGamer para toda la comunidad.<\/p>\n                <button onclick=\"cerrarModalAvisoCanje()\" class=\"mt-6 w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-3.5 rounded-xl transition\">\n                    Seguir ganando\n                <\/button>\n            <\/div>\n        <\/div>\n    <\/div>");</script>
 
-            <div id="aviso-canje-paso-1" class="relative px-5 sm:px-7 pt-7 pb-6">
-                <div class="text-center">
-                    <div class="aviso-check w-16 h-16 mx-auto rounded-full bg-emerald-500 flex items-center justify-center text-white text-3xl shadow-lg shadow-emerald-500/40">
-                        <i class="fa-solid fa-check"></i>
-                    </div>
-                    <p class="aviso-etiqueta mt-4 text-[11px] font-black tracking-[.2em] uppercase text-emerald-400">Canje entregado</p>
-                    <h2 id="aviso-canje-titulo" class="mt-1 text-2xl font-black text-white leading-tight">¡Tu premio ya está en tu cuenta! 🎉</h2>
-                    <p class="aviso-texto mt-3 text-[15px] text-slate-300 leading-relaxed">
-                        <span id="aviso-canje-detalle" class="font-black text-white"></span><span id="aviso-canje-texto"></span><span id="aviso-canje-medio" class="font-black text-emerald-300"></span>.
-                    </p>
-                </div>
-
-                <div class="aviso-destino mt-5 bg-slate-800/70 border border-slate-700 rounded-2xl p-3.5 flex items-center gap-3">
-                    <div id="aviso-canje-icono" class="w-11 h-11 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 text-lg"><i class="fa-solid fa-gift"></i></div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-[11px] text-slate-400">Enviado a</p>
-                        <p id="aviso-canje-destino" class="text-sm font-bold text-white truncate"></p>
-                    </div>
-                    <span class="shrink-0 text-[10px] font-black text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-full">PAGADO</span>
-                </div>
-                <p class="mt-2 text-[11px] text-slate-500 text-center">Si todavía no lo ves, espera unos minutos o escríbenos desde Soporte.</p>
-
-                <div class="aviso-separador my-6 h-px bg-slate-800"></div>
-
-                <div>
-                    <h3 class="aviso-opinion-titulo text-lg font-black text-white">Tu opinión nos ayuda a crecer 💬</h3>
-                    <p class="aviso-opinion-desc mt-1.5 text-sm text-slate-400 leading-relaxed">¿Qué te pareció NetGamer? Tu calificación ayuda a que más personas se animen a usarla.</p>
-
-                    <p class="mt-4 text-xs font-bold text-slate-300">¿Cómo calificarías a NetGamer?</p>
-                    <div id="aviso-canje-estrellas" class="mt-1.5 flex gap-1.5" role="radiogroup" aria-label="Calificación">
-                        <button type="button" role="radio" class="estrella-opinion text-3xl leading-none" data-valor="1" aria-label="1 estrella" onclick="elegirEstrellasOpinion(1)">★</button>
-                        <button type="button" role="radio" class="estrella-opinion text-3xl leading-none" data-valor="2" aria-label="2 estrellas" onclick="elegirEstrellasOpinion(2)">★</button>
-                        <button type="button" role="radio" class="estrella-opinion text-3xl leading-none" data-valor="3" aria-label="3 estrellas" onclick="elegirEstrellasOpinion(3)">★</button>
-                        <button type="button" role="radio" class="estrella-opinion text-3xl leading-none" data-valor="4" aria-label="4 estrellas" onclick="elegirEstrellasOpinion(4)">★</button>
-                        <button type="button" role="radio" class="estrella-opinion text-3xl leading-none" data-valor="5" aria-label="5 estrellas" onclick="elegirEstrellasOpinion(5)">★</button>
-                    </div>
-
-                    <label for="aviso-canje-mensaje" class="block mt-4 text-xs font-bold text-slate-300">Comentario <span class="font-normal text-slate-500">(opcional)</span></label>
-                    <textarea id="aviso-canje-mensaje" rows="3" maxlength="800" oninput="actualizarContadorOpinion()"
-                        placeholder="Ej. Me llegó mi pago rápido, NetGamer sí es confiable y lo recomiendo…"
-                        class="mt-1.5 w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition resize-none"></textarea>
-                    <div class="mt-1 flex justify-between gap-3 text-[11px] text-slate-500">
-                        <span id="aviso-canje-error" class="text-rose-400"></span>
-                        <span class="shrink-0"><span id="aviso-canje-contador">0</span>/800</span>
-                    </div>
-
-                    <button id="btn-enviar-opinion" onclick="enviarOpinionCanje()" disabled
-                        class="mt-3 w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black py-3.5 rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i> Enviar opinión
-                    </button>
-                    <button id="btn-opinion-ahora-no" onclick="cerrarAvisoCanje()" class="mt-2 w-full text-slate-400 hover:text-white hover:bg-slate-800 font-bold text-sm py-2.5 rounded-xl transition">
-                        Ahora no
-                    </button>
-                </div>
-            </div>
-
-            <div id="aviso-canje-paso-2" class="hidden relative px-6 sm:px-8 py-10 text-center">
-                <div class="w-16 h-16 mx-auto rounded-full bg-purple-600 flex items-center justify-center text-white text-3xl shadow-lg shadow-purple-600/40">
-                    <i class="fa-solid fa-heart"></i>
-                </div>
-                <h2 class="mt-5 text-2xl font-black text-white">¡Gracias por tu opinión!</h2>
-                <p class="mt-2 text-sm text-slate-400 leading-relaxed">La leemos con atención y nos ayuda a mejorar NetGamer para toda la comunidad.</p>
-                <button onclick="cerrarModalAvisoCanje()" class="mt-6 w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-3.5 rounded-xl transition">
-                    Seguir ganando
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-bonus" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">
-        <div id="modal-bonus-card" class="bg-slate-800 border border-purple-500/50 rounded-2xl w-full max-w-sm text-center p-4 sm:p-5 max-h-[90vh] overflow-y-auto shadow-2xl shadow-purple-900/50 relative transform transition-all">
-            
-            <div class="absolute top-3 left-4 text-yellow-400 text-lg opacity-70">✦</div>
-            <div class="absolute top-4 right-4 text-purple-400 text-base opacity-60">✦</div>
-            <div class="absolute bottom-16 left-4 text-amber-400 text-xs opacity-50">✦</div>
-
-            <div id="bonus-coins-icon" class="text-5xl mb-2 mt-1">🎁</div>
-            <span class="inline-block bg-amber-500/20 text-amber-400 text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-widest border border-amber-500/30">
-                ¡Bonus de Bienvenida!
-            </span>
-
-            <h2 class="text-xl font-black text-white mt-3 mb-1">¡Bienvenido a NetGamer!</h2>
-            <p class="text-slate-400 text-xs sm:text-sm mb-3">Como regalo por unirte, te hemos acreditado:</p>
-
-            <div class="bg-gradient-to-r from-amber-500/20 to-yellow-500/10 border border-amber-500/30 rounded-xl py-3 px-4 mb-3">
-                <div class="text-4xl font-black text-amber-400 mb-0.5">
-                    +<span id="bonus-cantidad">250</span> NC
-                </div>
-                <p class="text-amber-300/70 text-[11px] font-semibold">NetCoins acreditadas a tu cuenta</p>
-            </div>
-            
-            <div class="text-left space-y-1.5 mb-4 bg-slate-900/50 rounded-xl p-3 border border-slate-700/50">
-                <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Lee noticias y gana más NetCoins
-                </p>
-                <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Invita amigos y gana el 15% de todo lo que ganen en encuestas
-                </p>
-                <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i> Canjea por PayPal o SPEI
-                </p>
-            </div>
-
-            <button onclick="reclamarBonus()" class="btn-bonus-reclamar w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold py-3 px-4 rounded-xl text-sm sm:text-base shadow-lg shadow-purple-700/40 transition duration-200 active:scale-95">
-                🎉 ¡Reclamar mis NetCoins!
-            </button>
-            
-            <p class="text-slate-500 text-[10px] sm:text-xs mt-2.5">Solo se otorga una vez por cuenta</p>
-            
-        </div>
-    </div>
+    <script>document.currentScript.insertAdjacentHTML('beforebegin', "<div id=\"modal-bonus\" class=\"fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm px-4\">\n        <div id=\"modal-bonus-card\" class=\"bg-slate-800 border border-purple-500/50 rounded-2xl w-full max-w-sm text-center p-4 sm:p-5 max-h-[90vh] overflow-y-auto shadow-2xl shadow-purple-900/50 relative transform transition-all\">\n            \n            <div class=\"absolute top-3 left-4 text-yellow-400 text-lg opacity-70\">✦<\/div>\n            <div class=\"absolute top-4 right-4 text-purple-400 text-base opacity-60\">✦<\/div>\n            <div class=\"absolute bottom-16 left-4 text-amber-400 text-xs opacity-50\">✦<\/div>\n\n            <div id=\"bonus-coins-icon\" class=\"text-5xl mb-2 mt-1\">🎁<\/div>\n            <span class=\"inline-block bg-amber-500/20 text-amber-400 text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-widest border border-amber-500/30\">\n                ¡Bonus de Bienvenida!\n            <\/span>\n\n            <h2 class=\"text-xl font-black text-white mt-3 mb-1\">¡Bienvenido a NetGamer!<\/h2>\n            <p class=\"text-slate-400 text-xs sm:text-sm mb-3\">Como regalo por unirte, te hemos acreditado:<\/p>\n\n            <div class=\"bg-gradient-to-r from-amber-500/20 to-yellow-500/10 border border-amber-500/30 rounded-xl py-3 px-4 mb-3\">\n                <div class=\"text-4xl font-black text-amber-400 mb-0.5\">\n                    +<span id=\"bonus-cantidad\">250<\/span> NC\n                <\/div>\n                <p class=\"text-amber-300/70 text-[11px] font-semibold\">NetCoins acreditadas a tu cuenta<\/p>\n            <\/div>\n            \n            <div class=\"text-left space-y-1.5 mb-4 bg-slate-900/50 rounded-xl p-3 border border-slate-700/50\">\n                <p class=\"text-[11px] sm:text-xs text-slate-300 flex items-center gap-2\">\n                    <i class=\"fa-solid fa-circle-check text-emerald-400 shrink-0\"><\/i> Lee noticias y gana más NetCoins\n                <\/p>\n                <p class=\"text-[11px] sm:text-xs text-slate-300 flex items-center gap-2\">\n                    <i class=\"fa-solid fa-circle-check text-emerald-400 shrink-0\"><\/i> Invita amigos y gana el 15% de todo lo que ganen en encuestas\n                <\/p>\n                <p class=\"text-[11px] sm:text-xs text-slate-300 flex items-center gap-2\">\n                    <i class=\"fa-solid fa-circle-check text-emerald-400 shrink-0\"><\/i> Canjea por PayPal o SPEI\n                <\/p>\n            <\/div>\n\n            <button onclick=\"reclamarBonus()\" class=\"btn-bonus-reclamar w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold py-3 px-4 rounded-xl text-sm sm:text-base shadow-lg shadow-purple-700/40 transition duration-200 active:scale-95\">\n                🎉 ¡Reclamar mis NetCoins!\n            <\/button>\n            \n            <p class=\"text-slate-500 text-[10px] sm:text-xs mt-2.5\">Solo se otorga una vez por cuenta<\/p>\n            \n        <\/div>\n    <\/div>");</script>
 
     <div id="splash-screen" class="fixed inset-0 bg-slate-900 flex flex-col items-center justify-center z-[999]">
         <h1 class="text-3xl font-extrabold text-purple-500 tracking-wide mb-3"><span class="text-white">Net</span><span class="text-purple-400">Gamer</span></h1>
