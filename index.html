@@ -1453,9 +1453,19 @@
         .cs-circulo svg { width: 100%; height: 100%; display: block; overflow: visible; }
         .cs-aro { transition: stroke-dashoffset 1s cubic-bezier(.2,.9,.3,1); filter: drop-shadow(0 0 6px rgba(52,211,153,.6)); }
         .cs-agua { transition: transform 1s cubic-bezier(.2,.9,.3,1), opacity .3s; }
-        .cs-ola { animation: csOla 3.2s linear infinite; }
-        .cs-ola2 { animation: csOla 5s linear infinite reverse; }
-        @keyframes csOla { from { transform: translateX(0); } to { transform: translateX(-46px); } }
+        .cs-ola-fondo { animation: csOlaFondo 9s linear infinite; }
+        .cs-ola-media { animation: csOlaMedia 6.5s linear infinite; }
+        .cs-ola { animation: csOlaFrente 5.2s linear infinite; }
+        .cs-vaiven-a { animation: csVaiven 4.6s ease-in-out infinite; }
+        .cs-vaiven-b { animation: csVaiven 3.7s ease-in-out -1.4s infinite; }
+        .cs-bu { fill: rgba(236,253,245,.18); stroke: rgba(236,253,245,.6); stroke-width: .8; opacity: 0; animation: csBurbuja var(--d) linear var(--t) infinite; }
+        .cs-brillo-agua { animation: csDestello 6s ease-in-out infinite; }
+        @keyframes csOlaFondo { from { transform: translateX(-150px); } to { transform: translateX(0); } }
+        @keyframes csOlaMedia { from { transform: translateX(-96px); } to { transform: translateX(0); } }
+        @keyframes csOlaFrente { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+        @keyframes csVaiven { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes csBurbuja { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .85; } 30% { transform: translate(2.5px,-58px); } 55% { transform: translate(-2px,-104px); } 80% { transform: translate(2px,-148px); opacity: .7; } 100% { transform: translate(0,-176px); opacity: 0; } }
+        @keyframes csDestello { 0%, 100% { opacity: .35; } 50% { opacity: .8; } }
         .cs-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
         .cs-centro small { font-size: 10.5px; font-weight: 900; letter-spacing: .14em; color: #cbd5e1; text-transform: uppercase; }
         .cs-centro strong { font-size: 40px; line-height: 1.05; font-weight: 900; color: #fff; margin-top: 4px; text-shadow: 0 2px 10px rgba(0,0,0,.55); white-space: nowrap; }
@@ -1538,8 +1548,9 @@
             @keyframes csSube { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
         }
         @media (prefers-reduced-motion: reduce) {
-            .cs-ola, .cs-ola2, .cs-flecha, .cs-barra.cs-lista .cs-relleno::before, .cs-aviso, .cs-hoja, .cs-capa { animation: none !important; }
+            .cs-ola, .cs-ola-fondo, .cs-ola-media, .cs-vaiven-a, .cs-vaiven-b, .cs-brillo-agua, .cs-flecha, .cs-barra.cs-lista .cs-relleno::before, .cs-aviso, .cs-hoja, .cs-capa { animation: none !important; }
             .cs-relleno, .cs-aro, .cs-agua { transition: none !important; }
+            .cs-bu { display: none; }
         }
 
 
@@ -3515,7 +3526,11 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                     </details>
                     <details class="faq-item">
                         <summary>¿Cuánto tarda en llegar mi pago?</summary>
-                        <p>Los canjes se procesan en un plazo de 24 a 72 horas hábiles. Puedes revisar el estado de cada canje en tu historial.</p>
+                        <p>Los canjes se procesan en un plazo de 24 a 72 horas hábiles. Puedes revisar el estado de tu canje en la sección Canjes o en tu historial.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Hay un límite por canje?</summary>
+                        <p>Sí. Cada canje puede ser de hasta $5,000 MXN (o $250 USD si recibes en dólares). Si tienes más saldo, se canjea el máximo y el resto se queda en tu cuenta. Solo puedes tener un canje en proceso a la vez: cuando se envíe, podrás pedir el siguiente.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Por qué me piden mi CLABE o mi correo de PayPal?</summary>
@@ -8649,6 +8664,16 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             const calc = (n, m) => { const c = m === 'USD' ? 1000 : 50; const cent = Math.floor(Math.max(0, n) / c); return { nc: cent * c, monto: cent / 100 }; };
             const dinero = (v, m) => '$' + Number(v).toLocaleString(m === 'USD' ? 'en-US' : 'es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + m;
             const meta = m => m === 'USD' ? '$1 USD' : '$20 MXN';
+            const MAX_NC = 25000000;
+            const MAXIMO = m => m === 'USD' ? 250 : 5000;
+            const maxTexto = m => '$' + MAXIMO(m).toLocaleString('en-US') + ' ' + m;
+            const fechaCanje = t => { const d = new Date(t); return isNaN(d.getTime()) ? '' : d.toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
+            const enProceso = () => {
+                let t;
+                try { t = window.ngSeguimientoCanje ? ngSeguimientoCanje.enProceso() : undefined; } catch (e) { t = undefined; }
+                if (t !== undefined) return t;
+                return estado && estado.uid === uid() && estado.en_proceso ? estado.en_proceso : null;
+            };
             const falta = (n, m) => dinero(Math.ceil((MIN - n) / (m === 'USD' ? 1000 : 50)) / 100, m);
             const fmtNC = n => Number(n).toLocaleString('en-US');
             const NOMBRES = { paypal: 'PayPal', spei: 'Transferencia SPEI' };
@@ -8663,7 +8688,10 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 pidiendo = (async () => {
                     try {
                         const { data, error } = await _supabase.rpc('canje_estado', { p_moneda: window.MONEDA_PAYPAL === 'USD' ? 'USD' : 'MXN' });
-                        if (!error && data && data.ok && uid() === u) estado = Object.assign({}, data, { uid: u });
+                        if (!error && data && data.ok && uid() === u) {
+                            estado = Object.assign({}, data, { uid: u });
+                            if ('en_proceso' in data) { try { if (window.ngSeguimientoCanje) ngSeguimientoCanje.servidor(data.en_proceso); } catch (e) {} }
+                        }
                     } catch (e) {}
                     pidiendo = null;
                     return estado;
@@ -8687,6 +8715,12 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                     + '<span class="cs-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.floor(p) + '" style="--p:' + p + '%"><span class="cs-relleno" style="width:' + p + '%">'
                     + (lista ? '<span class="cs-listo">¡Ya puedes canjear! <span class="cs-flecha" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></span><span class="cs-saldo">' + txt + '</span>' : (fuera ? '' : '<span class="cs-saldo">' + txt + '</span>'))
                     + '</span>' + (fuera ? '<span class="cs-saldo cs-fuera">' + txt + '</span>' : '') + (lista ? '' : '<span class="cs-meta"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>' + meta(m) + '</span>') + '</span>';
+                if (lista && enProceso()) {
+                    const t1 = b.querySelector('.cs-tit'); if (t1) t1.innerHTML = '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>Tienes un canje en proceso';
+                    const t2 = b.querySelector('.cs-falta'); if (t2) t2.textContent = 'Toca para ver su estado';
+                    const t3 = b.querySelector('.cs-listo'); if (t3) t3.innerHTML = 'Canje en revisión <span class="cs-flecha" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>';
+                    b.setAttribute('aria-label', 'Tienes un canje en revisión. Toca para ver su estado');
+                }
                 const ti = $('tab-inicio');
                 if (ti && ti.firstElementChild !== b) ti.prepend(b);
                 b.hidden = false;
@@ -8695,22 +8729,35 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             function armarCobro() {
                 const s = $('cs-cobro');
                 if (!s || s.dataset.listo) return s;
-                const ola = 'M -40 0 q 23 -9 46 0 t 46 0 t 46 0 t 46 0 t 46 0 t 46 0 t 46 0 V 260 H -40 Z';
                 s.innerHTML = '<h2 id="cs-cobro-tit">Centro de Canjes</h2><p class="cs-sub">Convierte tu saldo en dinero real. Mínimo para canjear: <b data-cs="meta"></b></p>'
                     + '<div class="cs-circulo"><svg viewBox="0 0 236 236" aria-hidden="true" focusable="false"><defs>'
-                    + '<linearGradient id="csAgua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient>'
+                    + '<linearGradient id="csAgua" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="200"><stop offset="0" stop-color="#5eead4"/><stop offset=".12" stop-color="#34d399"/><stop offset=".55" stop-color="#059669"/><stop offset="1" stop-color="#064e3b"/></linearGradient>'
+                    + '<linearGradient id="csAguaFondo" gradientUnits="userSpaceOnUse" x1="0" y1="-10" x2="0" y2="200"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#064e3b"/></linearGradient>'
+                    + '<radialGradient id="csVidrio" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#020617" stop-opacity="0"/><stop offset="1" stop-color="#020617" stop-opacity=".45"/></radialGradient>'
+                    + '<linearGradient id="csReflejo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
                     + '<linearGradient id="csAro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient>'
                     + '<clipPath id="csClip"><circle cx="118" cy="118" r="' + RI + '"/></clipPath></defs>'
                     + '<circle cx="118" cy="118" r="' + R + '" fill="none" stroke="#1e293b" stroke-width="12"/>'
                     + '<circle cx="118" cy="118" r="' + RI + '" fill="#0b1222"/>'
-                    + '<g clip-path="url(#csClip)"><g class="cs-agua" data-cs="agua"><path class="cs-ola2" d="' + ola + '" fill="#10b981" opacity=".35" transform="translate(-23 5)"/><path class="cs-ola" d="' + ola + '" fill="url(#csAgua)" opacity=".95"/></g></g>'
+                    + '<g clip-path="url(#csClip)"><g class="cs-agua" data-cs="agua">'
+                        + '<g transform="translate(0 -7)"><g class="cs-vaiven-b"><path class="cs-ola-fondo" d="M -124 0 q 37.5 -16 75 0 t 75 0 t 75 0 t 75 0 t 75 0 t 75 0 t 75 0 V 280 H -124 Z" fill="url(#csAguaFondo)" opacity=".55"/></g></g>'
+                        + '<g transform="translate(0 -3)"><g class="cs-vaiven-a"><path class="cs-ola-media" d="M -70 0 q 24 -8 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 V 280 H -70 Z" fill="#6ee7b7" opacity=".22"/></g></g>'
+                        + '<g class="cs-vaiven-a"><path class="cs-ola" d="M -94 0 q 30 -12 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 V 280 H -94 Z" fill="url(#csAgua)" stroke="#a7f3d0" stroke-opacity=".7" stroke-width="1.4" stroke-linejoin="round"/></g>'
+                        + '<g><circle class="cs-bu" cx="62" cy="204" r="2.2" style="--d:6.2s;--t:-0.4s"/><circle class="cs-bu" cx="88" cy="204" r="1.4" style="--d:4.8s;--t:-2.9s"/><circle class="cs-bu" cx="112" cy="204" r="2.8" style="--d:7.4s;--t:-5.1s"/><circle class="cs-bu" cx="131" cy="204" r="1.6" style="--d:5.3s;--t:-1.7s"/><circle class="cs-bu" cx="150" cy="204" r="2.1" style="--d:6.6s;--t:-3.8s"/><circle class="cs-bu" cx="172" cy="204" r="1.3" style="--d:4.6s;--t:-0.9s"/><circle class="cs-bu" cx="99" cy="204" r="1.1" style="--d:5.8s;--t:-4.4s"/><circle class="cs-bu" cx="160" cy="204" r="2.5" style="--d:7.9s;--t:-6.3s"/></g>'
+                        + '</g>'
+                        + '<circle cx="118" cy="118" r="' + RI + '" fill="url(#csVidrio)"/></g>'
+                    + '<path class="cs-brillo-agua" d="M 46 96 A 74 74 0 0 1 98 42" fill="none" stroke="url(#csReflejo)" stroke-width="6" stroke-linecap="round"/>'
+                    + '<circle cx="112" cy="37" r="2.2" fill="#fff" opacity=".3"/>'
                     + '<circle cx="118" cy="118" r="' + RI + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>'
                     + '<circle class="cs-aro" data-cs="aro" cx="118" cy="118" r="' + R + '" fill="none" stroke="url(#csAro)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" transform="rotate(-90 118 118)"/>'
                     + '</svg><div class="cs-centro" data-cs="centro" role="status" aria-live="polite"><small>Tu saldo</small><strong data-cs="monto"></strong><span class="cs-mon" data-cs="mon"></span><span class="cs-nc" data-cs="nc"></span></div></div>'
                     + '<div class="cs-estado" data-cs="estado"></div>'
+                    + '<div class="cs-seg" data-cs="seg" role="status" aria-live="polite" hidden></div>'
                     + '<button type="button" class="cs-cobrar" data-cs="cobrar"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>Canjear</button>'
-                    + '<div class="cs-datos"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><b>100,000 NC</b><span data-cs="eq"></span></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><b>Todo tu saldo</b><span>se canjea completo</span></div><div><i class="fa-solid fa-clock" aria-hidden="true"></i><b>24–72 h</b><span>hábiles</span></div></div>';
+                    + '<button type="button" class="cs-ganar" data-cs="ganar" hidden><i class="fa-solid fa-coins" aria-hidden="true"></i>Conseguir más NetCoins</button>'
+                    + '<div class="cs-datos"><div><i class="fa-solid fa-coins" aria-hidden="true"></i><b>100,000 NC</b><span data-cs="eq"></span></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><b data-cs="max"></b><span>máximo por canje</span></div><div><i class="fa-solid fa-clock" aria-hidden="true"></i><b>24–72 h</b><span>hábiles</span></div></div>';
                 s.querySelector('[data-cs="cobrar"]').onclick = abrir;
+                s.querySelector('[data-cs="ganar"]').onclick = () => { if (typeof switchTab === 'function') switchTab('tab-ofertas', null); };
                 s.dataset.listo = '1';
                 return s;
             }
@@ -8726,6 +8773,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 const q = k => s.querySelector('[data-cs="' + k + '"]');
                 q('meta').textContent = meta(m);
                 q('eq').textContent = '= ' + meta(m);
+                q('max').textContent = maxTexto(m);
                 q('aro').setAttribute('stroke-dashoffset', String(C * (1 - p)));
                 const agua = q('agua');
                 agua.style.transform = 'translateY(' + (118 + RI - 2 * RI * p) + 'px)';
@@ -8738,6 +8786,14 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 e.className = 'cs-estado' + (lista ? ' cs-ok' : '');
                 e.innerHTML = lista ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>¡Ya alcanzaste el mínimo para canjear!' : '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>' + Math.floor(p * 100) + '% del mínimo · Faltan <b>' + falta(n, m) + '</b>';
                 q('cobrar').classList.toggle('cs-verde', lista);
+                const ep = enProceso();
+                s.classList.toggle('cs-alcanzado', lista && !ep);
+                s.classList.toggle('cs-en-proceso', !!ep);
+                q('ganar').hidden = lista || !!ep;
+                q('cobrar').classList.toggle('cs-verde', lista && !ep);
+                q('cobrar').innerHTML = ep ? '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>Canje en proceso' : '<i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>Canjear';
+                if (ep) { e.className = 'cs-estado cs-proc'; e.innerHTML = '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>Tienes un canje en revisión'; }
+                else if (lista && n > MAX_NC) { e.className = 'cs-estado cs-ok cs-tope-aviso'; e.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>Este canje será por el máximo: <b>' + maxTexto(m) + '</b>'; }
                 s.hidden = false;
             }
 
@@ -8751,6 +8807,34 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 }
                 if (capa && paso === 1) pintarPaso1();
             }
+
+            function pintarBloqueo(hoja, ep) {
+                hoja.innerHTML = cabecera('Canje en proceso', 'Solo puedes tener un canje a la vez', false)
+                    + '<div class="cs-cuerpo"><div class="cs-bloq"><div class="cs-bloq-ico"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>'
+                    + '<h4>Ya tienes un canje en revisión</h4>'
+                    + '<p>Tu canje' + (ep.tipo ? ' de <b>' + esc(ep.tipo) + '</b>' : '') + (ep.creado ? ', solicitado el <b>' + esc(fechaCanje(ep.creado)) + '</b>,' : '') + ' está siendo revisado por nuestro equipo. Podrás solicitar uno nuevo en cuanto se complete.</p>'
+                    + '<ul class="cs-bloq-lista">'
+                    + '<li><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Los canjes se envían en un plazo de <b>24–72 horas hábiles</b>.</span></li>'
+                    + '<li><i class="fa-solid fa-coins" aria-hidden="true"></i><span>Las NetCoins que sigas ganando se quedan en tu saldo para tu <b>próximo canje</b>.</span></li>'
+                    + '<li><i class="fa-solid fa-bell" aria-hidden="true"></i><span>Te avisaremos aquí mismo en cuanto tu pago se envíe.</span></li>'
+                    + '</ul>'
+                    + '<button type="button" class="cs-cobrar cs-verde" data-cs="verseg"><i class="fa-solid fa-route" aria-hidden="true"></i>Ver estado de mi canje</button>'
+                    + '</div></div>';
+                hoja.querySelector('[data-cs="cerrar"]').onclick = cerrar;
+                hoja.querySelector('[data-cs="verseg"]').onclick = () => {
+                    cerrar();
+                    if (typeof switchTab === 'function') switchTab('tab-canjear', null);
+                    setTimeout(() => {
+                        const sg = document.querySelector('#cs-cobro [data-cs="seg"]');
+                        if (!sg || sg.hidden) return;
+                        try { if (window.ngSeguimientoCanje) ngSeguimientoCanje.abrir(); } catch (e) {}
+                        sg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        sg.classList.remove('cs-resalta'); void sg.offsetWidth; sg.classList.add('cs-resalta');
+                    }, 250);
+                };
+            }
+
+            document.addEventListener('ng-canje-estado', () => { ultimo = ''; pintar(); if (capa && paso === 1) pintarPaso1(); });
 
             function irACanjear() {
                 if (!$('cs-barra')?.classList.contains('cs-lista')) return;
@@ -8793,9 +8877,11 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             function pintarPaso1() {
                 const hoja = capa && capa.querySelector('.cs-hoja');
                 if (!hoja) return;
+                const ep = estado && estado.uid === uid() && 'en_proceso' in estado ? estado.en_proceso : enProceso();
+                if (ep) { pintarBloqueo(hoja, ep); return; }
                 const n = saldo(), m = moneda();
                 const lista = metodos();
-                const boton = t => '<button type="button" class="cs-metodo' + (aviso === t ? ' cs-sel' : '') + '" data-metodo="' + t + '"><span class="cs-logo"><img src="' + logo(t) + '" alt=""></span><span class="cs-metodo-tx"><b>' + NOMBRES[t] + '</b><span>' + DESC[t] + '</span><span class="cs-chips"><i>Mínimo ' + meta(m) + '</i><i>24–72 h hábiles</i></span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>'
+                const boton = t => '<button type="button" class="cs-metodo' + (aviso === t ? ' cs-sel' : '') + '" data-metodo="' + t + '"><span class="cs-logo"><img src="' + logo(t) + '" alt=""></span><span class="cs-metodo-tx"><b>' + NOMBRES[t] + '</b><span>' + DESC[t] + '</span><span class="cs-chips"><i>Mínimo ' + meta(m) + '</i><i>Máximo ' + maxTexto(m) + '</i><i>24–72 h hábiles</i></span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>'
                     + (aviso === t ? '<div class="cs-aviso" role="alert"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Necesitas <b>' + falta(n, m) + '</b> más para canjear por ' + NOMBRES[t] + '.</span></div>' : '');
                 const enfocado = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.metodo : null;
                 hoja.innerHTML = cabecera('Métodos de retiro', 'Elige cómo quieres recibir tu dinero', false)
@@ -8834,7 +8920,8 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 montoVisto = Number(estado.monto);
                 hoja.innerHTML = cabecera('Retirar con ' + (t === 'spei' ? 'SPEI' : 'PayPal'), 'Completa tus datos para enviar tu canje', true)
                     + '<div class="cs-cuerpo"><div class="cs-paso2-logo"><span class="cs-logo"><img src="' + logo(t) + '" alt=""></span><div><b>' + NOMBRES[t] + '</b><span>' + DESC[t] + '</span></div></div>'
-                    + '<div class="cs-monto"><label for="cs-cantidad">Cantidad a retirar</label><div class="cs-campo"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="cs-cantidad" type="text" readonly tabindex="-1" aria-readonly="true" value="' + esc(dinero(montoVisto, m)) + '"><span>' + fmtNC(estado.nc_cobrar) + ' NC</span></div><p>Se retira tu saldo completo. Esta cantidad no se puede modificar.</p></div>'
+                    + '<div class="cs-monto"><label for="cs-cantidad">Cantidad a retirar</label><div class="cs-campo"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="cs-cantidad" type="text" readonly tabindex="-1" aria-readonly="true" value="' + esc(dinero(montoVisto, m)) + '"><span>' + fmtNC(estado.nc_cobrar) + ' NC</span></div><p>' + (estado.tope ? 'Es el máximo que puedes retirar en un solo canje. Esta cantidad no se puede modificar.' : 'Se retira tu saldo completo. Esta cantidad no se puede modificar.') + '</p></div>'
+                    + (estado.tope ? '<div class="cs-tope"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>El máximo por canje es <b>' + dinero(MAXIMO(m), m) + '</b>. Tus <b>' + fmtNC(estado.nc_resto || 0) + ' NC</b> restantes se quedan en tu saldo para tu próximo canje.</span></div>' : '')
                     + '<div class="cs-proceso"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Procesamiento en <strong>24–72 horas hábiles</strong> tras la verificación de tu solicitud.</span></div>'
                     + '<div data-cs="form"></div></div>';
                 hoja.querySelector('[data-cs="cerrar"]').onclick = cerrar;
@@ -8922,6 +9009,15 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                         avisar('Tu saldo cambió. Revisa la nueva cantidad a retirar y vuelve a enviar.', 'info');
                         return;
                     }
+                    if (cod === 'canje_en_proceso') {
+                        const f = moverFormulario(null); if (f) f.reset();
+                        estado = null; await refrescar();
+                        try { if (window.ngSeguimientoCanje) ngSeguimientoCanje.cargar(); } catch (e) {}
+                        if (!capa) return;
+                        if (estado && !estado.en_proceso && data.en_proceso) estado = Object.assign({}, estado, { en_proceso: data.en_proceso });
+                        paso = 1; metodo = null; aviso = null; pintarPaso1();
+                        return;
+                    }
                     if (cod === 'saldo_insuficiente') {
                         const f = moverFormulario(null); if (f) f.reset();
                         estado = null; await refrescar();
@@ -8939,11 +9035,14 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                 const f = moverFormulario(null); if (f) f.reset();
                 cerrar();
                 restaurar();
-                if (typeof mostrarToastSesion === 'function') mostrarToastSesion('success', '¡Solicitud enviada!', 'Tu canje de ' + texto + ' está en revisión. En 24–72 hrs hábiles recibirás tu dinero.');
+                const alTope = Number(data.monto) >= MAXIMO(data.moneda) && Number(data.ncRestantes) > 0;
+                const extra = alTope ? ' Fue por el máximo por canje; tus ' + fmtNC(data.ncRestantes) + ' NC restantes siguen en tu saldo.' : '';
+                if (typeof mostrarToastSesion === 'function') mostrarToastSesion('success', '¡Solicitud enviada!', 'Tu canje de ' + texto + ' está en revisión. En 24–72 hrs hábiles recibirás tu dinero.' + extra);
                 else avisar('¡Solicitud enviada! Tu canje de ' + texto + ' está en revisión.', 'success');
                 try { if (typeof cuentasGuardadas !== 'undefined') cuentasGuardadas.actualizar(); } catch (e) {}
                 try { historialCargado.canjes = false; } catch (e) {}
                 estado = null; refrescar().then(pintar);
+                try { if (window.ngSeguimientoCanje) ngSeguimientoCanje.cargar(); } catch (e) {}
             }
 
             document.addEventListener('submit', e => {
@@ -11086,7 +11185,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
         `;
 
         const textoTerminos = `
-            <p class="text-slate-400 text-xs mb-4">Última actualización: 31 de diciembre de 2026</p>
+            <p class="text-slate-400 text-xs mb-4">Última actualización: 1 de enero de 2027</p>
             <h3 class="font-bold text-white mb-2">1. Aceptación</h3>
             <p>Estos Términos y Condiciones regulan el uso de NetGamer (netgamermx.com, "la Plataforma"). Al crear una cuenta o usar la Plataforma aceptas estos Términos y el Aviso de Privacidad. Si no estás de acuerdo, no te registres ni uses la Plataforma.</p>
             <p><strong>NetGamer es solo para personas mayores de edad (18 años o más).</strong> Al crear una cuenta o usar la Plataforma confirmas que tienes 18 años cumplidos. Los menores de edad no pueden registrarse, participar, comprar ni canjear, ni siquiera con la autorización o supervisión de un adulto. Podemos pedirte que confirmes tu edad. Si detectamos que una cuenta pertenece a un menor de 18 años, podremos suspenderla o cancelarla conforme a la sección 9.</p>
@@ -11114,6 +11213,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             <p><strong>Torneo semanal.</strong> Cada semana el bote empieza en 10,000 NetCoins y cada partida iniciada le suma 1,000 NetCoins más; el bote lo aporta NetGamer y los jugadores no ponen NetCoins. En cada partida ganas 1 punto por piso y 1 punto extra por cada bloque perfecto, y los puntos de todas tus partidas de la semana se suman. La semana va del lunes a las 00:00 al domingo a las 23:59 (hora del centro de México). Al cierre, el bote se reparte automáticamente entre los tres jugadores con más puntos: 50% para el primer lugar, 30% para el segundo y 20% para el tercero, y se acredita el lunes alrededor de la 1:05 a.m. En caso de empate gana quien alcanzó primero esa puntuación. Si hay menos de tres jugadores con puntos, la parte no asignada pasa al bote de la semana siguiente, excepto la parte correspondiente a los 10,000 NetCoins de base, que no se acumula. Las partidas sospechosas, rechazadas o que sigan en revisión al momento del cierre no suman puntos. Las cuentas suspendidas no participan.</p>
             <h3 class="font-bold text-white mb-2 mt-4">7. Canjes de recompensas</h3>
             <p>Puedes solicitar el canje de tus NetCoins por recompensas como transferencia bancaria (SPEI) o PayPal, según los montos mínimos y equivalencias que se muestran en la sección de canjes al momento de solicitarlo. Debes contar con saldo suficiente y dar datos de destino correctos; NetGamer no se hace responsable de envíos hechos a datos incorrectos proporcionados por el usuario.</p>
+            <p>Cada canje puede ser de hasta <strong>$5,000 MXN</strong> (o <strong>$250 USD</strong> si recibes tu pago en dólares). Si tu saldo es mayor, se canjea el monto máximo y las NetCoins restantes se quedan en tu saldo para un canje posterior. Solo puedes tener <strong>un canje en proceso a la vez</strong>: podrás solicitar uno nuevo cuando el anterior haya sido enviado o resuelto.</p>
             <p>Todos los canjes pasan por revisión antes de enviarse. NetGamer puede revisar, de forma manual o automática, el origen de las NetCoins (ofertas, partidas, referidos, etc.) y pedirte información adicional. El tiempo estimado de envío de un canje aprobado es de <strong>24 a 72 horas hábiles</strong>, aunque puede variar. Si un canje se rechaza sin que haya incumplimiento de tu parte, se te devolverán las NetCoins descontadas. Las equivalencias y montos mínimos pueden cambiar para solicitudes futuras, avisándolo previamente dentro de la Plataforma; no afectan a canjes ya solicitados.</p>
             <p>Eres responsable de las obligaciones fiscales que, en su caso, te correspondan por las recompensas que recibas.</p>
             <h3 class="font-bold text-white mb-2 mt-4">8. Revisión de partidas</h3>
@@ -15177,5 +15277,248 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cargar); else cargar();
 })();
 </script>
+<style id="canje-extras-css">
+.cs-ganar { display: inline-flex; align-items: center; gap: 8px; margin: 12px auto 0; padding: 8px 15px; border: 1px solid #334155; border-radius: 999px; background: transparent; color: #cbd5e1; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.cs-ganar i { color: #fbbf24; }
+.cs-ganar:hover { border-color: #a78bfa; color: #fff; background: rgba(124,58,237,.12); }
+.cs-ganar:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+.cs-ganar[hidden] { display: none; }
+.cs-seg { margin: 16px auto 0; max-width: 400px; text-align: left; padding: 14px; border-radius: 18px; background: linear-gradient(180deg,#111a2e,#0b1222); border: 1px solid #2a3654; box-shadow: 0 14px 30px -18px rgba(0,0,0,.8); animation: csSegEntra .45s cubic-bezier(.2,1,.4,1); }
+.cs-seg[hidden] { display: none; }
+.cs-seg { padding: 0; overflow: hidden; }
+.cs-seg-cab { display: flex; align-items: center; gap: 11px; width: 100%; padding: 14px; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .2s; }
+.cs-seg-cab:hover { background: rgba(255,255,255,.025); }
+.cs-seg-cab:focus-visible { outline: 2px solid #c4b5fd; outline-offset: -2px; border-radius: 18px; }
+.cs-seg-der { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.cs-seg-flecha { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #cbd5e1; background: #1e293b; border: 1px solid #334155; transition: transform .35s cubic-bezier(.2,.9,.3,1), background .2s, color .2s; }
+.cs-seg-abierto .cs-seg-flecha { transform: rotate(180deg); color: #fff; background: #4c1d95; border-color: #7c3aed; }
+.cs-seg-mini { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.cs-seg-mini i { width: 18px; height: 4px; border-radius: 4px; background: #1f2a44; }
+.cs-seg-mini i.ok { background: linear-gradient(90deg,#059669,#34d399); }
+.cs-seg-mini i.act { background: linear-gradient(90deg,#f59e0b,#fde047); animation: csParpadeo 1.6s ease-in-out infinite; }
+.cs-seg-mini small { margin-left: 4px; font-size: 10.5px; font-weight: 800; color: #64748b; }
+.cs-seg-cuerpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.9,.3,1); }
+.cs-seg-abierto .cs-seg-cuerpo { grid-template-rows: 1fr; }
+.cs-seg-in { min-height: 0; overflow: hidden; padding: 0 14px; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .35s cubic-bezier(.2,.9,.3,1), padding .35s; }
+.cs-seg-abierto .cs-seg-in { padding-bottom: 14px; opacity: 1; transform: none; border-top: 1px solid #1f2a44; }
+.cs-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs-seg-ico { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; font-size: 17px; color: #c4b5fd; background: rgba(124,58,237,.16); border: 1px solid rgba(167,139,250,.3); }
+.cs-seg-ok .cs-seg-ico { color: #6ee7b7; background: rgba(16,185,129,.15); border-color: rgba(52,211,153,.35); }
+.cs-seg-tx { display: block; flex: 1; min-width: 0; }
+.cs-seg-tx b { display: block; color: #fff; font-size: 15px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-seg-tx > span:not(.cs-seg-mini) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 1px; color: #94a3b8; font-size: 12px; line-height: 1.35; font-weight: 700; }
+.cs-seg-est { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-style: normal; font-size: 11px; font-weight: 900; white-space: nowrap; color: #fbbf24; background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.35); }
+.cs-seg-est::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: csParpadeo 1.6s ease-in-out infinite; }
+.cs-seg-ok .cs-seg-est { color: #6ee7b7; background: rgba(16,185,129,.12); border-color: rgba(52,211,153,.4); }
+.cs-seg-ok .cs-seg-est::before { animation: none; }
+.cs-pasos { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3,1fr); }
+.cs-pasos li { position: relative; min-width: 0; padding-top: 32px; text-align: center; }
+.cs-pasos li::before { content: ""; position: absolute; top: 11px; left: -50%; width: 100%; height: 3px; border-radius: 3px; background: #1f2a44; }
+.cs-pasos li:first-child::before { display: none; }
+.cs-pasos li.ok::before, .cs-pasos li.act::before { background: linear-gradient(90deg,#059669,#34d399); }
+.cs-pt { position: absolute; top: 0; left: 50%; width: 25px; height: 25px; margin-left: -12.5px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; background: #0b1222; border: 2px solid #334155; }
+.cs-pasos .ok .cs-pt { background: linear-gradient(135deg,#34d399,#059669); border-color: #34d399; box-shadow: 0 0 12px -2px rgba(52,211,153,.7); }
+.cs-pasos .act .cs-pt { background: #1f1a0b; border-color: #fbbf24; animation: csPulso 1.8s ease-out infinite; }
+.cs-pasos .act .cs-pt::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fbbf24; }
+.cs-pasos b { display: block; font-size: 12px; font-weight: 900; color: #64748b; }
+.cs-pasos .ok b { color: #e2e8f0; }
+.cs-pasos .act b { color: #fde68a; }
+.cs-pasos span { display: block; margin-top: 2px; padding: 0 3px; font-size: 10.5px; line-height: 1.3; font-weight: 700; color: #64748b; }
+.cs-seg-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 11px; border-top: 1px solid #1f2a44; font-size: 11.5px; font-weight: 700; color: #94a3b8; }
+.cs-seg-pie b { color: #cbd5e1; }
+.cs-seg-pie > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-seg-ver { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: transparent; color: #c4b5fd; font-family: inherit; font-size: 12px; font-weight: 900; white-space: nowrap; cursor: pointer; }
+.cs-seg-ver i { font-size: 10px; transition: transform .15s; }
+.cs-seg-ver:hover i { transform: translateX(3px); }
+.cs-circulo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .6s; background: conic-gradient(from 0deg, transparent 0deg, transparent 250deg, rgba(236,253,245,.9) 352deg, transparent 360deg); -webkit-mask: radial-gradient(circle, transparent 97px, #000 98px, #000 110px, transparent 111px); mask: radial-gradient(circle, transparent 97px, #000 98px, #000 110px, transparent 111px); }
+.cs-alcanzado .cs-circulo::after { opacity: 1; animation: csOrbita 3.2s linear infinite; }
+.cs-alcanzado .cs-aro { animation: csBrilloAro 2.4s ease-in-out infinite; }
+.cs-cobrar.cs-verde { position: relative; overflow: hidden; }
+.cs-cobrar.cs-verde::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); transform: translateX(-110%); animation: csBarrido 2.8s ease-in-out infinite; }
+@keyframes csOrbita { to { transform: rotate(360deg); } }
+@keyframes csBrilloAro { 0%, 100% { filter: drop-shadow(0 0 6px rgba(52,211,153,.6)); } 50% { filter: drop-shadow(0 0 14px rgba(52,211,153,.95)); } }
+@keyframes csBarrido { 0% { transform: translateX(-110%); } 55%, 100% { transform: translateX(240%); } }
+@keyframes csPulso { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.45); } 100% { box-shadow: 0 0 0 10px rgba(251,191,36,0); } }
+@keyframes csParpadeo { 50% { opacity: .35; } }
+@keyframes csSegEntra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 359px) { .cs-pasos span { font-size: 9.5px; } .cs-seg-tx b { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+    .cs-seg-cuerpo, .cs-seg-in, .cs-seg-flecha { transition: none !important; }
+    .cs-seg-mini i.act,
+    .cs-seg, .cs-seg-est::before, .cs-pasos .act .cs-pt, .cs-alcanzado .cs-circulo::after, .cs-alcanzado .cs-aro, .cs-cobrar.cs-verde::after { animation: none !important; }
+    .cs-cobrar.cs-verde::after { display: none; }
+}
+</style>
+<script>
+(function () {
+    var canje = null, ultimaCarga = 0, pidiendo = false, espera = null, cargadoPara = null, ultimoAviso = '', intento = 0, abiertoId = null;
+    var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    function uid() { try { return currentUser ? currentUser.id : null; } catch (e) { return null; } }
+    function esc(s) { return String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+    function fecha(t) {
+        var d = new Date(t);
+        if (isNaN(d.getTime())) return '';
+        var h = d.getHours(), m = d.getMinutes();
+        return d.getDate() + ' ' + MESES[d.getMonth()] + ', ' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' a. m.' : ' p. m.');
+    }
+    function hace(t) {
+        var s = (Date.now() - new Date(t).getTime()) / 1000;
+        if (s < 3600) return 'hace ' + Math.max(1, Math.round(s / 60)) + ' min';
+        if (s < 86400) { var h = Math.round(s / 3600); return 'hace ' + h + (h === 1 ? ' hora' : ' horas'); }
+        var d = Math.round(s / 86400);
+        return 'hace ' + d + (d === 1 ? ' día' : ' días');
+    }
+    function icono(t) {
+        t = String(t || '').toLowerCase();
+        if (t.indexOf('paypal') === 0) return 'fa-brands fa-paypal';
+        if (t.indexOf('diamantes') === 0) return 'fa-solid fa-gem';
+        return 'fa-solid fa-building-columns';
+    }
+    function folio(c) { return 'NG-' + String(c.id || '').slice(0, 13).toUpperCase(); }
+    function visible(c) {
+        if (!c) return false;
+        if (c.estatus === 'Pendiente') return true;
+        if (c.estatus === 'Procesado' && c.resuelto_en) return Date.now() - new Date(c.resuelto_en).getTime() < 72 * 3600000;
+        return false;
+    }
+    function paso(cls, titulo, sub) {
+        return '<li class="' + cls + '"><span class="cs-pt" aria-hidden="true">' + (cls === 'ok' ? '<i class="fa-solid fa-check"></i>' : '') + '</span><b>' + titulo + '</b><span>' + esc(sub) + '</span></li>';
+    }
+    function pintar() {
+        var caja = document.querySelector('#cs-cobro [data-cs="seg"]');
+        if (!caja) return;
+        var c = canje && canje.user_id === uid() ? canje : null;
+        if (!visible(c)) { caja.hidden = true; caja.innerHTML = ''; caja.dataset.clave = ''; return; }
+        var listo = c.estatus === 'Procesado';
+        var clave = c.id + '|' + c.estatus + '|' + Math.floor(Date.now() / 60000);
+        if (caja.dataset.clave === clave && !caja.hidden) return;
+        var nuevo = caja.hidden || caja.dataset.id !== String(c.id) + c.estatus;
+        caja.dataset.clave = clave;
+        caja.dataset.id = String(c.id) + c.estatus;
+        caja.className = 'cs-seg' + (listo ? ' cs-seg-ok' : '');
+        if (!nuevo) caja.style.animation = 'none'; else caja.style.animation = '';
+        var abierto = abiertoId === String(c.id);
+        caja.classList.toggle('cs-seg-abierto', abierto);
+        caja.innerHTML = '<button type="button" class="cs-seg-cab" data-cs-acordeon aria-expanded="' + abierto + '" aria-controls="cs-seg-cuerpo"><span class="cs-seg-ico"><i class="' + icono(c.tipo_premio) + '" aria-hidden="true"></i></span>'
+            + '<span class="cs-seg-tx"><b>' + (listo ? '¡Pago enviado!' : 'Canje en camino') + '</b><span>' + esc(c.tipo_premio) + '</span>'
+            + '<span class="cs-seg-mini" aria-hidden="true"><i class="ok"></i><i class="' + (listo ? 'ok' : 'act') + '"></i><i class="' + (listo ? 'ok' : '') + '"></i><small>' + (listo ? '3 de 3' : '2 de 3') + '</small></span></span>'
+            + '<span class="cs-seg-der"><em class="cs-seg-est">' + (listo ? 'Enviado' : 'En revisión') + '</em><span class="cs-seg-flecha" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></span>'
+            + '<span class="cs-oculto">' + (abierto ? 'Ocultar' : 'Ver') + ' el seguimiento</span></button>'
+            + '<div class="cs-seg-cuerpo" id="cs-seg-cuerpo"' + (abierto ? '' : ' inert aria-hidden="true"') + '><div class="cs-seg-in">'
+            + '<ol class="cs-pasos" aria-label="Estado de tu canje">'
+            + paso('ok', 'Solicitado', fecha(c.created_at))
+            + paso(listo ? 'ok' : 'act', 'En revisión', listo ? 'Aprobado por el equipo' : 'Lo revisa una persona del equipo')
+            + paso(listo ? 'ok' : '', 'Enviado', listo ? fecha(c.resuelto_en) : 'En 24–72 h hábiles')
+            + '</ol>'
+            + '<div class="cs-seg-pie"><span>Folio <b>' + esc(folio(c)) + '</b> · ' + hace(listo ? c.resuelto_en : c.created_at) + '</span>'
+            + '<button type="button" class="cs-seg-ver" data-cs-det>Ver detalle<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>'
+            + '</div></div>';
+        caja.hidden = false;
+        caja.querySelector('[data-cs-acordeon]').onclick = function () { alternar(caja, c, !caja.classList.contains('cs-seg-abierto')); };
+        caja.querySelector('[data-cs-det]').onclick = function () {
+            var ok = false;
+            try { ok = detalleCanje.abrirCanje(c); } catch (e) {}
+            if (!ok && typeof switchTab === 'function') switchTab('tab-historial', null);
+        };
+    }
+    function alternar(caja, c, abrir) {
+        abiertoId = abrir ? String(c.id) : null;
+        caja.classList.toggle('cs-seg-abierto', abrir);
+        var b = caja.querySelector('[data-cs-acordeon]');
+        if (b) { b.setAttribute('aria-expanded', String(abrir)); var o = b.querySelector('.cs-oculto'); if (o) o.textContent = (abrir ? 'Ocultar' : 'Ver') + ' el seguimiento'; }
+        var cu = caja.querySelector('.cs-seg-cuerpo');
+        if (cu) { if (abrir) { cu.removeAttribute('inert'); cu.removeAttribute('aria-hidden'); } else { cu.setAttribute('inert', ''); cu.setAttribute('aria-hidden', 'true'); } }
+    }
+    function abrirSeguimiento() {
+        var caja = document.querySelector('#cs-cobro [data-cs="seg"]');
+        var c = canje && canje.user_id === uid() ? canje : null;
+        if (!caja || caja.hidden || !c) return;
+        alternar(caja, c, true);
+    }
+    async function cargar(forzar) {
+        var u = uid();
+        if (!u || pidiendo || typeof _supabase === 'undefined') { pintar(); return; }
+        if (!forzar && Date.now() - ultimaCarga < 30000) { pintar(); return; }
+        pidiendo = true;
+        try {
+            var r = await _supabase.from('retiros_pendientes').select('*').eq('user_id', u).order('created_at', { ascending: false }).limit(1);
+            if (!r.error && uid() === u) { canje = (r.data && r.data[0]) || null; ultimaCarga = Date.now(); cargadoPara = u; }
+        } catch (e) {}
+        pidiendo = false;
+        pintar();
+        avisarCambio();
+    }
+    function pendiente() {
+        var u = uid();
+        if (!u || cargadoPara !== u) return undefined;
+        return canje && canje.user_id === u && canje.estatus === 'Pendiente' ? { id: canje.id, tipo: canje.tipo_premio, creado: canje.created_at } : null;
+    }
+    function avisarCambio() {
+        var p = pendiente();
+        var clave = p === undefined ? '' : p ? 'p' + p.id : 'n';
+        if (clave === ultimoAviso) return;
+        ultimoAviso = clave;
+        try { document.dispatchEvent(new CustomEvent('ng-canje-estado')); } catch (e) {}
+    }
+    function enCanjes() { return document.documentElement.dataset.tab === 'tab-canjear'; }
+    function enlazar() {
+        if (!('MutationObserver' in window)) return;
+        new MutationObserver(function () { if (enCanjes()) cargar(false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tab'] });
+        var s = document.getElementById('cs-cobro');
+        if (s) new MutationObserver(function () { pintar(); }).observe(s, { childList: true });
+        var saldo = document.getElementById('user-balance');
+        if (saldo) new MutationObserver(function () {
+            clearTimeout(espera);
+            espera = setTimeout(function () { ultimaCarga = 0; if (enCanjes() || pendiente()) cargar(true); }, 2500);
+        }).observe(saldo, { childList: true, characterData: true, subtree: true });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && enCanjes()) cargar(false); });
+        setInterval(function () {
+            if (document.hidden) return;
+            if (pendiente() && Date.now() - ultimaCarga > 60000) cargar(true);
+            else if (enCanjes()) pintar();
+        }, 30000);
+        setInterval(function () { var u = uid(); if (u && cargadoPara !== u && !document.hidden && Date.now() - intento > 15000) { intento = Date.now(); cargar(true); } }, 3000);
+        if (uid()) cargar(true);
+    }
+    window.ngSeguimientoCanje = {
+        cargar: function () { return cargar(true); },
+        enProceso: pendiente,
+        abrir: abrirSeguimiento,
+        servidor: function (p) { var t = pendiente(); if (t !== undefined && !!t !== !!p) cargar(true); },
+        mostrar: function (c) { canje = c; cargadoPara = uid(); pintar(); avisarCambio(); }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enlazar, { once: true }); else enlazar();
+})();
+</script>
+<style id="canje-limites-css">
+.cs-estado.cs-proc { background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.4); color: #fde68a; }
+.cs-estado.cs-proc i { color: #fbbf24; }
+.cs-estado.cs-tope-aviso b { color: #6ee7b7; }
+.cs-cobro.cs-en-proceso .cs-cobrar { color: #fde68a; background: linear-gradient(135deg,#2a2112,#1c1609); border: 1px solid rgba(245,158,11,.45); box-shadow: 0 14px 28px -16px rgba(245,158,11,.55), inset 0 1px 0 rgba(255,255,255,.06); }
+.cs-cobro.cs-en-proceso .cs-cobrar i { color: #fbbf24; }
+.cs-cobro.cs-en-proceso .cs-cobrar:hover { filter: brightness(1.12); }
+.cs-bloq { text-align: center; padding: 6px 2px 4px; }
+.cs-bloq-ico { position: relative; width: 74px; height: 74px; margin: 4px auto 0; border-radius: 50%; display: grid; place-items: center; font-size: 28px; color: #fbbf24; background: radial-gradient(circle at 35% 30%, rgba(253,230,138,.22), rgba(245,158,11,.08) 70%); border: 1px solid rgba(245,158,11,.45); box-shadow: 0 16px 34px -16px rgba(245,158,11,.75); }
+.cs-bloq-ico::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid rgba(251,191,36,.28); animation: csBloqOnda 2.2s ease-out infinite; }
+.cs-bloq-ico i { animation: csReloj 2.6s ease-in-out infinite; }
+.cs-bloq h4 { margin: 16px 0 0; font-size: 19px; font-weight: 900; color: #fff; }
+.cs-bloq > p { margin: 8px auto 0; max-width: 360px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
+.cs-bloq > p b { color: #fff; }
+.cs-bloq-lista { list-style: none; margin: 16px 0 0; padding: 12px 14px; display: grid; gap: 10px; text-align: left; border-radius: 16px; background: #0b1222; border: 1px solid #1f2a44; }
+.cs-bloq-lista li { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.45; font-weight: 600; color: #cbd5e1; }
+.cs-bloq-lista li i { width: 18px; flex-shrink: 0; margin-top: 2px; text-align: center; color: #a78bfa; }
+.cs-bloq-lista li b { color: #fff; }
+.cs-bloq .cs-cobrar { margin-top: 18px; }
+.cs-tope { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 11px 12px; border-radius: 12px; background: rgba(16,185,129,.08); border: 1px solid rgba(52,211,153,.35); font-size: 12px; line-height: 1.5; font-weight: 600; color: #a7f3d0; }
+.cs-tope i { margin-top: 2px; color: #34d399; }
+.cs-tope b { color: #ecfdf5; }
+.cs-seg.cs-resalta { animation: csResalta 1.4s ease-out; }
+@keyframes csBloqOnda { from { transform: scale(.94); opacity: 1; } to { transform: scale(1.22); opacity: 0; } }
+@keyframes csReloj { 0%, 40% { transform: rotate(0); } 50%, 90% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+@keyframes csResalta { 0% { box-shadow: 0 0 0 0 rgba(167,139,250,.8); } 100% { box-shadow: 0 0 0 16px rgba(167,139,250,0); } }
+@media (prefers-reduced-motion: reduce) {
+    .cs-bloq-ico::after, .cs-bloq-ico i, .cs-seg.cs-resalta { animation: none !important; }
+}
+</style>
 </body>
 </html>
