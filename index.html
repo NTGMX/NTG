@@ -1615,7 +1615,7 @@
 .ms-pr.ms-mayor b::after{content:"PREMIO MAYOR";display:block;width:max-content;margin-top:4px;font-size:9.5px;font-weight:900;letter-spacing:.08em;padding:2px 6px;border-radius:6px;background:#f59e0b;color:#1c1917}
 .ms-legal{margin-top:10px;font-size:11px;color:#64748b;line-height:1.45}
 .ms-seccion{margin:26px 2px 12px;font-size:12px;font-weight:900;letter-spacing:.12em;color:#64748b;text-transform:uppercase}
-.ms-badge{position:absolute;top:2px;right:6px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#f59e0b;color:#1c1917;font-size:10px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 2px #0f172a}
+.ms-badge{position:absolute;top:0;right:2px;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;background:#0f766e;color:#fff;font-size:11px;font-weight:800;text-align:center}
 .ms-mini{display:block}
 
 .c3d-escena{position:relative;width:200px;height:170px;perspective:1000px;perspective-origin:50% 35%}
@@ -3844,7 +3844,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                         <i class="fa-solid fa-coins shrink-0"></i> <span class="sidebar-label">Ganar</span>
                     </button>
                     <button onclick="switchTab('tab-misiones', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm" style="position:relative">
-                        <i class="fa-solid fa-bullseye shrink-0"></i> <span class="sidebar-label">Misiones</span><span class="ms-badge" data-ms-insignia style="top:50%;right:12px;margin-top:-9px" hidden>0</span>
+                        <i class="fa-solid fa-bullseye shrink-0"></i> <span class="sidebar-label">Misiones</span><span class="ms-badge" data-ms-insignia style="position:static;margin-left:auto" hidden>0</span>
                     </button>
                     <button onclick="switchTab('tab-referidos', event)" class="tab-btn w-full flex items-center gap-3 px-3 sm:px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition text-left text-sm">
                         <i class="fa-solid fa-user-plus shrink-0"></i> <span class="sidebar-label">Referidos</span>
@@ -9113,7 +9113,14 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             }
 
             function pintarInsignias() {
-                const n = estado && estado.uid === uid() ? estado.pendientes.length : 0;
+                const d = estado && estado.uid === uid() ? estado : null;
+                let n = 0;
+                if (d) {
+                    const verEnc = (encDisp !== null && encDisp > 0) || d.encuestas > 0;
+                    const bloqNot = encDisp !== null && encDisp > 0 && !d.noticias_libres && d.noticias === 0;
+                    const porHacer = d.suspendida ? 0 : (d.misiones || []).filter(m => !m.completada && ((m.clase === 'encuestas' && verEnc) || (m.clase === 'noticias' && !bloqNot))).length;
+                    n = porHacer + (d.pendientes || []).length;
+                }
                 document.querySelectorAll('[data-ms-insignia]').forEach(b => { b.textContent = n > 9 ? '9+' : String(n); b.hidden = n === 0; });
             }
 
@@ -9339,7 +9346,7 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
                         const r = orig.apply(this, arguments);
                         const antes = encDisp;
                         encDisp = typeof total === 'number' ? total : null;
-                        if (antes !== encDisp) pintar();
+                        if (antes !== encDisp) { pintar(); pintarInsignias(); }
                         return r;
                     };
                 }
