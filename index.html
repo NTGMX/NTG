@@ -7351,9 +7351,9 @@ html.cx-bloqueo,html.cx-bloqueo body{overflow:hidden!important}
             const destinos = ['ng-saldo-eq', 'user-balance-eq'].map(id => document.getElementById(id)).filter(Boolean);
             if (!destinos.length) return;
             const nc = parseInt((document.getElementById('user-balance')?.innerText || '0').replace(/[^0-9]/g, '')) || 0;
-            const mxn = nc / 5000;
+            const mxn = Math.floor(nc / 50) / 100;
             const texto = window.MONEDA_PAYPAL === 'USD'
-                ? '$' + (nc / 100000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD'
+                ? '$' + (Math.floor(nc / 1000) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD'
                 : '$' + mxn.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
             destinos.forEach(d => { d.textContent = texto; });
         }
